@@ -30,7 +30,7 @@ server {
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
-        proxy_set_header Host $host;
+        proxy_set_header Host $http_host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
@@ -39,6 +39,8 @@ server {
     }
 }
 ```
+
+Use `$http_host`, not `$host`, so the port stays in the Host header when Termix is on a port other than 443. Plugin pages check it and stay blank when it is wrong.
 
 ## Caddy
 
@@ -96,17 +98,27 @@ Authelia, Authentik and similar tools can sign people in to Termix for you. See 
 
 ## Login proxies
 
-If a login proxy like Authelia, Authentik or Cloudflare Access sits in front of Termix, let these paths through without its login:
+If a login proxy like Authelia, Authentik, Cloudflare Access or basic auth sits in front of Termix, let these three paths through without its login:
 
 - `/plugin-assets/`
 - `/plugin-api/`
 - `/plugin-ws/`
 
-Plugins run in sandboxed frames, and the browser sends no cookies with their requests. A login proxy sends those requests to its login page instead, so plugins never start. You see "Getting plugins ready" on every load, and plugin pages stay empty. A [diagnostics report](/guide/diagnostics) shows this at the top, under Detected problems.
+Plugins run in sandboxed frames. The browser sends no cookies and no saved basic auth login with anything a frame loads, so the proxy sends those requests to its login page and plugins never start. You see "Getting plugins ready" on every load, plugin pages stay empty, and Termix says "Plugins can't load their files". A [diagnostics report](/guide/diagnostics) shows it at the top, under Detected problems.
 
-This is safe. `/plugin-assets/` only serves the public plugin code, and Termix still checks its own login on `/plugin-api/` and `/plugin-ws/`.
+### Is it safe
 
-Authelia, placed before the rule that protects Termix:
+Yes. Only these three paths skip the proxy, and each is still protected:
+
+- `/plugin-assets/` only serves plugin code. It is the same for every server and holds nothing about you, your hosts or your keys.
+- `/plugin-api/` and `/plugin-ws/` still need a Termix login. Every request from a plugin carries a short token tied to your session, and without one Termix answers 401 or closes the socket. The few plugin routes that answer without a login are sign in steps, like single sign-on callbacks, which have to be reachable to sign in anyway.
+- The app itself, `/users/` and every other path stay behind the proxy.
+
+There is no way around the bypass. A sandboxed frame can't send the proxy's cookie, and the browser does not let a page add headers to the scripts it loads, so nothing the proxy checks can reach it. Termix keeps the frames sandboxed so a plugin can't read your login or other plugins' data.
+
+### Authelia
+
+Put this rule before the one that protects Termix:
 
 ```yaml
 access_control:
@@ -119,7 +131,76 @@ access_control:
       policy: bypass
 ```
 
-Cloudflare Access: add a second self-hosted application on the same hostname with the paths `plugin-assets`, `plugin-api` and `plugin-ws`, and give it a Bypass policy.
+### Traefik
+
+With Authelia, Authentik or another forward auth middleware, add a second router for the three paths without the middleware. It needs the higher priority:
+
+```yaml
+http:
+  routers:
+    termix-plugins:
+      rule: "Host(`termix.example.com`) && (PathPrefix(`/plugin-assets/`) || PathPrefix(`/plugin-api/`) || PathPrefix(`/plugin-ws/`))"
+      entryPoints: [websecure]
+      priority: 100
+      service: termix
+      tls: {}
+    termix:
+      rule: "Host(`termix.example.com`)"
+      entryPoints: [websecure]
+      middlewares: [authelia]
+      service: termix
+      tls: {}
+```
+
+### Caddy
+
+With `basic_auth` or `forward_auth`, skip the three paths:
+
+```
+termix.example.com {
+    @protected {
+        not path /plugin-assets/* /plugin-api/* /plugin-ws/*
+    }
+    basic_auth @protected {
+        admin <hash from caddy hash-password>
+    }
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+### Nginx Proxy Manager
+
+Add this to the proxy host's Advanced tab, next to the Authelia or Authentik block. Locations without `auth_request` skip the login:
+
+```nginx
+location ~ ^/plugin-(assets|api|ws)/ {
+    proxy_pass $forward_scheme://$server:$port;
+    proxy_http_version 1.1;
+    proxy_set_header Host $http_host;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 86400s;
+}
+```
+
+The same block works in plain nginx with `proxy_pass http://127.0.0.1:8080;`.
+
+### Authentik
+
+In the Termix proxy provider, open Advanced protocol settings and add the paths under Unauthenticated Paths:
+
+```
+^/plugin-assets/.*
+^/plugin-api/.*
+^/plugin-ws/.*
+```
+
+### Cloudflare Access
+
+Add a second self-hosted application on the same hostname with the paths `plugin-assets`, `plugin-api` and `plugin-ws`, and give it a policy with the Bypass action that includes Everyone. Cloudflare uses the more specific path, so the rest of Termix stays behind Access.
+
+The Authelia, Traefik and Caddy setups and the nginx block above were tested with Termix 26.11.3. The Authentik and Cloudflare Access ones come from people running them.
 
 ## Callback URLs
 
