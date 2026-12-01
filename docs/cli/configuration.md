@@ -39,6 +39,7 @@ Setting `XDG_CONFIG_HOME` overrides this on any system, and the file is written 
 | `TERMIX_TOKEN`              | A session token, if you have one already        |
 | `TERMIX_REQUEST_TIMEOUT_MS` | How long to wait for a reply. Defaults to 60000 |
 | `TERMIX_INSECURE_TLS`       | Set to `true` to skip TLS checks                |
+| `TERMIX_CA_FILE`            | PEM file with extra root certificates to trust  |
 
 ### Passing secrets without typing them
 
@@ -57,7 +58,9 @@ Set `NO_COLOR` to anything, or `TERM=dumb`, to turn colour off. `--no-color` doe
 
 ## Self-signed certificates
 
-If your server uses a certificate your machine does not trust, use `--insecure` or set `TERMIX_INSECURE_TLS=true`. This turns off certificate checking, so only do it on a network you trust, and prefer fixing the certificate.
+If your server uses a certificate from your own CA, point `--ca-file` or `TERMIX_CA_FILE` at the CA certificate (PEM). The CLI then trusts that CA as well as the usual public ones. Needs CLI 1.4.0.
+
+If that is not an option, use `--insecure` or set `TERMIX_INSECURE_TLS=true`. This turns off certificate checking, so only do it on a network you trust.
 
 ## One address for everything
 
@@ -69,14 +72,15 @@ Older CLI versions read `TERMIX_TERMINAL_URL`, `TERMIX_TUNNEL_URL`, `TERMIX_FILE
 
 These work on every command:
 
-| Option            | What it does                           |
-| ----------------- | -------------------------------------- |
-| `--url <url>`     | Server address for this command        |
-| `--api-key <key>` | API key for this command               |
-| `--json`          | Force JSON output                      |
-| `--no-json`       | Force readable output, even when piped |
-| `-q, --quiet`     | Print only ids, one per line           |
-| `--no-color`      | Turn off colour                        |
-| `--insecure`      | Skip TLS checks                        |
-| `-V, --version`   | Print the CLI version                  |
-| `-h, --help`      | Show help                              |
+| Option             | What it does                                     |
+| ------------------ | ------------------------------------------------ |
+| `--url <url>`      | Server address for this command                  |
+| `--api-key <key>`  | API key for this command                         |
+| `--json`           | Force JSON output                                |
+| `--no-json`        | Force readable output, even when piped           |
+| `-q, --quiet`      | Print only ids, one per line                     |
+| `--no-color`       | Turn off colour                                  |
+| `--insecure`       | Skip TLS checks                                  |
+| `--ca-file <path>` | Trust the root certificates in this PEM file too |
+| `-V, --version`    | Print the CLI version                            |
+| `-h, --help`       | Show help                                        |
