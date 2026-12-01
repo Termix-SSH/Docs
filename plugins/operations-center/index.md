@@ -81,7 +81,7 @@ Rules decide what needs a person. They are checked from the top, and the first o
 - Needs approval: waits in Approvals until someone with the same access approves or rejects it.
 - Refuse: never runs.
 
-A rule can match how risky an action is, which plugin and action it is, where the run came from (the web app, an API key, an automation, a rollout, a drift check, the assistant or MCP) and host tags. With no match, people and their automations go by their permissions, and the assistant and MCP can't change anything. A new server starts with two rules: the assistant and MCP can read, and their changes need approval.
+A rule can match how risky an action is, which plugin and action it is, where the run came from (the web app, an API key, an automation, a rollout, a drift check, the assistant or MCP) and host tags. With no match, people and their automations go by their permissions, and the assistant and MCP can't change anything. A new server starts with two rules: AI tools can read, and their changes need approval.
 
 The person who asked can't approve their own request, unless the rule allows it or the request came from the assistant, MCP or an automation. Changing rules needs the Manage approval rules permission.
 
@@ -91,15 +91,26 @@ Plugins run inside Termix, so how risky an action is comes from the plugin. Plug
 
 A baseline is a check that should always pass, such as a firewall port being open. It runs on the hosts you pick every few minutes and shows which hosts are as expected and which drifted. Add a fix action to fix drifted hosts with one click, or let the baseline fix them on its own. Approval rules still apply to the fix. You get an alert when a host drifts.
 
-## MCP
+## Connect AI
 
-Operations Center has an MCP server, so AI tools like Claude Code can use Termix actions.
+Operations Center has an MCP server, so AI tools you already use, like Claude Code, Codex or Cursor, can work on your hosts through Termix.
 
-1. Give the user the Use the MCP server permission.
-2. Make an API key in Termix, limited to Read actions or Run actions.
-3. Point the tool at `https://your-termix/plugin-api/operations-center/mcp` with the header `Authorization: Bearer <key>`.
+It is off until an admin turns on Connect AI tools in the plugin's settings. Until then the MCP address answers 404 and Connect AI is hidden.
 
-Only actions a plugin marked safe for MCP are offered. Changes follow the approval rules, so by default they wait for you in Approvals.
+Open Connect AI from the rail.
+
+1. Pick what the tool may do: look only, or look and make changes.
+2. Pick the hosts it may work on, or leave it at every host you can reach.
+3. Press Make a key. Only admins can make keys.
+4. Pick your tool and copy the setup into it. The key is shown once.
+
+Changes wait in Approvals until a person says yes. Tick Run changes without asking me to let this key skip the wait on the hosts you picked. A rule that refuses an action still refuses it. Host limits and skipping approval need Termix 26.11.4.
+
+The page lists the keys in use, with a Revoke button, and what AI tools did.
+
+The user needs the Use the MCP server permission. To set a tool up by hand, point it at `https://your-termix/plugin-api/operations-center/mcp` with the header `Authorization: Bearer <key>`, using an API key limited to actions.
+
+Only actions a plugin marked safe for MCP are offered. With the SSH Terminal and File Manager plugins that includes running a command, opening a terminal session you can watch from the Open terminals card, and reading and writing text files.
 
 ## Dashboard tiles
 

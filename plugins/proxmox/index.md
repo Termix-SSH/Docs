@@ -40,6 +40,10 @@ Termix guesses how each guest connects:
 
 Both are comma separated name patterns, not case sensitive. You can change any guest before importing.
 
+A guest that matches a host you already have, by address or else by name, shows "Links to" that host. Importing it
+links the guest to your host instead of making a second one: your host keeps its name, folder, notes and login, and
+gets the guest's tags. Click the label to make a new host instead.
+
 ## Keep them in sync
 
 Turn on Auto sync guests and set a Sync interval (5 minutes or more). Termix rediscovers the node on that schedule and creates or updates hosts to match. It runs as you, while your account is unlocked.
@@ -47,6 +51,9 @@ Turn on Auto sync guests and set a Sync interval (5 minutes or more). Termix red
 Every node of a cluster sees the whole cluster, so you can turn on sync for more than one node. Termix knows they are
 in the same cluster and keeps one host per guest. When a guest moves to another node, its host is updated, not copied.
 A guest you moved to a folder of your own stays there.
+
+Sync also links a guest to a host you made before when that host is the only one with the guest's address. From then
+on sync only updates that host's address and tags.
 
 ## Proxmox Stats
 
