@@ -2,3 +2,10 @@
 id = "GHSA-qxc2-j82w-r537"
 ignoreUntil = 2027-02-15
 reason = "faker 5 is only pulled in by postman-collection at docs build time and only ever sees our own OpenAPI specs. postman-collection can't load faker 10."
+
+# The hang is only in tar's UnpackSync. scripts/sync-content.mjs uses the async
+# tar.x. The fix is tar 8.
+[[IgnoredVulns]]
+id = "GHSA-25mm-r35j-6hgm"
+ignoreUntil = 2027-03-31
+reason = "Docs only calls the async tar.x; nothing runs tar UnpackSync"
