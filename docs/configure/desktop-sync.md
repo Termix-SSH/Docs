@@ -46,9 +46,17 @@ A linked app can connect to hosts from your computer or through the server. Set 
 
 Start from your computer for hosts on your own network. Start from the server for hosts only it can reach.
 
+Plugins follow it too, like File Manager and host status checks.
+
 ## A proxy in front of the server
 
 If Cloudflare Access, a login page or basic auth sits in front of Termix, open Reverse proxy in Sync. You can add headers, like a Cloudflare Access service token, a username and password, or trust a self-signed certificate.
+
+The app uses your system proxy, an HTTP or SOCKS proxy, and trusts the certificates in your system store. For a server with a certificate from your own CA, add that CA to the system store.
+
+## Plugins
+
+A linked app runs the plugins your server runs. In Plugins you can turn one off on this device only. The server keeps it on, and sync leaves it off here until you turn it back on.
 
 ## Unlink
 
