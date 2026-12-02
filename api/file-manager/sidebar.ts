@@ -12,6 +12,18 @@ const sidebar: SidebarsConfig = {
       items: [
         {
           type: "doc",
+          id: "file-manager/folder-sizes",
+          label: "Folder sizes",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "file-manager/file-or-folder-properties",
+          label: "File or folder properties",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "file-manager/list-items-in-the-hosts-termix-trash",
           label: "List items in the host's Termix trash",
           className: "api-method get",
@@ -302,6 +314,18 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "file-manager/stream-download-a-file",
           label: "Stream-download a file",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "file-manager/stream-download-a-file-from-a-link",
+          label: "Stream-download a file from a link",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "file-manager/check-a-file-can-be-downloaded",
+          label: "Check a file can be downloaded",
           className: "api-method post",
         },
         {

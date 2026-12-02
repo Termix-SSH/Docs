@@ -5,7 +5,7 @@ sidebar_position: 90
 slug: "/file-manager/reference"
 custom_edit_url: null
 plugin_id: "file-manager"
-plugin_version: "1.3.0"
+plugin_version: "1.4.0"
 plugin_latest: true
 ---
 ## Settings
@@ -54,6 +54,8 @@ Run these from Operations Center, Automations, the CLI (`termix ops`), the phone
 | --- | --- | --- | --- |
 | `file-manager.list-files`<br />List files | A host | Read only | `path` |
 | `file-manager.path-info`<br />File info | A host | Read only | `path` |
+| `file-manager.read-file`<br />Read a text file | A host | Read only | `path` |
+| `file-manager.write-file`<br />Write a text file | A host | Changes | `path`, `content` |
 | `file-manager.make-folder`<br />Make folder | A host | Changes | `path` |
 | `file-manager.delete-path`<br />Delete file or empty folder | A host | Destructive | `path` |
 

@@ -1,10 +1,10 @@
 ---
 title: "sites"
 sidebar_position: 60
-slug: "/sync/v/1.0.1/sites"
+slug: "/sync/v/1.3.1/sites"
 custom_edit_url: null
 plugin_id: "sync"
-plugin_version: "1.0.1"
+plugin_version: "1.3.1"
 plugin_latest: false
 ---
 A Termix server can manage other Termix servers as remote sites, for example one at home and one at work. The SSH hosts of each site become real hosts in your own host list, in a folder named after the site. You open them like any other host, and the terminal, files, Docker, tunnels and metrics all work. The remote server reaches the host. The master only passes the connection along.

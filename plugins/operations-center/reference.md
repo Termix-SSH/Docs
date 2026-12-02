@@ -5,10 +5,18 @@ sidebar_position: 90
 slug: "/operations-center/reference"
 custom_edit_url: null
 plugin_id: "operations-center"
-plugin_version: "1.1.1"
+plugin_version: "1.2.0"
 plugin_latest: true
 ---
 ## Settings
+
+### Admin
+
+Set by an admin in **Settings**, under the plugin's name. It applies to everyone.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Connect AI tools | boolean | `false` | Let outside AI tools like Claude Code, Codex or Cursor work on your hosts through an MCP server. Turn it on to show the Connect AI page. |
 
 ### User
 

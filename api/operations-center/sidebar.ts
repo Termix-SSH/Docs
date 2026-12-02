@@ -108,6 +108,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "operations-center/connect-ai-state",
+          label: "Connect AI state",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "operations-center/approve-or-reject-a-waiting-action",
           label: "Approve or reject a waiting action",
           className: "api-method post",

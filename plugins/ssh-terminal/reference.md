@@ -5,7 +5,7 @@ sidebar_position: 90
 slug: "/ssh-terminal/reference"
 custom_edit_url: null
 plugin_id: "ssh-terminal"
-plugin_version: "1.5.0"
+plugin_version: "1.6.0"
 plugin_latest: true
 ---
 ## Settings
@@ -84,6 +84,11 @@ Run these from Operations Center, Automations, the CLI (`termix ops`), the phone
 | Action | Runs on | Risk | Inputs |
 | --- | --- | --- | --- |
 | `ssh-terminal.check-login`<br />Check SSH login | A host | Read only |  |
+| `ssh-terminal.run-command`<br />Run a command | A host | Changes | `command`, `timeoutSec` |
+| `ssh-terminal.open-session`<br />Open a terminal session | A host | Changes |  |
+| `ssh-terminal.send-input`<br />Type into a terminal session | One item on a host | Changes | `text`, `enter`, `waitSec` |
+| `ssh-terminal.read-screen`<br />Read a terminal session | One item on a host | Read only |  |
+| `ssh-terminal.close-session`<br />Close a terminal session | One item on a host | Changes |  |
 | `ssh-terminal.recent-commands`<br />Recent commands | A host | Read only |  |
 | `ssh-terminal.sessions`<br />Open terminal sessions | A host | Read only |  |
 
@@ -119,7 +124,7 @@ Services are how plugins call each other. Plugin authors can use these.
 
 | Uses | Version | Optional |
 | --- | --- | --- |
-| `tmux.sessions` | ^1.0.0 | yes |
+| `tmux.sessions` | ^2.0.0 | yes |
 | `sessions.sharing` | ^1.0.0 | yes |
 | `recordings.writer` | ^1.0.0 | yes |
 

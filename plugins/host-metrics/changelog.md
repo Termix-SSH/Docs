@@ -6,9 +6,20 @@ slug: "/host-metrics/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "host-metrics"
-plugin_version: "1.5.0"
+plugin_version: "1.6.0"
 plugin_latest: true
 ---
+## 1.6.0
+
+### Added
+
+- Use a 24-hour clock by default in charts and recent logins, with a 12-hour option
+
+### Fixed
+
+- No longer starts every 10 minutes on an idle server just to clean up
+- Live updates on a macOS host now back off instead of polling and starting new streams forever
+
 ## 1.5.0
 
 ### Added

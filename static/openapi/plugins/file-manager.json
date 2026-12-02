@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "File Manager API",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "description": "Browse, edit and move files over SFTP, FTP, WebDAV and SMB, including straight from one server to another."
   },
   "servers": [
@@ -63,6 +63,82 @@
     }
   ],
   "paths": {
+    "/plugin-api/file-manager/dirSizes": {
+      "post": {
+        "summary": "Folder sizes",
+        "description": "Total size in bytes of each folder, measured with du. A folder that could not be measured is left out.",
+        "tags": [
+          "File Manager"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "paths": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Map of folder path to size in bytes."
+          },
+          "400": {
+            "description": "Missing parameters or SSH connection not established."
+          }
+        }
+      }
+    },
+    "/plugin-api/file-manager/properties": {
+      "post": {
+        "summary": "File or folder properties",
+        "description": "Type, size, times, permissions and owner of one path.",
+        "tags": [
+          "File Manager"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The properties."
+          },
+          "400": {
+            "description": "Missing parameters or SSH connection not established."
+          },
+          "500": {
+            "description": "Failed to read the properties."
+          }
+        }
+      }
+    },
     "/plugin-api/file-manager/trash": {
       "get": {
         "summary": "List items in the host's Termix trash",
@@ -1538,6 +1614,80 @@
           },
           "500": {
             "description": "Download failed."
+          }
+        }
+      },
+      "get": {
+        "summary": "Stream-download a file from a link",
+        "description": "The same download with sessionId and path in the query, so the browser can save it straight from the server.",
+        "tags": [
+          "File Manager"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "sessionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Binary file stream."
+          },
+          "400": {
+            "description": "Missing required parameters."
+          },
+          "500": {
+            "description": "Download failed."
+          }
+        }
+      }
+    },
+    "/plugin-api/file-manager/downloadCheck": {
+      "post": {
+        "summary": "Check a file can be downloaded",
+        "description": "Opens the file for reading and closes it again, so the browser knows to ask for a sudo password before it starts a download link.",
+        "tags": [
+          "File Manager"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The file can be read."
+          },
+          "400": {
+            "description": "Missing parameters, no session or the file can't be opened."
+          },
+          "403": {
+            "description": "Permission denied; needsSudo is true."
           }
         }
       }

@@ -6,9 +6,28 @@ slug: "/file-manager/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "file-manager"
-plugin_version: "1.3.0"
+plugin_version: "1.4.0"
 plugin_latest: true
 ---
+## 1.4.0
+
+### Added
+
+- Assistant and MCP actions to read and write text files on a host
+- A Properties window with file details and folder sizes
+
+### Changed
+
+- Downloads go straight from the server to your browser, so the save dialog shows at once and big files never have to fit in memory first. Needs Termix 26.12.0
+
+### Fixed
+
+- File Manager connections were missing from recent host activity
+- Copy to host and other transfers show their progress and errors again, instead of failing without a word
+- File uploads fall back to SSH when the host's SFTP server is missing and exits with code 127
+- Desktop app: download remote folders from the File Manager context menu, including nested files and empty folders
+- Archive creation explains missing tools and permission failures on the remote host
+
 ## 1.3.0
 
 ### Added

@@ -5,7 +5,7 @@ sidebar_position: 90
 slug: "/host-metrics/reference"
 custom_edit_url: null
 plugin_id: "host-metrics"
-plugin_version: "1.5.0"
+plugin_version: "1.6.0"
 plugin_latest: true
 ---
 ## Settings
@@ -27,6 +27,7 @@ Each person sets these for themselves in **Settings**.
 
 | Setting | Type | Default | What it does |
 | --- | --- | --- | --- |
+| Time format | select | `"24"` |  |
 | Temperature unit | select | `"celsius"` | How temperatures are shown in Host Metrics. |
 | Live update rate | select | `"2"` | How often CPU, memory, network and processes refresh in the Host Metrics tab, the terminal toolbar, and dashboard and homepage widgets (those never go faster than every 5 seconds). Each update reads /proc on the host. Never faster than the server's live update minimum. Off keeps the slower regular sampling. |
 | Open the metrics panel with new terminals | boolean | `false` | Show live metrics beside every SSH terminal. You can still open and close it from the button on the right edge. |

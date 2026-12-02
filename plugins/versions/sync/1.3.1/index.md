@@ -2,12 +2,12 @@
 title: "Sync"
 sidebar_label: "Overview"
 sidebar_position: 0
-slug: "/sync/v/1.0.1"
+slug: "/sync/v/1.3.1"
 description: "Sync the desktop app with one or more servers, and manage other Termix servers as remote sites from a master."
 hide_title: true
 custom_edit_url: null
 plugin_id: "sync"
-plugin_version: "1.0.1"
+plugin_version: "1.3.1"
 plugin_latest: false
 ---
 Sync keeps the Termix desktop app and your servers in step. The desktop app keeps its own copy of what a server holds, so it works offline and catches up when it can reach the server again. You can link the desktop app to several servers, and a server can manage other Termix servers as remote sites.

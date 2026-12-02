@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "SSH Terminal API",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "description": "SSH terminal sessions with tabs, split screen, history, macros and a local terminal in the desktop app."
   },
   "servers": [
@@ -66,7 +66,7 @@
     "/plugin-api/ssh-terminal/image-upload": {
       "post": {
         "summary": "Upload an image into a terminal session",
-        "description": "Normalizes an uploaded or pasted image to PNG and stores it where the terminal's programs can read it, over SFTP on the connected host or in the backend's mapped local storage, depending on the image storage settings. Returns the path to hand to the program.",
+        "description": "Stores an uploaded or pasted image where the terminal's programs can read it, over SFTP on the connected host or in the backend's mapped local storage, depending on the image storage settings. A PNG or JPEG of up to 16 megapixels (8 for a 16-bit PNG) is stored as an upright PNG without its metadata, or as it came when that PNG would be over the size limit; a larger PNG or JPEG, an interlaced PNG, GIF, WebP, AVIF, HEIC/HEIF, TIFF, JPEG 2000 and JPEG XL are stored as they came. A file over the size limit is refused. Returns the path to hand to the program.",
         "tags": [
           "Terminal"
         ],
@@ -110,13 +110,13 @@
             "description": "The terminal is not connected."
           },
           "413": {
-            "description": "The normalized image is too large."
+            "description": "The image file is over the size limit."
           },
           "502": {
             "description": "Writing to the remote host failed."
           },
           "503": {
-            "description": "Image storage or processing is unavailable."
+            "description": "Image storage is unavailable or upload capacity is exhausted."
           },
           "507": {
             "description": "The image storage limit was reached."

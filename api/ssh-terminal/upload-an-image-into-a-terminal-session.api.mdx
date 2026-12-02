@@ -1,11 +1,11 @@
 ---
 id: upload-an-image-into-a-terminal-session
 title: "Upload an image into a terminal session"
-description: "Normalizes an uploaded or pasted image to PNG and stores it where the terminal's programs can read it, over SFTP on the connected host or in the backend's mapped local storage, depending on the image storage settings. Returns the path to hand to the program."
+description: "Stores an uploaded or pasted image where the terminal's programs can read it, over SFTP on the connected host or in the backend's mapped local storage, depending on the image storage settings. A PNG or JPEG of up to 16 megapixels (8 for a 16-bit PNG) is stored as an upright PNG without its metadata, or as it came when that PNG would be over the size limit; a larger PNG or JPEG, an interlaced PNG, GIF, WebP, AVIF, HEIC/HEIF, TIFF, JPEG 2000 and JPEG XL are stored as they came. A file over the size limit is refused. Returns the path to hand to the program."
 sidebar_label: "Upload an image into a terminal session"
 hide_title: true
 hide_table_of_contents: true
-api: eJztVsFuGzcQ/ZXBXHJZS05ao6huToE0TtHUqBQYhSEUI+5Yy2iXZMhZ24qgfy+G3LXkWDnkXl20S85w3iPfPO4Oa04m2iDWO5zhRx87au1XTkAO+tB6qrkGHyFQEq7BdrRmEA/XH38HcjUk8ZETWIGHhiODNAzCsbOO2lcJQvTrSF0CQw4iUw1WKvD3HGH+bnEN3uUM451jowUan0Tr2TKxIrNhV79K0FEIXEPrDbW5Kq25gpoDu9q69bhSATjMQ2IR69ZpAn+z9NGlHBNIGuXQKAHxZawAnWCFQuuEs1tcDDRwWWHkLz0neevrLc52+dVGrnEmsecKjXfCTnSq61uxgaJM73zszmoS0uFkGu7yk2wD4wz96jMbwQpD9IGjWE46m/EfhSWJ1q2xQl2NBGe4so7iFvcVWpeEnOGr+mXCvsLk+2hOrsWu75ThnW0ZKzStDStPscblPr+xk0/57Be24yTUhRMF8k93JgXvUkH/5vxc/56LatGUAxnlo7IgaSaK8edTCX/alPKRqgzuqbWj7nyExClZ74bkX09XGwUINoHzcpBXSXv90+k0N6p/rGcTiPfQUlxzTr04f/My9SZaFdmopMidFy5CviPbDlUvzk9UvXqmVm2z6A0X9jZB7+iebEurdiz/y2nkz1Xf2k77kZJ2nGkygH2FHUvja5xh8CkLj6TBGU5D26+tO6Ngpyk1Z+PmTfOiZ8UEsMLE8Z6jdsYO+9jiDHdlaI/VN5D+8X2E3D6PUGKwwnuKVplkoQyjmcwd9a0KuxEJaTadZgCPE36kLrQ8Mb5TsS0VgemjlW2GsGKKHC975XC73Fc7NN5vLB+PULB/8PZp5GiJubZjgXK80JPIFYtyzmHadDkIq+Hh3diMH24WL9jPi0RB/IYdJHYyupkW8dF+JY2EhqnmCJTgbV40+2n2T03MB35M6QlbYYXa/zgbQrBCRxnp5wf5LqIPNwso8eqMQALJrt2ZdRO4adhBiKxwK7VzoQ2rf7Phmp3hYtrfY5HRHm/3D+/k5fUVbHgLSSjmdnqw6tLd478v6DyF/vjWbnhbwUNjTVMKpUOZCVwJkJGkaUMs+Ac3ZBtyaiVkROfJbb1j4DZxaS7r7nxmbaVVmvP5exgvELi8vtIG4JgKgdeTi8n5y1Oavz841+BzIz5apQpSaK1AMpHZVdBY7fdtBR2Z6FMGScP9eDDAsjs1p434ABRCPil1gI6cAh5kU/xeb/3B+px4oBd4vgW9O1x9/3885I+HonrhR5mGlqzT7c52uRsM9xYPhquNcWS52tPHprusUClpzm63osSfYrvf6/CXnqP64PLgq8X0sEg/W+SGtzjD38oBnS0UmYa3vSI89Z2iDvl0S1z/NVdvWw2fPJ2vNU2Dc2x1eNTC+/1/uRWX8A==
+api: eJztVm1vGzcM/iuEvnQDFNvptm7zPqVF07h7M2Z32VAEA62jfarvJFXiJXEN//eB0jl2G29Av9dfrJP48pAi+WirKkom2sDWOzVWM/aREqCDLjQeK6rARwiYmCqwLa4I7mqKBFwTMMXWOmyeJAjRryK2CQw6iIQVWNbgbynC7HI+Be+yhvHOkRFbtU8spm05WKBZk6ueJGgxBKqg8QYbSOwjrkhDRYFcZd1qb6lg6c8hEbN1qzSAC5j+9koMv56+fAV+CV0A9nD+DFpaYbD31CT46gdY+ggI58/OFpZF5WuwKZujCrBPQLSrOh/CneXadwyWE7TEWCGjFi+YwDIYbHNeBBr2Gr5rKlhQyYEgTvYDQWNbyz8BQoNxRfEYrBan1jHFBg1VcqTh1eRSwzUtphou/pT11cvJi+HVS1nOJ5eXusT5dDQaAbqqfP31C2Cko2i4pk0GKflZ2uYkKklApGWXqBrAH8RddFkTAnItOazFAfuyV+57oLRiXCU1fqvmfTWoG60ive8o8XNfbdR4mz9tpEqNOXaklfGOybEctV3DNmDk4dLH9kwSK9vJ1NTmFW8CqbHyi3dkWGkVog8U2VKS01wGR2KJo3UrpZVYQ1ZjtbAO40bttLIuMTpDk+qxwk6r5LtoTtoi17USoWROaWUaGxYeY6VudvmLHL/J3TK3LSXGNpxwkH+SmRS8SwX909FI/j5uwXn9cHU5Ouku5HogGL89pfCrTSl3hnTTLTZ236k+QqKUrHe98o+nve37WCrAeT50aVE7/+a0WnGSy8mmUxWV1b8bPX2sfh2t9Ou+miK1nqnMhCXapvf83eiE58lHjW8TdA5v0Ta4aHLEZW6BwYDG8kYk6L7GLvGD1e//L5695dITdyhNgabOyjutWuLaV2qsgk+5HJFrNVbD0HQr684w2GFK9dk+pcNs9KyAUlolircUpV+2qouNGqtt2dop/Qmkv30XITfVPRQZpdUtRiuR5vLpd3MwS+waKfeaOaTxcJgB3A/oHtvQ0MD4VkrwRhCYLlreZAgLwkjxopMY3t7s9FYZ79eWjncw2J9p87BzZGImTVqgHBt6KH3BIjFnMWnFLKR0v7jct+jr6/mj6GelcIH9mhwkcrynCnHio/2AIgk1YUV5Dj/PRvMUzOQkivnCj0N6wFaiUjIV1LgXUVo5zEjf3fF/Inp9PYciL7QDyJDsyp1ZN4BroYAQSeBqIQbGNQk5kqGKnDmau6eiyGiP0/3ZmbyYTmBNG0iMMTeYEBdwe//Po3AeRD8/tWvaaLirramLo3RwM4AJAxpOPe1kF/7O9doGnQwYNFxIduMdATWJSnNZt/Q5asuNhDmbXcGeVuBiOpEGoJhKAOeDZ4PR41uaXR3mWT/99vhwkTSk0FiGZCKR01Bb6feNhhZN9CmDxP7xcRiLJTsVpTX7ABhCvimZAC06AdyXTWGBzON5lljHHvARnk9Bbw+E+OUB9uUB9tkPsDIjmO55GBq0Toozk8u2p6e36kBPMkaOCEom4DFF3WgllSE62+0CE72JzW4n2+87isIaNwcWKhShyqDIhLKmjRqrF6Wcz+aCTMSbThCeeusJnzxw6vT3mTDBon82tr4SNRHOsvqwFMe73b+GRl7+
 sidebar_class_name: "post api-method"
 info_path: api/ssh-terminal/ssh-terminal-api
 custom_edit_url: null
@@ -37,7 +37,7 @@ import Translate from "@docusaurus/Translate";
 
 
 
-Normalizes an uploaded or pasted image to PNG and stores it where the terminal's programs can read it, over SFTP on the connected host or in the backend's mapped local storage, depending on the image storage settings. Returns the path to hand to the program.
+Stores an uploaded or pasted image where the terminal's programs can read it, over SFTP on the connected host or in the backend's mapped local storage, depending on the image storage settings. A PNG or JPEG of up to 16 megapixels (8 for a 16-bit PNG) is stored as an upright PNG without its metadata, or as it came when that PNG would be over the size limit; a larger PNG or JPEG, an interlaced PNG, GIF, WebP, AVIF, HEIC/HEIF, TIFF, JPEG 2000 and JPEG XL are stored as they came. A file over the size limit is refused. Returns the path to hand to the program.
 
 <Heading
   id={"request"}
@@ -59,7 +59,7 @@ Normalizes an uploaded or pasted image to PNG and stores it where the terminal's
 </RequestSchema>
 
 <StatusCodes
-  responses={{"200":{"description":"The stored image's path."},"400":{"description":"Missing or invalid image or session."},"409":{"description":"The terminal is not connected."},"413":{"description":"The normalized image is too large."},"502":{"description":"Writing to the remote host failed."},"503":{"description":"Image storage or processing is unavailable."},"507":{"description":"The image storage limit was reached."}}}
+  responses={{"200":{"description":"The stored image's path."},"400":{"description":"Missing or invalid image or session."},"409":{"description":"The terminal is not connected."},"413":{"description":"The image file is over the size limit."},"502":{"description":"Writing to the remote host failed."},"503":{"description":"Image storage is unavailable or upload capacity is exhausted."},"507":{"description":"The image storage limit was reached."}}}
 >
   
 </StatusCodes>

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Operations Center API",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "description": "Run, roll out, approve and track every plugin action across your hosts, with a page per host and tables across all of them."
   },
   "servers": [
@@ -398,6 +398,9 @@
           },
           "202": {
             "description": "A notification was received."
+          },
+          "404": {
+            "description": "Connect AI is turned off."
           }
         }
       },
@@ -408,8 +411,25 @@
           "Operations Center"
         ],
         "responses": {
+          "404": {
+            "description": "Connect AI is turned off."
+          },
           "405": {
             "description": "No stream."
+          }
+        }
+      }
+    },
+    "/plugin-api/operations-center/connect-ai": {
+      "get": {
+        "summary": "Connect AI state",
+        "description": "Whether an admin turned on outside AI tools (MCP) in settings.",
+        "tags": [
+          "Operations Center"
+        ],
+        "responses": {
+          "200": {
+            "description": "The state."
           }
         }
       }

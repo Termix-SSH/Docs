@@ -6,9 +6,36 @@ slug: "/ssh-terminal/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "ssh-terminal"
-plugin_version: "1.5.0"
+plugin_version: "1.6.0"
 plugin_latest: true
 ---
+## 1.6.0
+
+### Added
+
+- Actions to run a command on a host and to open, type into, read and close a terminal session, for the assistant and MCP. A session opened this way shows in Open terminals with an AI badge, and you can open it in a tab to watch or take over
+
+### Changed
+
+- A PNG or JPEG over 16 megapixels (8 for a 16-bit PNG), or an interlaced PNG, is stored as it came instead of as an upright PNG, because converting it could run the terminal's backend out of memory
+- An image that would be over the 10 MB limit as a PNG, like most phone photos, is stored as it came instead of being refused, as long as the file itself is under 10 MB
+- An image file over 10 MB is refused right away instead of being converted first, even if it would fit as a PNG
+
+### Fixed
+
+- Select all inside tmux copies the whole pane history, not only the lines on screen
+- Pasting or dropping an image works again (needs Termix 26.11.3). Plugins can't load native modules any more, so a PNG or JPEG is now turned into an upright PNG in plain JavaScript, and a GIF, WebP, AVIF, HEIC/HEIF, TIFF, JPEG 2000 or JPEG XL image is stored as it came, with its own extension
+- A host set to password or key login with nothing saved now asks for it instead of failing to connect
+- SSH activity is recorded as the signed-in user, and host key answers no longer log an unknown message warning
+- A local image folder written the Windows way, with backslashes, is accepted on the desktop app
+- Nerd Font icons show right away in Chrome and Edge instead of as boxes until you zoom
+- The $ask username prompt shows above the Connecting screen instead of behind it
+- A terminal whose host went away without closing the connection, like a host behind Tailscale rebooting, shows Connection lost with Reconnect a few seconds after you type, instead of hanging for minutes
+- Broadcast input reaches terminals in other tabs and split panes again, and lists them as targets
+- Progress that redraws several lines, like docker compose pull, no longer blinks between colored and plain
+- Auto-Tmux needs Tmux Monitor 1.3.1 or newer, so an older one no longer makes it open a plain shell without a word
+- A host name the server can't resolve no longer crashes SSH Terminal until Termix turns it off
+
 ## 1.5.0
 
 ### Added

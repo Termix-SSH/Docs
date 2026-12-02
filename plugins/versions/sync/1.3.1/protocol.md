@@ -1,10 +1,10 @@
 ---
 title: "protocol"
 sidebar_position: 60
-slug: "/sync/v/1.0.1/protocol"
+slug: "/sync/v/1.3.1/protocol"
 custom_edit_url: null
 plugin_id: "sync"
-plugin_version: "1.0.1"
+plugin_version: "1.3.1"
 plugin_latest: false
 ---
 Any client can sync with a Termix server through the sync endpoints. The desktop app uses them, and the same endpoints are open to other clients. The reference for each endpoint is in the API reference under Sync.

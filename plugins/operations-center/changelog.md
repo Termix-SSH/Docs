@@ -6,9 +6,19 @@ slug: "/operations-center/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "operations-center"
-plugin_version: "1.1.1"
+plugin_version: "1.2.0"
 plugin_latest: true
 ---
+## 1.2.0
+
+### Added
+
+- Connect AI page: make a key for Claude Code, Codex or Cursor, held to the hosts you pick, and copy the setup to paste. Needs Termix 26.12.0
+
+### Changed
+
+- The MCP server is off until an admin turns on Connect AI tools in settings
+
 ## 1.1.1
 
 ### Removed

@@ -1,0 +1,68 @@
+---
+id: folder-sizes
+title: "Folder sizes"
+description: "Total size in bytes of each folder, measured with du. A folder that could not be measured is left out."
+sidebar_label: "Folder sizes"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VV1v6zYM/SsEn9WkG+6T39ptxXqHYsWSrRiCYGBsJlZjS74S3TQ18t8HSm6SfuzhvswPjkOR0uEheTRgxbEMthPrHRY490INRPvCYB2s9sIR/BqYyhrWvqk4GGiZYh+4gp2VGqp+AlfjGkhNAqXvmwqcF1jxydlGaHgt4HuZoEGhTcRigTe2YbgjRxsOuDQY+FvPUa59tcdiSH9t4AoLCT0bLL0TdqJL1HWNLUmBTx+joh8wljW3pF+y7xgL9KtHLgUNdsF3HMRyTH4co/XutjpzjRKs2+DBYEdSx7MVCoH2aNAKt/GTiPwo9th5F/MRP15e6s9beu+oUzpHtvQcEP+W7oki+PJpsI3Rug10FKhl4RDBB5jNfoXSO8eluiXaOQqtGhtrriaowFqW2ldYYOdjIoOkxgKnXdNvrLugzk7XtuGLNtdhWtkwsy8c0WDk8MRBSzVgHxoscMimA5p3+P72fYA5h9Y+Q/ZBg08ULK2aV9qTNWW2pr4RLLAW6WIxnUoKnPAztV3Dk9K3SuxSEZR9sLJPEFZMgcNVr/gXy4MZsPR+a/ncQp39jfdHy9kWM22PDOV8o2NBFYvmnNywGJ3QjB83PrSkmL8+zD9kP8stBeK37CCyEy2p1Ax6iA/2JbUq1Exae4pwnTYFclVyS4Gp+ucpnZowZaVdqKdlFzToKCF93Ml/Ivr6MIfsD5EFSCDajbuwbgIPNTvoAitcA1ZAaMtRLSVX7EoG/5TG+vMsEtpzur+byav7W9jyHqJQEG3upCnSPv/zIZ2j6/dTu+W9gV1tyzofFE/HTOBWgEqJGjb6gt+5MbokpxNFpeg6ub13DNxEzoOluvPHSbF+yc37TmFedeIoLItXy/Kg5Vz7RJwVjXwjiHB1f6szxCFmDn6YfJlcfmDmOvhdZANcWUmoW//EoBMdc/1mN/N7A+n1wKufr/5KXrO7awPWlU1fKfNRAtlNLbAOvgXNM4+rKhQ5L/VYb9WQlpLcjs13k+UsjpLxBtxwkuz/8XLJTSj8LNOuIesUd1KvYdS+BZ60Dw2eq59m8Kp/S4O1SmaxwGFYUeQ/Q3M4qPlbz0ElaXmSuKw/mLswqdWW91jgT5mAi7miUvemzwP97v5SpToq9f3vM9WY1XgPtr7SmEA7NOldIBr0ieSkZ8k2YENu09MmSULaU59/ATDRvKo=
+sidebar_class_name: "post api-method"
+info_path: api/file-manager/file-manager-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Folder sizes"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/dirSizes"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Total size in bytes of each folder, measured with du. A folder that could not be measured is left out.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"paths":{"type":"array","items":{"type":"string"}}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Map of folder path to size in bytes."},"400":{"description":"Missing parameters or SSH connection not established."}}}
+>
+  
+</StatusCodes>
+
+
+      

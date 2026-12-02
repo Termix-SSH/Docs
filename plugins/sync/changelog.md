@@ -6,9 +6,20 @@ slug: "/sync/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "sync"
-plugin_version: "1.3.1"
+plugin_version: "1.3.2"
 plugin_latest: true
 ---
+## 1.3.2
+
+### Added
+
+- Sign in to a login proxy like Authelia or Authentik in front of the server, from the proxy settings. Its cookie is kept as a proxy header. Needs Termix 26.12.0
+
+### Fixed
+
+- Linking again after a failed try forgot the proxy headers, so a server behind a login proxy sent its login page instead of answering
+- Right after linking, hosts set to connect from the server connected straight from the desktop for up to half a minute
+
 ## 1.3.1
 
 ### Fixed
