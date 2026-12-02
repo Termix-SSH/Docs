@@ -82,6 +82,8 @@ In Settings, Appearance, turn on Disable Update Checks to stop the update notice
 
 26.10 can only open a database that 2.9 has opened at least once. If you are on 2.8 or older, update to 2.9 first, start it once and sign in, then update to 26.10.
 
+The 2.9 Docker image is `ghcr.io/lukegus/termix:2.9.1`, from before the image moved to `ghcr.io/termix-ssh/termix`. Point your compose file at it, start it once, sign in, then switch back to `ghcr.io/termix-ssh/termix:latest`.
+
 2.9 moved most features into plugins. When it started for the first time, it copied each feature's data into its plugin. Some of that data, like TOTP secrets and RDP passwords, is encrypted with a key that only opens when that user signs in. Ask your users to sign in to 2.9 once so nothing is left behind.
 
 Before 2.9 changes the database, it saves a copy of your data folder in `backups/` inside it.

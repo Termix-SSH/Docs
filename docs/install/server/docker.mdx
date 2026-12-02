@@ -114,7 +114,15 @@ From Termix 26.11.2 the container works with every Linux capability dropped and 
       - /tmp
 ```
 
-The container starts as root only to give `/app/data` to `PUID` and `PGID` and then runs as that user. The capabilities above are what that needs: changing file owners, switching user, and stopping Termix and its plugin processes, which run as their own users. Without `KILL`, `docker stop` can skip the final save.
+The container starts as root only to give `/app/data` to `PUID` and `PGID` and to start each plugin as its own user. These six are the minimum, each one is needed:
+
+| Capability | What needs it | Without it |
+| --- | --- | --- |
+| `CHOWN` | Giving `/app/data` and each plugin's data folder to the right user | Plugins run as Termix's own user |
+| `DAC_OVERRIDE` | Making plugin data folders inside `/app/data`, which belongs to `PUID` | Plugins don't start (`EACCES`) |
+| `FOWNER` | Setting the mode of plugin data folders | Plugins don't start (`EPERM`) |
+| `SETUID`, `SETGID` | Running Termix as `PUID`/`PGID` and each plugin as its own user | The container doesn't start |
+| `KILL` | Stopping Termix and plugin processes, which run as other users | `docker stop` can skip the final save |
 
 For the strictest setup, run it as a fixed user on a read-only root filesystem and drop `cap_add`:
 
@@ -140,7 +148,18 @@ Notes:
 - `/tmp` must be writable. nginx keeps its config and temp files there, and on a read-only root filesystem Termix copies the web UI there at start (so `BASE_PATH` still works).
 - Everything Termix keeps stays in `/app/data`.
 - Ping (used by the Uptime plugin) needs no capability. It uses unprivileged ICMP sockets, which Docker and Podman allow by default through `net.ipv4.ping_group_range`.
-- The health check runs `node` inside the container. The image has no curl or wget.
+- The image has no curl or wget. Its health check runs `termix-health`, a small Node script that exits 0 when Termix answers. Use the same command if you set a health check in compose:
+
+```yaml
+    healthcheck:
+      test: ["CMD", "termix-health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+```
+
+`termix-health` is in the image from 26.12.0. On older images use `test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:30001/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]`.
 
 ## Update
 

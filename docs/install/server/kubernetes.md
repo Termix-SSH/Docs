@@ -60,9 +60,14 @@ spec:
               mountPath: /app/data
           readinessProbe:
             httpGet:
-              path: /health
+              path: /health/ready
               port: 8080
             initialDelaySeconds: 20
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8080
+            initialDelaySeconds: 60
       volumes:
         - name: data
           persistentVolumeClaim:
@@ -80,6 +85,8 @@ spec:
     - port: 8080
       targetPort: 8080
 ```
+
+`/health/ready` answers 503 while Termix shuts down, so traffic moves off a pod before it stops. Both probe paths are in 26.12.0 and later; on older versions use `/health` for both.
 
 ```bash
 kubectl apply -f termix.yaml

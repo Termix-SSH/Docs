@@ -66,7 +66,7 @@ Termix passes `pageant` to its SSH library as a Windows agent identifier. Leavin
 | Windows OpenSSH agent | `\\.\pipe\openssh-ssh-agent`                                          |
 | Linux or macOS agent  | Leave empty to use `SSH_AUTH_SOCK`, or enter the agent's socket path. |
 
-Start the agent and load the key before connecting. An explicit path takes priority over `SSH_AUTH_SOCK`. If you leave it empty, that variable must be set in the environment of the Termix backend process, not just in an unrelated terminal window. For a container deployment, the socket must be accessible inside the container.
+Start the agent and load the key before connecting. An explicit path takes priority over `SSH_AUTH_SOCK`. On a server (26.12.0 and later) only the desktop app may use a path of its own; a server host leaves the field empty or uses the same path as `SSH_AUTH_SOCK`. If you leave it empty, that variable must be set in the environment of the Termix backend process, not just in an unrelated terminal window. For a container deployment, the socket must be accessible inside the container.
 
 A Termix backend running in WSL uses Linux socket paths. It cannot use the Windows-only `pageant` identifier or a Windows named pipe directly. The Windows desktop app connecting locally uses the Windows agent instead; opening the server's web UI from Windows does not change where the backend runs.
 
