@@ -1,0 +1,71 @@
+---
+id: get-a-one-use-link-for-a-big-download-from-a-plugins-frame
+title: "Get a one use link for a big download from a plugin's frame"
+description: "The shell asks for one when a plugin frame wants to save a file from one of the plugin's own GET routes. The answer is a ticket for that exact path and query. Adding it as the _download query parameter to /plugin-api/{id}{path} lets the browser download the file directly, once, within a minute. Login sessions only."
+sidebar_label: "Get a one use link for a big download from a plugin's frame"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVttu40YM/RWCL20BRc4GiwL1W7ZIF9kWbbDrIijSYEFLtDWxNKOdoeKogv694Ix8aZwUWPS1frE94uVweHioAUsOhTetGGdxjouKIVRc10BhE2DlPDjLsK3YAkFbd2tjYeWpYdiSlQDiINAjA8HK1Awr75ro4VYgFU8e3wRwWwvvrxbgXSccctBEZMOWPZgABGKKDUtMKBUJ8BMVAi1JBWRL+NKx73O4LEtj12AEKMT4n0u3tbWjyQJaUmzCXoHNUvYzas1sMOU4aLgRapbkvPRuG9jDPoYexjJK47mQus/A2YIz2BqpjN5AY2wnnMMvTi8icAjG2QDO1n3+p8UMhdYB53d4E1MHvM9wj0kfDGj0nhUJZmipYZyjKTFDz18647nEufiOMwxFxQ3hfEDpW7UK4o1d4zjeJ2MO8s6VvVo89y2cFbaij6hta1OQ9nf2ELTJw2lot3zgQv4B4i5hVPzetezFcFCPeHoCKnvGoxttXGdLbcQxDVL704WCkTA1Fsf40fyhdTakVBfn5/p1ytCJLEqMGJ1iMCXSyvkcxwzfvuT6q5NIYjI2+bwKcIrx5uUYwawtl2BsKoN2PJi83r7kBaErKvCdtUrglC7ZX/zwQpHOQUO2B9eyncoN03CYcJRvzLBhqVypnHJBW5gahBP5Q2T+bEfxsykWZhjYP+442fka5ziko/Gkm3+4zsOCfWOeINlgho/kDS3r1KrpNBayoq4WnGMl0ob5bCbRMecnatqa88I12u57RVB03kgfISyZPPvLTsHf3Y/ZgIVzG8PHJ9San7nfnxyF+KSMTlCOA+1pqlhwmin9n4wwm3785HxDivnD7eKk+k/ptkHchnXmrWjrlTWaxHnzV5wuqJiUThTgXQy652d0jM0+LmmPLVWFWVKGZHLQhoetvIrow+0Ckj0EnYdEzTNjc7hVxW49K9xMh0Now0FPCi7ZFgzuceL+S1VEtMfX/dU3eXlzDRvuIQh5Uc7HWZHm6fNJOXvTr7/aDfcZbCtTVClROKTJ4VqACgm7XaEp3NZO3gVZ66KBPifb69biOnCaKpXKjweRvUrkPQjgXo21bSsXL8iIWuA0KJc31zol7EOq8uL7/M1Ffn5SvQpa4TzDwS+HKyqq3botXdE1rMtWBVMX6ZFI6dA3FFV9Isx7ZULcwV1gqI3dROEgWJr1YdXFRU0H3Ys7/Tm24bBI/n8z+M9vBml+hJ9kFneQti8K745TdzhpNmY4j+8EJ7J9n2GlMj+/w2FYUuDffT2OehyrVFk8KHPU1dIE/V3ifEV14H/p8Lcfp+X/HbwGd6dYto8LoO70H2a44T69xoz3Y4ZpWmP29ODHlONsoe4Hx5NXE1X0/Tq7+e2TavFyesVpXKk+nrb6mkLblNjFOqLux7MBa7LrjtZROmNM/fwNbVPLIQ==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get a one use link for a big download from a plugin's frame"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugins/{id}/download-tickets"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The shell asks for one when a plugin frame wants to save a file from one of the plugin's own GET routes. The answer is a ticket for that exact path and query. Adding it as the _download query parameter to /plugin-api/\{id\}\{path\} lets the browser download the file directly, once, within a minute. Login sessions only.
+
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["path"],"properties":{"path":{"type":"string","description":"Path under the plugin's routes, with its query."}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The ticket and the path it is for."},"400":{"description":"Not a plain path under the plugin's routes."},"401":{"description":"Not signed in with a session."},"404":{"description":"No such running plugin."},"429":{"description":"Too many open tickets for this session."}}}
+>
+  
+</StatusCodes>
+
+
+      

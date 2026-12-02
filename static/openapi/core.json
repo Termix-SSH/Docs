@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Termix API",
-    "version": "26.11.3",
+    "version": "26.12.0",
     "description": "The core Termix API. Each plugin documents its own routes."
   },
   "servers": [
@@ -385,6 +385,37 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "summary": "Liveness probe",
+        "description": "Returns 200 while the backend process is alive.",
+        "tags": [
+          "General"
+        ],
+        "responses": {
+          "200": {
+            "description": "Process is alive."
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Readiness probe",
+        "description": "Returns 200 when accepting traffic and 503 while shutting down.",
+        "tags": [
+          "General"
+        ],
+        "responses": {
+          "200": {
+            "description": "Server is ready to accept requests."
+          },
+          "503": {
+            "description": "Server is draining for shutdown."
           }
         }
       }
@@ -2983,6 +3014,73 @@
             "description": "Failed to fetch API keys."
           }
         }
+      },
+      "post": {
+        "summary": "Create an action key for yourself (admin only)",
+        "description": "Makes a key for the signed in admin that can only use actions (operations scopes), optionally held to some hosts. Plugin pages may call this after a click. The full token is returned only once.",
+        "tags": [
+          "API Keys"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "scopes"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "expiresAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true,
+                    "description": "When the key stops working. Left out means 90 days from now, null means never."
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "operations:read",
+                        "operations:run"
+                      ]
+                    }
+                  },
+                  "hostIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Hosts the key may act on. Left out means every host you can reach."
+                  },
+                  "autoApprove": {
+                    "type": "boolean",
+                    "description": "Run what approval rules would hold for a person. Refusals still apply."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "API key created. Contains the full token (shown only once)."
+          },
+          "400": {
+            "description": "Invalid input, or scopes other than operations."
+          },
+          "403": {
+            "description": "Admin access required."
+          },
+          "500": {
+            "description": "Failed to create API key."
+          }
+        }
       }
     },
     "/users/api-keys/mine/revoke-all": {
@@ -3074,6 +3172,17 @@
                       ]
                     },
                     "description": "What the key may do. read only allows GET and HEAD requests, the operations scopes allow actions, full has no limits. Left out or null means read."
+                  },
+                  "hostIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Hosts the key may act on. Left out means every host its user can reach. Only for keys limited to actions."
+                  },
+                  "autoApprove": {
+                    "type": "boolean",
+                    "description": "Run what approval rules would hold for a person. Refusals still apply. Only for keys limited to actions."
                   }
                 }
               }
@@ -4772,6 +4881,61 @@
         }
       }
     },
+    "/plugins/{id}/download-tickets": {
+      "post": {
+        "summary": "Get a one use link for a big download from a plugin's frame",
+        "description": "The shell asks for one when a plugin frame wants to save a file from one of the plugin's own GET routes. The answer is a ticket for that exact path and query. Adding it as the _download query parameter to /plugin-api/{id}{path} lets the browser download the file directly, once, within a minute. Login sessions only.\n",
+        "tags": [
+          "Plugins"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "path"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "Path under the plugin's routes, with its query."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The ticket and the path it is for."
+          },
+          "400": {
+            "description": "Not a plain path under the plugin's routes."
+          },
+          "401": {
+            "description": "Not signed in with a session."
+          },
+          "404": {
+            "description": "No such running plugin."
+          },
+          "429": {
+            "description": "Too many open tickets for this session."
+          }
+        }
+      }
+    },
     "/plugins/{id}/image": {
       "get": {
         "summary": "Load a picture from another site for a plugin view",
@@ -5349,7 +5513,7 @@
             "description": "No such plugin."
           },
           "409": {
-            "description": "This desktop is linked to a server, which decides whether the plugin runs, or safe mode is on and the plugin is not a layout or theme."
+            "description": "This desktop is linked to a server, which decides whether the plugin runs (it may only turn a plugin off for itself, and back on), or safe mode is on and the plugin is not a layout or theme."
           }
         }
       }
@@ -9709,6 +9873,14 @@
           {
             "in": "query",
             "name": "instance",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "appChallenge",
+            "description": "The mobile app's challenge, also accepted as the X-Termix-App-Challenge header. A mobile callback then gets a one-time code instead of a session.",
             "schema": {
               "type": "string"
             }

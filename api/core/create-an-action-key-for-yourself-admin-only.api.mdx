@@ -1,0 +1,68 @@
+---
+id: create-an-action-key-for-yourself-admin-only
+title: "Create an action key for yourself (admin only)"
+description: "Makes a key for the signed in admin that can only use actions (operations scopes), optionally held to some hosts. Plugin pages may call this after a click. The full token is returned only once."
+sidebar_label: "Create an action key for yourself (admin only)"
+hide_title: true
+hide_table_of_contents: true
+api: eJzdVt9v2zYQ/lcOfGoBRXa8dl31lhYtlnbDgjRDsQXGcKHOFmuKVMljHNXw/z4cpdhOnALr6/wShbzfd9/H26iaog6mY+OdqtTvuKIICCvqYeEDcEMQzdJRDcYB1q1xwA0yaHTgne0hRQLUoh7hme8o4PAdte8oPi/AZ9tobQ8N2RrYQ/QtQeMjxxIubFoaBx0uKUKLPWi0FrgxEXDBFABBW6NXJVw1BIskl35FDkyEQJyCxJYj8U5TqQrFuIyqulZnF+fwkfqo5oUK9DVR5De+7lW1yf+aQLWqOCQqlPaOybFcYddZo3MSky9RirJRUTfUonxx35GqlL/5QppVcWDoWjlsSRVqSFycdkHqwYaiqObrvYnIwbil2haK7joTKJ7x8W2hFj60yKpSNTKdsMkuXLIWbyzdh/+wh58bcrlx0sTIvouw9mFl3LKE32jB4BNDS+givJ5CjX2ERfAtOL8uQEyPl45uKZQS4ZjSPjwMAXtVKMPUxqfCJpdaqcl+IKpAWKviwUlyar7dFkpG4bz+Lw6MY1pSkKAeJv2rTNMua5kj1AzeHaUsSfV5+KD3Kc9xINRNThQT+7OuC/72sFU33ltCpx77vEwO1gIGzCpoISRLUu1ka2i8rTOGEDoKUUK5pEWKaCNENtaKmu1Ltc0/maXYeReHQs+mp/LnoUOZaElPB0KmuoS33jEaNyR+gI1nsfFrt4fF85zdi+n02Oa5u0VrBN5d4gJ8GJELnhsSAhCg73o22vnpidgyN6DWFAWYAyyy+Mun3L5HYymTwZAMjLlJOQrVEje+VpXqfBSYdciNqtQkRQpxgp05WVEfJ61xGXEUbikI5jcqBasqtRmOtkct+8unAFcUWnMHg4wq1C0GI3DKhR9Pc8ALTFaw1zB3sZpMOCuWdIdtZ6nUvpXmzSUCnYLhPodwQxgonCUJ+Xq+LTZKe78ydHiCnflI/e7kwMQn4ZohlENDu2GUWDLLiJgMZxZSxfjx/p4vPny+Osr+E8VovBuHJJJjMANViBMfzLfcZWgIa2HeCG+yUUBXZ7GsmJt6mNIetTkrga14G0SErjLzqS9r/m5EHz5fwSAPkRiQ86tzYlwJmc66QBJuAYaB8xvVBdJUk9ME/pbCd7MYcH1Q7h+u5D3qImNg45awNtwAt3f/HKWzE/3x0q6oL2DdGN0MjuLeTQnnLHQWRe2e4vzajdoanfNZQO7R9d4RkI00YEkescv98/duGN79i3RA2vuHSM2msxcn01cns9dXpy+rl6fV7Jdy+ur07/0D9wS7zw+o/Ho6f8Sn8lZtZTYWPnfBsIShRjSeXZwLFCnEoZSzn8vTWTk9KrFsAdoHgr1eCe9QN9ANm0TtdWrJcQTDUcoEwSemgbqET1p0B9m/HegH3bjF7Faf3qcQyS7g2bD2CJk+fxzOZr86/D92pwEaTHc86SwaJ0XLnLoZSfhaZRJWGVSZhlWhMhGP3ReRzeYGI/0Z7HYrx18TBeHG+Z5rByJUAxwyba6ol3YM5Ty5kkBE3KaBWR5tZUKZu1fi4o9PQnY343bX+lp0Aq5lQ8O1qlRePHJx8/onZxtl0S0TLjM3ZZvy+xeTY9TZ
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create an action key for yourself (admin only)"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/users/api-keys/mine"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Makes a key for the signed in admin that can only use actions (operations scopes), optionally held to some hosts. Plugin pages may call this after a click. The full token is returned only once.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["name","scopes"],"properties":{"name":{"type":"string"},"expiresAt":{"type":"string","format":"date-time","nullable":true,"description":"When the key stops working. Left out means 90 days from now, null means never."},"scopes":{"type":"array","items":{"type":"string","enum":["operations:read","operations:run"]}},"hostIds":{"type":"array","items":{"type":"integer"},"description":"Hosts the key may act on. Left out means every host you can reach."},"autoApprove":{"type":"boolean","description":"Run what approval rules would hold for a person. Refusals still apply."}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"201":{"description":"API key created. Contains the full token (shown only once)."},"400":{"description":"Invalid input, or scopes other than operations."},"403":{"description":"Admin access required."},"500":{"description":"Failed to create API key."}}}
+>
+  
+</StatusCodes>
+
+
+      

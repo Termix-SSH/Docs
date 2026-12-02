@@ -582,6 +582,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "core/create-an-action-key-for-yourself-admin-only",
+          label: "Create an action key for yourself (admin only)",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "core/revoke-all-your-own-api-keys",
           label: "Revoke all your own API keys",
           className: "api-method post",
@@ -1248,6 +1254,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "core/get-a-one-use-link-for-a-big-download-from-a-plugins-frame",
+          label: "Get a one use link for a big download from a plugin's frame",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
           id: "core/load-a-picture-from-another-site-for-a-plugin-view",
           label: "Load a picture from another site for a plugin view",
           className: "api-method get",
@@ -1586,6 +1598,18 @@ const sidebar: SidebarsConfig = {
           type: "doc",
           id: "core/health-check",
           label: "Health check",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "core/liveness-probe",
+          label: "Liveness probe",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "core/readiness-probe",
+          label: "Readiness probe",
           className: "api-method get",
         },
         {
