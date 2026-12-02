@@ -6,9 +6,17 @@ slug: "/simple-layout/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "simple-layout"
-plugin_version: "1.2.0"
+plugin_version: "1.2.1"
 plugin_latest: true
 ---
+## 1.2.1
+
+### Added
+
+- Pick where the desktop connects from in the host editor
+- Saving a host keeps the IPv4 or IPv6 choice made in another layout
+- Host cards show the icon a plugin gives a host
+
 ## 1.2.0
 
 ### Added

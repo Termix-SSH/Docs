@@ -6,9 +6,15 @@ slug: "/wake-on-lan/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "wake-on-lan"
-plugin_version: "1.3.0"
+plugin_version: "1.4.0"
 plugin_latest: true
 ---
+## 1.4.0
+
+### Added
+
+- Remove a device from Power while keeping its Termix host
+
 ## 1.3.0
 
 ### Changed

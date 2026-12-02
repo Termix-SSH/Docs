@@ -7,7 +7,7 @@ description: "One inbox for every alert in Termix, with delivery to the mobile a
 hide_title: true
 custom_edit_url: "https://github.com/Termix-SSH/Plugin-Alerts/edit/main/docs/index.md"
 plugin_id: "alerts"
-plugin_version: "1.4.0"
+plugin_version: "1.4.1"
 plugin_latest: true
 ---
 Alerts is the one inbox for everything in Termix that wants your attention: an automation that failed, a certificate that didn't renew, a new Termix release. It can also send alerts on to your phone, Discord, Slack, Teams, Telegram, ntfy, Gotify, Pushover, Matrix, email or any webhook.

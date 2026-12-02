@@ -6,9 +6,15 @@ slug: "/tmux-monitor/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "tmux-monitor"
-plugin_version: "1.3.0"
+plugin_version: "1.3.1"
 plugin_latest: true
 ---
+## 1.3.1
+
+### Fixed
+
+- Tmux sessions are offered as version 2.0.0, so SSH Terminal 1.6.0 can tell a new Tmux Monitor from an old one that made Auto-Tmux open a plain shell
+
 ## 1.3.0
 
 ### Changed

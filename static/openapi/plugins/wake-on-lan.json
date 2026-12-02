@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Wake-on-LAN API",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "description": "Wake, shut down and track your machines from one power dashboard."
   },
   "servers": [
@@ -158,6 +158,33 @@
           },
           "403": {
             "description": "Needs edit access, or access to a relay"
+          },
+          "404": {
+            "description": "Host not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove a host from the Power list",
+        "tags": [
+          "Wake-on-LAN"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hostId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Power disabled for this host"
+          },
+          "403": {
+            "description": "Needs edit access"
           },
           "404": {
             "description": "Host not found"

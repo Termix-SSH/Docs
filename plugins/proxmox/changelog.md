@@ -6,9 +6,20 @@ slug: "/proxmox/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "proxmox"
-plugin_version: "1.4.0"
+plugin_version: "1.4.1"
 plugin_latest: true
 ---
+## 1.4.1
+
+### Added
+
+- Discovered guests link to hosts you already have with the same address or name, instead of making a copy
+
+### Fixed
+
+- Avoid rewriting hosts during Proxmox auto-sync when discovery finds no changes
+- Let guest consoles fill the available height
+
 ## 1.4.0
 
 ### Added

@@ -42,6 +42,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "wake-on-lan/remove-a-host-from-the-power-list",
+          label: "Remove a host from the Power list",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
           id: "wake-on-lan/wake-a-device-with-its-saved-method",
           label: "Wake a device with its saved method",
           className: "api-method post",

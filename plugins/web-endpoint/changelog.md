@@ -6,9 +6,16 @@ slug: "/web-endpoint/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "web-endpoint"
-plugin_version: "1.3.0"
+plugin_version: "1.3.1"
 plugin_latest: true
 ---
+## 1.3.1
+
+### Fixed
+
+- Open Through Termix endpoints in a new tab from the plugin page
+- Check endpoint status on Windows OpenSSH hosts
+
 ## 1.3.0
 
 ### Added

@@ -6,9 +6,19 @@ slug: "/alerts/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "alerts"
-plugin_version: "1.4.0"
+plugin_version: "1.4.1"
 plugin_latest: true
 ---
+## 1.4.1
+
+### Added
+
+- Document how to send an alert when Log Search finds successful SSH logins
+
+### Fixed
+
+- Include a text title in Discord webhook alerts so they stay visible when embeds are hidden
+
 ## 1.4.0
 
 ### Added

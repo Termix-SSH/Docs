@@ -6,9 +6,15 @@ slug: "/host-status/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "host-status"
-plugin_version: "1.2.0"
+plugin_version: "1.2.1"
 plugin_latest: true
 ---
+## 1.2.1
+
+### Fixed
+
+- Desktop app linked to a server: hosts only the server can reach showed as offline. They are checked through the server on Termix 26.12.0 and later
+
 ## 1.2.0
 
 ### Changed

@@ -6,9 +6,15 @@ slug: "/homepage/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "homepage"
-plugin_version: "1.2.2"
+plugin_version: "1.2.3"
 plugin_latest: true
 ---
+## 1.2.3
+
+### Fixed
+
+- Keep the Customize controls visible above widget content
+
 ## 1.2.2
 
 ### Fixed

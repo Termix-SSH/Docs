@@ -7,7 +7,7 @@ description: "A terminal first Termix layout with a command palette for everythi
 hide_title: true
 custom_edit_url: "https://github.com/Termix-SSH/Plugin-Terminal-Layout/edit/main/docs/index.md"
 plugin_id: "terminal-layout"
-plugin_version: "1.0.0"
+plugin_version: "1.0.1"
 plugin_latest: true
 ---
 Terminal Layout puts your sessions first. It has almost no chrome: your terminals fill the screen, split into panes like tmux or Zellij, with one status line at the bottom. Everything else is in the command palette. Pick it in Settings, Appearance.

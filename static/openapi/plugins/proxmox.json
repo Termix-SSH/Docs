@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Proxmox API",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "description": "Import Proxmox VE guests as hosts, keep them in sync and watch node stats."
   },
   "servers": [
@@ -379,7 +379,7 @@
     "/plugin-api/proxmox/import": {
       "post": {
         "summary": "Import discovered Proxmox guests as hosts",
-        "description": "Creates one host per entry, owned by the caller, and stores each entry's proxmox host settings (the guest's source) on the new host.\n",
+        "description": "Creates one host per entry, owned by the caller, and stores each entry's proxmox host settings (the guest's source) on the new host. An entry with linkHostId links that existing host to the guest instead: it keeps its name, folder and login and gets the guest's tags and source.\n",
         "tags": [
           "Proxmox"
         ],
@@ -406,7 +406,7 @@
         },
         "responses": {
           "200": {
-            "description": "How many hosts were created and which failed."
+            "description": "How many hosts were created or linked and which failed."
           },
           "400": {
             "description": "No hosts given."

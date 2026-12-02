@@ -5,7 +5,7 @@ sidebar_position: 90
 slug: "/tmux-monitor/reference"
 custom_edit_url: null
 plugin_id: "tmux-monitor"
-plugin_version: "1.3.0"
+plugin_version: "1.3.1"
 plugin_latest: true
 ---
 ## Settings
@@ -69,7 +69,7 @@ Services are how plugins call each other. Plugin authors can use these.
 
 | Provides | Version | Permission |
 | --- | --- | --- |
-| `tmux.sessions` | 1.0.0 | `tmux-monitor.use` |
+| `tmux.sessions` | 2.0.0 | `tmux-monitor.use` |
 
 ## API
 
