@@ -1,10 +1,10 @@
 ---
 title: "assets"
 sidebar_position: 60
-slug: "/ai/v/1.4.0/assets"
+slug: "/ai/v/1.4.4/assets"
 custom_edit_url: null
 plugin_id: "ai"
-plugin_version: "1.4.0"
+plugin_version: "1.4.4"
 plugin_latest: false
 ---
 # Asset inventory

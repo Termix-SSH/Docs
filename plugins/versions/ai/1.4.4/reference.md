@@ -2,10 +2,10 @@
 title: "Reference"
 sidebar_label: "Reference"
 sidebar_position: 90
-slug: "/ai/v/1.4.0/reference"
+slug: "/ai/v/1.4.4/reference"
 custom_edit_url: null
 plugin_id: "ai"
-plugin_version: "1.4.0"
+plugin_version: "1.4.4"
 plugin_latest: false
 ---
 ## Settings
@@ -80,6 +80,7 @@ What the plugin's code is allowed to do. Termix shows this list before you insta
 | `users:impersonate` | High | Act as other users. Runs background work with another user's access, such as scheduled jobs. Every use is written to the audit log. |
 | `process:spawn` | High | Run programs on this machine. Programs run on the Termix server itself, not on your hosts. |
 | `operations:invoke` | High | Run other plugins' actions. Acts for the signed-in user on the actions its manifest lists. Approval rules still apply. |
+| `network:sockets` | High | Open its own network connections. It can listen on ports and connect to any address directly, without Termix checking each connection. |
 | `hosts:write` | Medium | Create and change hosts. It can add hosts and edit the ones you already have. |
 | `credentials:use` | Medium | Connect to your servers. It cannot see your passwords or keys. |
 | `network:outbound` | Medium | Reach the internet. It can send requests to outside services. |
@@ -91,6 +92,7 @@ What the plugin's code is allowed to do. Termix shows this list before you insta
 | `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
 | `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
 | `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+| `files:own` | Low | Store its own files. In its own folder on disk, separate from other plugins. |
 
 ## Works with other plugins
 

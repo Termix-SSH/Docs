@@ -2,12 +2,12 @@
 title: "AI Assistant"
 sidebar_label: "Overview"
 sidebar_position: 0
-slug: "/ai/v/1.4.0"
+slug: "/ai/v/1.4.4"
 description: "An AI assistant that reads your setup and proposes changes for you to approve."
 hide_title: true
 custom_edit_url: null
 plugin_id: "ai"
-plugin_version: "1.4.0"
+plugin_version: "1.4.4"
 plugin_latest: false
 ---
 AI Assistant brings an assistant that knows your Termix setup. Ask it about your hosts, snippets, fleets, alerts and more, or ask it to change them. It works as you, with your permissions, through the Termix CLI that ships inside the plugin. See [AI assistant](assistant.md).

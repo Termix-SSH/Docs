@@ -6,9 +6,19 @@ slug: "/ai/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "ai"
-plugin_version: "1.4.4"
+plugin_version: "1.4.5"
 plugin_latest: true
 ---
+## 1.4.5
+
+### Changed
+
+- The assistant's Termix CLI is 1.4.0
+
+### Fixed
+
+- Updated minimatch, glob and the plugin SDK for security advisories
+
 ## 1.4.4
 
 ### Fixed
