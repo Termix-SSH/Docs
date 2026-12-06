@@ -77,6 +77,8 @@ try {
 
 Hosts you get from `ctx.hosts` never carry passwords or keys. Only a plugin with `credentials:read` sees them, and most don't need to: pass the host or its id back to `ctx.ssh` and Termix connects with the real secrets.
 
+From Termix 26.12.1 (SDK 2.13.0), `ctx.hosts.create` and `ctx.hosts.update` take `parentHostId` to put a host under another host the acting user owns, like guests under their node. A parent takes the host out of its folder, and `null` takes it out again. A write that only sets `folder` leaves the parent as it is. Termix refuses the host itself, one of its children or a host the user does not own. Older cores refuse the key, so catch that and write the host again without it.
+
 ## The plugin process
 
 Your backend runs in its own Node process (plugin API 2). `ctx` works the same, but every call goes to Termix and back, so:
