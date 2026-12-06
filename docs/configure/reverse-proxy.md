@@ -111,7 +111,7 @@ Plugins run in sandboxed frames. The browser sends no cookies and no saved basic
 Yes. Only these three paths skip the proxy, and each is still protected:
 
 - `/plugin-assets/` only serves plugin code. It is the same for every server and holds nothing about you, your hosts or your keys.
-- `/plugin-api/` and `/plugin-ws/` still need a Termix login. Every request from a plugin carries a short token tied to your session, and without one Termix answers 401 or closes the socket. The few plugin routes that answer without a login are sign in steps, like single sign-on callbacks, which have to be reachable to sign in anyway.
+- `/plugin-api/` and `/plugin-ws/` still need a Termix login. Every request from a plugin carries a short token tied to your session, and without one Termix answers 401 or closes the socket. The few routes there that answer without a login are sign in steps, like single sign-on callbacks, and the list of plugins the sign in and guest pages load, which have to be reachable to sign in anyway.
 - The app itself, `/users/` and every other path stay behind the proxy.
 
 There is no way around the bypass. A sandboxed frame can't send the proxy's cookie, and the browser does not let a page add headers to the scripts it loads, so nothing the proxy checks can reach it. Termix keeps the frames sandboxed so a plugin can't read your login or other plugins' data.
