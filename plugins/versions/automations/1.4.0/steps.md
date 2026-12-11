@@ -1,10 +1,10 @@
 ---
 title: "Steps"
 sidebar_position: 12
-slug: "/automations/v/1.1.0/steps"
+slug: "/automations/v/1.4.0/steps"
 custom_edit_url: null
 plugin_id: "automations"
-plugin_version: "1.1.0"
+plugin_version: "1.4.0"
 plugin_latest: false
 ---
 Steps are what an automation does. They run in order, top to bottom.

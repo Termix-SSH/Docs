@@ -6,9 +6,19 @@ slug: "/credential-tools/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "credential-tools"
-plugin_version: "1.2.0"
+plugin_version: "1.3.0"
 plugin_latest: true
 ---
+## 1.3.0
+
+### Added
+
+- Generate RSA 3072 and RSA 4096 SSH keys
+
+### Fixed
+
+- Deploy key to host opens its dialog again instead of doing nothing
+
 ## 1.2.0
 
 ### Changed
