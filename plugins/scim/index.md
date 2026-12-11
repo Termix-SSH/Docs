@@ -7,7 +7,7 @@ description: "Create, update and remove Termix accounts and roles from your iden
 hide_title: true
 custom_edit_url: "https://github.com/Termix-SSH/Plugin-SCIM/edit/main/docs/index.md"
 plugin_id: "scim"
-plugin_version: "1.0.0"
+plugin_version: "1.0.1"
 plugin_latest: true
 ---
 SCIM Provisioning lets your identity provider manage Termix accounts. When someone is assigned to Termix in Entra ID, Okta or another SCIM provider, they get a Termix account. Their name and email stay in step, their account is turned off when they are unassigned, and the groups they are in can give them Termix roles.

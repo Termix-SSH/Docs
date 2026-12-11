@@ -6,9 +6,15 @@ slug: "/scim/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "scim"
-plugin_version: "1.0.0"
+plugin_version: "1.0.1"
 plugin_latest: true
 ---
+## 1.0.1
+
+### Fixed
+
+- Copy buttons work on servers opened over plain HTTP
+
 ## 1.0.0
 
 ### Added
