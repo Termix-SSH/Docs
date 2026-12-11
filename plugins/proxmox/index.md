@@ -33,6 +33,10 @@ Imported guests go in a folder named after the cluster, or after the node when i
 for guests on the node to pick another name, and turn on Folder per node to put each guest in a subfolder named after
 the node it runs on.
 
+Turn on Nest guests under their node to put each guest under the host of the node it runs on instead, the same as
+picking a parent host in the host editor. A node counts when one of your hosts has its address or name. Guests on a
+node that is not one of your hosts still go in the folder. Needs Termix 26.12.1.
+
 Termix guesses how each guest connects:
 
 - Windows / RDP detection: guests whose name matches one of these patterns are set up for RDP, if [Remote Desktop](/plugins/remote-desktop) is on.
@@ -50,7 +54,9 @@ Turn on Auto sync guests and set a Sync interval (5 minutes or more). Termix red
 
 Every node of a cluster sees the whole cluster, so you can turn on sync for more than one node. Termix knows they are
 in the same cluster and keeps one host per guest. When a guest moves to another node, its host is updated, not copied.
-A guest you moved to a folder of your own stays there.
+A guest you moved to a folder of your own, or put under a host that is not a node, stays there. With nesting on, a
+guest moves to the host of its new node, or back to the folder when that node is not one of your hosts. Turning nesting
+off moves the guests sync nested back to the folder and leaves the ones you nested yourself.
 
 Sync also links a guest to a host you made before when that host is the only one with the guest's address. From then
 on sync only updates that host's address and tags.

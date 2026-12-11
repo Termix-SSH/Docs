@@ -7,7 +7,7 @@ description: "The Termix layout from before 2.3.0, with a floating sidebar of ho
 hide_title: true
 custom_edit_url: "https://github.com/Termix-SSH/Plugin-Original-Layout/edit/main/docs/index.md"
 plugin_id: "original-layout"
-plugin_version: "1.0.1"
+plugin_version: "1.1.0"
 plugin_latest: true
 ---
 Original Layout brings back the look Termix had up to version 2.2.1, before the 2.3.0 redesign. Pick it in Settings, Appearance.
