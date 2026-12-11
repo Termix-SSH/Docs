@@ -2,12 +2,12 @@
 title: "Simple Layout"
 sidebar_label: "Overview"
 sidebar_position: 0
-slug: "/simple-layout/v/1.0.1"
+slug: "/simple-layout/v/1.2.1"
 description: "A simple Termix layout for small setups with a top bar, a Home screen and only the basics."
 hide_title: true
 custom_edit_url: null
 plugin_id: "simple-layout"
-plugin_version: "1.0.1"
+plugin_version: "1.2.1"
 plugin_latest: false
 ---
 Simple Layout is a layout for small setups, like a home lab with a handful of hosts. It leaves out the sidebar, docks, split view and the long settings lists.
@@ -19,6 +19,10 @@ A top bar holds Home, your open tabs, Search, Settings and your account menu. Ho
 Hosts and credentials are managed in the Hosts tab. The forms ask for the basics first. Extra options from plugins sit under More options.
 
 Settings has Appearance, Account, Plugins and the settings plugins add.
+
+## Zen mode
+
+For even less on screen, turn on Zen mode from your account menu or press Ctrl Alt Z. The top bar then shows only your open tabs as plain text, a search button and a button to leave zen mode. Middle click a tab to close it. Zen mode stays on until you turn it off. On a phone the bottom bar stays as it is.
 
 ## Switch layouts
 

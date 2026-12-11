@@ -2,12 +2,12 @@
 title: "Session Sharing"
 sidebar_label: "Overview"
 sidebar_position: 0
-slug: "/session-sharing/v/1.0.2"
+slug: "/session-sharing/v/1.2.2"
 description: "Share live sessions by link or with another user, and present sessions to a group in meeting rooms."
 hide_title: true
 custom_edit_url: null
 plugin_id: "session-sharing"
-plugin_version: "1.0.2"
+plugin_version: "1.2.2"
 plugin_latest: false
 ---
 Session Sharing lets other people watch or join a session you have open: a terminal, or an RDP, VNC or Telnet session. Share it by link, with another Termix user, or present it in a meeting room.
@@ -46,6 +46,10 @@ A meeting room is for showing sessions to a group. Open Meetings from the sideba
 - Persistent room keeps the room around after the meeting ends, to reuse.
 - End meeting disconnects everyone.
 
+## On the dashboard
+
+Add the Sharing card in the dashboard's edit mode. It lists your live shares on every host, with Revoke, and your meeting rooms. Click a room to open it.
+
 ## Turning it off
 
 Admins can turn sharing off for everyone with Allow Session Sharing in Settings, Session Sharing. Each host also has its own Allow Session Sharing switch. With the server setting off, nothing can be shared.
@@ -60,4 +64,4 @@ Who can share and join rooms is set by the `session-sharing.use` permission. Adm
 
 ## Environment variables
 
-This plugin reads some environment variables on the Termix server. See the [reference](/plugins/session-sharing/v/1.0.2/reference#environment-variables) for the list.
+This plugin reads some environment variables on the Termix server. See the [reference](/plugins/session-sharing/v/1.2.2/reference#environment-variables) for the list.
