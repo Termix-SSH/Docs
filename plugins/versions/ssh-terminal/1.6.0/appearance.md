@@ -1,10 +1,10 @@
 ---
 title: "Appearance"
 sidebar_position: 11
-slug: "/ssh-terminal/v/1.3.0/appearance"
+slug: "/ssh-terminal/v/1.6.0/appearance"
 custom_edit_url: null
 plugin_id: "ssh-terminal"
-plugin_version: "1.3.0"
+plugin_version: "1.6.0"
 plugin_latest: false
 ---
 How the terminal looks and feels is set per host, in the host's Terminal section. Set it once for all your hosts with [host defaults](/guide/host-defaults). These settings are personal: on a host shared with you, you see your own.
@@ -24,6 +24,10 @@ Also: font size, line height, letter spacing and minimum contrast.
 ## Cursor and scrollback
 
 Cursor style (block, underline or bar), blinking, and how many lines of scrollback to keep.
+
+## Rendering
+
+The terminal draws with WebGL, so it keeps up with heavy output like build logs. If text looks wrong on your machine, turn off GPU rendering in your user settings for SSH Terminal. It also falls back on its own when the browser can't use WebGL, and while a background image is set.
 
 ## Syntax highlighting
 

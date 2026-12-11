@@ -5,7 +5,7 @@ sidebar_position: 90
 slug: "/ssh-terminal/reference"
 custom_edit_url: null
 plugin_id: "ssh-terminal"
-plugin_version: "1.6.0"
+plugin_version: "1.6.1"
 plugin_latest: true
 ---
 ## Settings
@@ -33,7 +33,7 @@ Each person sets these for themselves in **Settings**.
 
 | Setting | Type | Default | What it does |
 | --- | --- | --- | --- |
-| Command Autocomplete | boolean | `false` | Show autocomplete while typing if you press tab |
+| Command Autocomplete | boolean | `false` | Press Tab while typing a command name to pick from commands you ran before. File names and arguments still complete in the shell |
 | rz and sz file transfers | boolean | `true` | Upload and download files with rz and sz (lrzsz) right in the terminal. |
 | Right click in the terminal | select | `"copyPaste"` | Hold Shift to get the terminal menu instead, or copy and paste if the menu is your choice here |
 | Ctrl+V pastes | boolean | `true` | Turn off to send Ctrl+V to the shell. Ctrl+Shift+V still pastes |

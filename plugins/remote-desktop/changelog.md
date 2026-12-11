@@ -6,9 +6,19 @@ slug: "/remote-desktop/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "remote-desktop"
-plugin_version: "1.4.4"
+plugin_version: "1.4.5"
 plugin_latest: true
 ---
+## 1.4.5
+
+### Fixed
+
+- Default desktop connections keep working when the built in engine can only open a local display
+- Apple Remote Desktop shows the server cursor with a dot while no cursor is available
+- Switching back to a RustDesk monitor resumes its picture
+- Paste from the toolbar works on servers opened over plain HTTP
+- The Drive files panel lists folders and downloads files with your own guacd
+
 ## 1.4.4
 
 ### Added

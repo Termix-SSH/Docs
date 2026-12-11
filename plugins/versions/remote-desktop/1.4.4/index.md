@@ -2,12 +2,12 @@
 title: "Remote Desktop"
 sidebar_label: "Overview"
 sidebar_position: 0
-slug: "/remote-desktop/v/1.4.0"
+slug: "/remote-desktop/v/1.4.4"
 description: "RDP, VNC, Apple Remote Desktop, RustDesk and Telnet sessions in your browser, with clipboard, file transfer, sharing and recording."
 hide_title: true
 custom_edit_url: null
 plugin_id: "remote-desktop"
-plugin_version: "1.4.0"
+plugin_version: "1.4.4"
 plugin_latest: false
 ---
 Remote Desktop opens RDP, VNC, Apple Remote Desktop, RustDesk and Telnet sessions in your browser, in tabs and split screen like any other session. It has clipboard sync, file transfer through an RDP drive, audio, printing, jump hosts, sharing and recording.
@@ -45,6 +45,8 @@ Accounts in the Active Directory Protected Users group can't use NTLM. For those
 
 The toolbar sits along the top of the session, or the bottom if you pick that. It has the drive's files, zoom, Ctrl+Alt+Del, lock screen, the system key, sticky Ctrl, Alt, Shift and system keys, function keys, Esc, Tab, Home, End, Page Up, Page Down and the arrows, plus Share when Session Sharing is on.
 
+View only stops sending your mouse and keyboard, so you can watch a screen without changing anything. The Termix server drops the input, not just the page, and the button turns it back on when you want to act. Turn on Start Quick Connect sessions view only in Settings, Remote Desktop to have Quick Connect sessions open that way. A plugin that opens a Quick Connect session can ask for view only too, but nothing can turn it off for you. This needs the built-in engine, not guacd. The host's own Read only setting is stricter and can't be turned off from the toolbar.
+
 Sign out (RDP) signs out of Windows after you confirm: it opens the Run box with the Windows key and R and runs
 `logoff`. The session has to be open and showing the desktop, so it does not work at the lock screen.
 
@@ -57,7 +59,7 @@ RDP has settings for color depth, how the screen follows the window size, lossle
 ## Clipboard and files
 
 - Copy and paste works both ways through the toolbar.
-- Turn on Enable Drive Redirection to get a drive in the RDP session for moving files. Each user gets their own folder under `RDP_DRIVE_PATH` (default `/app/data/rdp-drive`).
+- Turn on Enable Drive Redirection to get a drive in the RDP session for moving files. Each user gets their own folder under `RDP_DRIVE_PATH` (default `/app/data/plugin-data/remote-desktop/rdp-drive`).
 - Files saved to the drive's Download folder are sent to your browser, then removed from the drive.
 - With printing on, the session gets a printer. Print to it and you get the document as a PDF.
 
@@ -144,6 +146,7 @@ Termix connects to a [RustDesk](https://rustdesk.com) device the way the RustDes
 - By default Termix finds the device through the public RustDesk server. To use your own, set the ID server, relay server and key in the admin settings, under Remote Desktop. The key is the contents of `id_ed25519.pub` on your server. A host can also set its own server.
 - The Termix server talks to the ID server on TCP 21116 and the relay on TCP 21117. It always goes through the relay, since a server can't hole punch.
 - Direct IP access connects to the host address on port 21118 instead, with no ID server. Turn on Direct IP access in RustDesk on the device first. The connection is encrypted, but with no ID server nothing proves which device answered. Jump hosts work in this mode.
+- Older RustDesk versions answer direct IP access without encryption, and Termix refuses that by default. Turn on Allow unencrypted sessions on the host to connect anyway, and only over a network you trust, such as a VPN.
 - Video stays in RustDesk's own format and your browser decodes it, so it needs a recent Chrome, Edge, Firefox or Safari. VP9, AV1 and VP8 are used, never H.264 or H.265.
 - Clipboard text works both ways, and you hear the remote's audio. With more than one monitor, the toolbar has a button for each.
 - Not supported yet: file transfer and recording.
@@ -158,7 +161,7 @@ A remote desktop host can sit behind SSH jump hosts. Termix opens a tunnel throu
 
 ## Recording
 
-With [Session Recording](/plugins/session-recording) on, turn on recording for a host and every RDP, VNC and Telnet session is saved as a video you can play back in Termix. Recordings are kept in `/app/data/session_recordings/guacamole` unless `GUACD_RECORDING_BACKEND_PATH` says otherwise.
+With [Session Recording](/plugins/session-recording) on, turn on recording for a host and every RDP, VNC and Telnet session is saved as a video you can play back in Termix. Recordings are kept in `/app/data/plugin-data/remote-desktop/session_recordings/guacamole` unless `GUACD_RECORDING_BACKEND_PATH` says otherwise, and Session Recording takes its own copy when a session ends. The plugin runs in its own process, which can only use its own data folder, so a different `GUACD_RECORDING_BACKEND_PATH` or `RDP_DRIVE_PATH` must be inside it.
 
 To record only part of a session, use Record in the toolbar. It starts a recording right away, beginning with what is
 on the screen, and Stop recording saves it. Only the person who opened the session can use it, and it needs Session
@@ -198,7 +201,7 @@ termix:
     REMOTE_DESKTOP_ENGINE: "guacd"
     GUACD_HOST: "guacd"
     GUACD_TUNNEL_HOST: "termix"
-    GUACD_RECORDING_PATH: "/termix-data/session_recordings/guacamole"
+    GUACD_RECORDING_PATH: "/termix-data/plugin-data/remote-desktop/session_recordings/guacamole"
 
 guacd:
   image: guacamole/guacd:1.6.0
@@ -234,4 +237,4 @@ Apple Remote Desktop (ARD) is a Mac's Screen Sharing. It is its own host type, b
 
 ## Environment variables
 
-This plugin reads some environment variables on the Termix server. See the [reference](/plugins/remote-desktop/v/1.4.0/reference#environment-variables) for the list.
+This plugin reads some environment variables on the Termix server. See the [reference](/plugins/remote-desktop/v/1.4.4/reference#environment-variables) for the list.

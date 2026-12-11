@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Proxmox API",
-    "version": "1.4.1",
+    "version": "1.5.0",
     "description": "Import Proxmox VE guests as hosts, keep them in sync and watch node stats."
   },
   "servers": [
@@ -379,7 +379,7 @@
     "/plugin-api/proxmox/import": {
       "post": {
         "summary": "Import discovered Proxmox guests as hosts",
-        "description": "Creates one host per entry, owned by the caller, and stores each entry's proxmox host settings (the guest's source) on the new host. An entry with linkHostId links that existing host to the guest instead: it keeps its name, folder and login and gets the guest's tags and source.\n",
+        "description": "Creates one host per entry, owned by the caller, and stores each entry's proxmox host settings (the guest's source) on the new host. An entry with linkHostId links that existing host to the guest instead: it keeps its name, folder and login and gets the guest's tags and source. With nesting on for the Proxmox host, a new guest goes under the host of its node when one of the given nodes is a host of the caller.\n",
         "tags": [
           "Proxmox"
         ],
@@ -397,6 +397,25 @@
                     "type": "array",
                     "items": {
                       "type": "object"
+                    }
+                  },
+                  "nodes": {
+                    "type": "array",
+                    "description": "The cluster's nodes from the discovery, to find each guest's node host.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "ip": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "local": {
+                          "type": "boolean"
+                        }
+                      }
                     }
                   }
                 }

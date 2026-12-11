@@ -2,12 +2,12 @@
 title: "Proxmox"
 sidebar_label: "Overview"
 sidebar_position: 0
-slug: "/proxmox/v/1.2.1"
+slug: "/proxmox/v/1.4.1"
 description: "Import Proxmox VE guests as hosts, keep them in sync and watch node stats."
 hide_title: true
 custom_edit_url: null
 plugin_id: "proxmox"
-plugin_version: "1.2.1"
+plugin_version: "1.4.1"
 plugin_latest: false
 ---
 Proxmox finds the VMs and LXC containers on a Proxmox VE node and imports them as hosts, so you don't add each one by hand. It can keep them in sync as guests come and go, and shows node, guest, storage and cluster stats in their own tab.
@@ -40,6 +40,10 @@ Termix guesses how each guest connects:
 
 Both are comma separated name patterns, not case sensitive. You can change any guest before importing.
 
+A guest that matches a host you already have, by address or else by name, shows "Links to" that host. Importing it
+links the guest to your host instead of making a second one: your host keeps its name, folder, notes and login, and
+gets the guest's tags. Click the label to make a new host instead.
+
 ## Keep them in sync
 
 Turn on Auto sync guests and set a Sync interval (5 minutes or more). Termix rediscovers the node on that schedule and creates or updates hosts to match. It runs as you, while your account is unlocked.
@@ -47,6 +51,9 @@ Turn on Auto sync guests and set a Sync interval (5 minutes or more). Termix red
 Every node of a cluster sees the whole cluster, so you can turn on sync for more than one node. Termix knows they are
 in the same cluster and keeps one host per guest. When a guest moves to another node, its host is updated, not copied.
 A guest you moved to a folder of your own stays there.
+
+Sync also links a guest to a host you made before when that host is the only one with the guest's address. From then
+on sync only updates that host's address and tags.
 
 ## Proxmox Stats
 
@@ -62,6 +69,36 @@ Poll interval sets how often it refreshes, 15 seconds or more. If the node name 
 ## Proxmox nodes card
 
 Add the Proxmox nodes card in the dashboard's edit mode. It shows CPU, memory, disk and running guests for every node with Proxmox Stats on, and only collects them while the card is on screen. Click a node to open its stats.
+
+## Consoles
+
+In Proxmox Stats, open Guests. Every running guest has a console button:
+
+- VMs open their screen with noVNC, like the console in the Proxmox web UI. Use Ctrl+Alt+Del and Full screen at the top.
+- VMs also have a serial console button. It needs a serial port on the VM (Hardware, Add, Serial Port) and a guest that uses it, like `console=ttyS0` on Linux.
+- Containers open a root shell inside the container, like `pct enter`.
+
+Consoles work for guests that have no network or SSH, because they go through the Proxmox node. A guest on another node of the cluster is reached with the cluster's own SSH between nodes.
+
+Opening a console needs the Proxmox guests permission and edit access to the node's host. The node's SSH login must be root, have passwordless sudo, or have a saved sudo password. With a saved sudo password a text console can't follow window resizes.
+
+## Create and clone
+
+New guest in the Guests list creates a VM or a container. Pick the node, a name, the ID (the next free one is filled in), CPU, memory, a disk storage and size, and the network bridge. A VM can boot from an ISO on the node's storage. A container needs a template; download one in Proxmox under the storage, CT Templates. Add an SSH public key so you can log in, or set a root password from the console with `passwd`.
+
+The clone button copies a guest. A full clone copies every disk. A linked clone is faster, but Proxmox only allows it from a template. Pick a target node to clone onto another node.
+
+Create and clone are also Operations Center and Automations actions, and wait for the Proxmox task to finish.
+
+## Actions and snapshots
+
+With Proxmox on for the node, Operations Center and Automations can list guests, start, shut down, reboot and stop them, and work with snapshots:
+
+- List guest snapshots, for every guest or one guest ID.
+- Take snapshot. Leave the name empty to get a dated one like `termix-20261119-153000`. The result carries the name, so a later step can roll back to it.
+- Roll back to snapshot and Delete snapshot. Both are destructive, so approval rules apply.
+
+A snapshot action waits for the Proxmox task to finish, so the next step only runs once the snapshot exists.
 
 ## Troubleshooting
 

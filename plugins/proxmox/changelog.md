@@ -6,9 +6,15 @@ slug: "/proxmox/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "proxmox"
-plugin_version: "1.4.1"
+plugin_version: "1.5.0"
 plugin_latest: true
 ---
+## 1.5.0
+
+### Added
+
+- Nest guests under their node: import and Auto sync put each guest under the host of the node it runs on and move it when it migrates
+
 ## 1.4.1
 
 ### Added

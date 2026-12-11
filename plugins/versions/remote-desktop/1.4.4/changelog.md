@@ -2,13 +2,76 @@
 title: "Changelog"
 sidebar_label: "Changelog"
 sidebar_position: 99
-slug: "/remote-desktop/v/1.4.0/changelog"
+slug: "/remote-desktop/v/1.4.4/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "remote-desktop"
-plugin_version: "1.4.0"
+plugin_version: "1.4.4"
 plugin_latest: false
 ---
+## 1.4.4
+
+### Added
+
+- Paste clipboard text from the session toolbar or with Shift+Insert
+
+### Fixed
+
+- Moonlight tab loads its stream page through Termix again instead of failing with a 401
+- Setup no longer asks for guacd when remote desktop runs built in, for example with REMOTE_DESKTOP_ENGINE=builtin
+- The RustDesk setting for unencrypted direct connections is saved with the host
+- RDP uses even monitor widths within the protocol's display size limits
+
+## 1.4.3
+
+### Added
+
+- View only: a toolbar button stops sending your mouse and keyboard to the session, and the server drops that input, so you can watch first and act when you choose. Built-in engine only
+- A setting to start every Quick Connect session view only, and Quick Connect logins from other plugins can ask for view only. A link or plugin can only turn it on, never off
+- A Quick Connect session can use a saved credential by its id, opened on the server so the password never reaches the browser (needs Termix 26.11.3)
+- Other plugins can dock a panel beside the remote desktop, so Session Sharing opens its share panel there instead of a window over the whole screen
+
+### Fixed
+
+- RDP connects to older Windows Servers that only speak TLS 1.0 or 1.1 again, instead of failing with "TLS failed: read ECONNRESET"
+- Ctrl+V inside a session no longer swaps the session's clipboard for your PC's text when that text did not change, so copying files from folder to folder in the session works again
+- Ctrl+V reaches the session when your PC's clipboard is empty
+- A right-click Copy in the session now reaches your PC's clipboard on plain HTTP too
+
+## 1.4.2
+
+### Added
+
+- Two finger pan for VNC and Apple Remote Desktop on phones, and a Show keyboard button on touch devices
+- RustDesk direct IP: an Allow unencrypted sessions switch for older RustDesk versions that never start a secure session. Off by default
+
+### Changed
+
+- Runs in its own process with only the access it needs (plugin API 2.3, needs Termix 26.11.2)
+- The RDP drive folder and recordings live in the plugin's own data folder (`/app/data/plugin-data/remote-desktop`). Files in the old `/app/data/rdp-drive` stay there; copy them over if you still need them
+- Session Recording takes its own copy of a finished recording
+- Kerberos KDC requests run in a worker thread instead of a separate process, so they work in desktop builds that can't start Node
+- A Moonlight stream shows inside the tab only when it runs through Termix. A stream on another address opens in its own window, since plugin views can't show other sites (needs Termix 26.11.2)
+- Built-in engine frames are about four times smaller, so RDP over a slower link feels quicker
+- Form fields use the same background as the rest of Termix
+- The simple host editor shows each enabled protocol's connection and login. Display, performance and the rest are under Advanced
+
+### Fixed
+
+- Korean Han/Eng and Hanja keys keep working on Windows, where the keyboard driver marks every press after the first as a repeat
+- Keypad digits type in RDP sessions when Num Lock is on
+- The Windows key and its shortcuts reach a focused remote session
+- GNOME Remote Login works with the built-in engine: it follows the login screen into the user's session
+- A remote display at 100% zoom no longer resizes in a loop
+- A DOMAIN\user login with an empty domain field signs in
+
+## 1.4.1
+
+### Fixed
+
+- RDP sessions to Windows no longer drop with "rfx progressive decode failed" when the screen shows a wallpaper, the Start menu or images
+- Updated Rust crates in the built in engine to releases with security fixes
+
 ## 1.4.0
 
 ### Added

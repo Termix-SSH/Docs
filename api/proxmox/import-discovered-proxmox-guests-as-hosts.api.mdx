@@ -1,11 +1,11 @@
 ---
 id: import-discovered-proxmox-guests-as-hosts
 title: "Import discovered Proxmox guests as hosts"
-description: "Creates one host per entry, owned by the caller, and stores each entry's proxmox host settings (the guest's source) on the new host. An entry with linkHostId links that existing host to the guest instead: it keeps its name, folder and login and gets the guest's tags and source."
+description: "Creates one host per entry, owned by the caller, and stores each entry's proxmox host settings (the guest's source) on the new host. An entry with linkHostId links that existing host to the guest instead: it keeps its name, folder and login and gets the guest's tags and source. With nesting on for the Proxmox host, a new guest goes under the host of its node when one of the given nodes is a host of the caller."
 sidebar_label: "Import discovered Proxmox guests as hosts"
 hide_title: true
 hide_table_of_contents: true
-api: eJztVUtv20YQ/iuDuaQFaCkpcuLNKVLEKdAatVujcIViRY7FtchdZmdoiSX034uZZSTVbgrkXl5EDefxzeubCWviKvlefAxY4veJnBBDDARNZIGeElCQNBYQd4FqWI8gDUHl2pZSAS7UwBITMZCrmqz7iqFPcd/FfXbCJOLDhuEbNd0MxPKKgeOQKvoWYjCPgXamvYDLkN3AzksDrQ/bD5HlqrZXBmmcAO09q88cQCIcPYMPLOTqErzAlqhn8MIQXEcFPMS2pmSo27jxwd42JAznyMRtOGdmEBd/BCxQhVje43XODFcFJvqkFu9iPWI52V+fqMZS0kAFVjEIBdFPru9bXzmt8vKRtdQTctVQ5/RNxp6wxLh+pEqwOHN0j5ofa7A+xZ6SeGI1yeKTrUvJjVigF+r4pc9DftQ19zFwdvLd69f6888R+BB30LkwWmUZdpQIKhuLGmKyHlBt1dk1vmrgwfmW6gUeCnz7b/5+irOnjX+isEBF0ZE0scYS+8iacO+kwRKXfTtsfLhwvV/OA7T0XR+T6jClJ0raggmH1GKJUxYdsHgW8vc4JLil1Pk9ZB0s8Mkl79ZtznyWGtgHN7SCJTYiPZfLpZjhgvau61taVLHT8q0UQTUkL6NBWJNLlC4HBX6/OhQTVjFuPZ1LXO9/pPEoOXNxo73PUM4dHdumWDRnU8NyVsJifvkhps4p5o93ty+yvyFmr0sVtxSAKehK2HxrkJj8XzaH0JCzXWB4Z06tp6pmhtbQ85ROo2ZZ6axptKyCBeqCYYmPO/kioo93t5D1lRLACbDfhAsfFnDXUIA+kcItdHPFbUlphCqqKVQE8YnSF7MwtOfl/upKXl5fwZZGYHHJiMXIR7r9ny/SOap+fWm3NBbz3lggPoVZwJWAq4TVbNY1zs3WlQshmoJ+d2FUiqaWKW+UksovJzp6n4f3jCnup8PqoD17iFYdL/r5M5vB5fWV7gglzjm+WbxdvHmR+ZUtI3w2+u19pkyDbHEKY1yF32lleAxVpgonVQMh1qR5C1u/dPk7Z1w4D8/sv/ZcabupPoZ6Fuc5sulEtv/fsP+4YXknhPay7Fvng7bByHSaOfgeTxyMdnTs2BU48/CqsIFSxWlaO6ZfU3s4qPjTQEmpcXWi2syDmLfBWHNLo3Yo9+riVuGoejtkYnl2JJUxj6fi+ucb5br1fGy7WKtNcjs9mG6HJWKB0ebBeNVkE7YubAa3MWoyn/r8DfQsJSc=
+api: eJztVktv20YQ/iuDvbgFGMot2gtvTpEiToHWqN0ahSoUK3IkrkXuMjtDSwyh/17MLPWIFR9y66G6iFzO45vXNzuaCqmMrmMXvCnMTxEtI0HwCHUghg4joOc4ZBC2HitYDsA1QmmbBmMG1ldAHCISoC3rJHtF0MWwa8MuGSFkdn5N8I2ornskviKg0McSv4Xg1aLHrUrncOOTGdg6rqFxfvM+EN9W+kjAtWXAnSOxmRxwgKNlcJ4YbVWAY9ggdgSOCbxtMYNVaCqMiroJa+f1aY1McI6M7ZpSZAoxh0cB4jF5DB5WIarC3VmUGViNIYFYByTovTgTQUUZVglJqBC2NXrNclgl1+4ZvX4icAT2qHFKdv63N5kRbKaYm8m1WWQm4kfx+TZUgylGfXURK1Nw7DEzZfCMnuWT7brGlVaKPXsiqfhoqKyxtfLEQ4emMGH5hCWb7MzQ3AgcEmddDB1Gdkiiko5PujZGO5jMOMaWLm3u95nRGL+g8nkjPkjYTU+M8YqmvKxiaDUflaMyPKM0JQdYOV+l5jvUTzOsvfQ6lJeRSH+cSRFH59dmnxnXXR5nxvdNY5cNpiTvM9OE0jZnkssQGrTe7A8/ySd1wVPy9/31tfx9HvX7sIXW+kHBE2wxIpQ6khWEqP2PlXbmtnZlDSvrGqxygfnDl+z9GiZL2l655r9FrkNlCtMF0jRYrk1hZl3Tr51/Yzs3m4Z35touRJEhjM8Ype9G08fGFGZMR/uLwv0V+ggPGFu3gyRjMvNso5NsaeTTqYJd2b5hU5iauaNiNmNVzHFn267BvAytJHAhCMo+Oh4UwhJtxHjTC/D5Yp+Npgxh4/D8xHbuFxyOJ2cm7qXhE5RzQ8fKCRaJWcWkkipksunh5xBbK5g/PD5cRH+PRE4ILWzQA6EXOtKeFSchuk86fFCjVR4ieKtGtaYipopa0POQTsOiUUlXi7ckIt2ozWuetvwqog+PD5DkhY7BMpBb+zfO5/AoXNRFFLiZsCbbDQqFY4kV+hJBhu3VKBTtebq/OpM3d7ewwQGIbVSKVeLndvfPRThH0a9P7QaHbJobdUQnNzncMtiSSdQmWd13Sbu03gcVkO/WD0Lc2BCmiRIm/f3Ewe9S857R43yU/puIb37gmhOZCMWc3iYmUV5ZCAH5VdCkOharB+aHm7tbGS2MlFLzXf5jfn2RsFud4eOm+vNdYkmNVOFluiQl6lYSSoMvE8NYLutEpcSWScssnNFafyLMg/0DJWN1dPXCz0tk42kx/X/t+O9fO9JEM+541jXWeekGXQXjtEHm5rRB0nbV+0lmpi2yyHQcRHAcl5bwj9js93L8sccoxL44LYrE4ibNss7MBgdplNQybx4Ejog3faLFF/cambfjorv77V6Yejndj9pQiU60W7nj2K0pjMlM0LbUraBno2msX/d2rcSqNuX3L1Jx690=
 sidebar_class_name: "post api-method"
 info_path: api/proxmox/proxmox-api
 custom_edit_url: null
@@ -37,7 +37,7 @@ import Translate from "@docusaurus/Translate";
 
 
 
-Creates one host per entry, owned by the caller, and stores each entry's proxmox host settings (the guest's source) on the new host. An entry with linkHostId links that existing host to the guest instead: it keeps its name, folder and login and gets the guest's tags and source.
+Creates one host per entry, owned by the caller, and stores each entry's proxmox host settings (the guest's source) on the new host. An entry with linkHostId links that existing host to the guest instead: it keeps its name, folder and login and gets the guest's tags and source. With nesting on for the Proxmox host, a new guest goes under the host of its node when one of the given nodes is a host of the caller.
 
 
 <Heading
@@ -54,7 +54,7 @@ Creates one host per entry, owned by the caller, and stores each entry's proxmox
 
 <RequestSchema
   title={"Body"}
-  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["hosts"],"properties":{"hosts":{"type":"array","items":{"type":"object"}}}}}}}}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["hosts"],"properties":{"hosts":{"type":"array","items":{"type":"object"}},"nodes":{"type":"array","description":"The cluster's nodes from the discovery, to find each guest's node host.","items":{"type":"object","properties":{"name":{"type":"string"},"ip":{"type":"string","nullable":true},"local":{"type":"boolean"}}}}}}}}}}
 >
   
 </RequestSchema>

@@ -5,7 +5,7 @@ sidebar_position: 90
 slug: "/reverse-proxy/reference"
 custom_edit_url: null
 plugin_id: "reverse-proxy"
-plugin_version: "1.2.1"
+plugin_version: "1.2.2"
 plugin_latest: true
 ---
 ## Settings

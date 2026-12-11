@@ -6,9 +6,26 @@ slug: "/ssh-terminal/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "ssh-terminal"
-plugin_version: "1.6.0"
+plugin_version: "1.6.1"
 plugin_latest: true
 ---
+## 1.6.1
+
+### Changed
+
+- The list of existing tmux sessions is sorted by last activity, newest first, instead of by name
+
+### Fixed
+
+- A command with a lot of output, like a cat of a huge file, no longer freezes the page. The shell waits while the terminal catches up, and the tab can be closed at any time
+- Resuming a session on another device, like the web after the phone app, no longer ends it when the first device lets go
+- With Command Autocomplete on, Tab after the command name goes to the shell, so file names and arguments complete instead of showing old commands
+- Pressing Ctrl or Cmd right after a touchpad scroll no longer zooms the terminal
+- Output highlighting keeps colors the server already set, so a folder named like a keyword, such as complete, stays the folder color
+- A session recording keeps the output of a session left running after its tab closes, and is finished properly when the session ends
+- Local Terminal sits on the desktop app's rail again instead of only in All apps
+- SSH terminals honor the host's IPv4 or IPv6 setting when resolving its address
+
 ## 1.6.0
 
 ### Added
