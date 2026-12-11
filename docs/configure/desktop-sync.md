@@ -54,6 +54,8 @@ If Cloudflare Access, a login page or basic auth sits in front of Termix, open R
 
 The app uses your system proxy, an HTTP or SOCKS proxy, and trusts the certificates in your system store. For a server with a certificate from your own CA, add that CA to the system store.
 
+If the sign in page is blank, check the browser console for a `frame-ancestors` or `X-Frame-Options` error. A proxy can add a second framing policy on top of the one Termix sends. Check the headers the proxy adds to the sign in page and allow the app origin shown in the error. If the error shows a loopback origin, match the scheme, host and port it reports. Keep the policy for other pages in place.
+
 ## Plugins
 
 A linked app runs the plugins your server runs. In Plugins you can turn one off on this device only. The server keeps it on, and sync leaves it off here until you turn it back on.
