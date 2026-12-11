@@ -7,7 +7,7 @@ description: "A host first Termix layout with a tree of hosts and every tool as 
 hide_title: true
 custom_edit_url: "https://github.com/Termix-SSH/Plugin-Host-Layout/edit/main/docs/index.md"
 plugin_id: "host-layout"
-plugin_version: "1.0.1"
+plugin_version: "1.0.2"
 plugin_latest: true
 ---
 Host Layout puts your hosts first. Pick it in Settings, Appearance.
