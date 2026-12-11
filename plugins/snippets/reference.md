@@ -5,7 +5,7 @@ sidebar_position: 90
 slug: "/snippets/reference"
 custom_edit_url: null
 plugin_id: "snippets"
-plugin_version: "1.4.2"
+plugin_version: "1.4.3"
 plugin_latest: true
 ---
 ## Settings

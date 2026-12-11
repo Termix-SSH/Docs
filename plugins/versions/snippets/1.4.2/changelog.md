@@ -2,13 +2,60 @@
 title: "Changelog"
 sidebar_label: "Changelog"
 sidebar_position: 99
-slug: "/snippets/v/1.2.0/changelog"
+slug: "/snippets/v/1.4.2/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "snippets"
-plugin_version: "1.2.0"
+plugin_version: "1.4.2"
 plugin_latest: false
 ---
+## 1.4.2
+
+### Fixed
+
+- Leave closed terminal tabs out of the Run in picker
+
+## 1.4.1
+
+### Added
+
+- Running a snippet through the API also returns the command's exit code
+
+## 1.4.0
+
+### Changed
+
+- The snippets panel puts search, the menu and the add button on one row on Termix 26.11.2 and later
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- The Settings item in the Snippets menu opens the Snippets page in Settings. Saved secrets are managed there too
+- Form fields use the same background as the rest of Termix
+
+### Fixed
+
+- Says to open a terminal and trust the host when its key is not trusted yet, instead of a plain error (Termix 26.11.2)
+- The API docs describe the bulk import body
+- A quick run shows both what a snippet printed and its errors
+
+## 1.3.0
+
+### Added
+
+- Run a snippet as a Termix action, so it can roll out across hosts from Operations Center with a result per host. Saved secrets stay out of run history
+- A homepage widget with your snippets and a copy button
+- Run snippets in local terminals in the desktop app, from the side panel or by picking them as targets
+
+### Fixed
+
+- Password fields with the show button are the same height as the other fields next to them
+- Fill sudo password works with sudo-rs and with German and French sudo prompts
+- A snippet sent to a terminal that has closed fails instead of going to another open terminal
+
+### Changed
+
+- Needs Termix 26.11.1 or newer
+- The editor and settings use the Termix tile look
+- Toolbars, loading screens, back buttons and Save bars match the rest of Termix
+
 ## 1.2.0
 
 ### Added

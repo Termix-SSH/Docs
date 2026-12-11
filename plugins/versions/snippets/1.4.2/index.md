@@ -2,12 +2,12 @@
 title: "Snippets"
 sidebar_label: "Overview"
 sidebar_position: 0
-slug: "/snippets/v/1.2.0"
+slug: "/snippets/v/1.4.2"
 description: "Save the commands you run often and run them in a terminal or on many hosts in one click."
 hide_title: true
 custom_edit_url: null
 plugin_id: "snippets"
-plugin_version: "1.2.0"
+plugin_version: "1.4.2"
 plugin_latest: false
 ---
 Snippets are commands you save so you don't type them again: a restart, a log tail, a long diagnostic one-liner. Run them in a terminal, in several terminals at once, or straight on a set of hosts with no terminal open.
@@ -115,4 +115,4 @@ The Snippets panel has Export and Import. The file is JSON:
 
 ## Environment variables
 
-This plugin reads some environment variables on the Termix server. See the [reference](/plugins/snippets/v/1.2.0/reference#environment-variables) for the list.
+This plugin reads some environment variables on the Termix server. See the [reference](/plugins/snippets/v/1.4.2/reference#environment-variables) for the list.

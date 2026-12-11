@@ -6,9 +6,16 @@ slug: "/operations-center/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "operations-center"
-plugin_version: "1.2.0"
+plugin_version: "1.2.1"
 plugin_latest: true
 ---
+## 1.2.1
+
+### Fixed
+
+- Opening a tool from a host row shows that tool on the host page
+- Clickable host cards have space between them
+
 ## 1.2.0
 
 ### Added

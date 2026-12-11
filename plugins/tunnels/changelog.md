@@ -6,9 +6,15 @@ slug: "/tunnels/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "tunnels"
-plugin_version: "1.5.0"
+plugin_version: "1.5.1"
 plugin_latest: true
 ---
+## 1.5.1
+
+### Fixed
+
+- Desktop app: client tunnels save again, and the ones saved before 26.12.0 show up again
+
 ## 1.5.0
 
 ### Added
