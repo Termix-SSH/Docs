@@ -2,10 +2,10 @@
 title: "Reference"
 sidebar_label: "Reference"
 sidebar_position: 90
-slug: "/termix-identity/v/1.0.0/reference"
+slug: "/termix-identity/v/1.1.1/reference"
 custom_edit_url: null
 plugin_id: "termix-identity"
-plugin_version: "1.0.0"
+plugin_version: "1.1.1"
 plugin_latest: false
 ---
 ## Permissions

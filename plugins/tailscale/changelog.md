@@ -6,9 +6,17 @@ slug: "/tailscale/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "tailscale"
-plugin_version: "1.3.0"
+plugin_version: "1.3.1"
 plugin_latest: true
 ---
+## 1.3.1
+
+### Fixed
+
+- Copy buttons work on servers opened over plain HTTP
+- The devices refresh button has a screen reader label
+- The Tailscale panel only loads devices for users with device list access
+
 ## 1.3.0
 
 ### Changed

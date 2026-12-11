@@ -6,9 +6,15 @@ slug: "/tmux-monitor/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "tmux-monitor"
-plugin_version: "1.3.1"
+plugin_version: "1.3.2"
 plugin_latest: true
 ---
+## 1.3.2
+
+### Fixed
+
+- Attach and pane preview on a Windows host with psmux send a command PowerShell understands instead of a /bin/sh line
+
 ## 1.3.1
 
 ### Fixed
