@@ -1,0 +1,68 @@
+---
+id: download-a-folder-as-an-archive
+title: "Download a folder as an archive"
+description: "Streams the folder as a zip or tar.gz made on the fly. Nothing is written on the host."
+sidebar_label: "Download a folder as an archive"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VU1v4zYQ/SuDOTN2uu1edEu6DZAt0ga126AIjGIsjS3GEqklR3EcQ/+9GFKxvUn2sIf1QZbIN8M3X497rDiWwXZivcMCZxKY2ghSM6x8U3EAikDwbDvwAYTCZP0MLVUM3mVUs5vAH15q69ZgI2yDFWH3sl37KBM0KLSOWNzjlW0YbsjRmgMuDAb+0nOUS1/tsNinTxu4wkJCzwZL74Sd6BZ1XWNLUqLTh6hs9xjLmlvSN9l1jAX65QOXgga74DsOYjkmHMdovbuuTqBRgnVrHAx2JPW7GysfWpK3WwbZ9a2G82y7FJymBRdD+mlQsfMu5rM/nJ/r39d5ntcMFMraPjLElPOJHvjLe9gbG6Mmt6NALQuHqKVwHsaoRsuf31recmhtwkDFznKVoB/fO+ST37rGUwUrsk0CDgZbltpXWGDnY0pqShROu6ZfW3dGnZ2ubMNnba7ntBqdXKXOyb2EBiOHRw5a/j32ocEC93lpQPOKxr++DzBX2k+QMWjwkYKlZfNSyrSaAlhR3wgWWIt0sZhOJRlO+InaruFJ6VschmGhDMo+WNklCkumwOGi11juF4PZY+n9xvLpCnX2d94dVk5czLTlMpVTR4cWUS4ac4JhMYLQjC9XY0vh57v5m+hnuaAgfsMOIjsBm8dID/HBPqf2h5ppnMzL5BTIVQmWDFORT0M6cMtRoUGrp2UIGnSUmD5s5ZuMPt/NIeMhsgAJRLt2Z9ZN4K5mB11gpWvACghtOOpKyRW7ksE/cvhmFIntabq/O5MXt9ew4R1EoSA6KFsrNUj79N+bcA7Q70/thncGtrUt63xQPB4zgWsBKiWq2YgFv3WjdUnO+QRIWup23jFwEzkPmWrZX0cV/C037yvVOirPOIOH7xeNSlI0aGlXPiXRinr5SnDh4vZa54lDzPn4afJxcv4mS5fBbyMb4MpKiqD1jww66THXcnY1vzWQHne8/HTxT0LNbi4NWFc2faVViBLIrmuBVfAtaMx5dEE8kPNSj7VXbWkpyfnYiActotM7yL0I5mu+++Mt8QPvr9yTwk8y7RqyTqknMduPJbnHoyxqXU6EURm/J40Lg+pfbff7JUX+OzTDoMtfeg6qVouj+mVpwtygScg2vMMCf83Bn82VocKbPs/6q+tSRewg6Ld/zlR+luO12/pKbQJt0aRngWjQpwQnqUtre2zIrXtaJ7VIPvX3P2dl26Y=
+sidebar_class_name: "post api-method"
+info_path: api/file-manager/file-manager-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Download a folder as an archive"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/downloadFolderStream"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Streams the folder as a zip or tar.gz made on the fly. Nothing is written on the host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"path":{"type":"string"},"format":{"type":"string","enum":["zip","tar.gz"]}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The archive stream."},"400":{"description":"Missing parameters or no session."},"403":{"description":"Permission denied."},"500":{"description":"Download failed."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "File Manager API",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "Browse, edit and move files over SFTP, FTP, WebDAV and SMB, including straight from one server to another."
   },
   "servers": [
@@ -1458,6 +1458,146 @@
           },
           "404": {
             "description": "No such transfer for this user."
+          }
+        }
+      }
+    },
+    "/plugin-api/file-manager/downloadFolderCheck": {
+      "post": {
+        "summary": "Check a folder can be downloaded",
+        "description": "Checks the folder can be read and picks the archive format the host can make (zip, else tar.gz), before the browser starts the download.",
+        "tags": [
+          "File Manager"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The format and the file name the archive gets."
+          },
+          "400": {
+            "description": "Missing parameters, no session, or neither zip nor tar on the host (code noArchiver)."
+          },
+          "403": {
+            "description": "The folder can't be read."
+          },
+          "404": {
+            "description": "The folder does not exist."
+          },
+          "500": {
+            "description": "The check could not run."
+          }
+        }
+      }
+    },
+    "/plugin-api/file-manager/downloadFolderStream": {
+      "post": {
+        "summary": "Download a folder as an archive",
+        "description": "Streams the folder as a zip or tar.gz made on the fly. Nothing is written on the host.",
+        "tags": [
+          "File Manager"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "zip",
+                      "tar.gz"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The archive stream."
+          },
+          "400": {
+            "description": "Missing parameters or no session."
+          },
+          "403": {
+            "description": "Permission denied."
+          },
+          "500": {
+            "description": "Download failed."
+          }
+        }
+      },
+      "get": {
+        "summary": "Download a folder as an archive from a link",
+        "description": "The same download with sessionId, path and format in the query, so the browser can save it straight from the server.",
+        "tags": [
+          "File Manager"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "sessionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "zip",
+                "tar.gz"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The archive stream."
+          },
+          "400": {
+            "description": "Missing parameters or no session."
+          },
+          "500": {
+            "description": "Download failed."
           }
         }
       }

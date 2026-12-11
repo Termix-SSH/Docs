@@ -294,6 +294,24 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "file-manager/check-a-folder-can-be-downloaded",
+          label: "Check a folder can be downloaded",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "file-manager/download-a-folder-as-an-archive",
+          label: "Download a folder as an archive",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "file-manager/download-a-folder-as-an-archive-from-a-link",
+          label: "Download a folder as an archive from a link",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "file-manager/start-extracting-an-archive",
           label: "Start extracting an archive",
           className: "api-method post",

@@ -6,9 +6,32 @@ slug: "/file-manager/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "file-manager"
-plugin_version: "1.4.0"
+plugin_version: "1.5.0"
 plugin_latest: true
 ---
+## 1.5.0
+
+### Added
+
+- A setting to open the file editor maximized
+
+### Changed
+
+- A new files tab opens your login's home folder when the host has no default path. A default path of / saved by older versions counts as none, so those hosts open home too
+
+### Fixed
+
+- The files panel beside a terminal follows the terminal folder and syncs to it again, and its cd button types into the terminal. Following needs Termix 26.12.1
+- Open in external editor shows again in the desktop app. Picking a different editor is only offered where the app's file dialog is available; otherwise the file opens with its default app
+- Links to folders show as folders in the list and the folder tree, open under their own path, and the tree keeps following when you go deeper. A link to a file shows the size of that file
+- Folders can be downloaded in the browser and the files panel too, as a zip (or tar.gz when the host has no zip) made on the fly, so nothing is written on the server. A host with neither says so
+- A folder that can't be listed shows why in place of the files instead of looking empty, also on the first folder after connecting
+- Copies between hosts of big files no longer fail after about half a minute with "This plugin call has no valid actor"
+- Saving a file you can write but don't own no longer logs a permission error each time
+- Host activity for the file manager is recorded again after connecting
+- Rename notifications show the item type
+- File operations use the paths shown by SFTP on servers with a virtual home folder
+
 ## 1.4.0
 
 ### Added
