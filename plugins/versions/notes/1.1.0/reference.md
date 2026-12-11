@@ -2,10 +2,10 @@
 title: "Reference"
 sidebar_label: "Reference"
 sidebar_position: 90
-slug: "/log-search/v/1.0.0/reference"
+slug: "/notes/v/1.1.0/reference"
 custom_edit_url: null
-plugin_id: "log-search"
-plugin_version: "1.0.0"
+plugin_id: "notes"
+plugin_version: "1.1.0"
 plugin_latest: false
 ---
 ## Settings
@@ -16,10 +16,10 @@ Each person sets these for themselves in **Settings**.
 
 | Setting | Type | Default | What it does |
 | --- | --- | --- | --- |
-| Open the log panel with terminals | boolean | `false` | Open the panel by itself on hosts that have it. |
-| Panel side | select | `"right"` | Where the log panel opens beside a terminal. |
-| Panel size | number | `420` | Width or height of the panel in pixels. |
-| Show the edge button | boolean | `true` | Show a small button on the edge of the terminal to open the panel. |
+| Open the notes panel with a terminal | boolean | `false` | Show the notes panel when a terminal opens on a host that has it. |
+| Notes panel side | select | `"right"` | Where the panel sits next to the terminal. |
+| Notes panel size | number | `420` | Width, or height at the bottom, in pixels. |
+| Notes panel edge button | boolean | `true` | Show a small button on the terminal edge to open the panel. |
 
 ### Host
 
@@ -27,10 +27,8 @@ Set per host in the host editor, on the plugin's tab. Host defaults can set them
 
 | Setting | Type | Default | What it does |
 | --- | --- | --- | --- |
-| Log Search | boolean | `true` | Include this host when searching logs. |
-| Use sudo | boolean | `true` | Use root or sudo when the login user is not root. Needed to read the whole journal and protected log files. |
-| Log folders | string |  | Folders to search for log files, separated by commas. Leave empty for /var/log. |
-| Show the side panel | boolean | `true` | Offer the log search panel beside terminals on this host. |
+| Notes | boolean | `true` | Show Notes for this host in its menu. |
+| Panel beside the terminal | boolean | `true` | Offer a notes panel next to this host's SSH terminal. |
 
 ## Permissions
 
@@ -38,7 +36,7 @@ Give these to roles in **Settings**, **Roles**.
 
 | Permission | Who has it at first | What it allows |
 | --- | --- | --- |
-| `log-search.use` | admin, user | Search logs on hosts you can connect to. |
+| `notes.use` | admin, user | Read and write notes on hosts you can access and keep your own global notes. |
 
 ## Actions
 
@@ -46,7 +44,10 @@ Run these from Operations Center, Automations, the CLI (`termix ops`), the phone
 
 | Action | Runs on | Risk | Inputs |
 | --- | --- | --- | --- |
-| `log-search.search`<br />Search logs | The server | Read only | `query`, `range`, `source`, `level`, `limit` |
+| `notes.list`<br />List notes | A host | Read only |  |
+| `notes.get`<br />Read a note | A host | Read only | `note` |
+| `notes.create`<br />Create a note | A host | Changes | `title`, `body` |
+| `notes.append`<br />Add to a note | A host | Changes | `note`, `text` |
 
 ## Capabilities
 
@@ -54,13 +55,12 @@ What the plugin's code is allowed to do. Termix shows this list before you insta
 
 | Capability | Risk | What it means |
 | --- | --- | --- |
-| `credentials:read` | Critical | See your passwords and keys. It can read the stored secret for any host you can reach. |
-| `ssh:connect` | High | Run commands on your servers. Any command, on hosts you connect it to, with your access. |
-| `credentials:use` | Medium | Connect to your servers. It cannot see your passwords or keys. |
+| `events:core` | Medium | Watch everything happening. Including activity from other users, not just yours. |
 | `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
 | `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
 | `hosts:read` | Low | See your host list. Names and addresses for hosts you can already see. |
 | `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
 
 ## Platforms
 

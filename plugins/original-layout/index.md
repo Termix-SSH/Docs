@@ -50,6 +50,8 @@ Drag the right edge of the sidebar to resize it, or use the reset button. The me
 
 Open tabs sit in a floating bar at the top, with the Dashboard first. Drag a tab to move it, or drag it down into the tab area to split the view. Middle click closes a tab and right click shows more, like rename and split.
 
+Long tab titles end in ... and show in full when you hover. Set how wide a title can get in Settings, Tab Title Width: Small, Medium (the default), Large or No limit.
+
 The buttons on the right are, in order: a list of every open tab, buttons that plugins add, split view, Tools, Quick Connect, a menu with full screen, and a button that hides the bar. When the bar is hidden a thin strip stays at the top. Click it to bring the bar back.
 
 ## Host Manager

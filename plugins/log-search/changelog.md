@@ -6,9 +6,15 @@ slug: "/log-search/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "log-search"
-plugin_version: "1.3.0"
+plugin_version: "1.3.1"
 plugin_latest: true
 ---
+## 1.3.1
+
+### Fixed
+
+- Copy buttons work on servers opened over plain HTTP
+
 ## 1.3.0
 
 ### Added
