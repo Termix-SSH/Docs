@@ -6,9 +6,17 @@ slug: "/import-export/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "import-export"
-plugin_version: "1.3.0"
+plugin_version: "1.3.1"
 plugin_latest: true
 ---
+## 1.3.1
+
+### Fixed
+
+- When hosts fail to import, the message says why instead of only how many
+- Importing a file exported without credentials keeps every host that signs in with a password or key (needs Termix 26.12.1)
+- The JSON and SSH config import views have a Cancel button to go back without picking a file
+
 ## 1.3.0
 
 ### Added

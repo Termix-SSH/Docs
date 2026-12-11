@@ -22,7 +22,7 @@ Open Network Graph from the sidebar. There is also a Network Graph card you can 
 - Add Group: make a colored group, like a rack or a VLAN. Groups can nest inside other groups.
 - Add Link: draw a line from one host to another, like a jump host to the servers behind it.
 
-Right-click a node for more: move it to a group, open its details, connect it, or remove it. Right-click a group to add a host straight into it.
+Right-click a node for more: move it to a group, open its details, connect it, give it a highlight color, or remove it. The highlight draws a colored border around the host so it stands out, and is saved with your graph. Right-click a group to add a host straight into it.
 
 Drag nodes around. Zoom In, Zoom Out and Reset View help with big graphs.
 

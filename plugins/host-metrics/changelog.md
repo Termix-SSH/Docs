@@ -6,9 +6,16 @@ slug: "/host-metrics/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "host-metrics"
-plugin_version: "1.6.0"
+plugin_version: "1.6.1"
 plugin_latest: true
 ---
+## 1.6.1
+
+### Fixed
+
+- Refresh uptime and hardware details when reconnecting to a host
+- Show metrics right after you trust a new host's key in the terminal, instead of retrying until it gives up
+
 ## 1.6.0
 
 ### Added
