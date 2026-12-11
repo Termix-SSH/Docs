@@ -1506,6 +1506,18 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "core/list-the-plugin-frontends-anonymous-guest-pages-need",
+          label: "List the plugin frontends anonymous guest pages need",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "core/list-the-plugin-frontends-the-login-screen-needs",
+          label: "List the plugin frontends the login screen needs",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "core/dispatch-a-request-to-an-installed-plugins-backend-router",
           label: "Dispatch a request to an installed plugin's backend router",
           className: "api-method get",
@@ -1521,6 +1533,12 @@ const sidebar: SidebarsConfig = {
           id: "core/save-what-some-framed-plugins-registered",
           label: "Save what some framed plugins registered",
           className: "api-method put",
+        },
+        {
+          type: "doc",
+          id: "core/forget-what-the-current-users-framed-plugins-registered",
+          label: "Forget what the current user's framed plugins registered",
+          className: "api-method delete",
         },
       ],
     },

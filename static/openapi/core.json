@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Termix API",
-    "version": "26.12.0",
+    "version": "26.12.1",
     "description": "The core Termix API. Each plugin documents its own routes."
   },
   "servers": [
@@ -6504,6 +6504,34 @@
         }
       }
     },
+    "/plugin-api/core/plugins/public": {
+      "get": {
+        "summary": "List the plugin frontends anonymous guest pages need",
+        "description": "No auth. This is the reverse-proxy-safe form of GET /plugins/public: core serves it under the /plugin-api prefix that authenticated reverse proxies already bypass for plugin traffic.\n",
+        "tags": [
+          "Plugins"
+        ],
+        "responses": {
+          "200": {
+            "description": "Guest-capable plugins."
+          }
+        }
+      }
+    },
+    "/plugin-api/core/plugins/public-manifest": {
+      "get": {
+        "summary": "List the plugin frontends the login screen needs",
+        "description": "No auth. This is the reverse-proxy-safe form of GET /plugins/public-manifest: core serves it under the /plugin-api prefix that authenticated reverse proxies already bypass for plugin traffic.\n",
+        "tags": [
+          "Plugins"
+        ],
+        "responses": {
+          "200": {
+            "description": "Login-capable plugins."
+          }
+        }
+      }
+    },
     "/plugin-api/{pluginId}/{path}": {
       "get": {
         "summary": "Dispatch a request to an installed plugin's backend router",
@@ -8847,6 +8875,21 @@
           },
           "400": {
             "description": "Unknown client kind or entries is not an object."
+          },
+          "401": {
+            "description": "Not signed in with a session."
+          }
+        }
+      },
+      "delete": {
+        "summary": "Forget what the current user's framed plugins registered",
+        "description": "Drops the saved copy for every client kind, so the next boot starts each plugin's frame to learn its registrations again. The layout repair view calls it when the look is reset.",
+        "tags": [
+          "Plugins"
+        ],
+        "responses": {
+          "200": {
+            "description": "How many entries were removed."
           },
           "401": {
             "description": "Not signed in with a session."
