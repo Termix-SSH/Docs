@@ -6,9 +6,15 @@ slug: "/uptime/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "uptime"
-plugin_version: "1.0.1"
+plugin_version: "1.0.2"
 plugin_latest: true
 ---
+## 1.0.2
+
+### Fixed
+
+- Search and view controls fit on narrow screens
+
 ## 1.0.1
 
 ### Changed

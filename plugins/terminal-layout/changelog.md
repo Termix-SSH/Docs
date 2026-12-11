@@ -6,9 +6,18 @@ slug: "/terminal-layout/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "terminal-layout"
-plugin_version: "1.0.1"
+plugin_version: "1.0.2"
 plugin_latest: true
 ---
+## 1.0.2
+
+### Fixed
+
+- Plugin apps, tabs and host actions with an icon Termix can't draw show the plugin icon instead of crashing the layout
+- Copy buttons work on servers opened over plain HTTP
+- Profile no longer asks for API keys for users who are not admins
+- Screen readers name the admin switches and the host editor's number and tag fields
+
 ## 1.0.1
 
 ### Added
