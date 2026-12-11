@@ -36,6 +36,7 @@ Update to at least the fixed version. The same list is on GitHub: [Termix-SSH/Te
 
 | Advisory                                                                 | CVE             | Severity | Fixed in           | What it was                                                                                                       |
 | ------------------------------------------------------------------------ | --------------- | -------- | ------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| [GHSA-4954-4h32-f49f](https://github.com/advisories/GHSA-4954-4h32-f49f) |                 | Low      | 26.12.1            | Plugin migration checks could be made to hang core with crafted SQL comments                                      |
 | [GHSA-8gv2-r4hp-7gmj](https://github.com/advisories/GHSA-8gv2-r4hp-7gmj) |                 | Medium   | 26.12.0            | Public plugin route paths with tokens in them were written to the server log and diagnostics reports              |
 | [GHSA-58wx-p8w3-jmh2](https://github.com/advisories/GHSA-58wx-p8w3-jmh2) |                 | Medium   | 26.12.0            | Plugin migrations could call blocked database functions inside INSERT, UPDATE or DELETE                           |
 | [GHSA-g36p-89fp-cjw9](https://github.com/advisories/GHSA-g36p-89fp-cjw9) |                 | Medium   | 26.12.0            | SOCKS proxy chain passwords were shown to users a host was shared with                                            |
