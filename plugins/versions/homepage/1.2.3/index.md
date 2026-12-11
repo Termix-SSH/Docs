@@ -2,12 +2,12 @@
 title: "Homepage"
 sidebar_label: "Overview"
 sidebar_position: 0
-slug: "/homepage/v/1.1.0"
+slug: "/homepage/v/1.2.3"
 description: "A drag and drop widget page for your servers and services, plus service links for the dashboard."
 hide_title: true
 custom_edit_url: null
 plugin_id: "homepage"
-plugin_version: "1.1.0"
+plugin_version: "1.2.3"
 plugin_latest: false
 ---
 Homepage is a page of widgets you arrange yourself: your servers' status, links to your services, bookmarks, a clock, the weather, notes, an RSS feed, even a live terminal. Think of it as a start page for your homelab.

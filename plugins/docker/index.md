@@ -7,7 +7,7 @@ description: "Manage Docker and Podman containers on your hosts over SSH, with l
 hide_title: true
 custom_edit_url: "https://github.com/Termix-SSH/Plugin-Docker/edit/main/docs/index.md"
 plugin_id: "docker"
-plugin_version: "1.4.0"
+plugin_version: "1.5.0"
 plugin_latest: true
 ---
 Docker lets you manage the containers on your hosts from Termix: start, stop, restart, pause and remove them, watch their stats, read their logs and open a shell inside them. It works with Docker and Podman.
@@ -16,7 +16,7 @@ It talks to your hosts over SSH, the same way the terminal does. It never needs 
 
 ## Set up a host
 
-1. Make sure the SSH user can run Docker without sudo. Check by running `docker ps` in a terminal on the host. If it asks for a password or says permission denied, add the user to the `docker` group and sign in again:
+1. Make sure the SSH user can run Docker. Check by running `docker ps` in a terminal on the host. If it asks for a password or says permission denied, either add the user to the `docker` group and sign in again, or use one of the sudo choices in step 5:
 
    ```bash
    sudo usermod -aG docker $USER
@@ -24,7 +24,14 @@ It talks to your hosts over SSH, the same way the terminal does. It never needs 
 
 2. Open the host in Manage and turn on Enable Docker in the Docker section.
 3. If the host uses Podman, set Container Runtime to Podman.
-4. Save. Open the host's menu and pick Docker.
+4. If `docker` is not on the SSH user's PATH, set CLI path to the full path of the program. On QNAP with Container Station that is `/share/CACHEDEV1_DATA/.qpkg/container-station/bin/docker`. It has to be an absolute path with no shell characters. Leave it empty to use `docker` or `podman`.
+5. Set Run Docker:
+   - Directly: the SSH user runs Docker itself (the default).
+   - With sudo and the saved Sudo Password: every command runs through sudo with the Sudo Password saved for the host. The password goes to sudo on stdin and never shows up on a command line.
+   - With passwordless sudo: for users allowed to run sudo without a password.
+6. Save. Open the host's menu and pick Docker.
+
+With sudo, container shells need the `script` program on the host (part of util-linux on Linux). Stack files are still read and written as the SSH user.
 
 ## What you can do
 
@@ -85,7 +92,9 @@ Add the Docker hosts card in the dashboard's edit mode. It shows running, stoppe
 ## Troubleshooting
 
 - Nothing shows up: Run `docker ps` as the SSH user in a terminal. If that fails, Docker will fail too.
-- Permission denied: The user isn't in the `docker` group, or hasn't signed in again since being added.
+- Permission denied: The user isn't in the `docker` group, or hasn't signed in again since being added. Or set Run Docker to one of the sudo choices.
+- sudo refused the Docker command: Check that the Sudo Password saved for the host is right, or that the user can run sudo without a password when you picked passwordless sudo.
+- docker: command not found: Set CLI path to where the program lives on the host.
 - The host can't connect: Open a terminal to it first. Docker uses the same login, so a sign in problem shows up there too.
 
 Who can use it is set by the `docker.use` permission. Admins and users have it at first.

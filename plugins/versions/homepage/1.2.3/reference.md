@@ -2,10 +2,10 @@
 title: "Reference"
 sidebar_label: "Reference"
 sidebar_position: 90
-slug: "/homepage/v/1.1.0/reference"
+slug: "/homepage/v/1.2.3/reference"
 custom_edit_url: null
 plugin_id: "homepage"
-plugin_version: "1.1.0"
+plugin_version: "1.2.3"
 plugin_latest: false
 ---
 ## Settings
@@ -25,7 +25,7 @@ Give these to roles in **Settings**, **Roles**.
 
 | Permission | Who has it at first | What it allows |
 | --- | --- | --- |
-| `homepage.use` | admin, user | View and edit the homepage canvas and dashboard service links. |
+| `homepage.use` | admin, user | View and edit the homepage and dashboard service links. |
 
 ## Capabilities
 
@@ -33,6 +33,7 @@ What the plugin's code is allowed to do. Termix shows this list before you insta
 
 | Capability | Risk | What it means |
 | --- | --- | --- |
+| `desktop:window` | Medium | Open desktop windows. Only in the Termix desktop app. |
 | `hosts:activity-provide` | Medium | Store recent activity. Becomes the store for the recent activity list of every user. |
 | `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
 | `network:outbound` | Medium | Reach the internet. It can send requests to outside services. |

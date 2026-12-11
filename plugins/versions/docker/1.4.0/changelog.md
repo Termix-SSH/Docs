@@ -2,13 +2,58 @@
 title: "Changelog"
 sidebar_label: "Changelog"
 sidebar_position: 99
-slug: "/docker/v/1.2.2/changelog"
+slug: "/docker/v/1.4.0/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "docker"
-plugin_version: "1.2.2"
+plugin_version: "1.4.0"
 plugin_latest: false
 ---
+## 1.4.0
+
+### Added
+
+- Images, Volumes and Networks views next to Containers. List, inspect and remove each, pull images, create volumes and networks, and remove everything unused in one go
+- Pull, remove and clean up actions for Operations Center, Automations and the assistant
+- Containers show under their host in layouts with a host tree, like Host Layout, and open in the Docker tab
+
+## 1.3.1
+
+### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- Its process stops when it has nothing to watch or run, and Termix starts it again when there is work, which saves memory on Termix 26.11.2 and later
+- Form fields use the same background as the rest of Termix
+
+### Fixed
+
+- Says to open a terminal and trust the host when its key is not trusted yet, instead of a plain error (Termix 26.11.2)
+- Compose editor Save and Save and deploy buttons now match and sit in the footer
+- Opening a container console on a shared host you have no login for says so, instead of saying the host is not on the sync server
+
+## 1.3.0
+
+### Added
+
+- Containers can be listed, started, stopped, restarted, paused and removed from Automations, Fleets, the CLI, the phone app and the command palette through Termix actions
+- Unhealthy containers show as a status tile on the dashboard and host page
+- A container counts tile on the host page and a Docker entry in the host command palette
+- Optional alerts for unhealthy, restarting or failed containers, set per host
+
+### Changed
+
+- Starting, stopping, restarting, pausing or removing a container now needs edit access to the host, not just connect
+- Container changes now show in run history
+- Needs Termix 26.11.1 or newer
+- Containers, stacks and stats use the Termix tile look, with cards edge to edge and lines between them instead of gaps
+- Toolbars, loading screens, back buttons and Save bars match the rest of Termix
+
+## 1.2.3
+
+### Fixed
+
+- Opening Docker for a host whose SSH key has no saved passphrase now asks for the passphrase instead of retrying
+
 ## 1.2.2
 
 ### Changed
