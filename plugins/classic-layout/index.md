@@ -7,7 +7,7 @@ description: "The classic Termix layout with an icon rail, sidebar, tab bar and 
 hide_title: true
 custom_edit_url: "https://github.com/Termix-SSH/Plugin-Classic-Layout/edit/main/docs/index.md"
 plugin_id: "classic-layout"
-plugin_version: "1.2.1"
+plugin_version: "1.3.0"
 plugin_latest: true
 ---
 Classic Layout is the default Termix layout. It draws the whole app, so it is always installed.
@@ -15,6 +15,8 @@ Classic Layout is the default Termix layout. It draws the whole app, so it is al
 ## What it gives you
 
 The icon rail on the left opens the host list, credentials, Quick Connect and the panels other plugins add. The sidebar next to it can be resized, and any panel that allows it can also open in a right dock. Tabs sit in the tab bar, and a tab can be split into panes.
+
+Long tab titles end in ... and show in full when you hover. Set how wide a title can get in Settings, Tab Title Width: Small, Medium (the default), Large or No limit.
 
 In the Simple and Balanced presets the rail holds the core panels and the apps you pin. Every other app is in All apps at the bottom of the rail, and in search. Pin an app from All apps, or right-click it to pin it, unpin it or open its settings. Advanced puts every app on the rail.
 

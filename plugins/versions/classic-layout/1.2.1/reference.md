@@ -2,10 +2,10 @@
 title: "Reference"
 sidebar_label: "Reference"
 sidebar_position: 90
-slug: "/classic-layout/v/1.1.1/reference"
+slug: "/classic-layout/v/1.2.1/reference"
 custom_edit_url: null
 plugin_id: "classic-layout"
-plugin_version: "1.1.1"
+plugin_version: "1.2.1"
 plugin_latest: false
 ---
 ## Permissions
@@ -15,6 +15,7 @@ Give these to roles in **Settings**, **Roles**.
 | Permission | Who has it at first | What it allows |
 | --- | --- | --- |
 | `classic-layout.branding` | admin | Set the app name, tagline and logo shown to everyone. |
+| `classic-layout.interface-defaults` | admin | Pick the look and rail apps people start with, for everyone or for each role. |
 
 ## Capabilities
 

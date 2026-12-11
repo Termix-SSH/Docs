@@ -1,10 +1,10 @@
 ---
 title: "internet exposure"
 sidebar_position: 60
-slug: "/ai/v/1.4.1/internet-exposure"
+slug: "/ai/v/1.4.5/internet-exposure"
 custom_edit_url: null
 plugin_id: "ai"
-plugin_version: "1.4.1"
+plugin_version: "1.4.5"
 plugin_latest: false
 ---
 # Internet exposure inventory

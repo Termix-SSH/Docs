@@ -5,7 +5,7 @@ sidebar_position: 90
 slug: "/classic-layout/reference"
 custom_edit_url: null
 plugin_id: "classic-layout"
-plugin_version: "1.2.1"
+plugin_version: "1.3.0"
 plugin_latest: true
 ---
 ## Permissions

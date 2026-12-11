@@ -6,9 +6,15 @@ slug: "/ai/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "ai"
-plugin_version: "1.4.5"
+plugin_version: "1.4.6"
 plugin_latest: true
 ---
+## 1.4.6
+
+### Fixed
+
+- Exposure history cleanup runs when AI starts so daily restarts do not skip it
+
 ## 1.4.5
 
 ### Changed
