@@ -14,7 +14,7 @@ Credential Tools adds key helpers to Termix: make a new SSH key, check one you h
 
 ## Generate a key
 
-In the credential editor, choose SSH key and pick Ed25519, ECDSA or RSA. Termix fills in the private and public key. If you typed a passphrase first, the new private key is protected with it.
+In the credential editor, choose SSH key and pick Ed25519, ECDSA or RSA (2048, 3072 or 4096 bits). Termix fills in the private and public key. If you typed a passphrase first, the new private key is protected with it.
 
 ## Get the public key
 
