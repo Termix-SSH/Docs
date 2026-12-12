@@ -19,12 +19,15 @@ The scale tests below used Termix 26.11.2, where every plugin runs in its own pr
 
 ## Image
 
-|          |         Size |
-| -------- | -----------: |
-| Download | about 220 MB |
-| On disk  | about 760 MB |
+Measured on 26.12.1:
 
-About 90 MB of that is the bundled plugins.
+| Image    | Download | On disk |
+| -------- | -------: | ------: |
+| minimal  |   201 MB | 1.02 GB |
+| standard |   228 MB | 1.18 GB |
+| full     |   252 MB | 1.35 GB |
+
+The bundled plugins are about 150 MB in the standard image and 300 MB in the full one. 26.12.1 stores them twice, so they take double that on disk.
 
 ## Server usage
 
