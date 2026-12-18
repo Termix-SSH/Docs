@@ -416,25 +416,6 @@ function writeEnv(core, plugins) {
     write(path.join(OUT.data, "env.json"), JSON.stringify(out, null, 2));
 }
 
-/** Imports only the Lucide icons plugins use, so the site does not ship all of them. */
-async function writeIcons(plugins) {
-  const lucide = await import("lucide-react");
-  const known = new Set(Object.keys(lucide.icons ?? {}));
-  const names = [...new Set(["Puzzle", ...plugins.map((p) => p.icon)])]
-    .filter((name) => /^[A-Z][A-Za-z0-9]*$/.test(name) && known.has(name))
-    .sort();
-  write(
-    path.join(OUT.data, "plugin-icons.ts"),
-    [
-      "// Made by scripts/sync-content.mjs. Do not edit.",
-      `import { ${names.join(", ")} } from "lucide-react";`,
-      "",
-      `export const PLUGIN_ICONS = { ${names.join(", ")} };`,
-      "",
-    ].join("\n"),
-  );
-}
-
 /** Community plugins have no pages here, so only what the catalog cards show. */
 async function syncCommunity() {
   let index;
@@ -478,7 +459,6 @@ async function main() {
     JSON.stringify(community, null, 2),
   );
 
-  await writeIcons([...plugins, ...community]);
   console.log(`done: ${plugins.length} plugins, ${community.length} community`);
 }
 

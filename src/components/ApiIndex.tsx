@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "@docusaurus/Link";
 import specs from "@site/src/data/api-specs.json";
-import PluginIcon from "./plugins/PluginIcon";
 import { findPlugin } from "./plugins/data";
 
 /** Every API spec on the site: core first, then each plugin. */
@@ -30,7 +29,7 @@ export default function ApiIndex(): React.ReactNode {
             <tr key={spec.id}>
               <td>
                 <Link to={plugin?.apiPath ?? `/api/${spec.id}`}>
-                  <PluginIcon name={plugin?.icon} size={13} /> {spec.name}
+                  {spec.name}
                 </Link>
               </td>
               <td>{plugin?.description}</td>

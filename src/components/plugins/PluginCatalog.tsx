@@ -1,7 +1,5 @@
 import React, { useMemo, useState } from "react";
 import Link from "@docusaurus/Link";
-import { BookOpen, Search } from "lucide-react";
-import PluginIcon from "./PluginIcon";
 import { byRisk, CAPABILITIES, COMMUNITY_PLUGINS, PLUGINS } from "./data";
 import { useLiveRegistry } from "./live";
 import styles from "./plugins.module.css";
@@ -14,7 +12,6 @@ interface Entry {
   name: string;
   description: string;
   category: string;
-  icon: string;
   author: string;
   latest: string;
   prerelease: boolean;
@@ -36,7 +33,7 @@ function isSevere(capability: string): boolean {
   return risk === "critical" || risk === "high";
 }
 
-/** Every official and community plugin as cards, like the Plugins tab in Termix. */
+/** Every old and community plugin as a list, one row each. */
 export default function PluginCatalog(): React.ReactNode {
   const live = useLiveRegistry();
   const [query, setQuery] = useState("");
@@ -50,7 +47,6 @@ export default function PluginCatalog(): React.ReactNode {
       name: p.name,
       description: p.description,
       category: p.category,
-      icon: p.icon,
       author: p.author,
       latest: p.latest,
       prerelease: false,
@@ -106,7 +102,6 @@ export default function PluginCatalog(): React.ReactNode {
 
       <div className={styles.toolbar}>
         <label className={styles.search}>
-          <Search size={15} />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -159,9 +154,9 @@ export default function PluginCatalog(): React.ReactNode {
       </div>
 
       {rows.length > 0 ? (
-        <div className={styles.grid}>
+        <div className={styles.list}>
           {rows.map((p) => (
-            <PluginCard
+            <PluginRow
               key={`${p.source}:${p.id}`}
               plugin={p}
               downloads={live.downloads.get(p.id) ?? 0}
@@ -185,7 +180,7 @@ export default function PluginCatalog(): React.ReactNode {
   );
 }
 
-function PluginCard({
+function PluginRow({
   plugin,
   downloads,
 }: {
@@ -200,67 +195,29 @@ function PluginCard({
     plugin.category,
     downloads > 0 &&
       `${formatCount(downloads)} ${downloads === 1 ? "download" : "downloads"}`,
+    severe.length > 0
+      ? (CAPABILITIES.get(severe[0])?.title ?? severe[0])
+      : "No access to your servers",
   ].filter(Boolean) as string[];
 
   return (
-    <div className={styles.card}>
-      <Link
-        to={plugin.docs}
-        className={styles.cardHead}
-        {...(official ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-      >
-        <span className={styles.iconBox}>
-          <PluginIcon name={plugin.icon} size={16} />
-        </span>
-        <span className={styles.cardText}>
-          <span className={styles.cardTitle}>
-            <span className={styles.cardName}>{plugin.name}</span>
-            {!official && <span className={styles.badge}>Community</span>}
-            {plugin.prerelease && (
-              <span className={styles.badgeBeta}>Beta</span>
-            )}
-          </span>
-          <span className={styles.cardDesc}>{plugin.description}</span>
-          <span className={styles.facts}>
-            {facts.map((f, i) => (
-              <React.Fragment key={f}>
-                {i > 0 && <span aria-hidden className={styles.factSep} />}
-                <span>{f}</span>
-              </React.Fragment>
-            ))}
-          </span>
-        </span>
-      </Link>
-      <div className={styles.cardFoot}>
-        <span
-          className={styles.risk}
-          title={
-            severe.length > 0
-              ? CAPABILITIES.get(severe[0])?.consequence
-              : undefined
-          }
-        >
-          {severe.length > 0
-            ? (CAPABILITIES.get(severe[0])?.title ?? severe[0])
-            : "No access to your servers"}
-        </span>
-        <Link
-          href={plugin.repository}
-          className={styles.footLink}
-          aria-label={`${plugin.name} source`}
-        >
-          Source
-        </Link>
+    <div className={styles.row}>
+      <div className={styles.rowTitle}>
         <Link
           to={plugin.docs}
-          className={styles.footIcon}
-          aria-label={`${plugin.name} docs`}
-          title="Docs"
+          className={styles.rowName}
           {...(official ? {} : { target: "_blank", rel: "noopener noreferrer" })}
         >
-          <BookOpen size={13} />
+          {plugin.name}
+        </Link>
+        {!official && <span className={styles.badge}>Community</span>}
+        {plugin.prerelease && <span className={styles.badge}>Beta</span>}
+        <Link href={plugin.repository} className={styles.rowSource}>
+          Source
         </Link>
       </div>
+      <div className={styles.rowDesc}>{plugin.description}</div>
+      <div className={styles.facts}>{facts.join(" | ")}</div>
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "@docusaurus/Link";
-import PluginIcon from "./PluginIcon";
 import { findPlugin, versionPath } from "./data";
 import styles from "./plugins.module.css";
 
@@ -25,17 +24,12 @@ export default function PluginHeader({
       <p>This plugin is <Link to="/guide/plugins#no-longer-maintained">no longer maintained</Link>.</p>
       {overview ? (
         <>
-          <div className={styles.titleRow}>
-            <span className={styles.titleIcon}>
-              <PluginIcon name={plugin.icon} size={22} />
-            </span>
-            <h1 className={styles.title}>{plugin.name}</h1>
-          </div>
+          <h1 className={styles.title}>{plugin.name}</h1>
           <p className={styles.lede}>{plugin.description}</p>
         </>
       ) : (
         <Link to={base} className={styles.crumb}>
-          <PluginIcon name={plugin.icon} size={14} /> {plugin.name}
+          {plugin.name}
         </Link>
       )}
       <div className={overview ? styles.meta : styles.metaSmall}>

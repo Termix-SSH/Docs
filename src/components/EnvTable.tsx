@@ -14,7 +14,7 @@ interface EnvVar {
 
 function Rows({ vars }: { vars: EnvVar[] }): React.ReactNode {
   return (
-    <table>
+    <table className="env-table">
       <thead>
         <tr>
           <th>Variable</th>

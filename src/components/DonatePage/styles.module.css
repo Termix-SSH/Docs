@@ -8,17 +8,20 @@
   display: flex;
   gap: 1rem;
   padding: 1rem;
-  border: 1px solid var(--border);
-  background: var(--card);
+  border: 1px solid var(--tmx-line);
+  border-radius: var(--tmx-radius-card);
+  background: var(--tmx-content);
 }
 
 .qr {
   flex-shrink: 0;
   width: 120px;
   height: 120px;
-  background: #fff;
+  /* QR codes need a white quiet zone in both themes. */
+  background: #ffffff;
   padding: 4px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--tmx-line);
+  border-radius: var(--tmx-radius-control);
 }
 
 .info {
@@ -29,33 +32,34 @@
 }
 
 .name {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
 }
 
 .ticker {
-  color: var(--muted-foreground);
+  color: var(--tmx-fg-dim);
   font-weight: 500;
   font-size: 0.75rem;
 }
 
 .note {
   margin-left: 0.5rem;
-  padding: 0 0.35rem;
-  border: 1px solid color-mix(in oklch, var(--accent-brand) 45%, transparent);
-  color: var(--accent-brand);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 0 0.5rem;
+  border: 1px solid var(--tmx-line);
+  border-radius: 999px;
+  color: var(--tmx-fg-dim);
+  font-size: 0.7rem;
+  font-weight: 400;
 }
 
 .address {
   font-size: 0.7rem;
   word-break: break-all;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid var(--tmx-line);
+  background: var(--tmx-content);
   padding: 0.35rem 0.5rem;
+  border-radius: var(--tmx-radius-control);
+  font-family: var(--tmx-font-mono);
 }
 
 .copy {
@@ -64,15 +68,11 @@
   font-size: 0.72rem;
   font-weight: 600;
   padding: 0.3rem 0.7rem;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--foreground);
+  border: 1px solid var(--tmx-line);
+  border-radius: var(--tmx-radius-control);
+  background: var(--tmx-hover);
+  color: var(--tmx-fg);
   cursor: pointer;
-}
-
-.copy:hover {
-  border-color: var(--accent-brand);
-  color: var(--accent-brand);
 }
 
 @media (max-width: 480px) {
