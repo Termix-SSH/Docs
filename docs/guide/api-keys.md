@@ -1,22 +1,22 @@
 ---
 title: API keys
-description: Use the Termix API and CLI from scripts.
+description: Use the Termix API from scripts.
 ---
 
 # API keys
 
-An API key lets a script or the [CLI](/cli) use Termix as you.
+An API key lets a script use Termix as you. The [API](/api) lists every call.
 
 ## Make one
 
 In Settings, API keys, press New Key. Give it a name, pick what it may do and, if you want, an expiry date. Copy the key right away. It is only shown once.
 
-| Access             | What the key can do                                        |
-| ------------------ | ---------------------------------------------------------- |
-| Read only          | Read anything its user can read. It can't change anything. |
-| Actions, read only | List and run read only [actions](/cli), and use MCP.       |
-| Actions            | Run any action its user may run, and use MCP.              |
-| Full access        | Everything its user can do.                                |
+| Access             | What the key can do                                                 |
+| ------------------ | ------------------------------------------------------------------- |
+| Read only          | Read anything its user can read. It can't change anything.          |
+| Actions, read only | List and run read only [actions](/develop/operations), and use MCP. |
+| Actions            | Run any action its user may run, and use MCP.                       |
+| Full access        | Everything its user can do.                                         |
 
 A key made without picking is read only and works for 90 days. Pick full access and never expires on purpose when a script needs it. Keys made before Termix 26.11.2 keep the access they had.
 

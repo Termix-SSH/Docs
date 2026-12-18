@@ -191,7 +191,6 @@ const config: Config = {
           items: [
             { label: "Termix", href: "https://github.com/Termix-SSH/Termix" },
             { label: "Mobile", href: "https://github.com/Termix-SSH/Mobile" },
-            { label: "CLI", href: "https://github.com/Termix-SSH/CLI" },
             {
               label: "Plugin registry",
               href: "https://github.com/Termix-SSH/Termix-Registry",

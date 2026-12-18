@@ -56,7 +56,7 @@ Capabilities are not user permissions. A capability says what the plugin's code 
 | `users:read` | See usernames and roles | Never password hashes, never two factor state. |
 | `events:core` | Watch everything happening | Including activity from other users, not just yours. |
 | `notify:send` | Send alerts | To you or other users, and through the channels they set up. |
-| `operations:provide` | Offer actions | Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `operations:provide` | Offer actions | Its actions can be run from Automations, the phone app and other places, by people allowed to use them. |
 | `audit:read` | Read the audit log | It can see who did what and when. |
 | `desktop:window` | Open desktop windows | Only in the Termix desktop app. |
 

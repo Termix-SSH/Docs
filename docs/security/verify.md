@@ -10,7 +10,7 @@ Every file and image Termix ships can be checked. You do not need to trust the d
 Releases from 26.11.2 on carry:
 
 - A signed `SHA256SUMS` file on each core release, with a `SHA256SUMS.sigstore.json` bundle and a `SHA256SUMS.sig` release key signature next to it.
-- Build provenance for each desktop file, portable archive, Flatpak bundle, plugin, CLI binary and mobile file. It says which workflow built the file from which commit.
+- Build provenance for each desktop file, portable archive, Flatpak bundle, plugin and mobile file. It says which workflow built the file from which commit.
 - A keyless signature, build provenance and an SBOM on each Docker image.
 
 Older releases have none of these.
@@ -143,21 +143,6 @@ gh attestation verify termix_android.apk --repo Termix-SSH/Mobile
 ```
 
 Builds from Google Play and the App Store are signed by the stores.
-
-## CLI
-
-Binaries from the [CLI releases page](https://github.com/Termix-SSH/CLI/releases):
-
-```bash
-gh attestation verify termix_linux_x64 --repo Termix-SSH/CLI
-```
-
-The npm package carries npm provenance. In a folder with a `package.json`:
-
-```bash
-npm install @termix-ssh/cli
-npm audit signatures
-```
 
 ## If a check fails
 
