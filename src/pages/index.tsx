@@ -1,154 +1,105 @@
 import type { ReactNode } from "react";
 import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
+import ThemedImage from "@theme/ThemedImage";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 import Sponsors from "../components/sponsors";
-import { PLUGINS } from "../components/plugins/data";
+import { DockerRun } from "../components/install/Compose";
 
 import styles from "./index.module.css";
 
-const PARTS = [
-  {
-    title: "The core",
-    text: "Hosts, folders, credentials, users, roles and sharing. Every install has it.",
-    to: "/guide/hosts",
-  },
-  {
-    title: "Built-in tools",
-    text: "Open a terminal, move files or check Docker from a host.",
-    to: "/guide/interface",
-  },
-  {
-    title: "Apps",
-    text: "Use it in a browser, the desktop app or the mobile app. The desktop app also works on its own.",
-    to: "/install#apps",
-  },
-];
+const GOAL =
+  "Connect to and look after your own servers from web, desktop and phone.";
 
-const CATEGORIES = [
-  ...PLUGINS.reduce((map, plugin) => {
-    if (!map.has(plugin.category)) map.set(plugin.category, []);
-    map.get(plugin.category)!.push(plugin);
-    return map;
-  }, new Map<string, typeof PLUGINS>()),
-].sort(([a], [b]) => a.localeCompare(b));
-
-const PLATFORMS = [
-  { name: "Docker", to: "/install/server/docker" },
-  { name: "Kubernetes", to: "/install/server/kubernetes" },
-  { name: "Proxmox", to: "/install/server/proxmox" },
-  { name: "Windows", to: "/install/apps/windows" },
-  { name: "macOS", to: "/install/apps/macos" },
-  { name: "Linux", to: "/install/apps/linux" },
-  { name: "iOS", to: "/install/apps/ios" },
-  { name: "Android", to: "/install/apps/android" },
-  { name: "CLI", to: "/cli" },
+const FEATURES: { text: string; to: string }[] = [
+  {
+    text: "SSH terminal with split screen, and your snippets, macros and history beside it",
+    to: "/guide/terminal",
+  },
+  { text: "Files over SFTP, FTP, WebDAV and SMB", to: "/guide/files" },
+  {
+    text: "Remote desktop over RDP, VNC and Telnet",
+    to: "/guide/remote-desktop",
+  },
+  { text: "Docker containers and stacks", to: "/guide/docker" },
+  { text: "SSH tunnels that reconnect on their own", to: "/guide/tunnels" },
+  { text: "Host status, stats and alerts", to: "/guide/stats" },
+  { text: "Share hosts with other users, with roles", to: "/guide/sharing" },
+  {
+    text: "Sign in with SSO, authenticator codes or passkeys",
+    to: "/guide/login",
+  },
 ];
 
 export default function Home(): ReactNode {
   return (
     <Layout
-      title="Connect to and look after your own servers from web, desktop and phone"
-      description="Termix is a free, self-hosted server manager with SSH, remote desktop, files, Docker and more."
+      title={GOAL}
+      description={`Termix is free and open source. ${GOAL}`}
     >
-      <header className={styles.hero}>
-        <div className={`${styles.inner} ${styles.heroGrid}`}>
-          <div>
-            <span className={styles.kicker}>Free and open source</span>
-            <h1 className={styles.title}>Termix</h1>
-            <p className={styles.tagline}>
-              Connect to and look after your own servers from web, desktop and
-              phone.
-            </p>
-            <p className={styles.lede}>
-              SSH, remote desktop, files, tunnels, Docker and metrics for all
-              your servers, in one place you run yourself.
-            </p>
-            <div className={styles.buttons}>
-              <Link className={styles.primary} to="/install">
-                Install
-              </Link>
-              <Link className={styles.secondary} to="/intro">
-                Read the docs
-              </Link>
-              <Link
-                className={styles.secondary}
-                href="https://demo.termix.site/"
-              >
-                Try the demo
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <main>
-        <section className={styles.section}>
-          <div className={styles.inner}>
-            <div className={styles.parts}>
-              {PARTS.map((part) => (
-                <Link key={part.title} to={part.to} className={styles.part}>
-                  <h2>{part.title}</h2>
-                  <p>{part.text}</p>
-                </Link>
-              ))}
-            </div>
+      <main className={styles.page}>
+        <section className={styles.top}>
+          <h1 className={styles.title}>Termix</h1>
+          <p className={styles.goal}>{GOAL}</p>
+          <p className={styles.dim}>
+            Free and open source. You run the server, then use it from a
+            browser, the desktop app or the phone app.
+          </p>
+          <div className={styles.links}>
+            <Link className={styles.main} to="/install">
+              Install
+            </Link>
+            <Link className={styles.button} to="/intro">
+              Docs
+            </Link>
+            <Link className={styles.button} href="https://demo.termix.site/">
+              Demo
+            </Link>
+            <Link className={styles.button} to="/install#apps">
+              Downloads
+            </Link>
           </div>
         </section>
 
+        <ThemedImage
+          className={styles.shot}
+          alt="Termix with two terminals side by side"
+          width={1440}
+          height={900}
+          sources={{
+            light: useBaseUrl("/img/home/app-light.png"),
+            dark: useBaseUrl("/img/home/app-dark.png"),
+          }}
+        />
+
         <section className={styles.section}>
-          <div className={styles.inner}>
-            <div className={styles.sectionHead}>
-              <h2>{PLUGINS.length} old plugins</h2>
-              <Link to="/plugins">See them all</Link>
-            </div>
-            <div className={styles.categories}>
-              {CATEGORIES.map(([category, plugins]) => (
-                <div key={category}>
-                  <h3 className={styles.categoryTitle}>{category}</h3>
-                  <ul className={styles.names}>
-                    {plugins.map((plugin) => (
-                      <li key={plugin.id}>
-                        <Link to={`/plugins/${plugin.id}`}>{plugin.name}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
+          <h2>Start it</h2>
+          <p>On any machine with Docker:</p>
+          <DockerRun />
+          <p>
+            Then open <code>http://your-server:8080</code> and make the admin
+            account. Compose, Kubernetes and Proxmox are on the{" "}
+            <Link to="/install">install page</Link>.
+          </p>
         </section>
 
         <section className={styles.section}>
-          <div className={styles.inner}>
-            <div className={styles.sectionHead}>
-              <h2>Runs where you are</h2>
-              <Link to="/install">All install options</Link>
-            </div>
-            <div className={styles.platforms}>
-              {PLATFORMS.map((p) => (
-                <Link key={p.name} to={p.to} className={styles.platform}>
-                  {p.name}
-                </Link>
-              ))}
-            </div>
-          </div>
+          <h2>What it does</h2>
+          <ul className={styles.list}>
+            {FEATURES.map((f) => (
+              <li key={f.to}>
+                <Link to={f.to}>{f.text}</Link>
+              </li>
+            ))}
+          </ul>
+          <p>
+            Tools made by other people come as{" "}
+            <Link to="/guide/plugins">plugins</Link> from the community
+            registry.
+          </p>
         </section>
-
-        <section className={styles.section}>
-          <div className={styles.inner}>
-            <div className={styles.sectionHead}>
-              <h2>Build your own</h2>
-              <Link to="/develop">Plugin docs</Link>
-            </div>
-            <p className={styles.muted}>
-              Use the plugin SDK to add a tool of your own. Start from the
-              template and have a tab running on your server in a few minutes.
-            </p>
-          </div>
-        </section>
-
-        <Sponsors />
       </main>
+      <Sponsors />
     </Layout>
   );
 }
