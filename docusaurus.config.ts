@@ -125,6 +125,8 @@ const config: Config = {
   ],
 
   themeConfig: {
+    image: "img/social-card.png",
+    metadata: [{ name: "twitter:card", content: "summary_large_image" }],
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -173,7 +175,7 @@ const config: Config = {
       ],
     },
     footer: {
-      style: "dark",
+      style: "light",
       links: [
         {
           title: "Docs",
