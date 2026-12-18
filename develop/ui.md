@@ -20,10 +20,11 @@ The list of exports is fixed and checked in Termix's CI. Anything listed here is
 
 ## Design rules
 
-- Square: Panels, cards and buttons have no rounded corners.
-- Flat: Borders, not shadows.
-- Small type: Most text is 11 to 13px. Section headers are 10 to 11px uppercase with wide letter spacing.
-- One accent: Orange (`text-accent-brand`) for the thing that matters. Don't add colors.
+- Corners: Panes and areas side by side are square. Buttons, inputs, cards and menus have small round corners from the theme.
+- Flat: One line where two areas meet. Only menus and dialogs have a shadow.
+- Type: The system font, 13px for normal text and 12px for hints. No all caps, sentence case everywhere.
+- One accent (`text-accent-brand`, blue in the built-in themes) for the thing that matters. Don't add colors.
+- Nothing animates. Things open and close at once.
 - No new modal dialogs: Open things inside the panel or tab with `InlineView`, ask with `useConfirm()`, and use `PanePrompt` for small prompts.
 - Tiles: Page content sits edge to edge on the page background, with one line between sections and no gaps, padding or card fill around them.
 
