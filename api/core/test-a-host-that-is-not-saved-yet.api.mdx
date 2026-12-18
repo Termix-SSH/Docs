@@ -1,0 +1,68 @@
+---
+id: test-a-host-that-is-not-saved-yet
+title: "Test a host that is not saved yet"
+description: "Logs in once with the address and login in the body, then hangs up. Nothing is saved and no host key is stored. The answer gives a reason code, never the server's error text."
+sidebar_label: "Test a host that is not saved yet"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVktv5DYM/isEL704TrpoUcC3bNBisy22QTNFUAwGhcZmxsrYklekMnGN+e8FpXllM1tgj/XFEh8SSX38pAkb4jrYQax3WOFvfsVgHXhXE2ystCAtgWmaQMxgXAOdX1mnJqpY+mYsdOSgNW7FEIcSPnlprVuBZWDzTE1ycx5azwJrGpNCfKCmhJmu7nhDAVb2mRgMBDLsHdS+oQIcPVNIWzGFZwrfMVAIPoDQi5RYoJgVYzXH+/sPuCgw0OdILO99M2I1pakN1GAlIVKBtXdCTlRlhqGztdG8L59Yk5+Q65Z6oyMZB8IK/fKJasHiZKE52kF3GoIfKIglVns7nHixBOtWuC1w8EFOFC72SwqqiEzBmZ7Oepko7SwJzy1pmDc+NGeVaxq/Jr/7L786UENOrOlum7PxPsV++OBZ+ERrQjAjFmiFen5btG3+tHY8eMe5UO+urvT3GnUT+HUFekSwBR8gzx9Nx1Ts8bDNcNzNtESqeoxMTQFie/JRCmgcFxBdIFO3ZtlRkVB3saaxAM3hIoHQB/DS5sx+OBfQJ3/AvMLSqeGP5wwVv0IsUPvYKcoFQnSoafckrW+wwsGzQmgw0mKFlxrBZbPMf/XFAjO4FcgTxtBpSbJoi8UXO/7lY4AZhd6+7HoCC3w2wWq6qcQ7aYr10cROsMJWZODq8lKSY0kvph86Kmvf6zktNII6BitjCmFJJlC4jhrwfLEtJqy9X1s6lZjB/krjQXKyxL12UQ7ldKEDPjQWzTmZYbUzwmI3+MWH3mjMHx9mb7K/J2brHYhfkwMmJ3sq0k18sP+kjoaWTEMBDMP7tGjiIDVLjmXC/ElKR0ynrBTUuls2wQJzq+LTRr4a0ceHGWR7YBIwAmxX7sK6Eh6UH4dAGm4BVkDMmlgltbZdTeD3LHcuixTtabm/uZLXd7eJeFlMEKXmzOz9y99v0jmYfntpU5NtWlu3eSM+blPCrYCphdVtZwt+43betXHaOaYW1Rs3ekdAHVOZOknp+Y8jsf+cwbun3T2N7dn26pRdj8ojqZ44HDjxKEsU+mp6d8bqNWFevSLI+bRdbBVBjz6dlRUNFnc9e313qw1LgXPB3/1Ufl9evTmHGx8o1WYZbScX1sEjGYmBuIQb3/fRWRlh6OLKOobG17HXE5OWbNDKQvBRiMt8C7H0Jt1wu6rMlLJMvpGlNaJXsp5Avq9HegPz6Xh1/g/fCPnYdXo5dMYmOk80O+1YeY5tJulmicV+nLh5sZtWc5ympWH6M3TbrYo/RwpKl4sj/WZuxNwhiUkzmm5y7S4S/tS8i5lsvniCKIsero273++V/5a7p0zvG/UJZqPPEbPBCrFAn84ncW2STdgZt4pmlegqranfv6odbdc=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Test a host that is not saved yet"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/host/db/host/test"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Logs in once with the address and login in the body, then hangs up. Nothing is saved and no host key is stored. The answer gives a reason code, never the server's error text.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["ip"],"properties":{"ip":{"type":"string"},"port":{"type":"number"},"username":{"type":"string"},"authType":{"type":"string"},"password":{"type":"string"},"key":{"type":"string"},"keyPassword":{"type":"string"},"credentialId":{"type":"number"},"jumpHosts":{"type":"array","items":{"type":"object"}}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"{ ok: true } or { ok: false, reason } with reason auth, refused, timeout, dns, unreachable, host-key, jump-host or other"},"400":{"description":"No address given"},"500":{"description":"The test could not run"}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,69 @@
+---
+id: get-metrics-history
+title: "Get metrics history"
+description: "Returns stored CPU, memory, swap, disk and network samples for a host over a range. swap_percent is null for older samples, unavailable readings and hosts with no swap."
+sidebar_label: "Get metrics history"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVW1v20YM/isEP62AYqdpsQL6lgVblw4bgtZFMARGcZFoi7N0px4pO6rh/z7wJMfuEhftx33Ry91D8uH7FkuSInKrHDzm+J60i15ANEQq4ermYwYNNSH2GcjGtRmULCtwvgRPuglxBeKatiaBRYjgoAqiENZk39H5JU2S3KeWYkFegQV8V9cJHeqS4l4+g867tePa3dcEkVzJfinJkukU2LBW4ENSN8EM1S0F8zv83Sz+SRq5EJxn2LroGlKKdrtFNrdapxVm6F1DmCOXmGGkzx1HKjHX2FGGUlTUOMy3qH2bUF5pSRF3u2zU8rmj2B/UJPfwGUnRyH6JGZLvGqP40oz/bI+L1/Z8YwRenZc4P6l8EUPzDd0n5TR8U2pujksbvJDY/cX5ub2+LoJZRY9ZZQ9a0ZhK3GX4+jmJa792NZcDDEKE0inJiH/1FP9XAFcUJAIaQCuWlOOJuYUNaRVKzHFJitmQuhynbd0t2Z+5lqeGPWuGjE/374qtZvvplsudhYDiel8CXawxx+1wZJdfk/k7dBFmFBt+gAGDGa5dZKvEFKXxNLmxcF2tmGOl2ko+nWoSnNBDCtikCA3uUpyFii6y9onCPblI8bIzX+7mlrwihBXT8Ylr+Q/qH0+OVHywfA5UjhU9pte47NNu/wMIs/HjtxAbZ5zf3c6eeP+BRDh40LAiD5J6dMi5GQmRvzhDQkXOutUJ/JKUps40WBJMqT526ZHb4BVmQ7UOkEO5/rPRk4ze3c5gwIOQglMQXvoz9hO4rchDG8noZsAK6lYkdlJQSb6gYQSd8iKxPQ73D0fy8uYaVtSDqIvKfjlMJ20ePj1x5xH646FdUZ/BpuKiGgzJwcwErhVcoWJiIxbCxo/ShfM+JIDdO98HT0C10NBj7Bchec1am5tj9V/eXFvpU5SB+sWbycvJ+ROPrkKkZOW+41rP2MOCnHaRZAJXoWk6z9rD0LACZSi6xnzXijgaR4ih24+HNog2zhuZsSTeksLY1DA29X8ZWPd4Ja//s4011JjSg07b2rG3AKThtB3H3B0exhxmeDzoME3G8esQl5xLW3qGNPHt9t4JfYz1bmfHw3KwAVSyGM0S84WrhTJcUX+0w9au7owb2iA6gR1X0vdA0xY6AOeHefo8mZPZ/en9uKZfwKkA7ueM749t7plwibv58VZ5++sMd7t/AV1YEzo=
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get metrics history"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/host-metrics/metrics/history/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns stored CPU, memory, swap, disk and network samples for a host over a range. swap_percent is null for older samples, unavailable readings and hosts with no swap.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}},{"in":"query","name":"range","schema":{"type":"string","enum":["1h","6h","24h","7d","30d"]}},{"in":"query","name":"from","schema":{"type":"string"}},{"in":"query","name":"to","schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The samples in the range."},"400":{"description":"Invalid range or dates."},"403":{"description":"No access to this host."}}}
+>
+  
+</StatusCodes>
+
+
+      

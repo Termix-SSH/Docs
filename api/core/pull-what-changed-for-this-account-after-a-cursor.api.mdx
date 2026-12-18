@@ -1,0 +1,69 @@
+---
+id: pull-what-changed-for-this-account-after-a-cursor
+title: "Pull what changed for this account after a cursor"
+description: "Returns records in change order. Each has the entity type, syncId, revision, whether it is deleted, and the row when it is not. Records of entity types this server does not currently run are skipped but still move the cursor."
+sidebar_label: "Pull what changed for this account after a cursor"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVUtv40YM/isEz4qcBi0K6JYWu0W2l2CTIiiCoKBHtDW1NKNyKDuqof9eUJIdp3EW2L3uyTKHj4+vj3ssOTnxrfoYsMDPrJ2EBMIuSpnAB3AVhTVDlJIlhw/kKqgogVYMHNRrD9q3nEHqg7spMxDe+uRjyGBXsVYs4BV8gpJrVi4zoFCO1hJ3phLm9xA1h89z3Lg6dW7RfILEsmWBMvKoDa4T4aB1D9IFIGFIG9+2XMKyU0jq6xqauOUxmuskRckxQ6V1wuIR7/rg8CnDloQaVhaT7tFbHf7pWHrMMFDDWOBkjBkmV3FDWOzRcGGBPiivWXAYsvOmtW+8fpPlmDlm/+vQr7Fp6CKxoVYuX5UpA42wJLdZWeox1D1oFRPn5+InFR/WOAxPGQqnNobEyd6vLi/t53XYa2jJpmA1z4PFqhgCP+tc2rGvh5Y3URiEG/IhxyHDH8/5vD+2BaLAWKh5EIAgxHAReE3qtwxzrUZXP51z9ZF8zaWlL0zlAWNuxcWGtYolFrhma0RLWmGBC5vXxfZqMetaicb5mqagkxoL3E+i4U0X/oydwD1L45/nscQMtySelvVUxVk6Il1RVysWWKm2qVgsdDTM+ZmatubcxQaHsQ+JXSde+xHCkklYrjuD+/hkU+Ji3Hg+lVDrf+f+KDlxcWf9nqCcOjq237AcxsL+T0qYzR8fozRkmD893L/J/o6TbTho3HCAxEGNKGweLEgU/y+ZJlRMJQtQgl9Gp8fVHw3Hbp6mdMQ2ZYXZtBaTyste/L3TdxF9eriHSR8SK5BC8utw4UMOD0Y1rbDBzYxzlDacTOK45OAYorHLe1mMaE/L/dWVvL69gQ33kJREfVjDzmsF2jz/9Sado+rXl3bDvTGvd9UUKL2EyeFGgZwmmPnbQsRdmK0dhXH1nNo7hT4GBq6NPmyNfFjFMWuvtaU5T//17Y2NPkuaoF/9nP+QX56hLeExyrLztV74ACsm7YRTDkZpXTAWa+tu7UOCMrqusdy1Yi+GESR2Om50hm1M2lAwMPNI3HZ1DbuKdN78ElZRpqNBzsUuKNBKLU84UvkrfLZbQTno93IDp9FVftZFW5MPVteR8/YzQT6iJWOtvcIMDyT5lGEVk9rzfr+kxH9IPQwmno6X8Vbpk7FgicWK6sQZbrg/vaFbqjsLjkZg7ygfruaXdd9t4bceybNlmRAdrvELoqcXxp/o+OXS/PbhHofhP2OEQUo=
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Pull what changed for this account after a cursor"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/sync/v2/changes"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns records in change order. Each has the entity type, syncId, revision, whether it is deleted, and the row when it is not. Records of entity types this server does not currently run are skipped but still move the cursor.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"cursor","schema":{"type":"integer"}},{"in":"query","name":"limit","schema":{"type":"integer"}},{"in":"query","name":"types","description":"Comma-separated entity types, to backfill only those.","schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"A page of changes, the next cursor and whether more remain."},"400":{"description":"The cursor or limit is not a non-negative integer."},"500":{"description":"Failed to read changes."}}}
+>
+  
+</StatusCodes>
+
+
+      

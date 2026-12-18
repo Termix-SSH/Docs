@@ -1,0 +1,70 @@
+---
+id: whether-a-session-can-be-recorded-and-is-recording
+title: "Whether a session can be recorded and is recording"
+description: "For the user who opened the session. available is false when Session Recording is off or the session does not run in the built-in engine."
+sidebar_label: "Whether a session can be recorded and is recording"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVd9r5DYQ/leGeeqB4s0dhYLfcr9KrlCOXEoouaXMWrNrdW3JJ42zcY3/9yLJ69005ODe+mR7NJr5vk+jzyNqDpU3nRhnscSPzoPUDH1gD4fagevYsk6xwCEYZwugBzINbRoGE2BLTWA41GzhS06AG66c18bu4rrbbmEuOhcA7TiAdQK+t2BsWtv0ppELY4HtzlguvlpUKLQLWN7jDbdOGN5z2IvrcK2wI08tC/u4PqKJ2DuSGhVaahlLnJtda1To+VtvPGssxfesMFQ1t4TliDJ0KVm8sTucpnVMDp2zgUNcf3N5GR9PRVr4K/BHqgrIatg6X7HOapAF0q2x0JLmUyIcwRQ4Kfz58vXz+r87gWB2UXdjC5wmhS1L7TSWuGNBlamWuOqafmfsBXVm5ZNGFzprtJrph9W4CDGtFhCoMLB/OMrX+wZLHHNoQvUfPH+63sMt+9Y8Qs5BhQ/kTdQgyTRHE5Mt9Y1gibVIF8rVStLGgh+p7RouKtfilIQOXPXeyJAgbJg8+6s+8rpfT2rEyrm94fMIdeY3HpbIWYkv8UAzlPNCy/lGLDife/zOSajml4/OtxQxf7q7fcb+ONXi9mwhsJXjzMYmzpt/KGZCzaTZAwV4m4qmgYhpaWM67XNKC7bMClUe4pxyGuO/D/Iiok93t5DzIbAA5am5MLaAuziBnecIV4ERENpziJGKNduKwT2wf5FFQnsu9w8refX5GvY8QBDyEsf+YKQGaR//ekZnSf1xafc8KDjUpqpzo3BqU8C1AFUS4rY5F9zBzrsrstGBqJK4TnZwloGbwPm+Gbt1ibWRJtKcp//q83UcffYhQ3/zS/G6uHzG6J3znLosrrZlkt5zKOCda9veGhkgX94A2lV9G7lLzcZHjOBdLxzSKXQuSEs2gplH4q5mqSONxVArsrA5egzr1NoEOL/uTwDGy2WFrfz/HD9PmfCjrLqGjI0SJHsaZ9O7x5PpJWs/t73ka9n4UGH59B9wFGOtsHZBYqlx3FDgP3wzTTH8rWcf7Wh9srdkTtqE+K6xTNy/o+ZPN7O7v4KX2ByvvR2SizZ9/EKFex6e/Lam9bnv//rhFqfpX6yVrjI=
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Whether a session can be recorded and is recording"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/remote-desktop/sessions/{sessionId}/recording"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+For the user who opened the session. available is false when Session Recording is off or the session does not run in the built-in engine.
+
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"available, recording, and forced when an admin made recording required."},"401":{"description":"Not signed in."}}}
+>
+  
+</StatusCodes>
+
+
+      

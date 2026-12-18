@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/vault"
 description: "Connect to hosts with short-lived SSH certificates signed by HashiCorp Vault or OpenBao."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Vault/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "vault"
 plugin_version: "1.2.0"
 plugin_latest: true
@@ -57,3 +57,97 @@ It works for the terminal, file manager, Docker and every other plugin that conn
 | `vault.share` | Share a profile with everyone. Admins only at first.  |
 
 The permission names still start with `vault` because the plugin id is `vault`.
+
+
+## Reference {#reference}
+
+### Settings
+
+#### Admin
+
+Set by an admin in **Settings**, under the plugin's name. It applies to everyone.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Allowed private signer hosts | textarea |  | Private or loopback Vault or OpenBao hostnames or IPs that anyone's own profile may use. Shared profiles and profiles made by people who can share already may. Separate entries with commas or new lines. |
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `vault.use` | admin, user | Create signer profiles and connect to hosts that use Vault or OpenBao. |
+| `vault.share` | admin | Mark a signer profile as shared so every user can pick it. |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `auth:provide` | High | Handle sign in. It can add a login method, a second factor or an SSH sign-in type. |
+| `network:outbound` | Medium | Reach the internet. It can send requests to outside services. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/vault/ssh-certificate-signer-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.2.0
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- Terminals load its sign in part only for hosts that use it or go through a jump host, so they open faster and use less memory
+- The terminal sign in looks like the Step CA and OPKSSH ones: an Open Browser to Authenticate button opens the sign in page, instead of a popup that opened by itself
+- Form fields use the same background as the rest of Termix
+
+### 1.1.0
+
+#### Added
+
+- OpenBao support: pick HashiCorp Vault or OpenBao on each signer profile
+
+#### Changed
+
+- Renamed to SSH Certificate Signer
+- The page you land on after signing in now matches the Termix look and follows your theme and language
+- Needs Termix 26.11.1 or newer
+
+#### Fixed
+
+- Generated SSH keys always work. About 1 in 256 ed25519 keys used to come out unreadable
+
+### 1.0.2
+
+#### Changed
+
+- The plugin name and description show in your language
+
+### 1.0.1
+
+#### Changed
+
+- Translated into every supported language
+
+### 1.0.0
+
+#### Added
+
+- First release
+- Adds the Vault auth type to hosts
+- Sign in to Vault with OIDC when you connect
+- Never stores a Vault token or long-lived key
+- Reusable signer profiles you can share with everyone
+- A personal profile only reaches a private or internal Vault address when an admin allows that host

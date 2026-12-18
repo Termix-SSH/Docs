@@ -1,0 +1,68 @@
+---
+id: create-a-channel
+title: "Create a channel"
+description: "Create a channel"
+sidebar_label: "Create a channel"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVU2P2zYQ/SuDOXPtTVCggG6bRQtscsii62JRGEYxlsYS1xSpkCPbquH/Xgyl2E6cHKKL5dF8vTecxyMK1QmLJT44jpJwZTDyl56TfAjVgMUx/7WRKywk9mywDF7Yi36irnO2JLHBz99S8GpLZcMt6ZsMHWOBYf3GpaC5SrRETy2jGV1yyo2ttXYXQ8dRLCfNkL0umZJE62s8TXE3Hwyy71tNv+d1E8IWDXrZDGiwsqkMsdKS7LiO1KLB5KjcZhO1CQ3WQWz27vrUhB1HNNiSRHvQ1C1Zh6vTudsbhCetT2unCM/f1iE4Jo+n/CgJqQs+jfje37/Tn4pTGW2nNGKBi4bB8x7KhrxnN9O8v93f/9hxcgKbwAeBHTlbzVALfev7GJmEgb4GKDKWJlRYYBeSjqcjabDAeef62vo76uyc8pmYTzFKUeK446gH5oh9dFjgcTSd8PuS/4Q+woJjaw8w+qDBHUWrFGX4kzUD21DvBAtsRLpUzOeSA2d8oLZzPCtDqxSutIOyj1aG3MKaKXJ86LXz5epkjliGsLV8baHOfuLhbLlK8aJHdWzlOtF5dtqLYs5uOsvshGZ6+TPElrTnj6+LG/QvnJINHiRs2UNiL2A9SMOgRUK0/+W1gYap4giU4ENOCuSr7JYD8/CvIZ17G1GhQavVRhc97nlj8G0vP+3o4+sCRn9ILEACydb+zvoZvDbsoYus7RqwAkJbTmopuWJfMuhW/BRF7vaa7l9m8uH5CbY8QBKKYn0NeysNSHv49wbO2fXXqd3yYGDf2LIZC6VLmRk8CVApScMmXwh7P0WX5HXNqBT9Tn4InoFd4nHnVAP/uqjnH+PhvSjZRagmXi46dRaVaxVRwT3piDchk2lFs+G0VA/PT7pRHNPIyPvfZ+9m9zdEPYbIufl1b53cWQ8bJukjpxk8hrbtvZUBxq1PUIWyb5VSadhGhQ4x9MIpD1eloiV/hegHwvJN+fMRED7IvHNkvSbK2nGcNGeJF81Bg6PqKCdfdWdlsFGRKpZ4PK4p8d/RnU5q/tJzVClYXaRl3Hscp59VYstD5iHfW3eL8c7ZkevHRfruDlOFOGvj8+cX3e31dBe2odKYSHu9z2iPBaLBkLFmHcm2IzrydU91XsWcU5//AX+xjxA=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a channel"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/alerts/channels"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Create a channel
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["name","type","config"],"properties":{"name":{"type":"string"},"type":{"type":"string","enum":["webhook","ntfy","discord","telegram","slack","teams","gotify","pushover","matrix","email"]},"config":{"type":"object"},"enabled":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"201":{"description":"The new channel."},"400":{"description":"The channel is not valid."}}}
+>
+  
+</StatusCodes>
+
+
+      

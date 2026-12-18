@@ -1,0 +1,68 @@
+---
+id: add-feature-usage-counts
+title: "Add feature usage counts"
+description: "Counts from the signed-in user's browser, added to the next report. Ignored when this user is not counted. Names and counts are checked and capped."
+sidebar_label: "Add feature usage counts"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVVFv4zYM/isEX/biOrfDgAF+6xUb0BuwFdceiqEIBkViYzW25KPoJpmR/z5QcpM2xT3c2/yQyNRH6iNFfp7QUbLsB/ExYINXcQyS4JFjD9ISJL8O5C58gDER/5RgxXGbiCswzpEDiRkWaCfANESWGq7XITI52LYUQFqfsi/4BCEKWD2BXA1/mp4SmOCKKYFhAtuS3ZArZjMM5GqsUMw6YfOAX5NZE9yKEZ/E24TLCpm+jZTkU3R7bKb86pkcNsIjVWhjEAqiW2YYOm+NZrp4SpruhMm21BtdyX4gbDCunsgKVjhwHIjFU9LdRzIyclmfI41zXoOa7uaNz4zzQWhNjIfyKOM0xJAK6OOHX/Tv7S18IRtZyxsZfKlmjerak7TRYYNDTJmkkRYbXAzduPbhwgx+IdRRT8L7xajVwgoT8TOxFnDCkTtscCqmA1ZnB/8dR4Y74t7voGCwwmfD3qy6wne2ZsqPZuwEG2xFhtQsFpIda9qZfuiotrHXpJfKwI7sZZ8prMgw8eWozB+Wh2pCG+PG02uLGfwftD9aXoW41QsrVF4HOlZbuWjOGYbNDMJqXvweuTfK+fP93bvsbyklHwNI3FCAREHAh9zfekhk/29uHmjJOGIwCT7loLlbFZYdazxUb1I6citZYYVeTysQrDCYzPRpK99l9Pn+DgoeEgkYyYN54UMN9zplA5PSrcALiNlQUoslR8ESxGfi72aR2b4u9w9X8vLmGja0hySGxYc1bL20IP3un3fpHKE/XtoN7SvYtt625aB0OqaGawFjVUHSCxbiNsze1gTVHWNF903Yx0BAXaIyUqoEX04a8ltp3rOZV6APjzGXx4vu4zwmlzfXOiPEqeT48df65/rDu9SvIlOmsxp9JyqoL+FruIp9PwYveyhznMBFO/ZaJGnJsyYDHEehlK9Lh783Wb/m3rl07iUe5LGfNfWcxnTSw/+r1JfmE9rJYuiMD5pwVq1pVrsHPKmdOrzoHVZYFG9ZYavy2DzgNK1Moq/cHQ5q/jYSqwgtT6JWFAdL32V92tA+VyfX6eJO+Si8G8sIn31DVJuOqnzz162qymr+FvXRqQ+bLVb5t0GsMOa7yAqWbRN2JqxHZd5gianPf34uqSA=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Add feature usage counts"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/telemetry/usage"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Counts from the signed-in user's browser, added to the next report. Ignored when this user is not counted. Names and counts are checked and capped.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"features":{"type":"object","additionalProperties":{"type":"integer"}}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"204":{"description":"Recorded or ignored."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,68 @@
+---
+id: stream-download-a-file
+title: "Stream-download a file"
+description: "Downloads a file as a binary stream. Uses SCP legacy mode (cat over exec) when the host has scpLegacy enabled, otherwise uses SFTP. Over SFTP an open ended Range header (bytes=N-) resumes from byte N with a 206; SCP legacy mode always sends the whole file."
+sidebar_label: "Stream-download a file"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVt9v20YM/lcIPrWAbKfB1gEa9pBkC5BubY3GRTAEwUBLtHWxdKfeUXFUI//7wDv5x+Lkoe/Tg30+kbyPH8nvvMGSQ+FNK8ZZzPF3t7a1ozIAwcLUDKSrubHkewjimZoxfA0c4PpiCjUvqeihcSXDm4IE3AN74Ecu3sK6YgtSMVQuCFQUIBTtX8mBLc1rLjNwUrFfm8DQxZiXs+kYPmsQXQJZcC1bYFtyCV/ILhkqppI9vJn3wuG3T6O34Dl0DQdYeNeAbsMnWBupgOD05P2vR0ipXlMfILAtQ0S4rlzNMd0xZii0DJjf4qWm/5EsLdnjXYaev3Uc5NyVPeab+NN4LjEX33GGhbPCVvQVtW1tClJKJ/dBed1gKCpuSFfSt4w5uvk9F4IZtt617MVwiHYcgnH2qjwwDeKNXeJThi1J9cKL+CjC0DobUqDTkxP9+m95z1MhY2WHamrY05P3x7azipVaAbeILEWnyLHEN5GNXVmCkJcY7KeXDv5oQjB2CVvWoCVPDQv7kJzevYLgIDqYAC0FieezLQ+BxSA/v3TytqNhQabmcozKVMNSuRJzbF2INYi84qStu6WxI2rNRKOOmlT+STkE0Z64jrxhhoH9A3vtlQ12vsYcN2nrCbNnIP52nYcZ+8Y8QrLBDB/IG52Doe5xN8JfUFcL5liJtCGfTCQ6jvmRmrbmceEaLfmdIig6b6SPEOZMnv1Zp5nc3j1lGyycWxk+3KHW/Mn9bucgxLX2Z4JyGGjXaopFc45mmA9GmA2LS+cbUswfbmZH2V+nngZxK7Y6dwImaYMe4rz5HmdlO9oU4DwGBbJlNIuOscSHKe2wpawwQ6OnJRPM0FJEer+WVxF9uJlBsofAAiQQzNKOjB3DjepX61nhZmAEhFYcdKfgkm3BSexeyyKiPaT7h5k8m17BivvU+zo7UdOkefznKJ2d6Y9Tu+I+g3VliiodFPbHjOFKgAoJ6jbYglvbwbsga100iJeE7Z1l4DpwGjEVvi97yfwjNe8zidsq2G4C91Jn7MJF1oyoGw7Tcza90tFhH1Lqp7+M341Pjhi5cJ4jynlnahkZCwsm6TyHMVy4pumskR7SuAcoXdE1yp1UbLzmCN51wkmbVCMaiio+tFSSgNFWFYa78jmIzf5O+P9ezbbtL/wok7YmY5XbqJubofq3uNdfzPBQgZXbYw2+y1BZUM/NZk6Bv/r66Um3v3XsVRbv9jKbNBBTnlExV9zHVolFGs0Un5rXXRKVZ5e4quXu3ph+vladmw9/BjR/zNHTGrP4mSNm6GIjRE2NexusyS47WkZZijH1+RdZGkrm
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Stream-download a file"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/downloadFileStream"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Downloads a file as a binary stream. Uses SCP legacy mode (cat over exec) when the host has scpLegacy enabled, otherwise uses SFTP. Over SFTP an open ended Range header (bytes=N-) resumes from byte N with a 206; SCP legacy mode always sends the whole file.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"path":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Binary file stream."},"206":{"description":"The rest of the file from the requested Range start."},"400":{"description":"Missing required parameters."},"416":{"description":"The Range start is past the end of the file."},"500":{"description":"Download failed."}}}
+>
+  
+</StatusCodes>
+
+
+      

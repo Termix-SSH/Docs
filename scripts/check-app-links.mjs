@@ -1,36 +1,61 @@
-#!/usr/bin/env node
-// Fails when a docs page the Termix app links to (src/ui/lib/docs-pages.json
-// in core, copied to src/data/app-links.json by sync) is not in the build.
+// Check app links against the build, including redirects and heading IDs.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const build = path.join(root, "build");
-const links = JSON.parse(
-  fs.readFileSync(path.join(root, "src", "data", "app-links.json"), "utf8"),
+const root = fileURLToPath(new URL("../", import.meta.url));
+const origin = "https://docs.termix.site";
+const app = Object.values(
+  JSON.parse(fs.readFileSync(path.join(root, "src/data/app-links.json"))),
 );
 
-if (!fs.existsSync(build)) {
-  console.error("Run npm run build first.");
-  process.exit(1);
-}
-
-const missing = [];
-for (const [key, link] of Object.entries(links)) {
-  const [page, anchor] = link.split("#");
-  const file = path.join(build, page, "index.html");
-  if (!fs.existsSync(file)) {
-    missing.push(`${key}: /${page} has no page`);
-    continue;
+function checkLocal(url) {
+  const visited = new Set();
+  for (;;) {
+    if (visited.has(url.pathname)) throw Error("Redirect loop at " + url);
+    visited.add(url.pathname);
+    const html = fs.readFileSync(
+      path.join(root, "build", url.pathname, "index.html"),
+      "utf8",
+    );
+    const redirect =
+      /<meta http-equiv="refresh" content="0; url=([^"]+)"/i.exec(html);
+    if (!redirect) {
+      if (url.hash && !html.includes('id="' + url.hash.slice(1) + '"'))
+        throw Error("Missing built anchor " + url);
+      return;
+    }
+    const next = new URL(redirect[1], url);
+    if (next.origin !== origin) throw Error("External redirect at " + url);
+    next.hash ||= url.hash;
+    url = next;
   }
-  if (anchor && !fs.readFileSync(file, "utf8").includes(`id="${anchor}"`)) {
-    missing.push(`${key}: /${page} has no #${anchor}`);
+}
+async function live(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+  if (!response.ok) throw Error(url + " returned " + response.status);
+  return response.text();
+}
+for (const link of app) checkLocal(new URL("/" + link, origin));
+console.log(app.length + " app links checked in build");
+if (process.argv.includes("--published")) {
+  const xml = await live(origin + "/sitemap.xml");
+  const urls = Array.from(
+    xml.matchAll(/<loc>([^<]+)<\/loc>/g),
+    (m) => new URL(m[1]),
+  );
+  if (!urls.length) throw Error("Empty sitemap");
+  for (const url of urls) checkLocal(url);
+  for (const link of app) {
+    const url = new URL("/" + link, origin);
+    const html = await live(url);
+    if (url.hash && !html.includes('id="' + url.hash.slice(1) + '"'))
+      throw Error("Missing published anchor " + url);
   }
+  console.log(
+    urls.length +
+      " published routes and " +
+      app.length +
+      " live app links checked",
+  );
 }
-
-if (missing.length) {
-  for (const line of missing) console.error(`  ${line}`);
-  process.exit(1);
-}
-console.log(`app links ok (${Object.keys(links).length})`);

@@ -1,0 +1,70 @@
+---
+id: start-or-stop-recording-a-session
+title: "Start or stop recording a session"
+description: "Only the user who opened the session. A recording started partway through begins with the current screen."
+sidebar_label: "Start or stop recording a session"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9Vk1v4zYQ/SuDubQFFDvdLlDUt2zaAtkC3SBJERSBUdDSWGIscbTkKI5W0H8vhpQ/Em8K7KW+xCHfDN8M3zx6wIJC7m0rlh0u8JOre5CKoAvkYVsxcEuOirgWKATLbgYX4ClnX1hXQhDjhQpojZet0WDPXVnBikrrAmytVDE477wnJxByT+RmmKGYMuDiAW+oYSH4lcJGuMVlhq3xpiEhr/sDWmXWGqkwQ2cawgVOVK4KzNDT5856KnAhvqMMQ15RY3AxoPRtBIu3rsRxXCYwBfnARa+I17E5OyEnumXatra50cbMH4N2ZzhNzatHyuUFiQdkF4vw3JIXS0HxKX6KWjHXZByO8aPBoWUXEvLd+bn+eXkv9xVJRR6sgA1H3Xe8neGY4fuvBbFTcGNDsK6cYD+dwv5kOb5e4K0jP8Hffw0OocurPdy6GL3qbC1n1gG50jrKgD3cTpCbPV8bgNfrKfkvp8lfIHc9BdYjbICKg2QQWNuQG/edwIogCLctFTPUTjYkFRcqFw56LVE1C5y3dVdad2ZaO/dRbmdFktt8KiPMh72mxvm+wZhhIP+0U2Lna1zgkJZGzF6x/5s7D3fkG/sMCYMZPhlvzapOlzutxrrXpqsFF1iJtGExn0sMnNGzadqaZjk3KpClMsg7b6WPFFZkPPmLTut6WI7ZgDnzxtLximntH9TvV45S3KqAE5XjRHtlKhecRigqNYIwm778zr4xyvnj/d1J9bvbFt6Qg6DDPmlDD2Fvv8RhgopMQR5MgA8xKRiX/CUGRm0cl7TnlqrCLPlBghwc4XErbzL6eH8HCQ+BBIxAsKU7s24G9xU5aD0p3Ux1JWZDQVdyKsjlBPxE/s0qItvjdn9zJy+ur2BDffJRFX5yzOb5n5Ny9tBvb+2G+gy2ldW51YPC4ZgZXAmYXIKGTdjkATE6N85xBOi+cT07AqoDpYFTZ7w5eOpvSbw7x1NTHfXC1hxbY0X3cBqRi+srnQ/yIdX37ufZj7Pzk7Iv2VOksreYNRnpPIUZXHLTdM5KD2nCAxScd402SCqyXgsBz51QiFelttCY6MWTbm61HWpW6iNHzmp2Bveaz3B4JP7f5zLpSuhZ5m1trNN6oiENk8094MHm4pN0bHTRyZLVYYaLlw/ozu2WGarHaqphWJlAf/l6HHX5c0deDWh5MLRoR4UN+r3AxdrUgf6jV9/fTHb+A7xVzW7QXR99s+70P8xwQ/2LN39cjhkmrUcSaf8yHXV2p1kO8SfvuPrh/p24/nSrTraafg80XGiMN1vti9mm8zmWE10zrg1YG1d2pozGE3Pq51/FvT3D
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Start or stop recording a session"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/remote-desktop/sessions/{sessionId}/recording"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Only the user who opened the session. A recording started partway through begins with the current screen.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["on"],"properties":{"on":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Whether it is recording now."},"400":{"description":"on is missing."},"403":{"description":"Not the session owner."},"404":{"description":"No such session in the built-in engine, or Session Recording is off."},"409":{"description":"Recording is required on this host, so it can't be stopped."}}}
+>
+  
+</StatusCodes>
+
+
+      

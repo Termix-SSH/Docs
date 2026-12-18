@@ -1,0 +1,17 @@
+---
+title: Make your own theme
+---
+
+# Make your own theme
+
+import Tokens from "./_theme-tokens.md";
+
+In Settings, Look, choose Make a copy or Import under Your theme. Export downloads a JSON file you can send to someone else. An admin can use Share with everyone to make a theme available on the server.
+
+```json
+{"format":1,"name":"Blue links","base":"dark","tokens":{"link":"#8dbbff"}}
+```
+
+Use dark or light for the base. The author field is optional. Tokens you leave out inherit the base value. Unknown tokens and invalid values are dropped. Numeric values are limited to the ranges below. Files can be up to 32 KB. For example, the link token sets the color of links. Each token maps to a CSS variable with the prefix `--tmx-`.
+
+<Tokens />

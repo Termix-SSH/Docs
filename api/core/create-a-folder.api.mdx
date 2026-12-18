@@ -1,0 +1,68 @@
+---
+id: create-a-folder
+title: "Create a folder"
+description: "Creates a new folder on the remote host."
+sidebar_label: "Create a folder"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVU1v4zYQ/SuDOct2um1RQLdssMFmi22DOkVQBEYxpsYWY4nUkqM4qpD/Xgyp2N4ke4gOtkTOx5vHmccRK44m2E6sd1jiRWASjkDgeA8b31QcwDuQmiFw64Wh9lHmWKDQNmJ5h5e2YfhKjrYccFVg4G89R/noqwHLMX3awBWWEnou0Hgn7ES3qOsaa0hTL+6j5h8xmppb0jcZOsYS/fqejWCBXfAdB7Eckx3HaL27qk5MowTrtvhUYEdSv7mRK/qDWn5jOz1aQOy8iznPh7Mz/fuepcvMi0lkVRB7YzjGTd80w1yz/PKW01cbo3VbeCYEOgrUsnCI4AMsl5/BeOfYqD04L8BRaN3YWHM1hf35ddhrDq1NXEDFzk6mv74Jm2zDFYifkE/nO0etumWpfYUldj4muhOFuOiafmvdjDq72NiGZ20+6UUOkZnAAiOHBw7aECP2ocESx7z0hMULGP/4PsCNwn6EbIMFPlCwtG6eDzetpgI21DeCJdYiXSwXC0mOc36ktmt4bnyrB7dSBKYPVoYEYc0UOJz3WsPd6qkY0Xi/s3y6Qp39nYfDykmIpTZhhnIa6NAwikVrTmZYTkZYTC+XPrSkmL/c3ryqfpkbF8Tv2EFkJ2DzfGkSH+x/aSCgZtIeowgfU1AgVyWz5JgO+bSkA7ZcFRZoNVs2wQJdanm838sPEX25vYFsD5EFSCDarZtZN4fbmh10gRVuAVZAaMdRVwxX7AyDf+DwwyoS2lO6383k+fUV7HiAKBREp2hvpQZpH/99Vc7B9P3U7ngoYF9bU+dE8ZhmDlcCZCSq22QLfu8mb0NOJ5aM6D65wTsGbiLn4VJ1++uoi59y877QsWcdOsze4ftUtU7EzLqNT1xa0WA4zdT59ZUOFIeYCfnw2/yn+dkrni584IR93dtGZtbBhkn6wHEOF75te2dlgDz+ESpv+lYZlZpt0Moh+F44prNVzWgpCfjUaPkiAZo05mX28XgPvOvOyV0j/CiLriHrNHmSm3Ei7Q6PgqXMnUgWFvidaK0K1LjqM45rivx3aJ6edPlbz0F1ZHXUpSwamFsnScyOh8RiKmN2o8jUvOnzFL642lReDhJ7/edShWE9XZGtr9Qn0B6L9FsiFugTVUmE0tqIDbltT9s0xymmPv8D82Sx8A==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a folder"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/createFolder"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Creates a new folder on the remote host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"path":{"type":"string"},"folderName":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Folder created successfully."},"400":{"description":"Missing required parameters or SSH connection not established."},"403":{"description":"Permission denied."},"500":{"description":"Failed to create folder."}}}
+>
+  
+</StatusCodes>
+
+
+      

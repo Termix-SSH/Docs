@@ -1,0 +1,69 @@
+---
+id: look-up-guacds-id-for-a-session
+title: "Look up guacd's id for a session"
+description: "Returns the guacamole connection id for a connect request, once guacd has opened it. Only the session's owner gets an answer."
+sidebar_label: "Look up guacd's id for a session"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVU1v40YM/SsEL9sCEzm7KFBAt3T7gWyLdpF1ERSBUUwk2ppamtEOqSSqoP9ecEaOnaQp0J56sjTikO89ks8T1sRVdL244LHEK5IhegZpCHaDrWwXWoIqeE+VhoCrYRsi2MMZRPo8EIuB4Kt8p4bGMoSePNXgpIBffDumjEzMLvg3DOHeU4QdCYP1YD3fUyzQoNgdY3mDV9QFIfiWeC+hx41BpmqITkYsbya8JRspXgzSYHmzmTcGexttR0KRU4BTMr2VBg162xGWuAC+rNGggnaRaiwlDmSQq4Y6i+WEMvYazBKd3+GsqSNxHzwT6/d35+f681S1dUPgagMhgh/aFu4b155q4YMc9DiRocDZ4Ffnb1/m+zkIsNsl/TRsNtiRNKHGEnckaDK1Eld9O+ycP7O9W8Uk2VmdJVsde7aaHqnPqELGu4NMQ2yxxCkf6cenOH4LQ4Q1xc49QI5Bg3c2OnvbZjmW08Rga4dWsMRGpOdytZJ0saAH2/UtFVXocE6CHlr5SVXPeU4b+tgETYRLc/Q9B6FZHr4PsbNa8MP1+gX0T1ljkLAnD0xewPmkvhYJ0f1p0zw3ZGuKYBm+SUnB+tykdDG1qAph7+gZNtu7H2lEkycthxxn7Y97eRXRh+s15HhgErC51WfOF3DdkIc+ksI14ATE7on1pKKadL/CHcVXWSS0Gdh/VPLi4yXsaQQWG8X5Hdw7aUC6h99f0HkM/ffS7mk0uiNVkwvxsUwBlwK2UlvgQ+xiFnq7sl53yVai360fgyeglikvifPbkFg7aZXmMroXHy91bilyhv7u6+Jtcf6C0fsQKVW5HVwrZ87DlqwMkbiA96HrBu9khLxxDHWohk65S0MuKkaIYRDi1IU+sHTWK5hlJH4KYQ9Dn13hDR+NdHGD53AmNSwhL/8HV85TJPQgq761zivF5B3T4kQ3eHSi5K+nXoQGj1jRYHm04o3BJrBogmm6tUy/xnae9fjzQFHNfnN0nGRZtWN9rrHc2pbpH1T74mpx+S/hNQ6HZfZjMrZ20Dc0uKfxyT/GvDm14B++U7+xT1fs2UolrH+bfppyxFoNZp4fqyXD0Urz/BfAHKIO
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Look up guacd's id for a session"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/remote-desktop/connection/{connectId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns the guacamole connection id for a connect request, once guacd has opened it. Only the session's owner gets an answer.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"connectId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The id, or null while guacd has not opened the session."},"401":{"description":"Not signed in."}}}
+>
+  
+</StatusCodes>
+
+
+      

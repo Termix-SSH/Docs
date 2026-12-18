@@ -1,0 +1,68 @@
+---
+id: stream-upload-a-file-via-multipart-form
+title: "Stream-upload a file via multipart form"
+description: "Uploads a file to the remote host by streaming multipart form data directly into an SFTP write stream, avoiding full in-memory buffering."
+sidebar_label: "Stream-upload a file via multipart form"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVdtu20YQ/ZXBPFOSG7QooDcngBGnCGpACozCMIIhORInIneZ3aFkVtC/F7OkLrWch7zFL6Z253LOXM7useRYBGlVvMM5fmlrT2UEgpXUDOpBK4bAjVeGykeFvIeogakRt4amq1VaCgorHxooSQlKCVxo3YM49UAOFnfLB9gFUR49M6Ctl9ICrLq6BnGThhsfesi71YqDuPUUM1RaR5w/4Z0h+UyO1hzwOcPA3zuO+t6XPc736acELnGuoeMMC++UndrVCd7M4E0Mnh3HouImfWnfMs7R59+4UMwuYj1h5BjFu/sSM2xJK8zQamII2uBbDiocU7iT4TliVGOBh9H1rYsU7OoiQ4NKinPMxVHo8ZD+DFtsvYtDznc3N/bv/81LhepSB7mE2BUFx2gV7qeW8Pe3fD5LjNaII3NoKVDDyiGCD7BYfITCO8eF2YPzChyV8lpixWUK+8ebUEhqLm1+BjxpnKZoPBrWypc4x9ZHPdZ2jrO27tbiJtTKzIwnzdDx2RDAuC3S9GCGkcOWgw3HHrtQ4xz3w9EBs1dA/vFdgCWHRl5gsMEMtxSE8vrYvnSaKKyoq630lWob57OZJscpv1DT1jwtfGPteDYERRdE+wQhZwocbjvj8fR8yPZYeL8RvjyhVv7i/nRyEWJh0zhAuQx0GgzDYpyTmY1FMsJs/Lg7jsunx+UV+8UwmqB+ww4iOwVxaaUtiQ/yL6W+VkwlB6AI71NQIFcms+SY2nxJ6YRtYIUZimUbTDBDRwnpt53+ENGnxyUM9hBZgRSirN1E3BQeK3bQBja4GYiC0oajnRRcsisY/JbDD1kktJfl/ulK3j7cw4ZN5yioLcdOtAJtXr5e0TmZ/nxpN9xnsKukqIZE8ZxmCvcKVGg0t9EW/M6N3gU5W0Qq1O7J9d4xcB3HBRO38om1qCkMjtN/+3Bvo88hDtDf/Tn9bXpzxeiDD5yy5J3UOhEHKybtAscpfPBN0znRHoZljVD6omuMu1YswTBC8J1yTF2wDW/IGZhxJIYVnoyiML4yW6FXL8lrVPuzqv9aT9QwWMovOmtrEmeskyLtR117wrOujS/IUdkwwytte87QKJjffp9T5C+hPhzs+HvHweTm+Sxfg7bgMGFJiTbcpxamWk2Whs7M685QvvUamhCdBPnh74VJSD4+rI0vzc2Mk212/rTEh8N/rdPiCQ==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Stream-upload a file via multipart form"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/uploadFileStream"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Uploads a file to the remote host by streaming multipart form data directly into an SFTP write stream, avoiding full in-memory buffering.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"multipart/form-data":{"schema":{"type":"object","required":["sessionId","path","file"],"properties":{"sessionId":{"type":"string"},"path":{"type":"string"},"file":{"type":"string","format":"binary"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"File uploaded successfully."},"400":{"description":"Missing required parameters or SSH connection not established."},"500":{"description":"Failed to upload file."}}}
+>
+  
+</StatusCodes>
+
+
+      

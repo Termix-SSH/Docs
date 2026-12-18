@@ -1,0 +1,69 @@
+---
+id: clear-command-history
+title: "Clear command history"
+description: "Clears the caller's whole command history for a host."
+sidebar_label: "Clear command history"
+hide_title: true
+hide_table_of_contents: true
+api: eJylVVFv20YM/isEX7YCZzkrNgzQW9qlgNs9FGuGYAiM4iLR1s2nO/VIxdYM/feBJyV2k2ZAsSdL1Hfk95G8z0esiavkOnExYIlvPdnEIA1BZb2n9APDvomeoIpta0MNjWOJaYBNTGChiSwFGhS7ZSxv8ZpS64L1uDbY2WRbEkr65YhO83dWGjQYbEtYop5e1Wgw0ZfeJaqxlNSTQa4aai2WR5ShU6QLQltKOI5rRXMXAxMr4PXFhf48kfGEbKWyqAbuq4qYN733Q4GjwZ+/dXoV7q13NSgrUn2jwV++BXxnnacaJE4FHsoVOI4GW5Im1lhiTZ6E0EziS1x2vt+6sLCdWzI3C5l7tpxbvJjTLI9Tf0Y0yJTuHxrZJ48lHqeQfvya1F+xT5DncIAJgwbvbXL2zk8tm6NZzsb2XnQUIh2Xy2UmcyjoYNvOU1HFFsfcdKaqT06GTOFO25kue9Vzux7NEasYd47OI7ZzH2h4jJyl+KTTnaicJ3octnLBeQn0fQKhmR/exdRa5fz+5vqZ+k/E7GIAiTsKwBQEXMj7rEVicv9YRUJDtqYEluFNTgq6LgrLB/PIzyU9cptUoZnWeYKcFvrvvbzI6P3NNUx4YBKwAuy2YeFCATcNBegSKV0DTkDsjlgjFdUUKoJ4T+lFFZntebu/u5OXH1ewowFYbBIXtrB30oC0h8/P5DxCv7+1OxoM7BtXNVMhPpUpYCVgK2E9NmMh7sN8urIhxAzQ7zYMMRCQZ5qumgubmFU78Spz3v7LjytdfUo8UX/9a/FTcfFM0duYKFe5652XhQuwISt9Ii5AjaQPTgaYLi1DHau+Ve3SkEvKEVLshThPoYssrQ1KZl6J7KhP3fMpB70/QSjI/7HgaeRCB1l23rqgfLJXHGfnucWT8+hWnHkP6rp/5T5osJz9eW2yU2uC4/HOMv2Z/Dhq+EtPSR1hfXKY7A+1Y32usdxYz/Qfan/8Y7b+V/CShoebF4ZsZL7XNzS4o+H0HzKuzy33t6vfr66vcBz/BdtQYok=
+sidebar_class_name: "delete api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Clear command history"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/plugin-api/ssh-terminal/command-history/{hostId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Clears the caller's whole command history for a host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"hostId","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Command history cleared successfully."},"400":{"description":"Invalid request."},"500":{"description":"Failed to clear history."}}}
+>
+  
+</StatusCodes>
+
+
+      

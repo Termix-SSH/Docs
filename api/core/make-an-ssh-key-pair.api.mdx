@@ -1,0 +1,68 @@
+---
+id: make-an-ssh-key-pair
+title: "Make an SSH key pair"
+description: "Makes a new key pair and returns both halves. Nothing is saved."
+sidebar_label: "Make an SSH key pair"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVdtu40YM/RWCz7KcNZoW1Vs2aNFs0TaoswiKwChoibEmlma0Q8qOV/C/FxwZtnPZhwWqB1ua4eXwDHlmwIqljK5TFzwW+AetWYDA8xbWvIOOXATyFUTWPnqBZdAaamo2LDn8GbR2fgVOQGjDVY4ZKq0Eiwe8jlyxV0eN4CLDyF96Fv0Yqh0WQ/p0kSssNPacYRm8slfboq5rXEkGaPokhmpAKWtuyd501zEWGJZPXCpm2MXQcVTHcto9WolG51eYIfu+NVAi9YSr2eXlh58xS19RyPbLSmgiNc0m3ol2s8sfcbHPcOn0LC46r7ziiPsMOxLp6kjyTr691dO2h3pe7aXH+JAueBlhzy4u7O/lUdzV/OIYcov7w3uWn/3ah61PlpYNQoQlVSDuKyevy/e8rkPfVOCDQktrBq3ZAuRo6FrWOlRYYBcksUxaY4HT8nSo0zXvZLpiz5GUjU2OG4529gP2scECh3Fpj9mr1P+EPsIdx9Y9w2iDGW4oOlo2IyOH1QT6kfpGscBatZNiOtXkmPMztV3DeRlaY3VhCMo+Ot0lCEumyPGqN+APi302YBnC2vH5CnXud94dV85CzK3hRijngY6naVis5mSGxcEIs8PLryG2ZJg/3d+9qX7OIi540LBmD8JewfnEvyUJ0X1NzQ81U8URSOBjCprm0MySYz622amkI7axKszQWbbRBDP0lJA+bfWbiD7d38FoD8IKpCBu5SfO53Bfs4cussHNwCloUooucmktUTKEDcdvVpHQntP93Uxe3d6kBhelqCY6W6c1aPv875tyjqbfT+2adxlsa1fWYyI5pcnhRoFKFXM72ELY+oN3Sd5miUq1ffK74Bm4ER4nypTs75MG/jI277k+vJCmUXguXurMSc+O8nImOc4/hhTPqQXGw3xd3d7YcHGUkZzZT/mH/OINZ9chcqpj2btGJ87DI5P20WT+OrRt753uoGv6lfMCVSh7A2A8uGgsQAy9sqRzNtFoKQn3oensWgHyMJ//dtSz1xCG0yXwf1xDI6vKzzrtGnLegCVZGg5q9oBnaoYZmp5hhkdFW2RYm/oVDzgMSxL+HJv93pa/9BxNZBYn0RoVBce+Svqz5l2iNZU0uTM4Zt7044i+uuNMe46ie/vX3FRjebgr21CZT6QtZum3QMwwJNqSQqW1ARvyq55WachTTHv+A29Htzc=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Make an SSH key pair"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/credentials/keys/generate"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Makes a new key pair and returns both halves. Nothing is saved.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"type":{"type":"string","enum":["ssh-ed25519","ssh-rsa","ecdsa-sha2-nistp256"]},"bits":{"type":"integer"},"passphrase":{"type":"string"},"comment":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The new key pair."},"400":{"description":"Unknown key type or bad size."},"500":{"description":"Could not make the key."}}}
+>
+  
+</StatusCodes>
+
+
+      

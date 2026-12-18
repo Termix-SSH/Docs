@@ -1,0 +1,69 @@
+---
+id: update-branding
+title: "Update branding"
+description: "Changes the app name, tagline or logo. The logo is a PNG or JPEG data URL, stored as a PNG up to 750 KB. Send null to remove it. Admin only."
+sidebar_label: "Update branding"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVU1v20gM/SsEz7Kcdj8K6OYE3W7SIjAaB8EiGyxoiZEmlmbUGcqJaui/LzhSbKdpsehtdbBl+s3M4yP5ZocFh9ybVoyzmOFZRbbkAFIxUNuCpYYTECprYxmch9qVLoVVxfENTACC5eUH/eti+f4DFCQE158/JRDEeS6AnhFdC+Lg3W8n8PE0hSu2BdiurjXouXFbBiMpLIrGWHC27tO/LSYoVAbMbvHUky2MLfEuQc9fOg5y6ooesx3mzgpb0Vdq29rkpMnMH4JmtMOQV9yQvknfMmbo1g+cCybYeteyF8NhWntJDR8Bg3g9McGGnj6xLaXC7PeTIZJSPf4D+iZiVabvATV3WteMmfiOh/hoaqF1NoyM3p6c6NfLCqn0gbZcwHqSJMUhwV+/h13AveG60CoZu6XaFBP2l9fYSydAnVTOm6+suCHBhqVyBWbYkuSVKkaaGM7buiuNnVFr5nlNIZh8VlPvOpk/k8IEA/ste63eDjtfY4a7MTRg8s3hf7nOw4p9Y55gxGCCW/JGFYpaTNFI+566WjDDSqQN2XwucWHKT9S0Nae5a3AYhjtlkHfeSB8prJk8+0WnGdzeDYk2jtsYPo5Qaz5yv48cbXGlXTRSOd5oX1flojlHGGYTCJPp5Q/nG1LOFzerV9lfcQjGWRC3YQuBrYCxcQQXU0FiR0PFVLDXiTqNmwLZIsLiwlja45T23MasMEGjp40Q7cDY7fjwKD9kdHGzghEPgQVIIJjSzoxN4aZiC61npZuAERDacNBIzgXbnMFt2f8wi8j2WO6fVnKxPIcN9xCEvBhbwqORCqR5+udVOnvoz0u74T6Bx8rk1XhQOByTwrkA5RJ02YQF92in1TlZ6yIgeqDtnWXgOvA4W2pPnw9G9n5s3hdGdDCLveEcQqOvPP8etLj3o9EY0X1wGqfF8lxniX0YtXj7Ln2TnryS6Mx5jrTXnallZizcM0nnOaRw5pqms0Z6GOc+QOHyrlExpWLjNWnwrhMOsaytC9JQNN+px67bgoThyBxenH7k4f/DG2hsS+Enmbc1GaspRj/bTX54iwc/xARfOqI27tHdVbkgumK3W1Pga18Pg4a/dOzVpu4Otjd6Eo6dGR1sw32sVJRqtlJeCq+7cci/ufrUvfYGvlyszv5UKtOd2bhCF3l6xCR+ZogJuliPaHIxtsOabNlRGX0ibqrPv9ijz9A=
+sidebar_class_name: "patch api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Update branding"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"patch"}
+  path={"/plugin-api/classic-layout/branding"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Changes the app name, tagline or logo. The logo is a PNG or JPEG data URL, stored as a PNG up to 750 KB. Send null to remove it. Admin only.
+
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"type":"object","properties":{"appName":{"type":"string","maxLength":60},"tagline":{"type":"string","maxLength":160},"logo":{"type":"string","nullable":true}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The saved branding."},"400":{"description":"A field is invalid."},"403":{"description":"Not authorized."}}}
+>
+  
+</StatusCodes>
+
+
+      

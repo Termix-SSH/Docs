@@ -1,0 +1,69 @@
+---
+id: remove-container
+title: "Remove container"
+description: "Removes a container, optionally by force."
+sidebar_label: "Remove container"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VU1v40YM/SsETy2gyGmwRQHd0mwWyLaHRTZFUARGQUu0NbU0o52h7KiC/nvBkWyriVMgPfRkg+LHe5xHsseCQ+5NI8ZZzPCea7fjAAS5s0LGsk/Axa9UVR2sOlg7n3OKCQptAmZP+NHlW/a4TLAhTzULe7X3aDRjQ1JigpZqxgwDh2CcvSswQc/fWuO5wEx8ywmGvOSaMOtRuiY6izd2g8OQnM11RPgfs31r2XendJEXnglcOVcxWRyGpZYJjbOBgzpcXV7qzz9beHOABT42s0hxSPDDOdevYzfAOoG1a22RgPMgJZ+6DyaAb601dgNki7H7sKcQgwLLlP3DvwE55h+dr65eOz+UDKULAmTDnj0XsDdSAllg753XuB/PUfhEpuICxE1sT8hTbTXWLKUrMMOCKxbtb3zEDBdN1W6MvaDGLIqooMUxNCz6o1CGRT976GExltF3Yr87KK31FWbYj6YBkxcgf3ethwf2tXmG0QcT3JE3tKrGl5yskd6a2koww1KkCdliITEw5Weqm4rT3NU4RC0EzltvpIsQVkye/XWr5J6WKrLcua3huYUa8wt3R8ssxVcV3QhlnuioQcVy0GbUZHTCZPrzyfmaFPPnx4dX7A8qE7dlC4GtgLFRZVrEefMXqSeUTAV7oAA/x6RRb+oWA6N05pSO2EZWmIxTNbqcxurPvbyJ6PPjA4z+qmQggWA29sLYFB5LttB4VrgJGAGhLQe15FywzRncjv2bLCLaebvf3cnrL3ew5Q6CkBedvjgPUj//8YrO0fX9rd1yl8C+NHk5FgqnMincCVAuQcMmX3B7O0XnZHWsKRf9TrZzloGrwOPcGbt2kbWRSmlO6r/+cqfSZx9G6Fc/pT+kl68Y3TjPscqqNZVcGAtrJmk9hxRuXF231kgH4wQHKFze1spdSjZeMYJ3rXCIr9C4IDVZBTNJ4v7FpnhZvo+rna289yCNLyz8LIumImO1fFwN/bR1nvC0dbTqeLmS0ykJmGA2P1LZyysTt88yQV2WmrDvVxT4N18Ng5rHo6ILoTBB10uB2ZqqwAluuZudmR1VraJFXQOHXXQ+8M3mfHc/Hb3v4S36hxm13bzmAcyJqa6n/7HwvKvDcn4nPt7+evtwi8PwN4fl98g=
+sidebar_class_name: "delete api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Remove container"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/plugin-api/docker/containers/{sessionId}/{containerId}/remove"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Removes a container, optionally by force.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"path","name":"containerId","required":true,"schema":{"type":"string"}},{"in":"query","name":"force","schema":{"type":"boolean"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Container removed."},"400":{"description":"Session not found, or the container is running and force was not set."},"404":{"description":"Container not found."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to remove container."}}}
+>
+  
+</StatusCodes>
+
+
+      

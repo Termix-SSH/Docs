@@ -74,4 +74,4 @@ CI also lints your workflows with zizmor and fails on high severity findings, li
 
 ## After you release
 
-Official plugins are picked up by the registry within the hour, and their docs on this site rebuild from the release. For your own plugin, the run's summary shows what to put in a [community registry](/develop/community-registry) submission.
+The run's summary shows what to put in a [community registry](/develop/community-registry) submission.

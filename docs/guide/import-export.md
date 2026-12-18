@@ -58,22 +58,22 @@ Import from SSH config reads hosts from an OpenSSH `~/.ssh/config` file.
 }
 ```
 
-| Field                | What it is                                                                                               |
-| -------------------- | -------------------------------------------------------------------------------------------------------- |
-| `name`               | What the host is called.                                                                                 |
-| `ip`                 | Address or hostname. `address`, `host` and `hostname` work too.                                          |
-| `port`               | Port. Defaults to 22 for SSH.                                                                            |
-| `username`           | Username. `user` works too.                                                                              |
-| `authType`           | `password`, `key`, `credential`, `agent` or `none`. Left out, Termix guesses from the other fields.      |
-| `password`           | For `password`.                                                                                          |
-| `key`, `keyPassword` | For `key`.                                                                                               |
-| `credentialName`     | Use a saved credential by name.                                                                          |
-| `credentialId`       | Use a saved credential by id.                                                                            |
-| `folder`             | Folder path. Use `/` to nest. `group` works too.                                                         |
-| `tags`               | A list of tags.                                                                                          |
-| `pin`                | `true` to pin it.                                                                                        |
-| `notes`              | Private notes.                                                                                           |
-| `connectionType`     | The protocol, like `ssh`, `rdp`, `vnc` or `telnet`. Defaults to `ssh`. The protocol's plugin must be on. |
+| Field                | What it is                                                                                          |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| `name`               | What the host is called.                                                                            |
+| `ip`                 | Address or hostname. `address`, `host` and `hostname` work too.                                     |
+| `port`               | Port. Defaults to 22 for SSH.                                                                       |
+| `username`           | Username. `user` works too.                                                                         |
+| `authType`           | `password`, `key`, `credential`, `agent` or `none`. Left out, Termix guesses from the other fields. |
+| `password`           | For `password`.                                                                                     |
+| `key`, `keyPassword` | For `key`.                                                                                          |
+| `credentialName`     | Use a saved credential by name.                                                                     |
+| `credentialId`       | Use a saved credential by id.                                                                       |
+| `folder`             | Folder path. Use `/` to nest. `group` works too.                                                    |
+| `tags`               | A list of tags.                                                                                     |
+| `pin`                | `true` to pin it.                                                                                   |
+| `notes`              | Private notes.                                                                                      |
+| `connectionType`     | The protocol, like `ssh`, `rdp`, `vnc` or `telnet`. Defaults to `ssh`.                              |
 
 An export has many more fields, for jump hosts, proxies and every plugin's settings. Export a host that is set up the way you want to see them.
 

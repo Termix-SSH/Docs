@@ -101,7 +101,7 @@ Start the id with your own plugin id. The props are your contract, so document t
 
 ## Extensions
 
-An extension point is a named list one plugin reads and others add to. The [Homepage](/plugins/homepage) plugin reads `homepage.widgets`:
+An extension point is a named list one plugin reads and others add to. The [Homepage](/guide/dashboard) plugin reads `homepage.widgets`:
 
 ```ts
 app.registerExtension("homepage.widgets", {

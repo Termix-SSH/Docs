@@ -1,0 +1,69 @@
+---
+id: resolve-a-path-with-environment-variables
+title: "Resolve a path with environment variables"
+description: "Expands environment variables and ~ in a path via the SSH session."
+sidebar_label: "Resolve a path with environment variables"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1Ve9v20YM/VcIftoARU6LDQP0LSuaNh0KBI2HYAiMgZZoi7N0p95RjjVD/duHu1NsLz8GBFg/WaYeyfd4vKc9VuxLJ52KNVjg+11HpvLAZivOmpaNwpac0LJhD2Qq+AZigKAjrWErBFoz3Nx8BM/eizU5Zqi09ljc4aU0DJ/J0JodLjLsyFHLyi683aOEhl97dgNmaKhlLHCqclVhho6/9uK4wkJdzxn6suaWsNijDl0EqxOzxnHMni8WOL6qziKAfWeNZx/evz0/Dz//HtG8ZnDsbbPlCmjpbdMrx3nkOGb403M5n8V7MWt4oALHUcSkn59LuiRpuAK1D+0emowZtqy1rbDANStmSWmBs67p12LOqJPZSho+a9PwZ1OB6zQQz277cAi9a7DAfQqNmD3i8IftHczZtbKDhMEMDwsROE/RyH5FfaNYYK3a+WI205iY847aruG8tC2Occqey96JDpHCksmxu+iDhLtFOMzS2o3waYQ6+Y2HQ+SkxE04zUTltNDhcAMXnA49/E8gzKaHS+taCpw/3c6fqL9J2whqN2zAh8sgJm58aGKd/E0BCTVTxQ7Iw6+xaLwoARYT4wmfSjpwS6owS9ubIMf1/eteX2T06XYOCQ+eFUjBy9qcicnhtmYDneNANwNRUNqwD5GSKzYlg92ye1FFZHs67ldP8uL6CjY8gFdyGrb+XrQGbXd/PpFzgL5+tBseMrivpaxTI39sk8OVApXqQ9qEBXtvpuySjLEREN6TGaxh4MZzulpiVjaqFm2CzGn7L66vwuqz84n621/yN/n5E0XvrOPYZdlLo2diYMWkvWOfwzvbtr0RHSDdUw+VLfvosVqzuMARnO2Vkyt01mtLJpCZVuLLZAST/0bFz1r1Y17hThllo/+bx6edUN7prGtITCAczWQ/udEdHt0IMzz1o2jKR0daZFhbryFlv1+S599dM44hnAw9mEQlPvCrsFhR4/k/5P3wZTLZH+ElnhseHn1rttT0AYfBbL5Dr+lTdGyzONpo8rijpX94P8dx/AftCqGA
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Resolve a path with environment variables"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/file-manager/resolvePath"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Expands environment variables and ~ in a path via the SSH session.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"query","name":"path","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The resolved absolute path."},"400":{"description":"Missing required parameters."},"500":{"description":"Failed to resolve path."}}}
+>
+  
+</StatusCodes>
+
+
+      

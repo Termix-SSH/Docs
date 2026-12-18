@@ -1,0 +1,69 @@
+---
+id: proxy-a-json-api-url-and-return-the-parsed-response
+title: "Proxy a JSON API URL and return the parsed response"
+description: "Proxy a JSON API URL and return the parsed response"
+sidebar_label: "Proxy a JSON API URL and return the parsed response"
+hide_title: true
+hide_table_of_contents: true
+api: eJydVU2P2zYQ/SuDOSWA1naCfgC6bYOm3W3QLrIOFsXCKMbSWGItkQo58lo19N+LIbW2U28O6UnS6HHmDefx8YBCVcD8EX91LXdUMa4y7MhTy8Je/xzQWMzxc89+wAwttYw59r7BDD1/7o3nEnPxPWcYippbwvyAMnQKC+KNrXAcs5fTiGiai2XGClfsMcOSQ+FNJ8bp6ndU1AzL5QcwFgIXzpYBXrXGwptFBiVvqG8Efli8xnFcKb3QORs4aOq3i4U+vky4rBlu7//4HdauHMCz9N5yCesBpGYQ8hULfPr4YYZjht+9lOHG7qgxJTgPrQnB2ErxmX5bZ69i8mceMcv3L2V5T6bhEsTBhqWoL6uP/92KO+/2A1Bif313ozggW05NxAwd+cDlsTxm2LLUrsQcKxbUQUuNOc67pq+MvaLOzOtJB/NOC+hw2O+elaBTz/GQQuPFeP50vYcl+9bsIWEwwx15Q+smDWGKxv7jsDDHWqQL+XwuceGM99R2Dc8K1+IYxxi46L2RIVJYM3n2170Sf1yprgrntobPI9SZ33g4Rs5S3KvSEpXzREfhKZdnQep3AmE2vbx3viXlfPuwvOj+nkMwzoK4Las6rahKdQ5axHnzDykSaqaSPVCAn2LSOLU4cF0YNXLe0pFb6gqzdJAS5HSS/n6SrzK6fVhCwkNgARIIprJXxs7goWYLnWelm4ERENpy0EjBJduCwe3Yf7WLyPZ8u795J1W6Wx4gCHnR0/NkpAZp939dtHOEfvvWbnnI4Kk2RZ0KhVOZGdwIUCFBl01YcE92Wl2QtS4C9D/ZwVkGbuJhHnUWGxe7NtJom5P6r+9uVPrsQ6L+9sfZm9ni0s+c51hl3ZtGroyFDZP0nsMM3rm27a2RAdLpDFC6om+1d6nZeOUI3vXCIU6hc0FaskpmksT/s4gvGB7HKbyXedeQsVor+sBhso9HPNkHZvhsIGov0UJWGguiwMNhTYE/+WYcNZwuAz3VpQnqESXmG2oCX7AonBW2qpdXH6c75zVg9jK7LQ/HG2pHTa8IVF+4qJKQ6RI6IVcn00qOcrLNX35e4jj+C6+Idzk=
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Proxy a JSON API URL and return the parsed response"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/homepage/proxy"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Proxy a JSON API URL and return the parsed response
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"url","required":true,"schema":{"type":"string"}},{"in":"query","name":"ttl","schema":{"type":"integer","description":"Cache TTL in seconds (min 10, default 60)"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The JSON body returned by the target URL."},"400":{"description":"Invalid or missing URL, or non-JSON response."},"500":{"description":"Failed to fetch the target URL."}}}
+>
+  
+</StatusCodes>
+
+
+      

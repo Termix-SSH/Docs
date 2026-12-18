@@ -1,0 +1,69 @@
+---
+id: remote-desktop-status
+title: "Remote Desktop status"
+description: "Whether Remote Desktop is turned on, which engine runs sessions (builtin or guacd), and with guacd whether it answers at the configured address. The built-in engine always reports a connected guacd so older clients still connect."
+sidebar_label: "Remote Desktop status"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVttuIzcM/RWCTy0wsdMFigLuU7q9INuXRZMiKAKjkDX0jGqNNCty4rjG/PuCksfOvdgCfeqLL+Mj8ZA8PPQea2KbXC8uBlzgTUvSUoLfqItC8CPxRmIPjkGGFKiGGCrYts62QKFxgSANgYGJ2cXA8NVqcF5cgJigGYytv67AhBq2TtryALaHEE7ABN5SYjAC0hLYGNauGRLVYOo6EfMMrluCfOeZC1NI47dmx5Coj0kYjB4MZIXqQwiOEH1NCax3FISBxXk/wWZYoZiGcXGLj/PEZYVMdkhOdri43eOKTKJ0MUiLi9vluKywN8l0JJQ4A5wW7dNAaYcVBtMRLrBPcUVYIduWOoOLPcqu1x9YkgsNjtWTol+RgEQ41xfeuB5qZ7wLTclmhmP1cqA2slzWL0VyQaih9EIoc0c16EHYtpFpKhiJuNAwcBsHX8OKwLZkN1R/D4k+DS4RQ5+iRBt9bqixlpiVsbRG8o2vE51OvlGUCikMnbYk1T1WeBcsVmiSpifkAwkuR21AIu5jYGK94935ub49zlElw2JkYGWE376GyRnC2jhPWuSxwo6kjTUusCFB7bX2Hee9HxoXzkzv5inr5awuepmXMJoWpbtJE0PyuMB9eTTi0xb8EYcE15Q6dw8Fo+ma5MzKl6wOTzPptRm8aK9Fel7M55IPzujedL2nmY0djrkuk26vtMDlnofqPdZbL5r6oN8LCKvDh59j6owG/HBz/Yz6VRlzkLihAExBwIU8uhokJve3USS0ZHT6DMMP+dKsGIXlg7krNsaNoyfcTO9+JdVNFlGBnFT011ZeZfTh5hoKXrWshsKuCWcuzOCmpQB9IqVbqeuI2WQ1k6WagiWId5RezSKzLcT+ZSUvPl7ChnaqyaRTVsxQuvs/n6VzhH55aTe0m5w5B+JTmBlcChirVskTFuI2HE5bE0LMAP3dhF0MBOSZylC4sI45ayde0zxI9+LjpeqWEhfq776bfTM7f5bR+5goRzma+JqMDIl4Bu9j1w3ByQ7KhDHU0Q6d5i4tuaQcIcVBqExyH1k6E5TMQRJP1tRxHB9x2KONQSjI/2m/FYkK3cu898YFrV82pv3B1m7xZGuotvrQ2FTWpZbLKq8Zxe/3K8P0e/LjqI+Lx6vh1Y7Vu2pcrI1neqP8/7TpXiG+od2DvXpn/KCYvG6+IPZ/uvreZH5c1G9TP6Y5LcsTfHlaEfmfyINd9ctPatTmsTc98aLcpslkw+7B1ft9QVyrM4+6rQqL7NQ4Lsdx/AypXIfP
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Remote Desktop status"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/remote-desktop/status"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Whether Remote Desktop is turned on, which engine runs sessions (builtin or guacd), and with guacd whether it answers at the configured address. The built-in engine always reports a connected guacd so older clients still connect.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"probe","schema":{"type":"string"},"description":"Set to 0 to skip dialing guacd."},{"in":"query","name":"hostId","schema":{"type":"integer"},"description":"Saved host whose guacd settings should be checked; requires protocol and access to that host."},{"in":"query","name":"protocol","schema":{"type":"string","enum":["rdp","vnc","ard","telnet"]}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The status."},"500":{"description":"The check failed."}}}
+>
+  
+</StatusCodes>
+
+
+      

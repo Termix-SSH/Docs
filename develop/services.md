@@ -66,11 +66,11 @@ The frontend has its own ways to work across plugins: actions, slots, components
 
 Each plugin's reference page lists what it provides and uses. Some useful ones:
 
-| Service             | From                                                                             | What it does                     |
-| ------------------- | -------------------------------------------------------------------------------- | -------------------------------- |
-| `snippets.access`   | [Snippets](/plugins/snippets)                                                    | Read and run saved snippets.     |
-| `tunnels.access`    | [Tunnels](/plugins/tunnels)                                                      | Open a port forward.             |
-| `docker.containers` | [Docker](/plugins/docker)                                                        | List containers and act on them. |
-| `sessions.live`     | [SSH Terminal](/plugins/ssh-terminal), [Remote Desktop](/plugins/remote-desktop) | Live sessions.                   |
-| `recordings.writer` | [Session Recording](/plugins/session-recording)                                  | Write a recording.               |
-| `wake-on-lan.send`  | [Wake-on-LAN](/plugins/wake-on-lan)                                              | Wake a host.                     |
+| Service             | From                                                                     | What it does                     |
+| ------------------- | ------------------------------------------------------------------------ | -------------------------------- |
+| `snippets.access`   | [Snippets](/guide/snippets)                                              | Read and run saved snippets.     |
+| `tunnels.access`    | [Tunnels](/guide/tunnels)                                                | Open a port forward.             |
+| `docker.containers` | [Docker](/guide/docker)                                                  | List containers and act on them. |
+| `sessions.live`     | [SSH Terminal](/guide/terminal), [Remote Desktop](/guide/remote-desktop) | Live sessions.                   |
+| `recordings.writer` | [Session Recording](/plugins/session-recording)                          | Write a recording.               |
+| `wake-on-lan.send`  | [Wake-on-LAN](/plugins/wake-on-lan)                                      | Wake a host.                     |

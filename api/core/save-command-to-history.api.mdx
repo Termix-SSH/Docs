@@ -1,0 +1,68 @@
+---
+id: save-command-to-history
+title: "Save command to history"
+description: "Saves a command to the caller's history for a host. Commands that look like they carry a secret, and anything while command history is off globally or for the host, are acknowledged but not stored."
+sidebar_label: "Save command to history"
+hide_title: true
+hide_table_of_contents: true
+api: eJzdlU1v20YQhv/KYC69UJQTtCjAWxI0gFMUNWoXRmEYxYgciWstd5nZoW2W0H8vZklLStwccq0OErU7s/POxz6csOFUi+vVxYAVXtMjJyCoY9dRaEAjaMtQk/csPyRoXdIoI2yjAEEbk5bwYbZNoC0p+Bj34N2ezXGEmkRGIEhcC2sBdiiFUVsXdvDUOs/HWC9nuwRxu4WdjxvyfoQoOZzpsIAFkDBQvQ/xyXOz4wY2g0KICubPTYkFKu0SVnd4w9K5QB7vCxT+PHDS97EZsZryXyfcYKUycIF1DMpBbYv63ruarCbrh2SFmTDVLXdkTzr2jBXGzQPXigX2EnsWdZxs1yReNmd2LijvWPBgIXKmZ5tJxYUdHvLHJKY+hjSf9Pbijf182aCl2JDokZvCapP2ru+5gRigH6SPiUuL9ePFxWvv31xKVviX3KEnoY6VJWWnn/7L6SM5z3kULOhLu0o0wR1rGxussI8p14K0xQrXvR92Lqyod+uU2pUubVgvzqul11hgYnlksWZNOIjHCqd56YDFV0L+ioNA7ugzzDZY4COJo42fS7as5hS2NHjFClvVPlXrddbwXPIzdb3nso6dlf3eFNSDOB2zhA2TsLwbLI27+0MxYR3j3vH5CvXuVx6PK2dHXNuQzFLODzq227RYztkMq8UIi+XhY5SOTPOn25tX2V9zSi4G0LjnAImDggv5VliQKO6fPLDQMjUsQAne50PzlTOz7FjOc3hK6ahtzgoLdBZtNsECA2WlD0/6TUWfbm9gtofECqSQ3C6sXCjhtuUAvbDJLcApKO052UrNDYeaIT6yfDOLrPa83N9dyXdXl7DnEZKSaGaO0xa0e/77VTpH0+8v7Z7HwmhWt3OgdApTwqUC1ZrMbbGF+BQW75qCkYtqtX0KYwwM7PMlPhRo9PnjxK1f5uE958zFGVaOOLEmbmMul1Ozx+XavLu6tDvDkuac3/5cvikvXpXiQzTEBiOr87pyAbZMOginGfdDcDrCfMkTNLEeOiuatuzEkgOJg/LMFCNDR5mhyyxdn2HEsHKCwRcqphOS/z/vpXl6lZ913XtywSqUsTct7LzDEzttwM/oicdWH/l5X+RBMLdp2lDiP8UfDrb8eWAxpN2fEDnzC+cpzrTb85i7ncu8ujFxZu6HGQhfvQWNdEfgX/1+bYzaLG/TLjbmI/SERf6uEAuMuZWZh3ltQk9hN9AuIyWfaZ9/AfQf+8I=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Save command to history"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/ssh-terminal/command-history"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Saves a command to the caller's history for a host. Commands that look like they carry a secret, and anything while command history is off globally or for the host, are acknowledged but not stored.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"hostId":{"type":"integer"},"command":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"201":{"description":"Command saved, or skipped on purpose."},"400":{"description":"Missing required parameters."},"500":{"description":"Failed to save command."}}}
+>
+  
+</StatusCodes>
+
+
+      

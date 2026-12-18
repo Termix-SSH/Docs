@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/service-manager"
 description: "Manage services, timers and logs on your hosts over SSH."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Service-Manager/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "service-manager"
 plugin_version: "1.1.3"
 plugin_latest: true
@@ -39,7 +39,7 @@ Add the Watched services card in the dashboard's edit mode. It lists every servi
 
 ## In Host Metrics
 
-With [Host Metrics](/plugins/host-metrics) on, this plugin fills its Services, Timers and Log Viewer cards. Turn on Services for the host first.
+With [Host Metrics](/guide/stats) on, this plugin fills its Services, Timers and Log Viewer cards. Turn on Services for the host first.
 
 ## Host settings
 
@@ -62,3 +62,145 @@ On hosts with OpenRC (like Alpine) you can list services, start, stop and restar
 - System services only. User services (`systemctl --user`) are not shown.
 - Downloads give the last 4 MB of a file.
 - Alerts check watched services every 30 seconds while Termix is running.
+
+
+## Reference {#reference}
+
+### Settings
+
+#### User
+
+Each person sets these for themselves in **Settings**.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Open the services panel with a terminal | boolean | `false` | Show the services panel when a terminal opens on a host that has it. |
+| Services panel side | select | `"right"` | Where the panel sits next to the terminal. |
+| Services panel size | number | `360` | Width, or height at the bottom, in pixels. |
+| Services panel edge button | boolean | `true` | Show a small button on the terminal edge to open the panel. |
+
+#### Host
+
+Set per host in the host editor, on the plugin's tab. Host defaults can set them for many hosts at once.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Services | boolean | `false` | Show the Services tab for this host to manage systemd services, timers and logs. |
+| Use sudo | boolean | `true` | Run changes and protected reads with passwordless sudo when the login is not root. |
+| Read only | boolean | `false` | Allow reading services and logs, but block every change from Termix. |
+| Log folders | string | `"/var/log"` | Folders the Log files view may read, separated by commas. |
+| Panel beside the terminal | boolean | `true` | Offer a services panel next to this host's SSH terminal. |
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `service-manager.use` | admin, user | Open the Services tab on hosts you can reach. Changes also need edit access to the host. |
+
+### Actions
+
+Run these from Operations Center, Automations, the CLI (`termix ops`), the phone app or the API. See [actions](/develop/operations).
+
+| Action | Runs on | Risk | Inputs |
+| --- | --- | --- | --- |
+| `service-manager.list-services`<br />List services | A host | Read only |  |
+| `service-manager.failed-units`<br />Failed services | A host | Read only |  |
+| `service-manager.start`<br />Start service | One item on a host | Changes |  |
+| `service-manager.stop`<br />Stop service | One item on a host | Changes |  |
+| `service-manager.restart`<br />Restart service | One item on a host | Changes |  |
+| `service-manager.reload`<br />Reload service | One item on a host | Changes |  |
+| `service-manager.enable`<br />Start at boot | One item on a host | Changes |  |
+| `service-manager.disable`<br />Do not start at boot | One item on a host | Changes |  |
+| `service-manager.enable-now`<br />Start now and at boot | One item on a host | Changes |  |
+| `service-manager.disable-now`<br />Stop now and at boot | One item on a host | Changes |  |
+| `service-manager.mask`<br />Mask service | One item on a host | Destructive |  |
+| `service-manager.unmask`<br />Unmask service | One item on a host | Changes |  |
+| `service-manager.reset-failed`<br />Clear failed state | One item on a host | Changes |  |
+| `service-manager.revert`<br />Revert to the packaged unit | One item on a host | Destructive |  |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `ssh:connect` | High | Run commands on your servers. Any command, on hosts you connect it to, with your access. |
+| `users:impersonate` | High | Act as other users. Runs background work with another user's access, such as scheduled jobs. Every use is written to the audit log. |
+| `credentials:use` | Medium | Connect to your servers. It cannot see your passwords or keys. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `notify:send` | Medium | Send alerts. To you or other users, and through the channels they set up. |
+| `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `hosts:read` | Low | See your host list. Names and addresses for hosts you can already see. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/service-manager/services-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.1.3
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- Its process stops when it has nothing to watch or run, and Termix starts it again when there is work, which saves memory on Termix 26.11.2 and later
+
+#### Fixed
+
+- Unit editor Verify button now matches the Save button size
+
+### 1.1.2
+
+#### Added
+
+- Services, Timers and Logs cards in Host Metrics, which replace the cards it used to ship
+- Start, stop, restart and the other service actions work from Automations, Fleets, the CLI, the phone app and the command palette through Termix actions
+- Failed services show as a status tile on the dashboard and host page
+
+#### Changed
+
+- Pages use the Termix tile look, with lines between sections instead of separate boxes
+- Toolbars, loading screens, back buttons and Save bars match the rest of Termix
+
+#### Fixed
+
+- Notes at the top of the tab no longer squeeze their text to one word per line
+- The services list scrolls with the whole tab, so a note above it no longer shrinks the list on short windows
+- The back buttons in the new service form, unit details and unit editor are full size like everywhere else
+
+### 1.1.1
+
+#### Changed
+
+- Needs Termix 26.10.6 or newer
+
+### 1.1.0
+
+#### Added
+
+- Watched services dashboard card: every service you watch, on every host, with whether it is up
+
+### 1.0.0
+
+#### Added
+
+- A Services tab for each host to manage systemd services over SSH
+- Start, stop, restart, reload, enable, disable, mask and revert units
+- Unit details with memory, CPU, tasks, restarts, files and recent logs
+- Unit file and override editor, checked with systemd-analyze before saving
+- A form to create a new service or a scheduled job with a timer
+- Timers with the last and next run, run now and turn on or off
+- A journal viewer with filters, live follow and download
+- Log files from /var/log with search, live follow and download
+- Alerts when a watched service fails or stops, and when it runs again
+- A services panel beside the SSH terminal
+- Basic OpenRC support

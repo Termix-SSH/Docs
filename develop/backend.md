@@ -44,7 +44,7 @@ The types in `@termix-ssh/plugin-sdk/backend` are the full reference. This is th
 | `credentials`          | varies                           | The actor's saved SSH keys, and protocol logins.                             |
 | `services`             | per service                      | Call other plugins and offer your own. See [services](/develop/services).    |
 | `events`               | `events:core` for core topics    | Emit and listen for events.                                                  |
-| `notify`               | `notify:send`                    | Send alerts to the [Alerts](/plugins/alerts) inbox.                          |
+| `notify`               | `notify:send`                    | Send alerts to the [Alerts](/guide/alerts) inbox.                            |
 | `fetch`                | `network:outbound`               | Outbound HTTP, with SSRF protection.                                         |
 | `process`              | `process:spawn`                  | Run programs on the server.                                                  |
 | `schedule`             | none                             | Timers that stop on disable and never overlap.                               |

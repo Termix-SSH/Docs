@@ -1,0 +1,70 @@
+---
+id: update-service-link
+title: "Update service link"
+description: "Updates label or url of a dashboard service link."
+sidebar_label: "Update service link"
+hide_title: true
+hide_table_of_contents: true
+api: eJydVW1v2zYQ/iuH+7QCsp0VHQboWxqsWDpgCJoEwRAYw1k8W4wlUiVPcTzB/704UrHdOBnQ6ouk43PH5174cEDDsQq2E+sdlnjbGRKO0NCCG/AB+tCAXwKBoVgvPAUDkcOjrRga69ZTLFBoFbG8xz99yx2tGOcFdhSoZeGgKwNajd2R1Figo5axRGuwwMBfexvYYCmh5wJjVXNLWA4o2y6hnPCKA+5284zmKB+92SrkpXPlnbATXaKua2xFmtTsIWpmw2lsv3jgSrDALviOg1iOuppSP4JFCdatcFdgH16zp0fJxc67mGO8PzvT1/e1vT6qG/Sp0GaqcT+8hr50j9RYA4aERtSHU9TfXmDpe5cD/fZaoE9kGzYgftzzRf+Ue8tSe6Mt6lM9tFElzrqmX1k3oc7O6rG3s9F5os5xNlizwwLV+NzqVCQcskkXv2fzj+8D3HBo7RNkDBb4SMHSosm1G60pjyX1jWCJtUgXy9lMkuOUn6jtGp5WvtX6z5VB1Qcr20RhwRQ4nPeaxf18VwxYeb+2fGyhzv7F273lKMS1zkmmchxo33flguOo6n8GYTF+fPKhJeX8+e7mJPtrjtF6B+LX7CCyE7AOpGbQTXyw/6WZhZrJcACK8DEFBXImwZJj6vVxSntuOSss8oHLkMORe9jIm4w+391AxkNkARKIduUm1k3hrmYHXWClW4AVEFpzVEvFhl3F4B85vJlFYntc7h+u5PnVJax5C1EoiHUr2FipQdqnf0/S2UN/vLRr3hawqW1V543iYZspXApQJVHdRiz4jRu9K3LOJ4Cuk9t6x8BN5Hy6VIC+HKTrjzy8R1LzLCWjwhwpjnVLnwpmRT1wPDjnV5d6ajjEnPX736e/Ts9OinHhAyeCi942MrEOlkzSB45TuPBt2zsrW8inPILxVd9q2aRmGzQ9CL4XjqmBnY/SUhLScZpuT9XkJYPhoMk/d7PkORF+klnXkHVHKpxF6h4PIoUFPsvUqEl7ocICS2v0Yqp9FHUbhgVFvg3Nbqfmrz0HFY/5QYySlBgb9dtguaQm8v/k98uX8Tp6B28xfz6kbps0r+n1Dwtc8zZfiLv5rsA8oGn3vHCR95jcqPvB8eSOUxHbK/nVrarPYrwqW2/UJdBGL13a5H19SiMpXbLpQLpVr/UrMYfU5xtln87J
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Update service link"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/plugin-api/homepage/service-links/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Updates label or url of a dashboard service link.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"label":{"type":"string"},"url":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Service link updated."},"400":{"description":"Invalid data."},"404":{"description":"Not found."},"500":{"description":"Failed to update service link."}}}
+>
+  
+</StatusCodes>
+
+
+      

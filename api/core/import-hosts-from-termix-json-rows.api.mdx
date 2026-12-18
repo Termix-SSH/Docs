@@ -1,0 +1,68 @@
+---
+id: import-hosts-from-termix-json-rows
+title: "Import hosts from Termix JSON rows"
+description: "Imports up to 100 hosts for the signed-in user. The user needs the host create and edit permissions."
+sidebar_label: "Import hosts from Termix JSON rows"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VlFv20YM/isEn2U77QYM0FtadEAyoA2WFMUQBAMt0dbF0t31joqjCf7vA+9UW4uTh77ML5Ypkkd+/PidR6w5VsF4Mc5iiVedd0Ei9B7EwbuLC2hclAgbF0Aahmi2luuFsdBHDku4azg9gWWuY3LRAKgCkzCQrYFrI+A5dCZG42xcYoFC24jl/XRccvv0rI/4UGDg7z1H+eDqAcsx/TSBaywl9Fxg5aywFX1F3remIq199Ri1gRFj1XBH+iSDZyzRrR+5Eixmie4xdaWH+eA8BzEcNSSbT7EUAg1YoBHu4nnOw6FA98RhH4zw7PXauZbJYvEC3a++TqhkjKQhgY6kajiCs0B1HTjGAo6YKLKWOgZjozDV4DYQd8Z7Y7dgZImHAqvANVsx1L5W+H/P/3j0Bd9SxY1raw6nsUWoyELgDQcd/3qAU/bL1lCa3ZtYpI/CHL2zMQP6/uJCv14jGVSu8y0L16mPX1/1tE/UmhomSsDa1cPk/cu592cnQG3r9lxr+SYfkxpbpll1LI2rsUTvojLCkzRY4sq3/dbYBXmzykELTmxcrft2t8gmLDByeOKgxB2xDy2WOGbT4Qzpv1wf4E5J/wzZBwt8omBo3WZkJmtqYkN9K1hiI+JjuVpJClzyMylCy8p1Cu+DVlD1wciQSlgzBQ6XvfZw/3AoRqyc2xmeW8ibP3g4WmYpbnVPcinzRMexai3ac3JTTicnLKaH313oSGu+/nZ31v0tp1UHcTu2ENkKGJtYpoe4YP5JOwsNU80BKMKHlDSRXt1SYKb3rKUTu1NXykU9LbtggboqWOLjXt6s6PrbHWR/iCxAkhRtYewSvjVswQfWcgswAkI7jmqpdAcqBl31N7tI1c7h/mkkL2+uYMcDRKEguuF7Iw1I9/z3WTtH15+HdsdDAfvGVE0+KJ6OWcKVAFUSNWzyBbe3U3RF1rrkoO/JDs4ycBs5L5cK8J8n6f6UyTtT1ftR+TfTy0nP5wKmPged68YlBI1oCpw26fLmSteIQ8wwvP9t+W55cS5zLuSrZ92bVvSy2jBJHzgu4aPrut4aGSAvfYTaVX2nOErDJmi/EFwvHNNEVSk6SjfLRK+rmazAJrjux55f3375DMHt48uCxtOd9b9dsJl6ws+y8i0Zq70kzRon1bvHk+rpJs11T7k5U76HIo1QY8ZxTZG/hvZwUPP3noOK0cNJ3LLyYOZf0qkdD2koCYLFnVam7m2fV/nFFa4cOer0zZdbVZf19Fegc7XGBNrrdU57LBELdAnmpGTJNmJLdtvTNolByqmffwHiNB5Q
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Import hosts from Termix JSON rows"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/import-export/bulk-import"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Imports up to 100 hosts for the signed-in user. The user needs the host create and edit permissions.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["hosts"],"properties":{"hosts":{"type":"array","items":{"type":"object"}},"overwrite":{"type":"boolean","description":"Update a host that matches on address, port and username instead of skipping it."},"credentials":{"type":"array","description":"Credential placeholders the hosts can refer to by credentialAlias.","items":{"type":"object"}}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Import completed."},"400":{"description":"Invalid request body."},"403":{"description":"Not allowed to import hosts."}}}
+>
+  
+</StatusCodes>
+
+
+      

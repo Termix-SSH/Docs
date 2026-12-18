@@ -1,0 +1,71 @@
+---
+id: move-a-plugin-to-the-developer-who-took-it-over-or-back
+title: "Move a plugin to the developer who took it over, or back"
+description: "Installs the newest stable copy of an old official plugin from the registry named in its signed hand off (or the official copy again), keeping its data, settings and grants, and makes that registry its update source. Added capabilities need acceptCapabilities and the exact list, like an update. Answers 409 with NOT_ADOPTED when there is no signed hand off, REVOKED for a revoked release, and NEWER_DATA when this server ran a migration that copy does not ship."
+sidebar_label: "Move a plugin to the developer who took it over, or back"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVm1vGzcM/iuEvqwFLuesKzDU39wkA9JiTZB6C4bMKOgT7VOtk24Sz45n+L8PlM4vidMB/Trsvvis48tDiuTDjdIUq2BaNt6pobp2kdHaCFwTOFpRZIiMU0tQ+XYNfgbowFsNfjYzlUELre3mxsEs+CZpBZqbyGENDhvSYBwYjhDN3JGGGl1ShVc+JOm9mWQe52jc6wIWRK1x86SpkbGASMzGzSOIgXlAx7FI7w0uSOAiHzyLWtdqZILou1BRCSOtSUOFLU6NNWwogiPSgFVFLV8cn4tVgUaPWDFYE7kAaxYkkWerJYxcXFGI8Pb8HawM1/DpZvxldHlzO766hFVNTiwEAhPB+efBF3B39fvNx6tLmPkACIGWfkEaAlnCSDmuT1f3V3dfLkfj0c6eiRApLClAQAcIjZkHlHvL0acEai+BeYZYm7b806lCMc6jGj6o23RPUU0K1WLAhpiCfNgoIzffIteqUHJpaqiMVoUK9FdnAmk15NBRoWJVU4NquFG8bkUqcjBurrbbSRamyO+9XovEc93KOybH8gnb1poqIR98jVJ2m1PTfvqVKn4C4kHtLvhapyiCbynIlWWH+2+nAAt1es9HYlPvLaETueplCQwB16pQhqmJL2UgPYI2tt7FrPvm/Fx+nnbYODcWLClEubtdteU2+iFKuzGVguXtS/rXbonWaDC6OBS8D09Ku9f+6WXvFVpLASxWiwioG+PK7DyWDTqc75y/PVX/5BlMHhGkC+h7eA+jxlTuUom9jXcv2Tjth74DijRyQt/ylSTScerT3lvGp2G6BgRrnHRN7olSSfob4tprqWYfpXhSUQ/VoI9vsDF6O4grw1V9tkOtCpVN5GboglVDtclHW1U8Q/+H7wKMKTTmsfesCrXEYGRGplvvT1PcM+wsq6Gqmds4HAw4KZb0iE1rqax8I6UzEQRVFwyvE4QpYaAw6gT7w2RbbFTl/cLQ8Qm25iOt9ydHJj5LK2Uox4b2JStYVN/MqfiTkCr6l198aFAwf7gfn0T/mWIqWvYLcpBux6RRB+LEB/N3Hkg1oaYAGOF9Mrqv8qSYauM4pEObpaikz8RbFjkMpa8r/iaiD/djyPJCFYCciuzMuBLuZXy2gQRuAYaBE2W0gSrS5CoCL0P1W1EktMfp/u5Mjm6vYUFr6ewgJJYZg5vHLyfh7EW/P7ULWhewqk1VZ0fx4KaEawasOIpaLwt+5XrtCp1QhrAdCv2tvSMgGyk3lczou8N0v8rF+3zm7kbhy6O2J4EnZw87lclWLnzmU2oNi23Vt9jo9lr6K89KNVRvfi5/LM9P0nbhA6VQpp2xfCbrCCF3gWIJF75pOmd43Y/YCNpXXSMJ5ppMkERA8B33c1NGR4OJlfq6+9UvCXC36LBPKdS0JCsEBKvaA3u/kNKSSkqTaorV4jnMzYEF/1+0/oOLVp4KTI88aC2atE8kOtn0RPSg+hJUhRqmFes5F00KVQt1DR/UZjPFSL8Fu93K8V8dBaGHyYFuElloE+Vdq+EMbaR/KblXd/0q9Rq+hXY3ht06sZrt5J8q1ILWeSncSq/mEZS85w8X2cfZWNQPiieLntDUnqJvbz4LwUz7hbHxWnQCrmTpw1V27FMcecGTs42y6OYdzhMfJJvy/ANvQXSJ
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Move a plugin to the developer who took it over, or back"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugins/{id}/switch-registry"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Installs the newest stable copy of an old official plugin from the registry named in its signed hand off (or the official copy again), keeping its data, settings and grants, and makes that registry its update source. Added capabilities need acceptCapabilities and the exact list, like an update. Answers 409 with NOT_ADOPTED when there is no signed hand off, REVOKED for a revoked release, and NEWER_DATA when this server ran a migration that copy does not ship.
+
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["registryId"],"properties":{"registryId":{"type":"string"},"acceptCapabilities":{"type":"boolean"},"capabilities":{"type":"array","items":{"type":"string"}}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The new version and the plugin's state."},"400":{"description":"Invalid id, registry or capabilities."},"403":{"description":"The caller lacks admin.plugins.manage."},"404":{"description":"Not installed, or the registry has no copy."},"409":{"description":"No signed hand off, revoked, newer data, consent needed, or managed by a linked server."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,69 @@
+---
+id: identify-symbolic-link
+title: "Identify symbolic link"
+description: "Identifies the target of a symbolic link."
+sidebar_label: "Identify symbolic link"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1Vdtu20YQ/ZXBPLXAWnKCFAX45gZxqgQBgsqFURhCMSJH4lTLXWZ3aJsV+O/BcmlLle0AfuiTpNm5nDOXoz1WHMsgrYp3WOCiYqeyEY6gNYNS2LKC3wBB7Ju1t1KCFbeboUGlbcTiBi/FMnwhR1sOuDLYUqCGlUN63aOkvN86Dj0adNQwFhg5RvFuUaHBwN86CVxhoaFjg7GsuSEs9qh9OzprELfFYTDPJ2tJ61flWSXn2HoXOab3t+fn6eO/nVge0wVxGx8aSm8zHAy+ey7ki8QobgsPSODQCfABlsvfofTOcZn8wXkFjkprK7Hmakz7y3NpL0ksV6AeJE+nP53FMBhsWGtfYYFbVjS5KQXOW9ttxZ1RK/ONWD5r8pzmD6mWfZNyoMHI4fZhZl2wWOA+mwY0J4j+8l2AKw6N3EP2QYO3FITWNrd0so5cNtRZxQJr1TYW87mOgTO+p6a1PCt9g8M4lMhlF0T7EcKaKXC46BKNm1Wafen9TvjYQq185v7RcpRimYafoRwnetyFhAWnHUm/sxOa6cvlOGws8NP11RP2y7y8oH7HDiI7BXHjuaQiPsi/455AzVRxAIrw25gUyFX5qlLgOO9jSo/YMis0edmzy2Hb/7nTFxF9ur6C7A+RFUghytadiZvBdc0O2sAJrgFRUNpxTJaSK3Ylg7/l8CKLEe1xu1/dyYuvC9hxD1EpaLqSO9EatLn/+wmdR9fXt3bHvYG7Wso6F4qHMjNYKFCpMYVNvuDv3BRdkksXSaWmd3K9dwxsI+fzSgIwsha1iea0/RdfF2n1OcQM/e2vszez8yeM3vvAY5V1J1bPxMGGSbvAcQbvfdN0TrSHfKsRKl92TeKuNUtIGCH4TjmOU2h91IZcAjOtxOJZWTgFkQ7IKTt9rcznOSvf67y1JC6BGAViP6nMDR5UBg0e60za4hOlWRmsfdQUtt+vKfKfwQ5DMmddT8dfSUxSUmGxIRv5B0x++mMS25/hJaw77k/+cm7JdskPk4j8D7Wmf6RDmdVBHrN2HeT644crHIbvpHmcTA==
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Identify symbolic link"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/file-manager/identifySymlink"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Identifies the target of a symbolic link.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"query","name":"path","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Symbolic link information."},"400":{"description":"Missing required parameters or SSH connection not established."},"500":{"description":"Failed to identify symbolic link."}}}
+>
+  
+</StatusCodes>
+
+
+      

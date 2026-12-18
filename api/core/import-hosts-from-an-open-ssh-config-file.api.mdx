@@ -1,0 +1,68 @@
+---
+id: import-hosts-from-an-open-ssh-config-file
+title: "Import hosts from an OpenSSH config file"
+description: "Parses the text of an OpenSSH config file and imports the hosts it defines."
+sidebar_label: "Import hosts from an OpenSSH config file"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVU2P20YM/SsEz7K8TQsU0G0TpIhToFnULhbFwijGEm3NWhoqM9TaquH/XnBGsJV19xAgulge8ePxkXxzwopC6W0nlh0W+GB8oABSEwgdBXgLxsGXjtxy+QlKdlu7g61tCIyrwLYde0nmNQcJYAUq2lpHIccMxewCFk+4iHbR5eNRX3GdoaevPQV5z9WAxSn+tZ4qLMT3lGHJTsiJfjJd19jSKMT5c1CcJwxlTa3RNxk6wgJ580ylYDYJ9HQJss6w89yRF0tBnSbRR/8g3rodZq8IWU2Y0DInFOR4zpBfyB+8FZqE2jA3ZBye46OIQscupMzv7u7059ssI0Elt11DQlUM/cv/WroX09gKRvZgw9UwWv98a/0HC5im4QNVIDz2K7UqR4XWktRcYYEdByWvM1JjgfOu6XfWzUxn58lpRrFx8xDqWeJglj5ghoH8C3nt9Al732CBp3R0vqHzb+49rMi39gjJBjN8Md6aTZP4GU9jKVvTN4IF1iJdKOZziY45HY3ylJfcKsdrRVD23soQIWzIePL3vVbytD5n2m3eW5qemM7+TsPlZBJiqYOVoEwDXZqrWLTmaKbNjkaYjS+/sW+NYv78uLqpfkkhWHYgvCcHgZyAdXGsNAl7+28ccqjJVOTBBHgfg8bNiTupjrHd05Iu2FJVmKHVbMkEM3QmIn0+yJuIPj+uINlDIAEjEOzOzazL4bEmB50nhZvpgovZU9CTkipyJYHuwJtVRLRTur+byfuHBexpgCDGi3U7OFipQdrjPzflXEy/n9o9DRkcalvWKVG4pslhIWBKCeo22gIf3OhdGuc4Guh34wZ2BNQESiumivXnVes+puH9RoSu4jORE5XBs7Zyy5E0K+qF4/LcPyx0c8iHVPm7X/Of8rsbQj6wT1K96W0jM+tgS0Z6TyGHD9y2vbMyQNr2ABWXfavUSU3Wa4nguRcV83MWJaI1UX3HiVpM9AS2nts3LovXsKal/+AbJ42WRpp3jbFOgUdNOo3a9oRXbdNNmaqbTuONvq0z1EzqeTptTKC/fHM+6/HXnrxKzvoqYUlfME1ZVKM9DbEPsd7ZSvGpedOnhX11s6kSXTT54ctSNWQz3pAtV+rjzUFvOXPAAnViIqdRr+LZCRvjdr3ZxZWPMfX5D7zxwpI=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Import hosts from an OpenSSH config file"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/import-export/ssh-config-import"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Parses the text of an OpenSSH config file and imports the hosts it defines.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["content"],"properties":{"content":{"type":"string","description":"The text of the config file."},"overwrite":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Import completed."},"400":{"description":"Invalid request body."},"403":{"description":"Not allowed to import hosts."}}}
+>
+  
+</StatusCodes>
+
+
+      

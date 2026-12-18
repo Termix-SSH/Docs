@@ -1,0 +1,68 @@
+---
+id: start-linking-an-sso-provider
+title: "Start linking an SSO provider"
+description: "Gives a one time address for the signed in user to open in a browser tab. It goes on to the provider, and when the provider sends them back its identity is tied to their account. GET /plugin-api/sso/links then reports the result once."
+sidebar_label: "Start linking an SSO provider"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVU1v20YQ/SuDOdOUmwYowJsTpIFToDYqB0ZhGMWKHIlrkbvMzKxkldB/L2apSrLdHHIuDxI5fDP75utxxIakZj+ojwEr/Ow3JOAgBgL1PYFrGiYRWEYGbQnErwI14AMkIQaNEAcK9uxgwXGbjW5RwrXCKpJADAYy14HjxjfEBbjQwLal8MIMQqERM/WwcPUavAr4hoJ63YEXUE/NIZZncHUdU9ASPn+6g9nQpZUPF27wM5E463xY51ABmIbImh+ASVKnEENNJRaobiVYPeB8foOPBTJ9SyT6ITY7rMb86JkarJQTFVjHoBTUXrlh6HztrGazJ7HCjSh1S72zO90NhBXGxRPVigUOHAdi9ST29t90z5Ci7MMK9/kyHjLEIBP83eWl/b3s0ghMjWeq9St3sMd9ge8vf36Luwrgmt4H0MTWNSuLDyuIy2U5Ob1/6/R7BEl1e+xLiUaqJ21jgxUOUXJSTlus8D8LPxN1bCAh3hBbjUdM3BnzybTH4tWpf8bEcEfc+2eYMFjgxrF3i26qxMGa+S5d6hQrbFUHqWYzzY4lPbt+6KisY2/VfDQGdWKvu0xhQY6Jr5Ixf3jcFyPWMa49nVvc4H+j3dFyFmJuDZ6onAc6dtG4WM4ZhtUBhMXh5tfIvTPOX+7v3mQ/JxGfN2VNwRZBbaNsZO2QyP7vPGzQkrNNcQIfctC8SQbLjrmn5ykduU1ZYYHeTpsgWGBwmenTVr/L6Mv9HUx4EFJwmhXgwocS7m29BiajW4BXULcmMUtNDYWaIG6Iv5tFZnte7h+u5NXtNaxpB3ncbK63XlvQ/vmvN+kcoT9e2jXtCti2vm6ng+R0TFY5V6uY2wELcRsO3rULIWaAvXdhZ6pKndC0UqYcf5w059M0vC814qgN1rplzEXyaig8LMvV7bVtCrFMmb77pfypvHxTgI+RKZNaJN/phQ+wJKeJSUr4GPs+BVPZaZsFmlin3ko1aW3cBuCYlCQ3zSSgd1n1DhM0t8Ic5cUFmM9vjgLymst4ktL/2fdmGm+lZ50NnfPBipl1cTzo6QOeAtsGSMQCc3B7yqr6WGBrElw94DgunNBX7vZ7M39LxCZ0jyfhnFQNp9nOGrimXZ6G3ICLO2Nk8C5NMvHqu2b6d1T+25u5Kdfi8H3sY2M+7LZY5N8KscCYm5xVMttG7FxYJbfKQpNj2vUPe9H0Hw==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Start linking an SSO provider"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/sso/links/start"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Gives a one time address for the signed in user to open in a browser tab. It goes on to the provider, and when the provider sends them back its identity is tied to their account. GET /plugin-api/sso/links then reports the result once.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"provider":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"{ redirectUrl }"},"403":{"description":"An admin turned linking off."},"404":{"description":"No such provider."}}}
+>
+  
+</StatusCodes>
+
+
+      

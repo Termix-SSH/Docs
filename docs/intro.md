@@ -8,17 +8,10 @@ description: What Termix is and where to start.
 
 Termix is a self-hosted server manager. You run it on your own machine and open it in a browser, the desktop app or the mobile app.
 
-It is built from two parts:
-
-- The core: Hosts, credentials, users, roles, sharing and sign in. This is the same on every install.
-- Plugins: Everything else. The SSH terminal, file manager, remote desktop, tunnels, Docker, metrics, single sign-on and more are all plugins. You pick the ones you want.
-
-The official plugins ship with Termix. You can turn each one on or off, and install updates for it on its own.
-
 ## Where to go next
 
 1. [Install Termix](/install) on a server, or get the [desktop or mobile app](/install#apps).
-2. Do the [first run](/install/first-run). You make the admin account and pick your plugins.
+2. Do the [first run](/install/first-run). You make the admin account.
 3. [Add a host](/guide/hosts) and connect to it.
 
 After that:

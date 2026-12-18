@@ -1,0 +1,69 @@
+---
+id: get-container-stats
+title: "Get container stats"
+description: "One sample of the container's CPU, memory, network and block IO."
+sidebar_label: "Get container stats"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9Vdtu20YQ/ZXBvDQB1pRjpCjAN9dNUqUPMWoFRmEIxZociRuRu8zs0DJD8N+L3aUlObIDGAj6RHI4l3PmOmBJvmDTinEWc/xkCbxu2prArUAqgsJZ0cYS/+Lh4vKzgoYax70CS7J1vAFtS7itXbGB+acMFYpee8xv8A9XbIhxqbDVrBsS4iAf0IRArZYKFVrdEOboyXvj7LxEhUxfO8NUYi7ckUJfVNRozAeUvo3KwsaucRzVk752gF/obRmUfeusJx/+n52ehsfj/Fw8OAcvWnyGo8K3TyleXf0JEyuwTmDlOluC4/hROGupECon+7c/CrSzTspnZ8fKi4qgcl5AW78lphK2RirQFojZcbD79SmQ77WpqQRxsCbZV3rHbVTYkFSuxBzXJKhSqnOctXW3NvZEt2ZWxjrPdtZ+NuzKOc6Gg3KMs+gYFXriu4d26LjGHIckGlF9h/Ef1zEsiBtzD0kHFd5pNvq2ToWapJHdSne1YI6VSOvz2UyiYUb3saezwjU4xlJ7Kjo20kcIt6SZ+LwL3G6Woa8K5zaGDiW6NX9Rv5McuLgKLZWgHDradVjAglPnhe+khGp6ee+40QHzx+vFEfurqYXEbciCJytgbJzLEMSx+aaDJlSkS2LQHn6PTuNUBrVoGDvnkNIOW2KFKg1SUtmP0petPIvo4/UCkj54EtAC3qztibEZXFdkoWUKcBUYAdEb8kFSUEm2IHB3xM+yiGgP0/3iTJ5fzmFDfehjFmPXaRykuf/3iM5O9eWp3VCvYFuZokqB/D5MBnMBXYgPZpMuuK2drAttw1TrQsJ/bXtnCaj2lGbO2JWLrI3UgebU/eeX89D6xD5BP/ste5OdHjG6cExpKXemlhNjYUVaOiafwYVrms4a6SENsIfSFV0TuEtFhgNGYNcJpdXWOi+NtgHM1BIfjhfF9wiGuILJyk+6J6n2Qvcya2ttbAAWl8YwraMb3K+jACYdHrW/BAFifnhj8sdHItFYKgxLNPgbhlvt6TPX4xjEXzvisCmW+80T90ZpfHgvMV/p2tMP8vDq7+kOvYbnKD1MpO3jgqu78IUKN9Q/upBhGf2PgQ8zNS4PL8KHdwscx/8ASxLYYA==
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get container stats"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/containers/{sessionId}/{containerId}/stats"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+One sample of the container's CPU, memory, network and block IO.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"path","name":"containerId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Container stats."},"400":{"description":"SSH session not found or not connected."},"404":{"description":"Container not found."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to get container stats."}}}
+>
+  
+</StatusCodes>
+
+
+      

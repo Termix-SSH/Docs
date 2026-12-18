@@ -1,0 +1,68 @@
+---
+id: save-some-of-the-callers-terminal-settings
+title: "Save some of the caller's terminal settings"
+description: "Writes the caller's command autocomplete and clipboard settings. The terminal uses it once, to move values a browser kept locally."
+sidebar_label: "Save some of the caller's terminal settings"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVcFuGzcQ/ZXBXHpZrZygQIG9KUYLOD3UqJ0ahSEEFHespcUlN+RQ8lbQvxdDriU5tg+5RQdbGg457808Pu6xpaiDGdh4hw3eBcMUgTsCrayl8EsE7fteuRZUYq99P1hiAgloa4aVV6GFSMzGrWMNtx0BU+iNUxZSpAiGwTtNFbCH3m8JtsomiqBgFfwuUoANDQzWS8GxxgpZrSM293g7nYPLCgN9SxT5k29HbPb5pwnUYsMhUYXaOybHsqSGwRqthND8MQqrPUbdUa/kG48DYYN+9UiascIh+IECG4qyOlFdnDE927Ty3pJyeKgwmHXHl9bozUKX1h2zIgfj1lghudQLDe2H8VpFJqywJ5ewQqfYbAmXhwo1B/tPWX6zkuz+y92QFbxvZOSP9CcO3sVC4+PFhfx7OdobtaW2liN/fWt5UeaSRz+NE1pPEZxnUFrTwDVKpZ648y02OKTcQMUdNjgfbFobN1ODmcfYzZ41ME+RwuxZH1hhpLClIPPdYwoWG9yX0AGr7yD961OALIInKDlY4VYFo1a2EJ2imcyDSpaxwY55iM18nhE81fSkZJC19r00aykIdAqGxwxhRSpQWCQhcb88VKIBvzF0HlGD+ZPGY+TsiBvRVYFyftBxSoJFOOc0mVpOwmr68ocPvRLMn+9uX7G/oRiNd8B+Qw4iOQbj8nikiA/mv6xx6Ei1FEBF+JQPzVdT0vLGumjoROmIrbDCCo1UKylZmhnp447fRfT57hZKvigFFEM0azczroa7jhwMgQRuJVef1YaiRDS15DSB31J4l0VGe97uH+7k4voKNjRCZBWyhneGO+D+6esrOsfUH2/thsYKdp3RXSkUT2VquJL7wlG2Tbngd27arZUrF4plXbnROwKykcrlEsP6+2R1vxfxvmtNxfxem9ELzzl3mGe3PPcUiR1EBg8+N9ywVMTp4i2ur+TWUYjl5I+/1R/qi1fNvPShPAqrZCzPjIMHUpwCxRoufd8nZ3iEYhIRWq9TL23njkyQ9kDwiSlmAQw+cq+yp05qFO+C6HsC//DycTq+NWcW8wLZ/vQ2/CSvWxE00xPPB6tMdvnshPvJTO/xZKai+TM7xQpfGuqyws5Hlk37/UpF+hLs4SDhb4mCeNzy5JnF0LDIOtvfhsY8vNyh2a1Ak3SbikN895KK9R3t//qLeNZqepB738qWoHZY5b8NYoU+DyH7Y47t0Sq3TmqdLSYfKZ//AaEe/eU=
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Save some of the caller's terminal settings"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/plugin-api/ssh-terminal/user-settings"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Writes the caller's command autocomplete and clipboard settings. The terminal uses it once, to move values a browser kept locally.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"commandAutocomplete":{"type":"boolean"},"rightClickAction":{"type":"string","enum":["copyPaste","menu","native"]},"ctrlVPaste":{"type":"boolean"},"copyOnSelect":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Saved."},"400":{"description":"A value the setting does not accept."}}}
+>
+  
+</StatusCodes>
+
+
+      

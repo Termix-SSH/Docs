@@ -1,11 +1,11 @@
 ---
 id: list-the-plugin-frontends-anonymous-guest-pages-need
 title: "List the plugin frontends anonymous guest pages need"
-description: "No auth. A shared-session or collab guest link has no session, yet its page still draws surfaces a plugin provides (a remote desktop stream). Returns only enabled plugins whose manifest sets contributes.guest, with the fields the browser loader needs and nothing operational, plus the ?view= names each serves to guests (contributes.guestViews)."
+description: "No auth. This is the reverse-proxy-safe form of GET /plugins/public: core serves it under the /plugin-api prefix that authenticated reverse proxies already bypass for plugin traffic."
 sidebar_label: "List the plugin frontends anonymous guest pages need"
 hide_title: true
 hide_table_of_contents: true
-api: eJztVMFu3EYM/RWCpwSQtYkPPQgoChdIAqdFYTTbGoW7CGYl7mq6o6E6pFbeLvTvAUeq7cTIIYfeepLAeRy+xyHfGRuSOvlePUes8BcGN2hbwhVI6xI1F0IiniNwgppDcFvYDyQKwccDtE4gMiyYAk6k4FWgd3sCUR8CNMmNAjKknatJwEEfhr2P0Cc++oYEXjhI1LESNCQH5R5EE7nuZQm/kg4pCnAMJ6DotoGaJV9gbFkIOhf9zvgIqUDNUZPfDkpSZpoFjF5b0JZg5yk0kn+3iUehBIFdQwkiUSPgYgORtfVxD9xTctYSFworOKf9cPQ0fg/RdSRArm5BKB1JQHluisCLZwx+9zTKy/LPiAWq2wtWd3gzS8BNgYmk5ygkWJ3x8tUr+3z+JO/slova9Sb/X/UlTlOBHWnLDVa4J8UCe6ctVrhaMKt+2AZfY4GZZrLSZxxSwArPc2jC4otqf/CQYE2p8/ezuoQFHl3yVj2TXKKZ584NQbHCVrWXarXSnFjSvev6QGXNHU7TtDEG9ZC8njKFLblE6WowtnebqThjzXzw9DTiev8TnR4iT674ULfUzVSeXnRGPfW0cDHNGYbVAsJi+XnLqXPG+f3t+pn6D8uwKx8oglBU8DG/vRXh5P/JUwEt5cFxAj/mS/PwGCwnljgVn0l64DarwgK9VZshWKBNFFb416hfZfT+dg0z3iYdnIL4fbzwsYTblmydyOgW4BXUHUgsUlNDsSbgI6Wvqshsn7b7mzt5dXMNBzqBqEtq6zPvXHf/8ZmcB+i3t/ZApwLG1tvaWSF5LFPCtYKrVSxtwQKPccmuXYycAXbu4okjAQWheYt83HFW7TWYzGX6r26ubfQpyUz98rvy9WX5+pmkdUtQcyJ4zCvhjbnD4nQN10NHUSVbI48REmd/sMb3LNq5aPWXKfjZi2YRS/oucVSK2aE4njoeZLFgc1nJ7vUlKdsoS9L/Lf2/tvR5VZTuddUH56M9avbY8+LHd7jIM4eeHXlTYMuidnY+b53QbylMk4X/HiiZSW4eTXd2xEevf/dmjdP0CeSDu9U=
+api: eJzVVMFu40YM/RWCZ1lO91JAt3SxDbItigDrIihSo6AlyppamlGHVGJV0L8XHCmJN2kPe+xJAvWG7z2K8yasWMroenXBY4G/BKBBmxx2jRNwAtowRH7kKLzpYziPG6GaoQ6xg1DDzacdbPt2ODov2344tK4soAyRQTg+soBTGHzFMTVakRvqHfSRa3cGbUgTJXt1JSlXz3RgdI4FqI1M1QiHsScRo4alD2ikunZl/rvHDJWOgsUD3i1qcJ9hZOmDFxYsJvxwdWWPr/3eDCy6KamnQ8trW8lxnjPsWJtQYYFHVsywJ22wwAsLW/P5xjxmmIxHkzLhEFsscFpKM2Zv2H8LQ4Qdx86dl3lFzPCRojM1SfRaTbprGlrFAhvVXortVtPBnM/U9S3nZehwnue9KSiH6HRMEg5MkeP1YOof9nM2YRnCyfFlhXr3E48vlYsWX8qGu0XKZaMJdex51WKeEwyLFYTZ+vJjiB2Z5s/3u3fuv7CICx40nNiDsFewf9owGEmI7m8yJDRMtkAk8ENqCuSrBEsHc5yzryy9aFtcYYbO2BYIZugpKf3zSf9T0ef7HSx4EFYgBXFHv3E+h/uGve2uyc1su5VOLFYpuWJfMoTHddv/zUVSeznub57k9d0tnHgEUYrq/BGenDag3fmPd3ZeoN8+2hOPGTw1rmwWInmlyeFWgUoVO7ZiITz59XRJ3ocEsO/kx+AZuBVebpXzdUiunbZmc93+67tbW32Oskj/8H3+XX71ztFHSxZjOQyu1Y3zUDPpEFly+Bi6bvBOx+drDFUoh868a8MumkaIYVCW9Bf6INqRNzHrSvzsJGGf46WOwSv7ymwEP3ZhEDhaYEBPRxbwzNVbiXa97JD+z8N0WUrls277lpy3iaU0m9YkfMBXfrQbGO1yrertbcnDfYZNEDX8NB1I+NfYzrOV/xo4WkTtXyNvyaPX5L35tMN5/gce8VXN
 sidebar_class_name: "get api-method"
 info_path: api/core/termix-api
 custom_edit_url: null
@@ -29,7 +29,7 @@ import Translate from "@docusaurus/Translate";
 
 <MethodEndpoint
   method={"get"}
-  path={"/plugins/public"}
+  path={"/plugin-api/core/plugins/public"}
   context={"endpoint"}
 >
   
@@ -37,7 +37,7 @@ import Translate from "@docusaurus/Translate";
 
 
 
-No auth. A shared-session or collab guest link has no session, yet its page still draws surfaces a plugin provides (a remote desktop stream). Returns only enabled plugins whose manifest sets contributes.guest, with the fields the browser loader needs and nothing operational, plus the ?view= names each serves to guests (contributes.guestViews).
+No auth. This is the reverse-proxy-safe form of GET /plugins/public: core serves it under the /plugin-api prefix that authenticated reverse proxies already bypass for plugin traffic.
 
 
 <ParamsDetails>

@@ -1,0 +1,68 @@
+---
+id: connect-to-ssh-for-file-management
+title: "Connect to SSH for file management"
+description: "Establishes an SSH/SFTP connection for file manager operations. Supports password, key-based, and keyboard-interactive authentication, as well as jump hosts and SOCKS5 proxies."
+sidebar_label: "Connect to SSH for file management"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVm1v2zgM/isEPysvG244wN+6YkO7YWhwyVAciuKg2GysxpY8iW6aC/LfD5Tc2GnSYft4+ZKEpCiKL8/DHRYUcm8aNs5ihp8C62VlQkkBtIX5/Goy/7yYQe6spVyM4MF5eDAVQa2tXpEH15DXogpjmLdN4zwHaHQIG+cLBWvajpY6UKFA20L+Lp32xchYJq9zNk8EuuWSLJs8+lGgA2yoquT7sa0bKF3gEI/Pby6/zj9A492zoTBGhaxXAbM7/CwxfUsx4b1CTz9aCvzRFVvMdvGv8VRgxr4lhbmzTJZFpZum6q6ePAbJww5DXlKt5RdvG8IM3fKRckY1cHSHgUIwzl4XqNA0qFAejwrbQN7qmiSOxkuC2FCIfg8neteBvbEr3CuUdx6pbFsvyYvKNGdPxAvP2R9COHuqq85ZZQjlV9qeVa1pO/vZUanjIgpfKxWSbWvJ2eHu6A4VWmcJ7/cKc0+FdIGu3siB9MKVtMJAq73X4sUw1eFcvY7z/2aG9/uUtLnL1+HDwGDpXEXaxsxEnURwPnFRPXurIkn9/Wd16Tz8tDrJxLvn7WWpjf31VOzTRzo4NM6GlJD306l8HcPAfH41HHk6oEKhwHnoRiDA4mYxE4GGpXebQB6CWdmRsWMJ9Y9zrr+ZEIxdvfgooNFe18Tkg3gy9klXphDkEagQtKk1d+7enbq7OEKOg9d44MMvPO1Bmyqa7xXWxKUrMMNGKixTwiVmOGmqdmXsSDdmIsA36oBv0rlBhYH8E3mBoR22vsIMd0m0R/Xq/r9d62FBvjbPkGxQ4ZP2Ri+rF4iI0hj5g24rxgxL5iZkkwnHg2N61nVT0Th3tZT1XiLIW294G0NYkvbkJTWY3d3v1Q5z59aGhhLdmK+0PUgGLuYCfSmUoaNDO0ks8uZoJgMSjVB1Pz7HimGGX24XJ6+fJ/gDdmuyEMgyGAtcEsglzpt/Ux1L0gV5wf+P0WnEfjGLB2N1h0/qRyC+SmZAbksmAjFx4PBxw29G9OV2AckeAjFoPrQy3JZkofEk4SowDKzXFESSC2DlBO6J/JuviNEO0/3bmbyYXcdhCKw9y/BsDJfA9fM/J885mP5+ate0VbApTV6mi0J/zRiuGXQuHBxebMFtbHc619a6aCB6bbfOElAVKM2VcOpfPRt/Ss37ig17oniB6GkivV6RuG465LaB8gCaveyFyXrJEYH14p63hvR0zEfTI/6566lkKsMzYI60Xwy5YhDRgCKmp5RwYnjuUScEcLfbC30a++BicxmW7GIHMheza0EY8iF1yPs/x+/G05PGuXSeYjGXral4ZCw8kObWUxjDpavr1hreQoLCAIXL21pajEsyXloBvGtZNrK4lASudaSm7l2XCSqBXUT2VzukeHod0K7f0P6XW2nqJqZnnjSVlEnWC6GGXccrd9jzCiocMgvG9TRyy32aBzHf7STg777a70X8oyUvcH/f00fCdkwTHnt0Hdv/MmVyFFtczKs2geWrvVca+UCCs5u54Pey259rV8gZrzeyA+sNZogKXaxW5Ioo22Gl7arVqwi30ad8/gOb71Ab
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Connect to SSH for file management"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/connect"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Establishes an SSH/SFTP connection for file manager operations. Supports password, key-based, and keyboard-interactive authentication, as well as jump hosts and SOCKS5 proxies.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["sessionId","ip","port","username"],"properties":{"sessionId":{"type":"string"},"hostId":{"type":"number"},"ip":{"type":"string"},"port":{"type":"number"},"username":{"type":"string"},"password":{"type":"string"},"sshKey":{"type":"string"},"keyPassword":{"type":"string"},"authType":{"type":"string","enum":["password","key","none"]},"credentialId":{"type":"number"},"jumpHosts":{"type":"array","items":{"type":"object","properties":{"hostId":{"type":"number"}}}},"useSocks5":{"type":"boolean"},"socks5Host":{"type":"string"},"socks5Port":{"type":"number"},"socks5Username":{"type":"string"},"socks5Password":{"type":"string"},"socks5ProxyChain":{"type":"array","items":{"type":"object"}}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"SSH connection established, or requires TOTP or a browser sign-in."},"400":{"description":"Missing required parameters or invalid SSH key format."},"401":{"description":"Authentication required."},"500":{"description":"SSH connection failed."}}}
+>
+  
+</StatusCodes>
+
+
+      

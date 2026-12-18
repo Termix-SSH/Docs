@@ -1,0 +1,68 @@
+---
+id: import-snippets-and-folders-from-json
+title: "Import snippets and folders from JSON"
+description: "Existing folders are skipped. Existing snippets, matched by name and folder, are skipped or overwritten."
+sidebar_label: "Import snippets and folders from JSON"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VVFv4zYM/isEnxWnOwwY4Lfe4Qa0B+yKpUMxBMEg20ysxpZ8EtXEM/LfB8pO4mt3D305PyQ2RUofP5KfBqwolN50bJzFHD8fTWBjd7B1TUU+gPYEYW+6jqoMLqvBioWDglZzWVMFRQ9WtwTaVlOsmseC8+BeyB+8YSaboULWu4D5GlfTXrhR6OlbpMAfXdVjPqRP46nCnH0khaWzTJZlSXddY0otsJfPQbAPGMqaWi1v3HeEObrimUpGhZ13HXk2FJLf+cSrp/Ze96jQMLXh7Q6nk8KJkfcFnXOm2XLhXEPa4ik9knTonA0jtg83N/L3fVXu2s55Bk8hNhzgYLiG0kXLIcOTwl//N8a+6MZUMFEKhav6LGFqiWtXYY6dC4kczTXmuOyauDN2oTuzPDO0LGKzX5h0PCoM5F8SBesBo28wx2E0nVC9Ov5vFz08km/NEUYfVPiivdFFM1VhtCbgWx0bxhxr5i7kyyWnwIyOuu0aykrXClsbQVBGb7hPEArSnvxtFPjrzUkNWDq3NzS36M58of5imW2xkm4Zocw3upRJsEjOyU3KlpxQTS+/O99qwXz/9Pgm+xWFYJwFdnuyEMgyGAtcE8ghzpt/U+dCTboiDzrAx7RpGh9xS4GpuPOUrp2XspLWk9NGF1QoE4g5Ph/4h4junx5h9IdADJohmJ1dGJvBU00WOk8CV4FhYL2nIJaSKrIlpQn+YRYJ7ZzudzN5+3AHe+ohsPZJZlKjc3v85006F9f3U7unXsGhNmU9HhSux2Rwx6BLDhI2+YI72Cm61Na65CDr2vbOElATaJwrkaE/rwL2eWze7wVnPUgLXqRk/JyJhOjcScq6dYlAw7IDToN0+3AnU0Q+jCx8+C37Jbt5Q84n50chLqJpeGEsbElz9BQy+OTaNlrDPYzjHqByZWyFRq7JeEkXvItMo7aIRrQ6yevUXZMYnXOaKX6ArXct3K++/vEa03DV7p96x4wNyHTkZddoYyWlpFzDJHtrvMqe9Oi5Ugrn0rdRWItY5mschkIH+ss3p5OYv0Xyokabq7qN0oNjAyah2lOfypIYWDwKKHFv4jjLr24yaYmLRj98XYm8FNON2LpKYrw+oEq/OaJCl1hOUpZsAzba7qLeJTVIe8rzH+1Extg=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Import snippets and folders from JSON"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/snippets/bulk-import"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Existing folders are skipped. Existing snippets, matched by name and folder, are skipped or overwritten.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"snippets":{"type":"array","items":{"type":"object"}},"folders":{"type":"array","items":{"type":"object"}},"overwrite":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Import results with counts."},"400":{"description":"Invalid request body."}}}
+>
+  
+</StatusCodes>
+
+
+      

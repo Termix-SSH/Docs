@@ -1,0 +1,68 @@
+---
+id: send-the-caller-an-alert-for-a-watch-rule-that-fired
+title: "Send the caller an alert for a watch rule that fired"
+description: "Sends a notification naming the rule and the host, through the caller's alert channels. Terminal output is never part of it. Needs connect access to the host and allows a limited number of alerts a minute."
+sidebar_label: "Send the caller an alert for a watch rule that fired"
+hide_title: true
+hide_table_of_contents: true
+api: eJzdVd1r40YQ/1eGeemLLOfSQqneckcLucI1NCmhBFPG0tjaeLWr2x3FcYX/92N2FUfEd4V7rR5sab4/fzNiw7EOphfjHVZ4y66JQOC8mI2pScngqDNuC9IyhMEykGvSR+ujFCBt8MO2TZSarOXwQwSyHATqlpxjG0u449AZRxb8IP0gYCI4fuIAPQUBvwEjJXxibiLU3jmuBaiuOUYQf/KVHJO1fq8hWtMZ4Qbc0K05qI3kVFmdcYNwiQUKbSNWD/jiH1cFBv48cJT3vjlgNaZPE7jBSsLABdbeCTtRFvW9nYqwfIxaoBFj3XJH+iaHnrFCv37kWrDAPviegxiOytWAr5uZnHHCWw54LFCrOONECcZt8ZgejS/23sVs5vLiQv/OuiSlGvrpa9xr90TWNLlkPuSeOep4Unl3rvLJC0SzddyAcZPYj18T+4/uZLXLX87V7ryHjtzhpUHSmnjqkWbcsbS+wQp7H1MlSVqscNnbYWvcgnqzjLFdyNTE5Z6kbhfJGhYYOTxx0DaPOASLFY6ZdMTiTSR/+yHkWXyGLIMFPlEwtLa53hM15bChwQpW2Ir0sVouk//nkp+p6y2Xte+0ZyuNoB6CkUMKYc0UOFwNmsLD6liMWHu/MzynUG9+58OJMjNxq+OVQ5kbOs2KxqI5JzGsJiEsppfffOhIY/54f3eW/S3HqPssfscOIjsB41L/1IkP5t+87y1TwwEowvtk9LTwSTH1eZ7SKbacFRZo1FsWwQJ19LDCx718M6KP93eQ5SGyAOVpXBhXwn3LDvrAGm4BRkBox1EpNTfsagavOPKtLFK083J/dyWvbq5hxweIQkEUB/dGWpDu+Z+zdE6i31/aHR8K2LembrOj+OqmhGvdN0W2+CILfu8m7Zqc80lA+eQO3jGwjdNuKW79+Yp4v+bhnSPUxQsgnYBIO7jxqVZGEmfamauba10YDjEnfPlz+a68OKvDBx/ylVgPxsrCONgwyRA4lvDBd93gjBwgb3eExtdDpxWTlk3QzCD4QTim3ikkdJSgdxokvVGzawPkpnOz8QEIEjhk0JOWBDYJ3N+EOL7C/P/v5uX5Fn6WZW/JOC1jAsZxQtYHfEVWXYEZtmKBc3RdFWlMVGUc1xT5r2CPRyV/Hjgo4K1eATSjG+YZT1i440Mah1TqxZ0GpuJ2yHDx5roqDp5Owc0ft4pg6+lKd75RnUB7LNJvhVigT+1MaJloI1py24G2CXCSTX2+ANXYGYM=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Send the caller an alert for a watch rule that fired"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/ssh-terminal/watch-alert"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Sends a notification naming the rule and the host, through the caller's alert channels. Terminal output is never part of it. Needs connect access to the host and allows a limited number of alerts a minute.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"hostId":{"type":"integer"},"rule":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Sent."},"400":{"description":"Invalid host or rule name."},"401":{"description":"Not signed in."},"403":{"description":"No connect access to the host."},"429":{"description":"Too many alerts this minute."}}}
+>
+  
+</StatusCodes>
+
+
+      

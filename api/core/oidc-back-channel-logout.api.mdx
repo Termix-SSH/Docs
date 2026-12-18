@@ -1,0 +1,68 @@
+---
+id: oidc-back-channel-logout
+title: "OIDC back-channel logout"
+description: "Public. Where an identity provider sends a signed logout token. Ends the Termix sessions that came from the matching provider login."
+sidebar_label: "OIDC back-channel logout"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVU2P4zYM/SsEz44zXRQo4NvstAVm22IGyBSDYhAsFJmJtbFFr0Tno0b+e0HJTTI7uyj21lxiU0/UexT5PGJN0QbXi2OPFT4Oq9bZEp4bCgTGg6vJi5Mj9IF3rqYAkXwdwUB0G081tLzhQUB4S76EX3RNGoInCp07QKQYHXuNGQFrOoJ14C5BOiO2cX5zSd3yxvkSCxSziVi94GLxgMsCA30eKMp7ro9YjenVBaqxkjBQgZa9kBddMn3fOmtUzfww2+/3szWHbjaElrzlWveMGG1DndEnOfaEFfLqE1nBAvvAPQVxFHU1S/uYpF2howTnN3hKPyUXe/Yxb3l3c6N/r4v6ey5RH9hSjFSXeCrwx68h/3AxOr8pwPmdaV0NHGDwW897/7rQqCd3JA3XWGHPMbE30mCF874dNs7PTO/mMfJ8ZezWNsZ7amc5CRYYKewoaJFHHEKLFY45dMLiC1J/8RAu96kYLHBngjOrNqueoknO2gytYIWNSB+r+VzSxpIOputbKi13WrmlMrBDcHJMFFZkAoXbQQW8LE/FiJZ56+g6Ynr3Gx3PkasUC73QTOU60fnGlItqTjCsJhAW08OvHDqjnD88P71Rv8gdnOuuzS/gfOpfPYSD+zt1GzRktIVNhPcpKRhfJ9i/F1a8knTmllVhgU5PyxAs0JvE9NNevsnow/MTZDxEEjCSRnLmfBpfD30gpVuAExCzpagRSzV5S8A7Ct9Ukdhel/u7K3n7eA9bOkIUE0RnfO+kAekOH9/IOUO/v7RbOhawb5xt8kHxckwJ9wLGStRtExZ476fd1njPCaDrxh/ZE1AbKU+W82tOqp20KnPq/tvHe219CjFTf/dT+UN580bRHSfvrGE1uFZmzsOajAyBYgl33HWDT4aapjRCzXboVLs05IJyhMCDUEy3oKPdmWQ/U0s83P98BzrTs2mo4TzUr2iMF1/839h6biKhg8z71jivCpP7jJN5veDFvLTPImtvvTWwZYGNml71guO4MpH+DO3ppOHPAwX1lOXFo7KBYG6jZDdbOqZ7SvWZPSkthbdDnsj/+oao95zN9/Fhoa6xmj5OHdea5ApdXL8oldPpH/GXnwI=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"OIDC back-channel logout"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/sso/backchannel-logout"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Public. Where an identity provider sends a signed logout token. Ends the Termix sessions that came from the matching provider login.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/x-www-form-urlencoded":{"schema":{"type":"object","properties":{"logout_token":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Logout processed."},"400":{"description":"Missing, invalid or unknown logout token."}}}
+>
+  
+</StatusCodes>
+
+
+      

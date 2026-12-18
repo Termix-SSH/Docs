@@ -1,0 +1,70 @@
+---
+id: add-or-replace-a-theme-for-everyone
+title: "Add or replace a theme for everyone"
+description: "Admin only. The id starts with server-. The theme file is cleaned like an import; values that can't be used are dropped. At most 20 themes."
+sidebar_label: "Add or replace a theme for everyone"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVVFv4zYM/isEX7YBrtPdNgzwnnLFHdAbMBR3LYqhCAbGZmI1tuST6KSe4f8+UPKS9HodcG/LS2SKpD5+oj6OWHEovenEOIsFLqvWWHC2GXK4rRlMBUHIS4CDkRoC+z37i7QnNbcMG9MwmABlw2S5gsbsGMiCaTvn5TfYU9NzAKlJoCT7ncCaoQ9cAXmGyruu4yqHpUDrgsCby5Q35Jih0DZg8YB3gT3ceN6wZ1tywFWGHXlqWdirx4hG0XckNWZoqWUs0FSYoefPvfFcYSG+5wxDWXNLWIwoQ6deQbyxW5ymVXLmIG9dNahH6aywFV1S1zWmJGVp8RiUqvFlKrd+5FJwmqZJc4XO2cBBHd5cXurfc67f7dkPM4vO6mLmN8cpw5+/FvKHE6A5xFTgPNgzi15FpkZxDlqyw5HKmO+nV/JZIL316PXL1059T6bhCsRBoD3nqOW1LLWrlPNeMEvMF7joA/uL7nRTi8a53SLBWIymmjDDVGS6tt43WOCYTLr5/OQ/Xe/hln1rnmZuMMM9eUPrJjE7WyPmDfWNYIG1SBeKxUJiYM5P1HYN56Vr9W5WiqDsvZEhQlgzefbLXgt4WE2Z3rvbGT63UGd+5+FoOUvxqYy1KYDzRMeeUCw4t51+JyfM5sV751tSzB/ub19U/4lDMNoZbscWAlsBk/pED3He/B0bEmqmij1QgLcxKZCtolsMjPd6XtIRW6oKs/R4ksvp+Twe5FVEH+5vIflDYAESCGZrL4zN4b5mC51nhZuBERDacVBLyZX2BLg9+1eriGjP6f5mJpc317DjIemWsdukXNI+/fWinKPrt1O74yGDQ23K+plA6jE5XAtQKUHDZl9wBztHl2Tjoy1F98kOzjJwE+aHpery8aRD71LzYjFOek8bFxkxoiacX8by5lqfBfuQynrza/5jfvmi2ivnOSJY96aRC2NhwyS955DDlWvb3hoZoGv6rbEBKlf2rfIiNRuv+MG7XmY16VyQlqIMzu2yrKIeee4aKvmkSc4Dq9A5y18iOlPY/9vgSS0n/CSLriFjteaoVeMsdQ/4pdRhhip2Gp0kIcPCVDqqahdEI8ZxTYHvfDNNav7cs1cJWp0kLQpSZYKuKyw21AT+D9K+/zhPtx/gNdD/PnU7ROVsev3CDHc8pBE5raYMU5vH09PGVTrj4lbDT4EvxqBK4XEU3Nyphq3n6dm6SkM8HXQM0yGd62IZUS+jbcSG7LanbZScmFJ//wB7DvVd
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Add or replace a theme for everyone"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/user-preferences/look/themes/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Admin only. The id starts with server-. The theme file is cleaned like an import; values that can't be used are dropped. At most 20 themes.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"type":"object"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Every theme on the server."},"400":{"description":"Not a theme id or not a theme file, or too many themes."},"403":{"description":"Not an admin."},"500":{"description":"Failed to save."}}}
+>
+  
+</StatusCodes>
+
+
+      

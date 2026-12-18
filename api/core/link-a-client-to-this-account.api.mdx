@@ -1,0 +1,68 @@
+---
+id: link-a-client-to-this-account
+title: "Link a client to this account"
+description: "Trades the short login session the client just signed in with for a long lived device session, which shows in the account's sessions list and is revoked like any other. The login session is ended. clientType and deviceId are optional and default to desktop and none."
+sidebar_label: "Link a client to this account"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVcFu40YM/RWCl14UOZsWKKBbdtEC2RbboHGxKAKjGEuMNZE0ox1SdlTD/77gjGIrdvew9/pgCByS80g+vtljRVwG24v1DgtcBlMRg9QEXPsg0PqNdcDEbL2L9rK15ASeBxZgu3FUgXWws1LDkw9goPVuA63dUgUVbW1Jr+EZ7Gpb1pp5xxqk6UxZ+sHJD/zqxdBaFjCuAssQaOsbqqC1DYFxI3ipKeSwrOkMm2UgV1GVTwiXY08xSwJxV4EJBD5Watrp5MkMrYB4qIgb8X00O+8oxwzFbBiLR3wYXYmrDAN9GYjlva9GLPZYeifkRD9N37e2NJp68czayT1yWVNn9EvGnrBAv36mUjDDPvieglhiPU3wPpmOZr4swboNHjI8FXN5nCG5oVOIE3zMsPNr2xJmuKM1xnA1GhYKuDpk+NqN/7gs/rRM7r3jhO7m+jqBfMOSms5GC+IbcrF7s6GCFViT8oFBfK7l/HT97jLfJz+j0uT246Xb7f0dNDQylMY5L9Ba14CZxp2jYu9Ial9hgb3n2GojNRa44NGVi+3NQkMwQ6awpaDD3eMQWixwn0wHzM4u/dsPAZYUOvsCyQcz3JpgzbpNLZqsEW7kExZYi/RcLBYSA3N6MV3fUl76Ttu8UgTlEKyMEcKaTKBwOyjWx9UhU275xtLcYnr7G41HyyzFgxItQZknOo5XsWjN0Q2LyQmz6eNXHzqjmD9+Xl5U//BmvKyLP+2tXuKD/TeSHmoyFQUwDO9j0iMTYmAc6bykI7ZUFWZo9bbkghm6uA34vJNvIvr4eQnJH5gETGLQlXU5fK7JQR9I4WbKQTENsVpKqsiVBH5L4ZtVRLTzdn93JyeiAosJYt0mqaN0L/9clHN0/f7WNjQeFVUv4tM1OdwJmFJYwyZf8Ds3RU/7Y0rRc+NG7wioZUpLpAr250nrfknkPdeqkwjNJWqmRCelmcmZdU8+dtSKpsRps27v73StKHBqy83P+bv8+qJbH3xImr4ebCtX1sETGRkCcQ4ffNcNzsoIfTtsrGOofDl02lepyQatH4IfhDhOWBWiM1GqJ7r9PtcTfRSktvyqZedYZvr//6v55tVMPBB6kUXfGuu02VFk95McP6LKsc77BjOMkrzKsFbFLh5xv18bpr9Cezio+ctAQVVydVLdJImYFiMKaENjZEccyFVkorq3Q9KYs8dZxfP4UNz/8aCyt54e9c5XGhPMDrP4XyBmmOqPEhtte2yN2wxmE1Uq5tTfV9aGPrE=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Link a client to this account"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/sync/v2/link"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Trades the short login session the client just signed in with for a long lived device session, which shows in the account's sessions list and is revoked like any other. The login session is ended. clientType and deviceId are optional and default to desktop and none.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"type":"object","properties":{"deviceName":{"type":"string"},"clientType":{"type":"string","enum":["desktop","mobile","web","cli","master"]},"deviceId":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The device session token and the account it belongs to."},"401":{"description":"Not signed in."},"403":{"description":"API keys cannot link a client."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -5,7 +5,7 @@ description: How Termix fences in every plugin, on the server, in the desktop ap
 
 # Plugin sandbox
 
-Almost every feature in Termix is a plugin, so plugins are most of the code. From 26.11.2 on, every plugin is fenced in. A plugin can only do what it was granted, and an admin sees that list before turning it on.
+Built-in features run as trusted Termix code. Installed plugins run in their own processes and frames. A plugin can only do what it was granted, and an admin sees that list before turning it on.
 
 A plugin made for an older Termix (plugin API 1) can't run this way, so it does not run at all. It stays off until it is updated. The Plugins tab names each one.
 
@@ -65,8 +65,6 @@ No sandbox covers everything. These are the limits:
 - A plugin screen can still send what it shows to another site in two ways no browser rule stops: by moving its own frame to that site, and through WebRTC. It can only send what that plugin could already see.
 - A plugin with `network:outbound` may name private addresses it wants to reach. Cloud metadata addresses are refused for every plugin and for Termix itself.
 - A plugin with `config:secrets` can read the server's environment variables and files, except Termix's own keys and data folder. Hosts Config uses this for the secrets a hosts file points at.
-- The Sync plugin can make sessions and sees the session cookie on its own requests, because it links desktops and switches accounts. Only grant `sync:provide` to the official one.
-- Official layouts, themes and Sync run their screens in the page, not in a frame. Layouts and themes draw the app itself, and Sync uses the desktop app's window. Sign in steps, passkeys, serial ports and embedded web views are drawn or handled by Termix itself, with the plugin only giving the data.
 
 Desktop app only:
 

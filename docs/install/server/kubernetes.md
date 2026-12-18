@@ -95,7 +95,7 @@ kubectl -n termix port-forward svc/termix 8080:8080
 
 Open `http://localhost:8080` and do the [first run](/install/first-run).
 
-To use your own guacd for remote desktop, run it as a second container in the same pod and see [External guacd](/plugins/remote-desktop#external-guacd-optional).
+To use your own guacd for remote desktop, run it as a second container in the same pod and see [External guacd](/guide/remote-desktop#external-guacd-optional).
 
 ## Expose it
 

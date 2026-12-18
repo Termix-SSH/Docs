@@ -1,0 +1,69 @@
+---
+id: check-a-saved-provider-configuration
+title: "Check a saved provider configuration"
+description: "Checks the stored settings without starting a login. Needs sso.manage."
+sidebar_label: "Check a saved provider configuration"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVWFr20gQ/SvDfLrCRs71Cgf6lgsU0uOu4ZwSSjBlI42tPUu76s7Ijk7ov5dZKbaJL4VCP1kav9l5b3bmacCSuIiuFRc85nhdUbFlkIqAJUQqgUnE+Q3D3kkVOgEWGzUCFuqwcT6Dv4lKBuaQNdbbDWVoUOyGMX/A5fIjrgy2NtqGhKIGB3Raq7VSoUFvG8IcXYkGI33tXKQSc4kdGeSiosZiPqD0bUJ5oQ1FHMeVorkNnokV8PbyUn9eyAl+7TZdtPoOhYqjMsPR4Lv/g9/4na1dCW0MO1dShOI0f8777TzvL8esHWkpNvp4wL47x37yWx/2/lAjw3E02JBUodSmBBY0U29yXLR1t3H+wrZuwRwWz0m8GFw5LoQSmCnunjvbxRpzHKbQiOZF9c+hi3CnNJ9gwqDBnY3OPtZTH+do4r22XS2YYyXScr5YSErM6Mk2bU1ZERoc000wFV100icKj2QjxatOFTysRjNgEcLW0WnEtu5P6g+RkyOWeuUTldODDhOgXHCeDH2fQGjmh/chNlY5f7i/O1O/pHQ5IGFLHpi8gPNp2LVIiO6/aVAqsnr7luGPdChYXyZYSkx3eyrpwG1ShWaa7wlynPB/9/Iqow/3dzDhdeHACrDb+AvdrvuKdFpI6RpwAmK3xBopqCRfEIQdxVdVJLan7f7hTl7d3sCW+uPiqxOANE9fzuQcoD/e2i31BvaVK6qpEB/LZHAjYAthTZuxEPZ+zi6s9yEB9H/r++AJqGaaVsv5dUiqndQqc57+q9sbHX2KPFF/+3v2a3Z5pug6REpVHjtXy4XzsCYrXSTO4Do0Teed9DCtKUMZiq5R7VKRi8oRYuiEON2C7nZjvZKZRyLZLVhgu6PXbOclJV0nL+Tlp9r1NBJCT7Joa+u88k1eMsxe9IBHL9Kp4aA29exHaDBPDp4saWWwUh/LH3AYHi3Tp1iPo4a/dhTVJVZH10meUTrW5xLzta2ZviP5l3/mb8QbeI338zb6Pplb3ekbGtxSP31oxtWp5d5+XN7hOH4DDX5xGg==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Check a saved provider configuration"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/sso/providers/{id}/test"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Checks the stored settings without starting a login. Needs sso.manage.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Configuration checked."},"400":{"description":"Invalid provider configuration."},"403":{"description":"Missing permission."},"404":{"description":"Unknown provider."}}}
+>
+  
+</StatusCodes>
+
+
+      

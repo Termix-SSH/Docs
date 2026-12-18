@@ -1,0 +1,69 @@
+---
+id: open-an-embedded-page-widget
+title: "Open an embedded page widget"
+description: "Gives back a grant for the address saved in the caller's own embed widget. Termix draws the page from the grant; the widget never picks the address itself."
+sidebar_label: "Open an embedded page widget"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVVFv2zYQ/iuHe2kHMHJadBigPaUFtqUD1mDxEAyBMZyls8VZIlXeyY5n6L8PJGXHaZoBfduTpNN35Hcf7z4esGapgu3Veocl/my3LLCkagME60BOYeUDaMNAdR1YBIS2XIN1KVhR23J4JeB3Drhbcg07W69ZC5hz6OwD1IF2krA9rRlWwXfpKy3+Y3rNGeB4ywF6W23kyYZWhdtVgQaV1oLlPf7iO46r4cJgT4E6Vg7xzwFtrKInbdCgo46xRFujwcCfBxu4xlLDwAalargjLA+o+z6hnPKaA47jIqKl905YIuDt5WV8PBXqMKkz4mjw3dcQv3kFeiqKAR/AKjQk4PyxwCIv8e5rS4AMVXMUyK+eaJ7yvr988zxv3lg56l+Re6XpFDKVmut0EjF9NNixNr6OmnlRNFm6Emd9O6ytu6DezppJ7ZlV7mR2sPU421reoUHhsD0qP4Q26pJDI5ovOP3ph3DklDFocEvB0rLNOk/RVM2KhlaxxEa1l3I205RY8AN1fctF5Tsc00kJV0Owuk8UlkyBw9UQS7hfjOaAlfcby+cR6u2vvD9Fzpa4jS2RqZwvdOqQyAWnzonfGYRmevnJh44i549382fV37KI9Q7Ub9iBsNPjBMVNfLD/UERCw1RzABJ4nxYFcnWCpcR04uclnbjlqtDk/s+Qxwn4e6cvMvp4N4eMB2EFUhC7dhfWFXDXsIM+cKRrYt8qbVhipOKaXcXg48S+VEViey73Nyt5dXMNG96DKAW1bg07qw1o9/DXs3JO0G+XdsN7A7vGVk3eSB63KeBagSqVmDZho9VN2RU55xMg/ie3946BW+E8W9atfKraahvLnLr/6uY6tj4HydTf/lC8KS6fVfTBB067LAfb6oV1sGLSIbAU8MF33eCs7iHPqUDtq6GLtWvDNiQ7Dn5Qzi4Rh7sjF8lMLfGpZ3eyp6MnTEbzJZU4Rk7Z6f//gsj9pfygs74l62LxyZgOk7Pd46OzocGjt8XJie6GBst0XySDW0SAaMw6HJYk/EdoxzGGPw8coucsHj0sOVBtJb7XWK6oFf4PIV//Pt1I38FLxI+z7fbJKtshfqHBDe/ztTYuzh385tPtHMfxX9YRs4U=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Open an embedded page widget"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/homepage/items/{id}/view"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Gives back a grant for the address saved in the caller's own embed widget. Termix draws the page from the grant; the widget never picks the address itself.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"{ grant }"},"400":{"description":"Not an embed widget, or it has no address."},"404":{"description":"No such widget of the caller's."},"501":{"description":"This Termix can't draw embedded pages."}}}
+>
+  
+</StatusCodes>
+
+
+      

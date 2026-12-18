@@ -1,0 +1,69 @@
+---
+id: update-a-container
+title: "Update a container"
+description: "For a compose container, pulls its image and recreates the service. For any other container, pulls the image only, so the container has to be recreated by hand."
+sidebar_label: "Update a container"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVVFv4zYM/isEnzZATbrihgF+6zoc1tvDiiWHYiiCgbGZWIst+SS6qWf4vw+SXMe9tAf0ZcCebMsk9X3kR7LHgn3udCPaGszwo3VAkNu6sZ4ht0ZIG3YKmraqPGjxoGvaM5ApwHHumIQ9SMng2T3qnBcQY5gOrJTszmME2xTDmqpT4G08muygJA9iYcvTBQVsOyjJFAtUKLT3mD3gLzY/sMONwoYc1SzswnmPOhBpSEpUaKhmzNCz99qa2wIVOv7SascFZuJaVujzkmvCrEfpmmgsTps9DoN6NdYE9J3RNsHYN9Z49uH/1eVleLzM/3pKzpF8TBgXKiZ7luJZXo4lG9AC2s/K9lwJHBR+eO2W1epXGFMCxgrsbGsKsC5+5NYYzoWL0f/Duf/NVKvJOxlfXb1OqbRegIw/sgugtZRABtg564Lfj2+lom0KEoYd6SriGRTWLKUtQlWsF1SpOBkum6rda3NBjV4WURnL5OyX/VT9YdnPqjegwpCqZ920rsIM+3QUfr7E86dtHazZ1foJkg0qfCSnaVulio6nkcmO2koww1Kk8dlyKdFxwU9UNxUvclvjEDXhOW+dli5C2DI5dtdtoPSwCQLMrT1onp9Qo3/jbjqZhVgF7SUo80CTFAMWHCUavpMRqvHlo3U1Bcyf7tdn7FejXMQe2IBnI6BNFGW4xDr9DwVLKJkKdkAefo5BJ+1Gx6iSOaUJW2KFKnVcMjn13N9HeRPRp/s1JHvwLEACXu/NhTYLuA/d0TgOcFVoE6ED+3CSc8EmZ7CP7N5kEdHO0/3uTF7f3cKBO/BCTrTZJ+lL/fTXGZ3J9P2pPXCn4FjqvEwX+dM1C7gVoFx8cBttwR7N6J2TCR1MuYT/ZDprGLjynHpNm52NrLVUgeao/uu72yB9dj5Bv/pp8cPi8ozRjXVpT2xbXcmFNrBjktaxX8CNrevWaOkg9a2HwuZtHbhLydoFjOBsK+xjFUKz12QCmFESn9NooNPi+BpAH0c1G/mf7LUkLeEnWTYVaRN4x5nUj0PuAU9DLpBNC1DhOOhQYTZfdNl8U20UhiEcgvT9ljx/dtUwhOMvLbswfTanaRZnUaF9eC8w21Hl+RvJ/e6PcQl+D2/xeO5y08WhWbXhCxUeuHuxnsOA+w8vnmdo2My3y93vqzUOw79ENikg
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Update a container"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/docker/updates/{sessionId}/{containerId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+For a compose container, pulls its image and recreates the service. For any other container, pulls the image only, so the container has to be recreated by hand.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"path","name":"containerId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The image was pulled, and the service recreated when it is a compose service."},"400":{"description":"SSH session not found or not connected."},"404":{"description":"Container not found."},"422":{"description":"The host answered with an error"},"500":{"description":"The update failed."}}}
+>
+  
+</StatusCodes>
+
+
+      

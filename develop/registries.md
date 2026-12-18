@@ -21,18 +21,12 @@ Some rules hold for every registry:
 
 - Every download is checked against the `sha256` and signature in the index before anything is installed.
 - A plugin installed from a registry only ever updates from that same registry.
-- Only the official registry can offer an official plugin id or the id of a plugin that ships with Termix. Other registries that list one are ignored for that plugin.
+- Built-in ids are reserved. An archived id can move to a community maintainer through an approved adoption.
 - Only an official signature can replace a plugin that ships with Termix.
 
-## The official registry
+## Archived plugins
 
-[Termix-Registry](https://github.com/Termix-SSH/Termix-Registry) holds the official plugins. Its index is made by a script, never by hand:
-
-1. A plugin's release workflow publishes a signed `.tmxplug` on GitHub.
-2. The registry's sync job reads every release of every plugin it lists, checks the signature, and reads the manifest and changelog out of the file.
-3. It writes `official/index.json` with every version, its capabilities, its notes and its docs link.
-
-Set `TERMIX_PLUGIN_REGISTRY_URL` on a server to read the official list from somewhere else, for example a mirror. Downloads still have to be signed with the official key.
+The old official index keeps the last signed packages available. Community authors can [adopt an archived plugin](/develop/community-registry). A signed handoff lets an admin switch registries and keep the same data.
 
 ## The community registry
 

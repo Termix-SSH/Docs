@@ -27,7 +27,7 @@ This device keeps its own data either way.
 
 ## Sync
 
-When the server has the [Sync](/plugins/sync) plugin on, the app keeps its own encrypted copy of that server on the phone. It syncs both ways, also in the background, and hosts of the server keep working offline. They can still connect from the phone with no server in reach.
+When the server has the [Sync](/guide/sync) plugin on, the app keeps its own encrypted copy of that server on the phone. It syncs both ways, also in the background, and hosts of the server keep working offline. They can still connect from the phone with no server in reach.
 
 Without the Sync plugin the app reads the server live, so its hosts need the server to be reachable. Settings, Accounts, Sync and proxy says so and how to turn it on.
 

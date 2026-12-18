@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/samba"
 description: "Create and manage Samba (SMB) file shares, users and permissions on your hosts from one tab."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Samba/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "samba"
 plugin_version: "1.2.0"
 plugin_latest: true
@@ -67,3 +67,116 @@ On hosts with SELinux enforcing, run `setsebool -P samba_export_all_rw on` to le
 - Linux hosts only.
 - Standalone Samba servers with local users. Domain joins and Active Directory are not managed.
 - Printer sharing and the homes share are not managed.
+
+
+## Reference {#reference}
+
+### Settings
+
+#### User
+
+Each person sets these for themselves in **Settings**.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Open the shares panel with new terminals | boolean | `false` | Show the shares panel beside every SSH terminal that has Samba on. You can still open and close it from the button on the right edge. |
+| Shares panel side | select | `"right"` | Where the shares panel sits next to a terminal. |
+| Shares panel size | number | `380` | Width in pixels, or height when it is at the bottom. You can also drag its edge. |
+| Show the panel button | boolean | `true` | Show a small button on the right edge of a terminal that opens the shares panel. |
+
+#### Host
+
+Set per host in the host editor, on the plugin's tab. Host defaults can set them for many hosts at once.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Samba shares | boolean | `false` | Show the Samba Shares tab for this host in its menu. |
+| Show shares panel in terminals | boolean | `true` | Let the shares panel open beside this host's SSH terminal. |
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `samba.use` | admin, user | Manage Samba shares, users and permissions on hosts you can edit. |
+
+### Actions
+
+Run these from Operations Center, Automations, the CLI (`termix ops`), the phone app or the API. See [actions](/develop/operations).
+
+| Action | Runs on | Risk | Inputs |
+| --- | --- | --- | --- |
+| `samba.list-shares`<br />List Samba shares | A host | Read only |  |
+| `samba.status`<br />Samba | A host | Read only |  |
+| `samba.start`<br />Start Samba | A host | Changes |  |
+| `samba.stop`<br />Stop Samba | A host | Destructive |  |
+| `samba.restart`<br />Restart Samba | A host | Changes |  |
+| `samba.reload`<br />Reload Samba | A host | Changes |  |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `ssh:connect` | High | Run commands on your servers. Any command, on hosts you connect it to, with your access. |
+| `credentials:use` | Medium | Connect to your servers. It cannot see your passwords or keys. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `hosts:read` | Low | See your host list. Names and addresses for hosts you can already see. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/samba/samba-shares-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.2.0
+
+#### Added
+
+- A Browse files button on each share that opens its folder in File Manager
+
+### 1.1.0
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+
+### 1.0.1
+
+#### Added
+
+- Start, stop, restart and reload Samba through Termix actions, list shares across hosts and see whether Samba runs as a status tile
+- Dashboard card with Samba state, shares and sessions on every host
+- Shares panel beside SSH terminals
+
+#### Fixed
+
+- Notes at the top of the tab no longer squeeze their text to one word per line
+- Every view in the tab shows a loading message instead of a blank screen while it loads
+- The Back button in a group's members stays pinned at the bottom
+
+#### Changed
+
+- Needs Termix 26.11.1 or newer
+- Pages use the Termix tile look, with lines between sections instead of separate boxes
+- Toolbars, loading screens, back buttons and Save bars match the rest of Termix
+
+### 1.0.0
+
+#### Added
+
+- A Samba Shares tab for each host to install and manage Samba over SSH
+- Create, edit and delete shares, with a tested config before every change
+- Samba users, passwords and Linux groups
+- Folder owner, mode and ACL entries for shares
+- Connected users, open files and disconnecting a session
+- A config editor with testparm, a log viewer and service controls

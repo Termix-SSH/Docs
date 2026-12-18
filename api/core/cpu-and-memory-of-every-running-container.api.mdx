@@ -1,0 +1,69 @@
+---
+id: cpu-and-memory-of-every-running-container
+title: "CPU and memory of every running container"
+description: "One docker stats call over all running containers, for the container table."
+sidebar_label: "CPU and memory of every running container"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVd9v20YM/lcIPq3ARc6CDQP0lqXrmu5hweIiGAJjOEu0dbV0p/KoOJqg/33gSbXduilQYE+SKPL4ffzx3YAlxYJdKy54zPFPT1CGYkcMUaxEKGxdQ3giBn3hznvnt1AEL9Z54mhgExikoqMNxK5rytCg2G3E/BFfpxNxZbC1bBsSYrUP6DRna6VCg942hDlGitEFf1uiQaaPnWMqMRfuyGAsKmos5gNK3yZnYee3OI4rdY5t8JGi/r+6vNTHOTnywj20xOdcDOyopxLWPbgyw9HgT1875f7+LcwgwQeBTeh8CYHTRxG8p0Jojr+6Oo9fVgRViALWxz0xlbB3UoH1QMyBNe7nr+V9Y11NJUiALclJtVOfMhxHgw1JFUrMcUuCZipsjou27rbOX9jWLabeLlLMYjjUekSDkfjpU186rjHHYTLpz8+h/B06hiVx455h8kGDT5adNj7Vf7YmEhvb1YI5ViJtzBcLSYEZPdumrSkrQoNj6mCkomMnfYKwJsvE151SeFyNZsAihJ2jU4tt3R/UHywnR9zrpExQTg86DI5iwXmg9HtyQjO/vAncWMX87mF5xv5+br6EHXmI5AWcTyugSQK7f616QkW21L2J8Gs6FKwvk1sKTANySumAbWKFZtqOyeW4Hx/28iKidw9LmPwhkoAViG7rL5zP4KEiDy2TwjXgBMTuKKqloJJ8QdOSv8QioT0t93dX8vruVvdLx5VF9y5NvTTP/5zRObh+f2l31BvYV66opkTxmCaDWwFbSNSw2RfC3s/RhfW6wLYQ/W99H1Qt6kjTajm/CYm1k1ppztN/fXero08cJ+hXv2Q/ZpdnjG4CU8qy7lwtF87Dhqx0TDGDm9A0nXfSw7SnUQW4a5S7VORYMQKHTiimLrQhSmO9gplH4ubufTq8oSZwD2ED9ETcnyvcl7h0p7yQl/9f+afhEHqWRVtb5xV5UpVhlqVHPMqS4pquCIMpORrMjxfByqAKpsYMw9pGes/1OKr5Y0escrE6yk8Sj9JFfS8x39g60jdo//DXfMe8gpdgf1pL3yeVqzv9QoM76j+7r8bVqQT//tsSx/E/woGPAQ==
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"CPU and memory of every running container"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/stats/{sessionId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+One docker stats call over all running containers, for the container table.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"One entry per running container, keyed by id."},"400":{"description":"SSH session not found or not connected."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to get container stats."}}}
+>
+  
+</StatusCodes>
+
+
+      

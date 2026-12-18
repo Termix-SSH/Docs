@@ -111,10 +111,14 @@ See [desktop sync](/configure/desktop-sync).
 
 ## Connect
 
-Click a host in the sidebar. What opens depends on its plugins, usually a terminal. The host's buttons and menu have every action, like the file manager or Docker. Change which actions show as buttons in Settings, Host list, under Connect bar.
+Click a host in the sidebar. Clicking an SSH host opens its terminal. The host's buttons and menu have every action, like the file manager or Docker. Change which actions show as buttons in Settings, Host list, under Connect bar.
 
 ## Host keys {#host-keys}
 
 The first time you open a terminal to a host, Termix shows its key and asks if you trust it. The key is saved on the host, and a later change is asked about again. Jump hosts are asked about the same way.
 
 Plugins, schedules and the API connect with nobody there to ask. They refuse a host whose key was never trusted, and say to open a terminal to it once. An admin can turn on Trust new host keys without a prompt in [admin settings](/guide/admin-settings) to save the first key in that case instead. Each key saved that way is written to the audit log.
+
+![Host list](/img/guide/hosts.png)
+
+Use All hosts to search, choose columns or group rows by folder. Select several rows to move or tag them together. Open Overview to see saved data. Show live cards connects to the host to fetch fresh metrics.

@@ -1,0 +1,68 @@
+---
+id: connect-a-tunnel
+title: "Connect a tunnel"
+description: "Starts a server tunnel from one of the caller's hosts. Credentials are resolved on the server. The result arrives over the status stream."
+sidebar_label: "Connect a tunnel"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNlU1v4zYQhv/KYC69KLK7LVBAt2zQot4eGjQugiIICpoaW4wlUjscOXEF//diSDn2OtkCe6sPtky9nG8+HLGmaNn14oLHCu/EsEQwEIl3xCCD99TCmkMHwROENUhDYE3bEn8XoQlRYgk3TDV5caaNYJiAKYZ2RzUEn/TZWgnLJr0bWgHD7HYUISQ3qhEjQ4QoTKYrsUAxm4jVAy5TDBEfC2T6PFCUj6HeYzWmv46pxkp4oAJt8EJe9JXp+9ZZo2nNnqLmNmK0DXVGn2TfE1YYVk9kBQvsOfTE4ijqW286OlNFYec3eCgwhoEt/RqiLOozgfNCG2JV5HotfE0v7wu6UL9vm3zdB+dFrf+H89vA8r7lo4GvKdJHSxj74GPO9MN8rj9fzsBN8J6s/oGp3sBkye2oLtXRj+9tWvidaV19HBgb/NptBk4NmHb98HbXtbUUI9TkHdUgAaRxeahK1GA7kibUWGGvVSmwN9JghbO+HTbOX5nezbLDOLM5aiwwD5uOzogDt1jhmJcOWFz4/ysMDEvizr1MM4oF7gw7s2pzhabVFPnaDK1ghY1IH6vZTNLGkl5M17dU2tBplR81Ajuwk30KYUWGia8Hjfzh8VCMaEPYOjpfMb37jfavK2cm7nRmcyjnhl7bq7FozkmG1STCYnr4JXBnNOZP98s32d9RjNplCVvyEMkLuHxe1Ulg909qHzRkamIwET4mo2B8nWRpY+rueUqvseWssECn3rIEi+l44dOzfDWiT/dLyHqIJGAEotv4K+dLuG/IQ8+k4RbgBMRsKeqKVQZZOhHlvSxStOfl/uZKXt8uYEt75RWL8xt4dtKAdC9/v0nnVfrtpd3SvoDnxtkmO4onNyUsBIxVTMejFsKzn3Zb431IAn1v/F65TW2kfKQUhn+cMPpzHt4T9o7EuaTd/AJu8yPLThu+RNilocyl+SWo5gedj3VInXCioeB0Iq9vF3ociWMu54efyu/L+Zsq3wSmlPlqcK1cOQ9rMjIw6cUUum7wTvaQkRGhDnbotB/SkGOtG3AYhGKaDOVMZ/xZOSYagpnQdul+PN06/6/bM0+10IvM+tY4r+klHI4TRh/whFE8djdiukYTSh8LbFIrH3AcVybSn9weDrr8eSBWuj2eaJlRhnmgE/i2tM/10+pcLTUelbdDZsPF/azQe8X97e93iqvVdM9Pg8bmGYv0XSEWGFIHEhrT2oit8ZvBbBJdkk39/Asb8RtN
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Connect a tunnel"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/tunnels/connect"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Starts a server tunnel from one of the caller's hosts. Credentials are resolved on the server. The result arrives over the status stream.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string"},"sourceHostId":{"type":"integer"},"tunnelIndex":{"type":"integer"},"mode":{"type":"string"},"endpointHost":{"type":"string"},"sourcePort":{"type":"integer"},"endpointPort":{"type":"integer"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Connection request received."},"400":{"description":"Invalid tunnel configuration."},"403":{"description":"Access denied to this host."}}}
+>
+  
+</StatusCodes>
+
+
+      

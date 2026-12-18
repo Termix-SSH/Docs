@@ -72,3 +72,5 @@ npm run validate
 - [Project layout](/develop/project-layout) explains every file.
 - [How it works](/develop/how-it-works) covers what your plugin is allowed to do.
 - [Releasing](/develop/releasing) when you are ready to ship.
+
+The plugin kit is frozen. Its stable contract is listed in `packages/plugin-sdk/stable-api.json`. Breaking changes require six months of notice.

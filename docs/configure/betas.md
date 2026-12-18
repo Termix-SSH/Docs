@@ -5,7 +5,7 @@ description: Try new versions of Termix and its plugins early.
 
 # Betas
 
-Betas are early builds of the next version. They come out on Tuesdays and Fridays when there is something new. They can have bugs, and your feedback is what makes the stable release better.
+Betas are early builds of the next version. They come out on Tuesdays when there is something new. They can have bugs, and your feedback is what makes the stable release better.
 
 ## Termix betas
 
@@ -17,7 +17,7 @@ Use the `beta` tag:
 image: ghcr.io/termix-ssh/termix:beta
 ```
 
-Add `-minimal` or `-full` (`beta-full`) for a different [plugin set](/install/server/docker#plugin-sets). Then `docker compose pull && docker compose up -d`. To go back, change the tag to `latest`. Back up first, since a beta can change the database in a way an older version can't read.
+Run `docker compose pull && docker compose up -d`. To go back, follow [Going back](/install/updating#going-back). Back up first, since a beta can change the database in a way an older version can't read.
 
 ### Desktop
 

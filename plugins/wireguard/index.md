@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/wireguard"
 description: "Install WireGuard on your hosts and manage interfaces, clients and configs from one tab."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-WireGuard/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "wireguard"
 plugin_version: "1.1.1"
 plugin_latest: true
@@ -56,10 +56,111 @@ Interfaces named `wgtx*` belong to the Tunnels plugin and are never shown or cha
 
 ## In Host Metrics
 
-With [Host Metrics](/plugins/host-metrics) on, this plugin fills its WireGuard card. It lists the host's interfaces and brings them up or down, which needs edit access to the host. Click an interface to open the WireGuard tab. Turn on WireGuard for the host first.
+With [Host Metrics](/guide/stats) on, this plugin fills its WireGuard card. It lists the host's interfaces and brings them up or down, which needs edit access to the host. Click an interface to open the WireGuard tab. Turn on WireGuard for the host first.
 
 ## Limits
 
 - Linux hosts only. Boot start needs systemd.
 - Clients get an IPv4 address from the subnet. IPv6 on the interface is supported for NAT, but clients are not given an IPv6 address.
 - A client config shows the server endpoint as it was when the client was made.
+
+
+## Reference {#reference}
+
+### Settings
+
+#### User
+
+Each person sets these for themselves in **Settings**.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Open the WireGuard panel with new terminals | boolean | `false` | Show the WireGuard panel beside every SSH terminal that has WireGuard on. You can still open and close it from the button on the right edge. |
+| WireGuard panel side | select | `"right"` | Where the WireGuard panel sits next to a terminal. |
+| WireGuard panel size | number | `380` | Width in pixels, or height when it is at the bottom. You can also drag its edge. |
+| Show the panel button | boolean | `true` | Show a small button on the right edge of a terminal that opens the WireGuard panel. |
+
+#### Host
+
+Set per host in the host editor, on the plugin's tab. Host defaults can set them for many hosts at once.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| WireGuard | boolean | `false` | Show the WireGuard tab for this host in its menu. |
+| Show WireGuard panel in terminals | boolean | `true` | Let the WireGuard panel open beside this host's SSH terminal. |
+| Alert when an interface is down | boolean | `true` | Send an alert when an interface that starts at boot is not active. Checked when the WireGuard status is read. |
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `wireguard.use` | admin, user | Manage WireGuard interfaces and clients on hosts you can edit. |
+
+### Actions
+
+Run these from Operations Center, Automations, the CLI (`termix ops`), the phone app or the API. See [actions](/develop/operations).
+
+| Action | Runs on | Risk | Inputs |
+| --- | --- | --- | --- |
+| `wireguard.list-interfaces`<br />List WireGuard interfaces | A host | Read only |  |
+| `wireguard.down`<br />WireGuard interfaces down | A host | Read only |  |
+| `wireguard.start`<br />Start WireGuard interface | One item on a host | Changes |  |
+| `wireguard.stop`<br />Stop WireGuard interface | One item on a host | Destructive |  |
+| `wireguard.restart`<br />Restart WireGuard interface | One item on a host | Changes |  |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `ssh:connect` | High | Run commands on your servers. Any command, on hosts you connect it to, with your access. |
+| `credentials:use` | Medium | Connect to your servers. It cannot see your passwords or keys. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `notify:send` | Medium | Send alerts. To you or other users, and through the channels they set up. |
+| `hosts:read` | Low | See your host list. Names and addresses for hosts you can already see. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+| `kv:own` | Low | Remember small settings. Kept separate from other plugins. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/wireguard/wireguard-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.1.1
+
+#### Fixed
+
+- Copy buttons work on servers opened over plain HTTP
+
+### 1.1.0
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+
+### 1.0.0
+
+#### Added
+
+- Start, stop and restart interfaces through Termix actions, list them across hosts and see interfaces that should be up but are down as a status tile
+- A WireGuard tab for each host to install and manage WireGuard over SSH
+- Create server interfaces with optional NAT, IP forwarding and a firewall port
+- Add clients with generated keys, a free IP, a config file and a QR code
+- Turn clients on or off, rotate their keys and remove them
+- Live handshake and traffic for every client
+- A config editor with a check before saving, a log viewer and service controls
+- A WireGuard card in Host Metrics
+
+#### Changed
+
+- Needs Termix 26.11.1 or newer

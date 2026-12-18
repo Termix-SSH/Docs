@@ -1,0 +1,59 @@
+---
+id: get-the-theme-to-show-the-current-user
+title: "Get the theme to show the current user"
+description: "The user's chosen theme id, their own theme and density, the admin default, the themes an admin added for everyone and whether TERMIX_SAFE_MODE keeps plugins off. The browser picks the final theme from these."
+sidebar_label: "Get the theme to show the current user"
+hide_title: true
+hide_table_of_contents: true
+api: eJzdVU1v40YM/SsEL70ocnbRooBv6TZZZIu0QeNFWgRGMB7R1sTSUJ2h4ngF/feCI63txl4ge+1JA4ofj5w3jx0WFG1wjTj2OMVZSdBGCj9EsCVH8iAl1QSuyPTkAvDmq834Agry0ck2/QRT1M5DQUvTVjKYkmcE48efpiiogCUHoGcKW/ZDmk1JUlKA2eWfN9d/Pd5dXF0+3vzx6yWsiZoITdWunI/Ay2UOCnEReBMpQOPsOqZCS+dNNQJbBq71GCnHDMWsIk4f8LMG3AZaUiBvKeI8w0CxYR8p4rTD9+fn+vnvQO5LI/tOwO3mokU0vWUv5EUjTdNUzhqNnDxFDe8w2pJqoyfZNoRT5MUTWcEMm8ANBXFD8ZT+ujhwjBKcX2GGvq0qs6gIpxJa6jMcJxzfmPUNOfs+G3wPc5oQzBYzdEL1G2q5E+C/pj2O7lNN3vhTiU90nGh2qhPyba3Xa7luzBDNoTYVZhiY6y3O+wyjWdINF4c4FswVGZ+AKJQfz98d3/7vLBDdylMBzufazk+nSHJlXEUFCEMgU+zpkqNmrklKLnCKK0pTM1LiFCf6zM6aPR8nFfMaM4wUnikoZTtsQ4VT7AZTj9mrun9zG2BGoXYvMPhghs8mOB1eupTRmhAn0uAUS5EmTicTSYE5vZi6qSi3XOsw5orAtiGN+6HDBZlA4aJV0A/zPuvQMq8dHVpM436j7c5ykOLO7lh1mGh3C4pFe7YDS0YnzMbDlV6lYv50Pzvq/o5idOxBeE0eInkBl7QJtAgH9yU9RSjJFBTARPglJU2Kk+5IA9OtHra053/qSh+AVhtclF4mIX3ayDcRfbqfweAPkQTMQKIz53O4L8lDE0jhZuAExKwpqsVSoTwAfqbwzS4S2sNxf/ckL26vYU1biGKCOL+CjZMSpH55PGpn5/r9o13TNoNN6Ww5FIr7MjlcCxgrUcNGX90qY7Q13nNy0P/Gpx1BVRwfk/NLTl07UX3Akf0Xt9dKfQpxgP7+5/xdfn7U0QcOw8JZtK6SM+dhSUbaQDGHD1zXrXey3a2bgm1ba+/7zRe4FYrpFhqOUpukXyMlPtLhqhCGWPImWWwbgibSN/8aVLdfIf/L9TvQU+hFJk1lnNfZJV3rRil8wNdSiBkmMZxnWHIUdem6hYn0OVR9r+Z/WgqqT/O93g1ihAMlk3StaasstpYaScJYtcO7frWmVbB2Iv3xcoZ9/y/QbyhK
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get the theme to show the current user"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/user-preferences/look"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The user's chosen theme id, their own theme and density, the admin default, the themes an admin added for everyone and whether TERMIX_SAFE_MODE keeps plugins off. The browser picks the final theme from these.
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"What the theme is chosen from.","content":{"application/json":{"schema":{"type":"object","properties":{"themeId":{"type":"string","nullable":true},"defaults":{"type":"object","properties":{"theme":{"type":"string","nullable":true}}},"themes":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"theme":{"type":"object"}}}},"own":{"type":"object","nullable":true},"density":{"type":"string","enum":["compact","normal","roomy"]},"safeMode":{"type":"boolean"}}}}}},"401":{"description":"Not signed in."},"500":{"description":"Failed to read the theme."}}}
+>
+  
+</StatusCodes>
+
+
+      

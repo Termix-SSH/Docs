@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/network-devices"
 description: "See and manage routers, switches and access points over SNMP and router APIs."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Network-Devices/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "network-devices"
 plugin_version: "1.2.0"
 plugin_latest: true
@@ -90,3 +90,86 @@ Turning a port off, cycling PoE and restarting a device need the Manage network 
 - Termix only reads and changes ports, PoE and restarts. It does not edit VLANs, DHCP or firewall rules.
 - OPNsense, OpenWrt, UniFi and pfSense were written from their API docs and have not been tried on real hardware yet. Cisco was tested against a simulated IOS shell.
 - Termix does not restore a configuration. Download it and load it on the device yourself.
+
+
+## Reference {#reference}
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `network-devices.view` | admin, user | Open the Network tab and see devices, ports and clients. |
+| `network-devices.manage` | admin | Add devices, turn ports on and off, power cycle PoE and restart devices. |
+
+### Actions
+
+Run these from Operations Center, Automations, the CLI (`termix ops`), the phone app or the API. See [actions](/develop/operations).
+
+| Action | Runs on | Risk | Inputs |
+| --- | --- | --- | --- |
+| `network-devices.list-devices`<br />List network devices | The server | Read only |  |
+| `network-devices.list-ports`<br />List ports of a device | The server | Read only | `device` |
+| `network-devices.poll`<br />Read a network device | The server | Read only | `device` |
+| `network-devices.set-port`<br />Turn a port on or off | The server | Changes | `device`, `port`, `state` |
+| `network-devices.poe-cycle`<br />Power cycle PoE on a port | The server | Changes | `device`, `port` |
+| `network-devices.reboot`<br />Restart a network device | The server | Destructive | `device` |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `network:sockets` | High | Open its own network connections. It can listen on ports and connect to any address directly, without Termix checking each connection. |
+| `network:outbound` | Medium | Reach the internet. It can send requests to outside services. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `notify:send` | Medium | Send alerts. To you or other users, and through the channels they set up. |
+| `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/network-devices/network-devices-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.2.0
+
+#### Added
+
+- Configuration backups: save the configuration of RouterOS, OPNsense, OpenWrt, UniFi, pfSense and Cisco devices every day or every week, keep a number of versions, compare two of them and download one, with an alert when it changes
+- UniFi Network: the ports of every adopted switch, PoE power cycling, wired and Wi-Fi clients and LLDP neighbors
+- pfSense, through the REST API package: interfaces, ARP and DHCP clients, and restart
+- Cisco IOS and IOS-XE over SSH: interfaces, MAC table, ARP, CDP neighbors, and turning ports off or on
+
+#### Fixed
+
+- An unexpected error no longer sends its text back to the browser
+
+### 1.1.0
+
+#### Changed
+
+- Device fields are a shade darker than the page, like every other field
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- Its process stops when it has nothing to watch or run, and Termix starts it again when there is work, which saves memory on Termix 26.11.2 and later
+
+### 1.0.0
+
+#### Added
+
+- A Network tab with devices, ports, clients and neighbors
+- Support for SNMP devices, MikroTik RouterOS, OPNsense and OpenWrt
+- Alerts when a device or a watched port goes down
+- Turn a port off or on, power cycle PoE and restart a device
+- Find SNMP devices in an address range
+- A dashboard card and actions for rules, the CLI and the assistant

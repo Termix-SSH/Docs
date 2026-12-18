@@ -1,0 +1,68 @@
+---
+id: check-a-file-can-be-downloaded
+title: "Check a file can be downloaded"
+description: "Opens the file for reading and closes it again, so the browser knows to ask for a sudo password before it starts a download link."
+sidebar_label: "Check a file can be downloaded"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNlU1v40YMhv8KwUsvsp1uCxRQT9mgC2SLxQaNi6AIjIKWaGsiaUY7pOK4Qv77giP5I8nuYW/1wZZHHOp9yeGjAUuWIrpOXfCY4+eOvYBWDBvXMGxChMhUOr8F8iUUTRAWcAq0JeczkJCC1zHshCPUPuwENABJnTYTSF8G6EhkF2IJa96EyJZAlKIKEJRh55tAJTTO13PMUGkrmN/jB1PwiTxtOeIqw8hfehZ9H8o95kP66yKXmGvsOcMieGWvdou6rnEFmafFg5ixAaWouCW70n3HmGNYP3ChmGEXQ8dRHUuKYxEX/HV5Fioand/ic4YdafWNG+ljCqULXsZE7y4u7OdlfZeHyhbkYc2puHNL/Ou3oj85ESt9R5FaVo6SgQ8wSYQQT50qyP+kljF07PmQ85e3OW84tm7cX7J3XP4OnrmUW+uTE7BiztHctKxVKDHHLkiqU/KOi67pt87PqHMLe/SsHVu0ODTyquKixgyF4yNHa+WAfWwwx2Fcesbslah/Qh9hacqeYIzBDB8pOlo3h7ak1WRnQ32jmGOl2km+WGjaOOcnaruG50VorSMrU1D00ek+SVgzRY6XvZm4Xz1nAxYh1I7PV6hzf/L+uHKW4taOzyjlPNHxJJgW85zCMJ+CMJsuPoTYkmn+eLd84/526qeGmj0IewXnU2vtISG6/9JRhoqp5Agk8D4lTSNpYWljavm5paO20RVm6OxpYwhm6CkpfdjpdxV9vFvCGA/CCqQgbutnzs/hrmIPXWSTm9lAK9UstlJwyb5gCI8cv+siqT0v9w9X8vLmGmrejyCxKdk5rUDbp3/f2DmG/nhpa95nsKtcUR2IdXzMHK4VqDCIySEWws5PuwvyPqQAu09+HzwDNzJNl3HprxPR/hgP7ysCHQBzHL4TiZzfhFQ1p7YNp+m5vLm20eEoo/V3v81/nl+8qciVUdhUrnvX6Mx52DBpH1nmcBXatvdO9zBOukAZir612mnFLppHiKFXltRFw0NLCbLTkUoEAHpBugMduHwtZjih+//x/hnPofKTLrqGnDeTCWDD1IZ7PDEQMzynoJl7wcFVhpXxM7/HYViT8N+xeX625S89R0PT6oS6kUM4nsZErZr3qV2pQLOlSbPwph8H+9V7zoh1xPbN51tjzXp6X7ahtD2Rdpil7xwxw5CakLiW1gZsyG972iY0pJz2+Qp8Ttbm
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Check a file can be downloaded"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/downloadCheck"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Opens the file for reading and closes it again, so the browser knows to ask for a sudo password before it starts a download link.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"path":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The file can be read."},"400":{"description":"Missing parameters, no session or the file can't be opened."},"403":{"description":"Permission denied; needsSudo is true."}}}
+>
+  
+</StatusCodes>
+
+
+      

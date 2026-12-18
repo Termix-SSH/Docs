@@ -39,3 +39,5 @@ Share a credential with users or roles from its menu.
 Each person gets their own encrypted copy. It updates when you change the credential and is removed when you stop sharing.
 
 With Use, the server signs in for them. Quick Connect, copying a password and host export never show the secret, and the desktop app gets the credential without it, so those hosts connect through the server.
+
+The credential list shows the login type, user and host count. To create a key pair, choose Ed25519, RSA or ECDSA.

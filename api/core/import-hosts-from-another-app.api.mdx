@@ -1,0 +1,68 @@
+---
+id: import-hosts-from-another-app
+title: "Import hosts from another app"
+description: "Reads hosts from Termius or another CSV, MobaXterm, PuTTY, SecureCRT or mRemoteNG files. With preview set it only returns what it found. Otherwise the hosts are imported in batches of 100 with the same rules as bulk-import. The user needs the host create and edit permissions."
+sidebar_label: "Import hosts from another app"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVktvGzcQ/isDntcrJy1QQLfESFunaGJYSt3AEIrR7khLa5fcDIeWVUH/vRhy9bCtHHKvL9aS8+Y338zW1BQqtr1Y78zY3BLWARofJMCCfQdT4s7GAJ4BnZeGGK4mfxXwp5/j30LcFXATp9OvBUyoikxXt1OV7W6p80KffoOFbSmUcGelgZ7p0dIaAglYAe/aDTBJZBdg3WA6XPjo6hI+q6u1DQTS0BAQMoHtes9CNVgHc5SqoQB+AW8uL2GtLlQ6YEfAsaUAGGAe29VFVith2hDEQAyOqA4H21AxoRCgq4FqK9Br2iFY70JpCiO4DGZ8b66TmST24Ul/mllhmL5FCvLe1xsz3qZPy1SbsXCkwlTeCTnRK+z71laotR49BC341oSqoQ71l2x6MmPj5w9UiSlODN2bVEV11rPvicVSUJV8fNRFZtyYwlihLpyz+VzdYUcnUkHYuqXZPYv5xd1utyvMwnOHZ24LQy52Gi9G8Vq3jB5TmM7P8Uk/NYgoolGGhJiKNbCOE2Dc0sx2hekxhLXn+pyL54DVBz2CrcMgxLBXL2DdkEuvrJWCBgN4R6WmWNMCYytfAvH5Mrz09CVQDQvPMJn8PgDymWHnE7LUmIolJ/6ReM1WTs3PvW8JnV4P/XDucpcrzRR670J+rreXl/rveVh32jdrDLlxCm0+DSsDHphCbKXMcL8ZygI2pBZ8XpzcEfiyhimPn895ng6aASof2xqcF5gTMOFe6afXSp+8ALatX1MN4vdhpnKWRjPuSBpfm7HpfUiIRWnM2Iz6Ni6tu8DejrLSBaUOHGHfD+2dIMWPxNqrWxO5NWOzzUe7V+/51UfO9PYEWcYU5hHZ4nxoquE05ZDAYsamEenDeDRKyH4q6Qm7vqWy8p2+2WwAtZVNCmFOyMTvoqZwP9sVW1N5v7J0eoK9/YM2h5MTExOlhhzKqaEDWDQWzTmJKXiSkCmGH78OXWo+3k1fZT+hxG4gfkUOAjlRRlUwqBPP9t9EU9AQ1sTKo++T0cR9KpYUy0wWx5SOTJSyUipSb1nEFAPjmIe1fDeij3dTyPIJpCgQ7NJdWFfCnQK2Z9JwCx0WgisKelJRTa4i0Ib7bhYp2tNy/3Al391cw4o2EARZrFsOM6d7+udVOgfRHy/tijbKXLZqsqNwdFPCtQBWkibbIAt+7QbtCp12IVai9+g23hFQGyj3ls6c2+O0+pDBezJI7vcz4UiCh1FwGAGz4wDY8/yRr0/Z8wXBHq9OaDHPyAMR6udOQbPw6XmsaHxmaNN3N9fao8Qh1/jtL+Wb8vJV6a8851E+j7aVC+tgQSiRdQ+58l0XnZUNZEIJUPsqdvpI0pBlLSawj0IhwUVZqEN3nJb7HeBkR9ovRtj3L2PZntTv/93q/G6VW1DoSUZ9izZNxsTd24H8782R/JVRTunfaEcfBsCsMOpSVbbbOQb6wu1up8ffIrFy8uzI8ZmATW7DhP0VbRJ80otdTDUwFW9jZrQXy5s2wmFa3XyeKMnOhyWw87XqMK51kcO1GRvFfUJFIvR0tjUtumXEZeLEZFP//gOg8Qzf
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Import hosts from another app"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/import-export/app-import"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Reads hosts from Termius or another CSV, MobaXterm, PuTTY, SecureCRT or mRemoteNG files. With preview set it only returns what it found. Otherwise the hosts are imported in batches of 100 with the same rules as bulk-import. The user needs the host create and edit permissions.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["files"],"properties":{"files":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"content":{"type":"string"}}}},"format":{"type":"string","enum":["auto","termius","mobaxterm","putty","securecrt","mremoteng"]},"password":{"type":"string","description":"The mRemoteNG master password, when the file has one."},"defaultUsername":{"type":"string","description":"Used for SSH hosts the file has no username for."},"overwrite":{"type":"boolean"},"preview":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"What was found, or the import result. needsPassword is set when the file needs a master password."},"400":{"description":"The files could not be read."},"403":{"description":"Not allowed to import hosts."}}}
+>
+  
+</StatusCodes>
+
+
+      

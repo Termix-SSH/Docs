@@ -1,0 +1,68 @@
+---
+id: open-the-native-rdp-client
+title: "Open the native RDP client"
+description: "Opens the operating system's own RDP client (mstsc) for an address. The password is never passed; the client asks for it. Windows desktop app only."
+sidebar_label: "Open the native RDP client"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVVFv20YM/isEX9YBspwVBQZoT2m7AemwNUg8BINhDGeJsS6W7q5HKo4m+L8PPCmxmmQP3dP8YptH8r77SH4csCIuow1ivcMCPwdyDFIT+EDRiHU74J6F2u8Y/MHB1cdLKBtLTuBNy8Ll93DrIxgHpqoiMeewqgmCYT74WIFlcHRPMVmo+inlnhIY3nOKtpLDjXWVPzBUxHvxAUwI4F3T55ihmB1jscYrar0QfBxdcJMhU9lFKz0W6wG3ZCLF805qLNab4ybDSF86Ynnvqx6LIf21kSosJHaUYemdkBM9MiE0tjRKw/KOlYsBuaypNfpL+kBYoN/eUSmYzRKtsfYsCiVEpUwssUYk6ymSJVq3w2OGwcf5gXVCO4p60jFFZ1p6NazyrbHulaP0UUQcvOPx8rdnZ/r1dWlvapKa4rwAPpCjKtf8714L+c0yawfoYyavdy+9fvcCsXNOPa1L+WdFzFHhtSS1r7DAoLxkGIwWCZeh6XbWLUywy5iKu5hCl86IvadFrAJqmeM9RU5V7mKDBQ6j6YjZMzR/+i7CimJrH2D0wQzvTbRm24zsTNb0jlvTNYIF1iKBi+VSUmBOD6YNDeWlb5XhWaNda0+Meebt9lQWTaSAkxsWkxNm049ffGyNXvjpZvUC+jUxW+9A/J4csFZo4lMv8dH+nfoTajIVRTAM71NSMK5KbikwFar0fm/pGTYT7K/UY4baSJMLZjj2HN4d5F8RfbpZwegPTAJGgO3OLazL4aYmByGSws3ACojZE6ulpIpcSeDvp6577RUJ7QjsPzJ5fnkBe+qBxcSkVwcrNUj78NeL5zy5fju1e+ozONS2rMeL+HRNDhcCphTWsMlXtXKKLo1zPjnouXG9dwTUMI2ToWJzdZKpn8fOO0nI46A/KsfZXChOh4/6MJMM62594tOKJsRpKM4vL3QiKPJIytsf8x/ysxdcffCREv5tZxtZWAe3ZKSLxDl88G3bOSs9jPPLUPmya5VVqcnGtCmi74Q4HzWPpTVJvSbcumcSV+OYz9bKcyDDSaX/r9tp7FehB1mGRqugYq4qNUw6t8aTzqXtMVe6NIFPWrfJprqvcRi2humP2ByPav7SUdQ9tznJWVpzGY5Nm8RxT32qXWJssVJk6t504/w/23EqbE/KfPn5WiVpO+3K1lcaE81BEZsDFogZ+lSVJH/JNmBj3K4zu6QgKac2tfl6lJ+NbkL6qEmunyEchtFjpUJ2VHEfH5SEDY+b4/H4DynMBVo=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Open the native RDP client"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/remote-desktop/native-rdp"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Opens the operating system's own RDP client (mstsc) for an address. The password is never passed; the client asks for it. Windows desktop app only.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["host"],"properties":{"host":{"type":"string"},"port":{"type":"integer"},"username":{"type":"string"},"domain":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Whether the client opened."},"400":{"description":"Missing host."},"404":{"description":"Not running in the desktop app."}}}
+>
+  
+</StatusCodes>
+
+
+      

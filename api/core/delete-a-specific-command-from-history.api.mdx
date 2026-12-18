@@ -1,0 +1,68 @@
+---
+id: delete-a-specific-command-from-history
+title: "Delete a specific command from history"
+description: "Deletes one command from the caller's history for a host."
+sidebar_label: "Delete a specific command from history"
+hide_title: true
+hide_table_of_contents: true
+api: eJylVVFv20YM/isEX/Yiy1mxYYDe0m4F0mFYsGQIhsAYzifauli6U49UbE3wfy94p9pu0j4U84Mt88jjx4/kpwlrYhtdLy54rPBXakmIIXgCG7rO+Bo2MXQgDYE1bUvxB4bGsYQ4wiZEMNAElhILFLNlrB7xnmLnvGlxVWCkjwOxvA31iNWU/rpINVYSByrQBi/kRY9M37fOGsWxfGIFMyHbhjqjTzL2hBWG9RNZwQL7GHqK4oj1VBHc1Bd+zgttKeJRU6QqLg5ZovNbPKaPQuQ+eM43vbm60p8vSXk3E1EncmrgwVpi3gxtO5aa46evRf3hmJ3fwueaoTfRdCQUOQX9/LWg98a1VIOEOdnnJpSoUDuSJtRYYR84sWCkwQqXfTtsnV+Y3i2Zm4XMDVjOwYu5X8t8JxbIFJ8parcmHGKLFU7ZdMTiBaJ/whAhtfQA2QcLfDbRmXWbOZutqZaNGVrBChuRnqvlMkE5lHQwXd9SaUOnvK8UgR2ikzFBWJOJFK8HreZxdSwmtCHsHF1aTO9+p/FkubjiTqckQ7m86NRvxaI1JzesZics5of3IXZGMX94uH9V/R0xu+BBwo48MHkB59MyaJIQ3X9pYqEhU1MEw/A2XQo6L+qWAss8iOeSTthyVVig02zZBQv0JiF92ss3EX14uIfsD0wCRoDd1i+cL+GhIQ99JIVbgBMQsyNWi6WavCUIzxS/WUVCe0n3dzN5fXsDOxqBxUTRHdg7aUC6w7+vyjm5fj+1OxoL2DfONjkRn9OUcCNgrLCGzb4Q9n6Otsb7kBz03PhR5Y5aprxmKj9/nYXrtzy8l0JzdaErJz3RJm5CosuJ+uO8Nte3N7ozFDnX/OaX8sfy6hUV70KkBG89uFYWzsOGjAyRuASVoME7GSHvOkMd7NApadKQi1ocxDAIZXFRgehMEtF5lrKygwHuybqNs1/q+ywRL0FNZ4n+f++GPEBCB1n2rXFeQSblmWYVe8SziumMXegYntheXMJMWrYqUlM0fprWhunv2B6Pav44UFR5WZ3lKmsJ5olKyrOjMTGfalzcK0p1b4e8nC9eSao6Jw2+/fNO9WI9v9q6UGtMNHss0neFWGBIPCZtSrYJW+O3g9mm9U536ucTkDefyQ==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Delete a specific command from history"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/ssh-terminal/command-history/delete"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Deletes one command from the caller's history for a host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"hostId":{"type":"integer"},"command":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Command deleted successfully."},"400":{"description":"Missing required parameters."},"500":{"description":"Failed to delete command."}}}
+>
+  
+</StatusCodes>
+
+
+      

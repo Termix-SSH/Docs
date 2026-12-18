@@ -55,7 +55,7 @@ When the phone opens an RDP host itself, it shows the computer's certificate fin
 
 ## Passkeys and security keys
 
-When the server has the [Passkeys](/plugins/webauthn) plugin on, the sign in screen shows Sign in with a passkey or security key. It opens your server's own sign in page in the phone's browser, where Face ID, a fingerprint, or a YubiKey over NFC or USB all work. The app picks up once you are in. This needs Termix 26.10.6 or newer.
+When the server has the [Passkeys](/guide/login) plugin on, the sign in screen shows Sign in with a passkey or security key. It opens your server's own sign in page in the phone's browser, where Face ID, a fingerprint, or a YubiKey over NFC or USB all work. The app picks up once you are in. This needs Termix 26.10.6 or newer.
 
 The app can't use passkeys in its own screens. A passkey belongs to your server's address, and iOS and Android only allow that inside an app when the address is built into the app, which a self-hosted server can't have.
 

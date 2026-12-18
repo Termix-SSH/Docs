@@ -1,11 +1,11 @@
 ---
 id: list-the-plugin-frontends-the-login-screen-needs
 title: "List the plugin frontends the login screen needs"
-description: "No auth. The login screen draws login methods and second-factor steps that plugins provide, before anyone has signed in. Returns only enabled plugins that contribute login methods or second factors, with the fields the browser loader needs and the ids they contribute. Nothing operational: no versions, capabilities, grants, settings or errors."
+description: "No auth. This is the reverse-proxy-safe form of GET /plugins/public-manifest: core serves it under the /plugin-api prefix that authenticated reverse proxies already bypass for plugin traffic."
 sidebar_label: "List the plugin frontends the login screen needs"
 hide_title: true
 hide_table_of_contents: true
-api: eJztVMFu5DYM/RWCZ8Wzm0MPvqXAtsh2sQi6UwRFOlhoZM5YHZtyRTqTqeF/LySrk0mCPeyht55sUI/iexT5JmxIXPSD+sBY4+cAdtS2gnVL0IW9ZxAXiRiaaI9SQj1pGxoByw0IucDN1c46DRFEaRDQ1ioM3bj3LDDE8OgbMrClXYgElk+BCVorIH7P1IDnCn4lHSMLBO5OQGy3HTXnK/J9LrBGvx2VXrFIZTMJWEiIgaPXFrQl2HnqGsm/2xiOQhG6YBuKwERFQTr0C+h0UaWCz0Fbz3sIA0WbGmS7GjjAI0XxgcWAs4Pd+s6rJzGwj5ZVDAipet5nZhRjiFL9wWhQ7V6wfsC7RRZuDEaSIbCQYD3h9bt36fPyRT4lrVe5UEf/dqTCeTa4NABr3JOiwcFqizWuCmY1jNvOu6vest+RJIRQTNyxfphwjB3WOC2hGc2rsr+HMcKaYu+fYMGgwUcbfaKR2ZZoJryzY6dYY6s6SL1aaU6s6Mn2Q0eVCz3O87xJDNwYvZ4yhS3ZSPFmTLQfNrOZ0IVw8HQZsYP/hU7nyMUVX1xL/ULl8qIJ9TRQ4ZI0ZxjWBYSm/PwUYm8T54/36zfqv5CkFwYNB2IQYgXPeVBSkRD933keoKU8S1bgx3zpeZ5yYoWzeSHpzG1RhQZ9qrZA0CDbzPTPo36T0cf7NSz4NGZgNS/RVVqh+5YYhkiJrgGvoPZAaf/IUUPsCMIjxW+qyGwv2/3dnby5u4UDnUDUxrQAZQ37p69v5Jyh39/aA50MHFvv2qWQPJep4FbBOpWUVrAQjlyynWUOGZDOiw9RJ7Ssk+ddyKq9dklmmf6bu9s0+svOY43XP1Tvr6v3byQlx3TJ4J7zKvhgXVuWFprgxp5YBbxKogUxjEqSGz8E0d5yql+m4JMXzSJK+i4GVuLiZi+8OXvZa0Jpm1KC/m/r/7GtL1ui9KSrobOe03tme52KJz9gkZxc+pUrbwy2QTSBpmlrhX6L3Tyn8F8jxWSUm2fjXVzx2fh//rDGef4HQBrA8g==
+api: eJzdVMFu3EYM/RWCZ63WzaWAbm6QBk6DwkC2MAp3UXAlajVdaUYdUvaqgv694Ei2N3ZzyLUnCdQj+R5FvgkrljK6Xl3wWOCvAWjQJodd4wScgDYMkR84Cm/6GM7jRqhmqEPsINTw8cMOtn07HJ2XbT8cWlduOvKuZtECyhAZhOMDCziFwVccU8U1ZUO9gz5y7c6gDWnqzV5dScrVU1+wvo4FqI1M1QiHsScR4wBLHdBIde3K/A+PGSodBYt7vF1o4T7DyNIHLyxYTPju6soeXwv/HIxPST0dWl7LSo7znGHH2oQKCzyyYoY9aYMFXkjYms5vTQEzTBOIxmnCIbZY4LSEZsxe0fg9DBF2HDt3XgYXMcMHis5oJfZrNAmoaWgVC2xUeym2W02JOZ+p61vOy9DhPM97Y1AO0emYKByYIsfrwWTc7+dswjKEk+PLCPXuFx6fIxclvpQNdwuVy0IT6tjzysU0JxgWKwiz9eXnEDsyzp/udm/Uf2ERFzxoOLEHYa9gP7dhsCYhun/IkNAw2SaRwE+pKJCvEiwl5jhnX0l65raowgyddVsgmKGnxPSvR/0mo093O1jwIKxACuKOfuN8DncNe1tio5vZmiudWCxScsW+ZAgP69r/l4rE9nLc3z3J69sbOPEIohTV+SM8Om1Au/Ofb+Q8Q79/tCceM3hsXNksjeSlTQ43ClSqWNqKhfDo1+ySvA8JYN/Jj8EzcCu8nJfzdUiqnbYmc93+69sbW32OslB/92P+Q371RtF7sxjrchhcqxvnoWbSIbLk8D503eCdjk/3DFUoh860a8MuGkeIYVCW9Bf6INqRNzLrSnx2krBPPlPH4JV9tchszTNAysjswTNX8pqenZYl6P/FWpfNVD7rtm/JeRtbsrRp9cV7fOmPdobRLmyVYW+v3HGfYRNELXGaDiT8W2zn2cJ/DxzNsPYvBri404shf/yww3n+F1dxYfo=
 sidebar_class_name: "get api-method"
 info_path: api/core/termix-api
 custom_edit_url: null
@@ -29,7 +29,7 @@ import Translate from "@docusaurus/Translate";
 
 <MethodEndpoint
   method={"get"}
-  path={"/plugins/public-manifest"}
+  path={"/plugin-api/core/plugins/public-manifest"}
   context={"endpoint"}
 >
   
@@ -37,7 +37,7 @@ import Translate from "@docusaurus/Translate";
 
 
 
-No auth. The login screen draws login methods and second-factor steps that plugins provide, before anyone has signed in. Returns only enabled plugins that contribute login methods or second factors, with the fields the browser loader needs and the ids they contribute. Nothing operational: no versions, capabilities, grants, settings or errors.
+No auth. This is the reverse-proxy-safe form of GET /plugins/public-manifest: core serves it under the /plugin-api prefix that authenticated reverse proxies already bypass for plugin traffic.
 
 
 <ParamsDetails>

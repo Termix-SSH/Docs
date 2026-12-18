@@ -1,0 +1,69 @@
+---
+id: start-stop-restart-pause-or-unpause-a-container
+title: "Start, stop, restart, pause or unpause a container"
+description: "Runs the container action on the session's host."
+sidebar_label: "Start, stop, restart, pause or unpause a container"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9Vdtq5EYQ/ZWiXpJAe8YxGwJ68zqEePMQs+NgghlCW6qxOiNVa7tLHk+E/n2pbs3FazvBIeyTWtV1OafrNmBFsQyuE+cZC/zYcwSpCUrPYh1TAFvqHXhO8kgxOs/fRKh9lBkaFHsfsbjFn3y5poBLg50NtiWhoPIBnTrurNRokG1LWODk5bJCg4E+9S5QhYWEngzGsqbWYjGgbLukLMHxPY6jedHXHun/4i2zfYMjg8R9qw8QxQZBg1F8lxzsBJ3tI6HBnvNpOY7LdN95jhTV59npqX6eJuO6pt3rB8szHA2+e0lvsfhllxdgL7DyPVfgQ/opPTOVQtVk/+65/cU+13tro+aWoec1+w1PMLKLs7OXoWpBgOW4oUAVbJzU6oFC8EHtfvgXiivrmoRyNNiS1L7S5PiYX1BqLHDeNf294xPbuXmVym2+z36cD/uqGufDUVWM8yGHGDU5FB52hdmHBgscskgvn2L7w/cBrim07hGyDhp8sMHZuyZnbZImVivbN4IF1iJdLOZzSYYzerRt19Cs9C2OKe+Ryj442SYId2QDhfNe6d0utSZL79eOjiW2c7/Sdi85crHQmsxQjh3tS1Sx4FS6+p+V0EyHn31orWL+cHP9jP1iKijxa2KIxAIujwAN4oP726a01WQrnRIR3ienYLlKaskwVcwxpT22zApNbsKscmjDvzbyKqIPN9eQ9SGSgBWI7p5PHM/gpiaGLpDCNeAExK4pqqSkirgk8A8UXmWR0B4/95tf8vzqEta0hdT6ju9zG0j7+OczOnvVtz/tmrYGNrUr6xwoHsLM4FK0o6KaTbrgNzxZl5a1x20pem9565mAmki57xyvfGLtpFGaU/WfX11q6VOIGfrZj7PvZ6fPGF34QCnKXe8aOXEMK7LSB4ozuPBt27OTLeQejlD5sm+Vu9TkgmKE4HuhmLKgjd9aVjBTSSyUqQGdrgam4WogTVQdVtNwBXtYXV8CHNKuIJb/uOhyKQg9yrxrrGPFmWbIMA2oWzwMKA2eN6I5rKiIBovj5Vc83V7FtH6WBjWqehyGOxvp99CMo4o/9RR0dCwPoygNkspFPVdYrGwT6R+Yf/tx2mzfwWukdi3K2zTxml7/0OCatk+Wt06nrxj4+K2+cugpL+PyeDld/ba4xnH8DD3LMFE=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Start, stop, restart, pause or unpause a container"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/docker/containers/{sessionId}/{containerId}/{action}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Runs the container action on the session's host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"path","name":"containerId","required":true,"schema":{"type":"string"}},{"in":"path","name":"action","required":true,"schema":{"type":"string","enum":["start","stop","restart","pause","unpause"]}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The action ran."},"400":{"description":"SSH session not found or not connected."},"404":{"description":"Container not found, or an unknown action."},"422":{"description":"The host answered with an error"},"500":{"description":"The action failed."}}}
+>
+  
+</StatusCodes>
+
+
+      

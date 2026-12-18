@@ -7,14 +7,12 @@ description: How to help with Termix, its plugins and these docs.
 
 Termix is spread over a few repos. Pick the one your change belongs in:
 
-| Repo                                                             | What is in it                                                                                                           |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| [Termix](https://github.com/Termix-SSH/Termix)                   | The core, the desktop app and the plugin SDK.                                                                           |
-| `Plugin-<Name>`                                                  | One plugin each, like [Plugin-Docker](https://github.com/Termix-SSH/Plugin-Docker). Its docs are in its `docs/` folder. |
-| [Docs](https://github.com/Termix-SSH/Docs)                       | This site.                                                                                                              |
-| [Mobile](https://github.com/Termix-SSH/Mobile)                   | The iOS and Android app.                                                                                                |
-| [CLI](https://github.com/Termix-SSH/CLI)                         | The `termix` command.                                                                                                   |
-| [Termix-Registry](https://github.com/Termix-SSH/Termix-Registry) | The official and community plugin indexes and the shared release workflows.                                             |
+| Repo                                                             | What is in it                                                               |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [Termix](https://github.com/Termix-SSH/Termix)                   | The core, the desktop app and the plugin SDK.                               |
+| [Docs](https://github.com/Termix-SSH/Docs)                       | This site.                                                                  |
+| [Mobile](https://github.com/Termix-SSH/Mobile)                   | The iOS and Android app.                                                    |
+| [Termix-Registry](https://github.com/Termix-SSH/Termix-Registry) | The official and community plugin indexes and the shared release workflows. |
 
 Each repo has a `CONTRIBUTING.md` with how to build and test it.
 
@@ -38,7 +36,7 @@ npm install
 npm run dev
 ```
 
-`npm run dev` builds the SDK and the plugins, runs the server in watch mode and starts the web UI. If you have the plugin repos cloned next to it in `../Plugins`, it builds those too and reloads them when you save.
+`npm run dev` builds the SDK and starts the server and web app.
 
 ```bash
 npm run lint
@@ -58,6 +56,6 @@ npm install
 npm start
 ```
 
-Core pages are in `docs/`, the plugin development pages in `develop/`. Plugin pages and the API reference are made by `npm run sync` from each plugin's repo, so change those in the plugin repo, not here.
+Core pages are in `docs/`, the plugin development pages in `develop/`. Old plugin guides stay in this repo. The API reference is generated from the core spec and archived plugin specs.
 
 Write plain and short. No long words when a short one does. Every page should tell people what to do.

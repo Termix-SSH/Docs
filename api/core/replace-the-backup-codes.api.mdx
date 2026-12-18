@@ -1,0 +1,68 @@
+---
+id: replace-the-backup-codes
+title: "Replace the backup codes"
+description: "Replace the backup codes"
+sidebar_label: "Replace the backup codes"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVVFvGzcM/isEn892GgwYdm9psQLpsDVoPARDYBS0jvEpvpNUiRfnZvi/D5SujhuvBXoP9h31UfxIip/2KLRJWN/j8uPyBlcVRv4ycJK3vhmx3udPG7nBWuLAFRrvhJ3oEoXQWUNivVs8Ju/UlkzLPembjIGxRr9+ZCNYYYg+cBTLKa96CZ+Nb/gEmiRat8FDfpRICt6lgr+8uNC/hpOJNmhIrPEv3sGazHYIoFulOR4q/OX/kH/alKzbZBj4CJos2ATOC3g3+b0597t2T9TZJvsV1OVv56il99CTG2EX/RREuRyqV7hPHDoyDNLyN7yxwp6l9Q3WGHzK1SJpscZF6IaNdTMKdqElWxS32Ve3xPGJo/Zvj0PssMZ9MR3wdfB//BBhybG3z1AwWOETRUvrrtR4sub0HmjoBGtsRUKqFwvJjnN+pj50PDe+1z6tlIEZopUxU1gzRY5Xg3K/Xx2qPRrvt5ZPLRTsHzweLSdb3OrZKVRONzqeD+WiOWcY1hMIq+nlvY89KecPd8uz7G85JesdiN+yg8ROwLrcCA3io/03n2NomRqOQAne5k2BXJNh2TEfgdOUjtxKVlih1WgFghU6ykwfd/JdRh/ullDwkFiABJLduJl1c7hr2UGIrHQrsAJCW05qMdywMwz+ieN3s8hsT8v905W8urmGLY+QhKLo/OystCD98+ezdI7Qny/tlscKdq01bQmUXsLM4VqAjCR1m7Dgd27yNuR0gsmIrpMbvWPgLnGZPhWlTy9y9ns5vK/k5yg72rsHn1etKAynabm6udZR4ZhKqpe/zt/ML84q8M5HzqzWg+1kZh08MMkQOc3hne/7wVkZoQx0gsaboddaScs2ak4Q/SCTiKkK9JQVdTpCP9COb2gceyz8LIvQkXW6YRaH/SQr9/giK1jlYmjvT6VlVWGrSlTf436/psR/x+5wUPOXgaNO++pFPcpoY2lwFoItj7ki+a6YLZWRwruhzMqre0NF4CiANx9vdXzX0/3TlyZF2mGVf2vECn3ONktFtu2xI7cZaJOnLe+pz3+3L2A7
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Replace the backup codes"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/totp/backup-codes"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Replace the backup codes
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"totp_code":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"New backup codes."},"400":{"description":"Missing code or TOTP is not on."},"401":{"description":"Invalid code."},"429":{"description":"Too many wrong codes."}}}
+>
+  
+</StatusCodes>
+
+
+      

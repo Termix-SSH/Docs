@@ -5,22 +5,7 @@ description: Server-wide settings for admins.
 
 # Admin settings
 
-Admins see a This server group in Settings.
-
-| Page          | What is on it                                                                                                                              |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| General       | Sign in options, session length, status check interval, log level, plugin developer mode.                                                  |
-| Updates       | The beta program and plugin betas. See [betas](/configure/betas).                                                                          |
-| Users         | See [users](/guide/users).                                                                                                                 |
-| Sessions      | Every signed in session. Sign any of them out.                                                                                             |
-| Roles         | See [roles](/guide/roles).                                                                                                                 |
-| Access review | Every host, folder and credential share. See [access review](/guide/access-review).                                                        |
-| Host defaults | The server level of [host defaults](/guide/host-defaults), and Predefined host tags, the tags users see as suggestions in the host editor. |
-| Branding      | Your own name, tagline and logo.                                                                                                           |
-| Database      | Export and import the whole database.                                                                                                      |
-| SSL           | The HTTPS certificate. See [HTTPS](/configure/https).                                                                                      |
-| API keys      | Every user's API keys.                                                                                                                     |
-| Audit log     | See [audit log](/guide/audit-log).                                                                                                         |
+Open Settings and search for the setting by name. Under Server, Users and roles holds accounts, sessions, roles and access reviews. Login holds SSO providers and login rules. Connections holds server defaults for terminals, Docker stacks, metrics and remote desktop. Use Alerts and email for delivery, Usage stats for the report preview and Data for database export and import.
 
 ## General
 

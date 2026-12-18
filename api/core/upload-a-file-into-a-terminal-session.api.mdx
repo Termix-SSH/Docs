@@ -1,0 +1,68 @@
+---
+id: upload-a-file-into-a-terminal-session
+title: "Upload a file into a terminal session"
+description: "Stores a file that is not an image on the terminal's host over SFTP, as /tmp/termix-files/<random `id>/<name>` (a .termix-files folder in the home on Windows), under the image storage expiry and limits. The name keeps only A-Z a-z 0-9 . _ - and is cut to 100 characters with the extension kept. The bytes are stored as they are. Returns the path to hand to the program. Refused when image storage is set to local."
+sidebar_label: "Upload a file into a terminal session"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVm2L20YQ/ivDfkkLsuxcW0JMCFwCoZdSetQORxuOZCyNrY2lXWVndLZi/N/L7MovvbsQ8q0f6i+SZ+flmd1nHu3OlMRFsK1Y78zUzMQHYkBY2ppAKhSwDM4LoAPb4IrAO5CKQCg01mH9hKHyLODvKMDszfw6A2QYS9OOo8t2pKl4/CKgK30DH235cvzCYUMvP8IPCPm5Fyx9XVIAm2pUvon1bqwr/YZ/zKBzuqxrCQyLD/qkbWtDD+hKqG1jhXOYVwRaBtZELYN3dQ+Xo78BR19gMnoOOXyAUYywDEUnIB6eTiZQVBiwEAoMGytVLEZbIcfWO1hTKyn3ohfdqZBAUKltS0W9mnL4k6QLLlqgRU3jodJi4pMt+FXARh2XHVMJm4rcvaYsA1PEVfsC69xkRnDFZvrezIfdN7eZCfS5I5ZXvuzNdBf/2kClmUroKDOFd0JOdKnparEtBhkvfWhGJQqqmYuKmvgmfUtmavziExViMtMG31IQS6yrekRnXizBupXJjCZDMVOzsA5Db/aZsY4FXUFX5cOAfWaK2pKTd23tsZzbhliwaR/xjD/tkFvvOKG4mEz08W/e6oEMx6Aon3Dc9Fxr/fyY/++W2bpVorkPwMR6vJm+f+MQYsrnj0M4DMVhaArvHBVCZQz7ZXLxMOwmWFEkAy8CNV4ojdQSbX0M/ekbFSvUkjCb/XqoqnQVn7Yl5k7NpialOrWYJgYKdIp5QVBUVKyPlZ99fbuP0bBBhkBYVDFsn5mGpPKlmZrWc6QSSmWmZtzW3cq6EbZ2zFyNDvjHCm7URUaYzDCFOwpK9Z3pQm2mZpdMe5Pdw/KX7wLEedhC8jGZucNgcVEnxgzW2MUSu1qpWom0PB0PGpXTFpu2przwjbLuVhEUXbDSRwgLwkDhstMW3t/us50pvF9bOrdga3+j/mg5SzHT+UpQzhMd2a5YtOfopmMUnUw2vLw5jNfbm/mD7meJuCB+TQ6YnBzEU4v4YL9gJEJFqMqJDK9i0ih8Ucc1MJ70eUtHbKkroxNtpoOLyYwKq5maTxv5KqK3N3NI/nGAUIDtyo2sy+FGta4NpHAzsAKCa2K1FFSSKyh9Tb7WRUR7vt3fvZOX11ewph5YMMTpS0rfbD88aOfo+v1bu6Y+g01liyoV4lOZHK4EsBAevhqxhN+4IXoYRSxE19H13hFQzZRmy7qlj11bUUU2A/svr6+U+hQ4Qb94lj/NJw86eq16oFUWna1lZB0sCaULxDm89k3TOSs9pDllKH3RNdq7VGSDYoTgOyGOp6DD3aBTMAMlkqgfbhDWiQc8qdSgs/cx7U5fqf+vIP/1K0gaNaGtjNsarVMeRI3eDSL/3pxEXqfxTOb1tnAm9LeZ0ZPTkN1ugUzvQr3fq/lzR0G19/ak5UloTRq3KMtr6iOfI3VGcwWm7nWnAB+77KgqHz9M13/MVE8Xw72p8aWGqXP0zU6vWni//wevUuBj
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Upload a file into a terminal session"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/ssh-terminal/file-upload"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Stores a file that is not an image on the terminal's host over SFTP, as /tmp/termix-files/&lt;random `id>/<name>` (a .termix-files folder in the home on Windows), under the image storage expiry and limits. The name keeps only A-Z a-z 0-9 . _ - and is cut to 100 characters with the extension kept. The bytes are stored as they are. Returns the path to hand to the program. Refused when image storage is set to local.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"multipart/form-data":{"schema":{"type":"object","properties":{"file":{"type":"string","format":"binary"},"instanceId":{"type":"string"},"clientUploadTimestamp":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The stored file's path."},"400":{"description":"Missing file or session, or image storage is set to local."},"409":{"description":"The terminal is not connected."},"502":{"description":"Writing to the remote host failed."},"503":{"description":"The terminal has no SSH connection to store the file on, or the storage limits cannot be checked."},"507":{"description":"The storage limit was reached."}}}
+>
+  
+</StatusCodes>
+
+
+      

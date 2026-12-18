@@ -1,0 +1,68 @@
+---
+id: add-an-sso-provider
+title: "Add an SSO provider"
+description: "Adds an OIDC, GitHub, Google or SAML provider. GitHub and Google fill in their own endpoints. Needs sso.manage."
+sidebar_label: "Add an SSO provider"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVcFu4zYQ/ZXBnBk5uy1QQDdv2m6z7TZBnSIoDGNBi2OJsURqyVESV/C/F0MqtjdGDnuqDzY9fBy+eRw+jmgoVsH2bL3DEufGRNAObq5/vlLw0fJvw1rBR+/rlsAHWMw//wF98I/WUCgmAGhnXjAb27ZgHXBDNoB/ckDO9N46jgX8SWQixOiLTjtdU4EKWdcRyyUuFje4Uhjo60CRP3izw3JMf20ggyWHgRRW3jE5lind962ttBCfPURhP2KsGuq0jHjXE5bo1w9UMSrsg+8psKUos053dIKKHKyrca+mwOsJheSGTlh6aypUWFtuhrUMUtWoMOquxdVekHrdCuFDkrX3LWkn6SvvNrY+57dPH6k+9t7FTPL95Tv5+faAbiftQRtDppCkP15enuM+2xitq+XMrHvUrTWwsdSaOC354e0lPYVOht4VKKQ64sYbLLH3MUmpucESZ3071NZd6N7OYvSzl66IogaFRxmVyxGH0GKJYw7tUb3a9R8/BLiTLZ8hY1Dhow5WZEw6TNHEd6OHlrHEhrmP5WzGaWFBz7rrWyoq34mWK2FQDcHyLlFYkw4U5oPwXq72asTK+62l04ju7e+0O0ROUiykqTKV00SHMxQuUnOCyXknEKpp8KsPnRbOn+7vzqpfUBIa2G/JQSTH0+UB2cQH+29qcGhIp0OP8CElTVdOYGlhkXvrWNKBW64KFVrZLUNQTf2PD0/8JqNP93eQ8RCJQTNEW7sL6wq4b8hBH0joKrAMrLcUJVKRIVcR+EcKb1aR2J7K/d1Kzm+vYUs7iKwDS8s+WW6Au+cvZ+UcoN8v7ZZ2Cp4aWzV5o3jcpoBrBl1xlGUTVsxuWl1p53wCyLx2O+8IqI2UL5S41V9Hn/slN+/Rl4628+IS2XUO1nLwwmwmktO6jU9KWpZUON2o+e21XCcKMcvx/qfiXXF5ptKVD5SYrwfb8oV1sCHNQ6BYwJXvusFZ3kG+8BGMr4ZO9DyafPADU/YWcYlOu5Ny5sbIm7JY3ByejtcMxqOz/x9vUJaZ6Zlnfatt8urkW+Pkdks8up10aPT5TZkcb6WwEXMslziOax3p79Du9xL+OlAQE1odTS07Dua+S/60pV06hKTAxZ2wEXg75Cv86p0Tbzp48u3NQlxlPb2XnTeyJugnVOm7RFTok8rJwVJsxFa7etB1MoGUUz7/Adxlxaw=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Add an SSO provider"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/sso/providers"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Adds an OIDC, GitHub, Google or SAML provider. GitHub and Google fill in their own endpoints. Needs sso.manage.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string"},"type":{"type":"string","enum":["oidc","github","google","saml"]},"enabled":{"type":"boolean"},"config":{"type":"object"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"201":{"description":"Provider added."},"400":{"description":"Missing or invalid fields."},"403":{"description":"Missing permission."}}}
+>
+  
+</StatusCodes>
+
+
+      

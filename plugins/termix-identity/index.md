@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/termix-identity"
 description: "Publish your SSH public keys under a public handle and run your own SSH certificate authority."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Termix-Identity/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "termix-identity"
 plugin_version: "1.1.2"
 plugin_latest: true
@@ -57,3 +57,91 @@ Certificates expire on their own. To cut off every certificate at once, rotate t
 The CA's public key is also served, at `/u/yourhandle/ca`.
 
 Who can use it is set by the `termix-identity.use` permission. Admins and users have it at first.
+
+
+## Reference {#reference}
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `termix-identity.use` | admin, user | Claim a public handle, publish SSH keys and run a certificate authority. |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `credentials:use` | Medium | Connect to your servers. It cannot see your passwords or keys. |
+| `credentials:write` | Medium | Save new credentials. It can add passwords and keys to your saved credentials. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/termix-identity/termix-identity-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.1.2
+
+#### Fixed
+
+- Copy buttons work on servers opened over plain HTTP
+
+### 1.1.1
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- The ID badge on published credentials is a plain value the credential list draws, with no frame per row (needs Termix 26.11.2)
+
+#### Fixed
+
+- The public CA key link works without signing in
+
+### 1.1.0
+
+#### Added
+
+- A certificate issued for a key that came from a saved login is stored on that login, so the next connection uses it
+
+#### Changed
+
+- Needs Termix 26.11.1 or newer
+
+#### Fixed
+
+- Generated SSH keys always work. About 1 in 256 ed25519 keys used to come out unreadable
+
+### 1.0.2
+
+#### Changed
+
+- The plugin name and description show in your language
+
+### 1.0.1
+
+#### Changed
+
+- Translated into every supported language
+
+### 1.0.0
+
+#### Added
+
+- First release
+- Publish your public keys under a handle
+- Add your keys to any server with one command
+- Generate new keys or import saved ones
+- Your own SSH certificate authority

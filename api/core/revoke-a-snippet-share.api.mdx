@@ -1,0 +1,69 @@
+---
+id: revoke-a-snippet-share
+title: "Revoke a snippet share"
+description: "Revoke a snippet share"
+sidebar_label: "Revoke a snippet share"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VU1v2zgQ/SuDubQFFDltFyigW9rNAm6LomhSBIvAKBhpYnEtkSpn5EQr6L8vhpQdt04OuezJ4vBx5r358ohi1ozFNV4423UkjKsMOxNMS0JBb0a0DgvsjNSYoTMtYYG2wgwD/extoAoLCT1lyGVNrcFiRBm6iHJCawo4TdmjXkxZEvPymb5WiubOOyZWwJvTU/2piMtgO7FeA81yIIWAQFu/oSrHKcM/HsMv3dY0tgLlQSwz8O0x8IsXkJqAU4AXDP7OUchV5G/QbzEomB0WuDaBMMOWpPYVFlhRQ6KWmJcCF13Tr607MZ1dzI94MdpqWiQdi3GXsgkzZArbXY360GCBYzLp5a9U/vZ9gEsKrb2HhMEMtyZYc9OkLM7WqPfW9I1ggbVIx8ViIfFhTvem7RrKS9/iFOvAVPbByhAp3JAJFM56VXK90pKX3m8sHVpMZz/RsLccuLjQgicqh4729VcuOPeFnhMIs/njLx9ao5w/Xl0eqb8gZusdiN+QAyYnYF2sogbxwf5rFAk1mYoCGIb30SkYV0VYfBh74lDSnltShVnq8QR56PJ/7uRJRh+vLiHhgbVbBdiu3Yl1OVzV5KALpHQzsAJiNsRqKakiVxL4LYUnVUS2h+l+dibPvi5hQwOwmCDWreHOSg3S3v84krOHPj+1GxoyuKttWadA/BAmh6UOsLA+m7Fp2uLr0jjnI0DvjRu8I6CGKc2idbc+qrbSqMy5+8++LrX1KXCi/uZd/jo/PVL0wQeKUW5628iJdXBLRvpAnMMH37a9szJAGleGypd9q9qlJhuUIwTfC3GsQudZWuOUzNwST26GX0jsKyZ0L4uuMdapuzjq47wyrvFhZWhRd1s8wyLu6LQv9LhftqsMa8+ib8fxxjB9D800qflnT0FnefWwG+JkV5b1u8Li1jRMRzRL74Sc9szLb/MefwWYPU5/NzNuiCuo6fWEGW5oSH8suif+x4j7vEyr6WA1/3n++fzyHKfpP9hfc3o=
+sidebar_class_name: "delete api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Revoke a snippet share"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/plugin-api/snippets/{id}/access/{accessId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Revoke a snippet share
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}},{"in":"path","name":"accessId","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Snippet access revoked."},"400":{"description":"Invalid request."},"403":{"description":"Not the snippet's owner."}}}
+>
+  
+</StatusCodes>
+
+
+      

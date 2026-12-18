@@ -1,0 +1,70 @@
+---
+id: update-a-snippet-folders-color-or-icon
+title: "Update a snippet folder's color or icon"
+description: "Update a snippet folder's color or icon"
+sidebar_label: "Update a snippet folder's color or icon"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVW1r5EYM/itCX9rCZDc9Dgr+lgs9yPVLuCSEEpaitbXrydozvhk5G3fxfy+a8b5cNgc9f7Gt0csjjfRoh0LriMUT3jnbdSwRFwY7CtSycNCTHVqHBXYkNRp01DIW+WUw8LfeBq6wkNCzwVjW3BIWO5ShU70owbo1juMiK3OUT74aVOOtbemdsBM9oq5rbElivZs/R+9UdubaL5+5FDTYBd9xEMtRT0vf+PAOAoO2zJ7eQtNH0cXOu5idfLi81FfFsQy2UxxY7CsEK99UHKBloYqEoO8qEq5mGuPje4Y37oUaW8FUgEnx47ni5+zZeQ3SO3U5mjc6DykaEMTv4PwSIWUOPkBK1GDLUvtKr65PZdILLHDeNf3augvq7HxyEefZR5zv9F7H+T41NBg5vOz7oA8NFrjLohHfIvvb9wHuObT2FbIOGnyhYGnZ5LJO0pT3ivpGsMBapIvFfC7JcMav1HYNz0rf6tUsFEHZBytDgrBkChyuek3laTEavW+/sXwqoc7+xcNBcuLiTnsoQzl1dGgJxYJTF+t/VkIzfXz2oSXF/OXx/iz7O47RegfiN+wgshOwDqRm0CA+2H9TP0PNpHdMET4lp0CuSmrJMPXGaUoHbDkrNHkas8pxHp+38kNEXx7vIetDZAESiHbtLqybwWPNDrrACteAFRDacFRJyRW7ksG/cPhhFgntabl/upJXtzew4QGiUBDr1rC1UoO0r/+cpXNQ/fnSbngwsK1tWedA8RhmBjcCVEpUs0kX/NZN1iU5nUYqRc/JDd4xcBM5j6aS09cjrf2Zm/eEhvYss2efUzpyK58qZkVNcJqcq9sbHRsOMaf94Y/Z77PLs2pc+8AJ4bK3jVxYBysm6QPHGVz7tu2dlQHyrEeofNm3Wjep2QbND4LvhWO6wc5HaSlx49RO/59kvkN1uH7hV5l3DVmn/hNv7CYCesIjAWmH7NeOwYmE0GAxrZcDDy0M1j6KWu92S4r8EJpxVPG3noNSw+JINYkoKhv1u8JiRU3kM6CHbYO/fp0W0W+A5v0E9iPohsRoTa9/aHDDw34XjovRYG7AFD8fXecoF/fq4Gh6tt+UpA50ffug7LKc1mTrKzUJtNV9S9sc2adEEpMl2Q4bcuue1okMkkt9/gOHFLlr
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Update a snippet folder's color or icon"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/plugin-api/snippets/folders/{name}/metadata"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Update a snippet folder's color or icon
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"name","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"color":{"type":"string"},"icon":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Snippet folder metadata updated."},"400":{"description":"Invalid request."},"404":{"description":"Folder not found."}}}
+>
+  
+</StatusCodes>
+
+
+      

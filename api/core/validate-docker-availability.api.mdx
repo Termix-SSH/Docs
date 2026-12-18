@@ -1,0 +1,69 @@
+---
+id: validate-docker-availability
+title: "Validate Docker availability"
+description: "Checks that the container runtime is installed and its daemon answers."
+sidebar_label: "Validate Docker availability"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVd9v20YM/lcIPq2AImfFgAF6y9JuTfdSLNmCITAGWqIt1hJPvaPseIL+9+J0qu0sTYECe7KORx6/jz8+D1hxKL10Jk6xwOuay20Aq8nAaobSqZEoe/C9mrQMEkA0GDUNV0BagViAirh1CqRhzz7kmKHRJmDxgG9cuWWPyww78tSysY/2ASWm68hqzFCpZSwwcAji9KbCDD1/6sVzhYX5njMMZc0tYTGgHbrJ2bzoBsdxGZ1D5zRwiPevLy/jz1NeCQbQjqShlTRiBwhG1occxwx/+lrM7e07mCGBOoO167UC56dD6VS5NK5yHMcMW7baVVjghg2zxKvARdf0G9EL6mRRTQgWO2qkIuPFcGQ7YoaB/e5LZXrfYIFDMsXLp7D+dr2HO/atPELywQx35IVWTarAbJ0IralvDAuszbpQLBY2Beb8SG3XcF66FsephoHL3osdJggrJs/+qo8sHpZjNmDp3Fb43EKd/M6Ho+XsidvYqwTl/KFj6yIWnFsaz8kJs/njV+dbipjf3989Y387N8TclhUCq4HoNKoxifPyL0VPqJmq2PAAv0yPTqMa3abAqennlI7YEivM0nwml9OEftzbi4je399B8ofABmQQZKMXojnc16zQeY5wMxADoy2HaCm5Yi0Z3I79iywmtOfl/u5KXn24gS1PI+9NdAN7sRqsffznGZ2j6/eXdsuHDPa1lHVKFE5pcrgxoNJCDJt9we11ji5J41JRafGe9OCUgZvAabtE125iLdZEmvP0X324iaPPPiTor3/Of8wvnzG6dp6nLKteGrsQhTWT9Z5DDteubXuNapBWNUDlyr6N3K1m8REjeNcbJ6HoXLCWNIKZR+KveaHhKxLzXyhxjdRY7X9V2jQKxo+26BoSjTgnDRlmHXrAkw5FSEmSo2gk6JhhcdLeZYa1CxbDhmFFgf/0zThG86eefdSH5UlvJrWoJMTvCos1NYG/QfqHP2ZZfwUvIf+yh3pICPt4wgy3fHjyFzEuz2X3t7d3OI6fARdFXdw=
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Validate Docker availability"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/validate/{sessionId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Checks that the container runtime is installed and its daemon answers.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Docker availability status."},"400":{"description":"SSH session not found or not connected."}}}
+>
+  
+</StatusCodes>
+
+
+      

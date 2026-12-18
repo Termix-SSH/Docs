@@ -1,0 +1,68 @@
+---
+id: mark-alerts-read-or-unread
+title: "Mark alerts read or unread"
+description: "Mark alerts read or unread"
+sidebar_label: "Mark alerts read or unread"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVVFv20YM/isEnxU568sAvaXdCqTDsGDxEAyGMdASY10s3ak8XhzN8H8feFJtZ2kL1C8+8Ejex4/kpwMqbSNWK7zpWDTiukDhz4mjvg/NiNUB6+CVvdqRhqFzNakLfvEUgzdbrFvuyU46DowVhs0T14oFDhIGFnUc7dY18cKJRGjEAp1yf2l3XnnLgsdjgdR1FzebEDomj0cDSM1XbgpsONbiBsOHFX6kLjL0JLsI2nIPyVtkCb/wI6VOI2gAlcQlHvPPMsch+Dghfnd9bX+vky5bBs/7ORfUIXktM9zXfr+T7IAyp5A9g8wxWGDP2oYGKxxCzEyRtljhYujS1vkrGtxiCl1kfhZzWGR5ZrFuHTBJhxUeJtPxTe1/hySwZOndC0w+WOAziaNNN1U3W3OBmQ6ssFUdYrVYaA4s+YX6oeOyDr0xtDYEdRKnY4awYRKWm2TYV+tjYaMSdo4vLTS433g8WS5S3NvcTFAuE526alis5uxmXc5OWMyHj0F6MsyfHpZvqr/nGF3woGHHHiJ7BedtBsAeCeL+zTMMLVPDAhThfU4K5JvslgNLm7XLks7Tm6uy8bXXJhcs0FNG+rTXbyL69LCEyR8iK5BCdFt/5XwJDy17GIQNbgFOQWnH0Sw1N+xrhvDM8s0qMtpLun+YyZu7W9jxCFFJ1Pkt7J22oP3LP2/KObn+OLU7HgvYt65up4fi+ZkSbhWo1mhhsy+EvZ+ja/I+ZAe7Jz8Gz8Bd5Gn/TJD+PEvXr9PwnqRndb2eJcVW/ouI2PlofXwMmTGnFoLz5tzc3drasMSp7Hc/lz+V12/Y+BCEM8JNcp1eOQ+PTJqEYwkfQt8n73SEabkjNKFOvfGmLTux+kBCUo65g6YIPWVlncfpu0ryCsip48ovuhg6clkus1QcZpFZ4Vlk0AjJqv9FiGda1gW2pkzVCg+HDUX+S7rj0cyfE4tt//qsJtOq49TwLAw7HjMr+btxtTRM5t6laXf+9w0xUTgJ4t0f97bOm/nb04fGYoT2Bo32WCEWGHK9WTqy7YAd+W2ibd6+nNN+/wEs81/5
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Mark alerts read or unread"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/alerts/items/read"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Mark alerts read or unread
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"type":"object","properties":{"ids":{"type":"array","items":{"type":"integer"}},"all":{"type":"boolean"},"read":{"type":"boolean","description":"False marks them unread. Defaults to true."}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The new unread count."}}}
+>
+  
+</StatusCodes>
+
+
+      

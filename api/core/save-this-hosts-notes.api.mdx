@@ -1,0 +1,70 @@
+---
+id: save-this-hosts-notes
+title: "Save this host's notes"
+description: "Save this host's notes"
+sidebar_label: "Save this host's notes"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVVGP2zYM/isEX9YBPufWFRjgt/TQ4a4DhkOT4TAEwaDYTKyLLbkSnZxn+L8XlBwn1/Qe6hfb1Efyoyh+6pHVzmO2wsXiHtcJNsqpmpicGHvUBjNsFJeYoFE1YYa6wAQdfW21owIzdi0l6POSaoVZj9w1AWWYduRwGNYRTZ4/2qITyPfOuTVMhmVJNU2lc8Xamtmzt0ZsV7Ht5plyfsVihcYy+VCBsw051uTFJZrPvp6dNjscwiMRfGONj5D3tx/kVZDPnW6EA2b4twQArw5U4JDgh9vba8yDOahKFxCTBdTv16h5npP3UJDRp1g/yHdvPUsg2NrWFCgkXwMW6kDApfZQWs+/+DFrgjVxaYvYr1waFvqW4Uxws2IT370uhtnJxZM7nFrdugoz7KNpwO/T/mtbB0tytX6BiMEED8pptani9o3WUNFWtRVjhiVz47PZjINjSi+qbipKc1tLC9bCIG+d5i5Q2JBy5Oat0F6th6TH3Nq9pkuLavRf1E2WixALOSeRymWgqfXCBcejKv8RhMn48ad1tRLOn5+WV9UvyHttDbDdkwFPhkEb4JJAklin/w9nFkpSBTlQHj6GoKBMEWDBMZWuX5Y0cYtVYRIHLkLOI/d85DcZfX5aQsSDJwbF4PXO3GiTwlNJBhpHQjcBzcBqT14sORVkcgJ7IPdmFYHt5Xb/9E7OHx9gTx14Vo612cFRcwlcv/x3Vc4E/fmt3VOXwLHUeRkT+XOaFB4YVM5e3EYs2KMZvXNlZNJUzrKuTGcNAVWe0jB3IkBfztL1KR7eC1WZ1ET6trVhhzQLBMdJmT8+yJiQ87HM93+kv6W3V9XfWUeB0abVFd9oA1tS3DryKdzZum6N5g6aqt1p46GweVvLPnFJ2kk94GzL5EPHGuu5VkE5x+PzpmK8IjF1l+mFZ02ltJFwQRb6UUtWKBHEc4PJ6TsLN8Kkv8GarbDvN8rTP64aBjF/bcnJlK/PqhFmvtBevgvMtqrydEVquhzw3ZdR7n8FTH5M9jRNpgviVLXyhwnuqYs317AeEownKWSPC3cxx81S3M+OV5eRqM2kso/z5d29nPnxVqttIU5OHeVmUseY2YZCgigFW4+VMrtW7cJch6DyfAMtb5b1
+sidebar_class_name: "patch api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Save this host's notes"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"patch"}
+  path={"/host/db/host/{id}/notes"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Save this host's notes
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["notes"],"properties":{"notes":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"204":{"description":"Notes saved"},"400":{"description":"Invalid notes"},"403":{"description":"Access denied"},"404":{"description":"Host not found"}}}
+>
+  
+</StatusCodes>
+
+
+      

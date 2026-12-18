@@ -5,33 +5,16 @@ description: Where every setting lives.
 
 # Settings
 
-Settings opens as a tab from the bottom of the rail. The pages are in four groups. Search at the top finds any setting by name. Each page has a book icon that opens its docs.
+Open Settings and search for the option by name. Personal settings are under You. Server settings include Login, Connections, Updates, Data and Usage stats. Installed plugins can add settings in Plugins. Search opens the matching row, including settings under Advanced.
 
-| Group        | Pages                                                                           |
-| ------------ | ------------------------------------------------------------------------------- |
-| Your account | Account, Security, API keys, Data and sync. See [your account](/guide/account). |
-| This app     | Interface, Appearance, Keybindings.                                             |
-| Plugins      | One page for each plugin that has settings.                                     |
-| This server  | Admin pages. See [admin settings](/guide/admin-settings).                       |
+## Interface
 
-## Interface {#interface}
+Under Layout, choose which parts of the sidebar and tab bar to show. Tab title width is under Layout, Tabs, Advanced.
 
-- Preset: Simple, Balanced or Advanced. See [the interface](/guide/interface#how-much-is-shown).
-- Navigation: which icons show in the rail.
-- Tabs, the command palette, update checks and other behavior.
-- Preference Storage: keep settings in this browser only, or in your account so they follow you.
-- Run setup walks through the first run setup again.
+## Appearance
 
-## Appearance {#appearance}
+Open Look to choose a light or dark theme and set the density. See [Appearance](/guide/looks).
 
-Layout, theme (light, dark, system, or one of Dracula, Catppuccin, Nord, Solarized, Tokyo Night, One Dark and Gruvbox), accent color, interface font, font size and language. See [Choose a look](/guide/looks).
+## Keybindings
 
-Terminal fonts and colors are separate. They are host settings from the [SSH Terminal](/plugins/ssh-terminal) plugin.
-
-## Keybindings {#keybindings}
-
-Change shortcuts for the app and for plugins, like terminal copy and paste.
-
-## Plugin settings
-
-Each plugin with settings gets a page under Plugins. Your own settings show for everyone. Admin settings for the whole server show only to admins. Each plugin's settings are listed in its reference page, like [the Docker reference](/plugins/docker/reference).
+Open the shortcut settings to see the current bindings and change them for your account.

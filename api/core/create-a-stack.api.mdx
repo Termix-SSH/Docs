@@ -1,0 +1,70 @@
+---
+id: create-a-stack
+title: "Create a stack"
+description: "Makes a folder in the stacks folder with a compose file and an optional env file."
+sidebar_label: "Create a stack"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1Vk1v40YM/SsET11AkdO0RVHdsmkXyBZFg02KoAiMgpZoa2JpRjtD2XEF//eCM4rlrJMF9lBdLHH48cghHz1gxaH0phPjLBb4B605AMHSNRV7MBakZghC5To8C7dGaiAoXdu5wLA0DQPZCsiCi36oAbabeJBjhkKrgMUD/urKNXucZ9iRp5aFvcoHNBq5I6kxQ0stY4GBQzDOXleYoefPvfFcYSG+5wxDWXNLWAwouy4qizd2hfv9PClzkPeu2qnGl7als8JW9Ii6rjElKeDZY9Dsh1PXbvHIpbwA8ZAwqq9YgJiQdx17MRzUNuVwAm+yeO2M7ea1lPTR6KFzNiT3F+fn+vPy4m71iqD0TMJVrg5/fE3t2m6oMRUoRHAexnqMBj+85bclSytu2QqYAG65HA1+OTW4TN2SukRqE1IsfjJBQjK7uDg1u6sZahcEyIYte67GNrPA3juvdj+9ltAHMg1XIG7MferXHLVyLUvtKu0vF/QeY5sVOOuafmXsGXVmVsW+nKUmnw2H1ttjhoH95rlNe99ggUMS6eFLJH+73sMd+9Y8QdLBDDfkDS2adHGjNOawpL4RLLAW6UIxm0k0zPmJ2q7hvHStXv5cEZS9N7KLEBZMnv1lrzk8zPfZgKVza8PHEurM77w7SI5c3Gp3JyjHjg5Np1hwnC/9TkqYjS8fnG9JMX+8vzvJ/jZVDcSt2UKInZLIQ4M4b/6NkwY1k3IIBXgfnUbmULVomKcpmVI6YEtZYZbIIqlMdPG4lTcRfby/g6QPgQVIIJiVPTM2h/uaLXSeFW4GRkAi/XWeS67Ylgxuw/7NLCLa43J/cyUvb65hzTttWC/GrsapaZ/+OUnnoPrtpV3zLoNtbco6BQpTmByuBaiUoGajLritHa1LstZFBT0nu3OWgZvAabiUNj9NhPtbat6JAp9p7Ij5JlEkvCMCNHbpYgmNqA8cR+ny5lrniH1Idbj4Of8+Pz8pz5XzaQstetPImbGwZJLec8jhyrVtb43sIE19gMqVfWQzqdl4TRi864UTQSlVtGSP8rhK3EKJWb4MPkxr5f9ZoKmphJ9k1jVkrIKMbDSMfPaAE58purRpM0xxMcNiWqjzDJVo1WgYFhT4L9/s9yr+3LNXnplPvBVZpzJB3yssltQE/kr2330a1+Q7eAv38zzbXaTHptcvzHDNuxd7fz/fZ5haOoJI51cp1NmdepnsT3a50t6B+m/+vFXCWoz/CVpXqY2nre512qb4qfKRHKNswIbsqqdV5JfoU5//AH52K5Q=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a stack"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/docker/stacks/{sessionId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Makes a folder in the stacks folder with a compose file and an optional env file.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["name","compose"],"properties":{"name":{"type":"string"},"compose":{"type":"string"},"env":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Stack created."},"400":{"description":"Invalid name or content."},"403":{"description":"Stack management is off."},"409":{"description":"A stack with this name exists."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to create the stack."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -5,13 +5,13 @@ description: What Termix sends about how it is used, and how to turn it off.
 
 # Privacy
 
-Termix can send short anonymous usage reports so we can see which parts are used and where things break. The server and desktop app send them through a plugin. The mobile app sends its own. Neither ever sends host names, usernames, commands or passwords.
+Termix can send short anonymous usage reports so we can see which parts are used and where things break. The server and desktop app send them from Termix. The mobile app sends its own. Neither ever sends host names, usernames, commands or passwords.
 
 The [privacy policy](/privacy-policy) covers the mobile app on the App Store and Google Play.
 
 ## Server and desktop app
 
-The [Usage Statistics](/plugins/telemetry) plugin sends one report a day with the Termix version, platform info, how often each kind of tab was opened and which plugins are on. It ships with the standard Docker image and the desktop app and is on by default. Admins can turn it off during first-run setup, in Settings, Usage Statistics, or with `ENABLE_TELEMETRY=false`. Preview report shows exactly what the next one contains. See the [plugin page](/plugins/telemetry) for every field.
+The [Usage Statistics](/guide/usage-stats) feature sends one report a day with the Termix version, platform info, how often each kind of tab was opened and which plugins are on. It is on by default. Admins can turn it off during first-run setup, in Settings, Usage stats, or with `ENABLE_TELEMETRY=false`. Preview report shows exactly what the next one contains. See the [usage statistics guide](/guide/usage-stats) for every field.
 
 ## Mobile app
 
@@ -65,7 +65,7 @@ The app uses the Termix PostHog project by default. To send to your own project 
 
 On EAS Build, add them as environment variables for the build profile.
 
-The Usage Statistics plugin does the same for a Termix server, with its own settings.
+The Usage Statistics feature does the same for a Termix server, with its own settings.
 
 ## Push notifications in the mobile app
 

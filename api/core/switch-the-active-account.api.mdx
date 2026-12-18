@@ -1,0 +1,68 @@
+---
+id: switch-the-active-account
+title: "Switch the active account"
+description: "Desktop only. Returns a session for that account and sets it as the cookie, so the app should store the token and reload after this. Data of the accounts never mixes."
+sidebar_label: "Switch the active account"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVVFv20YM/isEnxU5KwoM0FvabkA6YAvqDMEQGMNZoq2LpTv1yLOtCf7vA+8Ux0vahz5OD7ZE8ciP5MdPEzbEdbCDWO+wwk/EO/EDeNeNJXwhicExGGBitt7BxgeQ1giYuvbRCRjXAJMwWAHDIC1B7f3OUgHs06MZBuDWx64BFh8oGcXvyKXDgTpvGjAbIQ1tuYRPRgz4TT6d8zA42lOA3h6JSyxQzJaxesTl6GpcFRjoaySWD74ZsZqw9k7Iid6aYehsbbTAxRNrlRNy3VJv9E7GgbBCv36iWrDAIfiBglhifRuZwm1z4ccSrNviKV2alQfvODu/u77Wv/82dHmwUrfUlHgq8P31+7cev3vgWLfPlZaogXuS1jdY4eA5wTLSYoWLoYtb667MYBc8unrx3J4FpzxYIFPYU9DeTBhDhxVO2XTC4lXmv3wMcE+ht0fIPljg3gRr1l0uabYmzBsTO8EKW5GBq8VC0sGSjqYfOipr32tbVoqgjsHKmCCsyQQKN1HhP65OhY5G6XFpMYP9jcaz5SLEUueUoVwGOo9DsWjNyQ2r2QmL+eZXH3qjmD8/3L+pfjlTOlORyQlYlzinSXyw/yTOQEumoaDk/pCCJtaeOZzmelnSGVuuCgu0mi27YIHOJKRPB/kuos8P9/MS6WqBEWC7dVfWlfDQkoMhkMItdOfE7IjVUlNDribw+7RH364iob1s9w938ubuFnY0AosJYt0WDlZakP7495tyzq4/3todjQUcWlu3ORG/pCnhVtVH+FluNIU/uPl0bZzzyUHfGzd6R0AdU94rFYAvL1LxSybv5aqfV1wHt/GpRVbUB+dVubm71T2hwLnOdz+XP5XXb8r/qFqnkNbRdnJlHWzISAzEJXz0fR+dlRHyQjM0vo69NkpaskELguCjqNidiqQCvUnSNfMn68oskWL3Z6V8jeNCC/9H6p5JKXSUxdAZ67QJSc2mWQof8UUKlbf6GSjwOZ5asiCuCmxVQqtHnKa1YfozdKeTmr9GCqpRqxfNy4KEmZZJvnY0plGmDl7dKyx172Le8FdfFpWus3Lf/bFU0VnPX6TeN3ommAMW6bdCLNCnKSWBS7YJO+O20WyTRqSYev0LBWmrYQ==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Switch the active account"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/sync/accounts/switch"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Desktop only. Returns a session for that account and sets it as the cookie, so the app should store the token and reload after this. Data of the accounts never mixes.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"type":"object","properties":{"userId":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Switched."},"404":{"description":"No such account."}}}
+>
+  
+</StatusCodes>
+
+
+      

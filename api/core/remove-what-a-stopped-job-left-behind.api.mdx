@@ -1,0 +1,69 @@
+---
+id: remove-what-a-stopped-job-left-behind
+title: "Remove what a stopped job left behind"
+description: "For a stopped file copy, deletes the partly written files at the destination."
+sidebar_label: "Remove what a stopped job left behind"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VVFr3EYQ/ivDPLWw0bkhEKo31xCwA4mJXUwxR9mT5k7rk3aVnVmfVaH/XmYl29e4DuQhT5Jmv535vt2ZTyPWxFV0vbjgscQPIYIFltD3VMPWtQRV6AcDNbUkxCANQW+jtAMcohMhn1EMVvJaTSzOW01XoEGxO8byFi/ChnFtsLfRdiQUNTqi05q9lQYNetsRluhqNBjpa3KRaiwlJjLIVUOdxXJEGXpFsUTndzhNawVzHzwT6/rbkxN9/FfVWUvWUw2pL3Ay+O7k3UvMpwCcqgbuwgbCFoaQIi/o3/8PLY3zO5AAlSafU08GO5Im1KoqsKCZxZW4ugsbXo2unlYZn3o0yBTvH08ixRZLHOfQhOaben+FFOGaYuceYMagwXsbnd20s/AlmplubWoFS2xEei5XK8kbC3qwXd9SUYUOp3x0TFWKToZMYUM2UjxNSvh2PZkRqxD2jo4jtncfaXiKHKW40iuaqRwnerox5YLLTer3DEKzvHwIsbPK+eLm+oX6K2J2wYOEPXlg8gLO53bTIiG6f3LDQUO2pgiW4Y+cFKyvMyxvzLd5LOmJ26wKzdyPM+S5I+8O8iqji5trmPHAJDoE7Hb+jfMF3DTkoY+kdA04AbF7Yo1UVJOvCMI9xVdVZLbHx/3DJ3l6eQ57GoDFRtFmPThpQLqHv1/IeYL++NHuaTBwaFzVzIX4uUwB5wK2EtZtCxbCwS+7K+t9yABdt34InoBapnmSnN+GrNpJqzKX7j+9PNfWp8gz9bfvi9+KkxeKzkKkXGWTXCtvnIctWUmRuICz0HXJOxmgb9POeYY6VKlT7dKQi8oRYkhCswPoKHfWK5mlJb5QF+4JDo2VI7tU62hpK7Chxvn6W046T17Iy8/w2bk1hB5k1bfWeeWdPWVcLOgW1YLQYJkd9tGF1gYbdaryFsdxY5n+jO00afhroqjGsH42mmwTtWN9r7Hc2pbpOyJ/+bLY+K/wGsXHAfRD9rM26Rca3NMw/wum9bGpXn6+usZp+heG0FCD
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Remove what a stopped job left behind"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/jobs/{id}/cleanup"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+For a stopped file copy, deletes the partly written files at the destination.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Cleaned up."},"404":{"description":"No such job of yours."},"409":{"description":"Nothing to clean up."}}}
+>
+  
+</StatusCodes>
+
+
+      

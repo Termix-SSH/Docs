@@ -1,47 +1,60 @@
 ---
 title: Roadmap
-slug: /roadmap
-description: What Termix plans to do over the next year, and what it won't do.
 ---
 
 # Roadmap
 
-This is the plan for the next year, through the end of 2027. Day to day work and single issues are on the [Termix Roadmap board](https://github.com/orgs/Termix-SSH/projects/5), which changes every week. This page changes when the direction does.
+Connect to and look after your own servers from web, desktop and phone.
 
-## What we plan to do
+Termix is for people who run their own servers and want one self-hosted place to reach them. You add a host once,
+then open a terminal, move files, use its desktop, check its containers and see if it is healthy. It should stay small
+enough that one person can maintain it, and fast enough to leave open all day.
 
-### Do more with plugins
+## What is in core
 
-- More official plugins and more features in the ones we have, driven by what users ask for in issues.
-- A better plugin SDK and template, so community plugins are easier to write, test and publish.
-- More plugins on the mobile app and the desktop app, not only in the browser.
+Hosts, credentials, users and sharing. The SSH terminal with snippets, the file manager (SFTP, FTP, WebDAV, SMB),
+remote desktop (RDP, VNC, Telnet), Docker, tunnels, host metrics and status, alerts, sync, import and export, SSO,
+two-step login and passkeys, and a dashboard. One look, in dark and light.
 
-### Keep improving security
+Everything else is a community plugin.
 
-- Limit which files a plugin can read on the desktop app.
-- Make desktop builds reproducible, like plugins and Docker images already are.
-- Publish plugin signatures to a public transparency log.
-- Get an outside security audit and fix what it finds.
+## What Termix will not do
 
-### Work for larger teams
+There are no new official plugins. Termix does not grow into new areas like firewalls, DNS, backups, Kubernetes or AI.
+Those are welcome as community plugins in the registry.
 
-- Better tools for admins with many users and hosts: roles, approvals, audit and reporting.
-- Better support for single sign-on, directories and existing access tools.
-- Make big installs fast on Postgres and MySQL with thousands of hosts.
+## Order of importance
 
-### Reach more people
+1. Do not break people who already use it.
+2. Security.
+3. Simplicity.
+4. Speed.
+5. Features.
 
-- Easier install and first run on every platform.
-- Better docs, demo videos and translations.
-- Listings in more stores and package managers.
+When two ways work, pick the one with less code.
 
-## What we won't do
+## Before adding a feature
 
-- A hosted or paid version of Termix. It stays free and self-hosted.
-- Features that send your data to us. Telemetry stays opt in.
-- Closed source parts, in core or in official plugins.
-- Big new features in core. New features go in plugins, and core only gets the hooks they need.
+Ask these five questions. It needs a yes to the first four and a no to the last.
 
-## Changes to this plan
+1. Does it help you connect to or look after a server?
+2. Would most users use it?
+3. Can one person maintain it?
+4. Does the app stay as fast?
+5. Could it be a community plugin instead?
 
-Ideas and requests are welcome in [GitHub issues](https://github.com/Termix-SSH/Termix/issues). We look at this page at least every few months and update it when plans change.
+## Feature requests stay small
+
+A small request improves something Termix already does: an option, a column, a shortcut, or a fix to how a screen
+works. These are welcome.
+
+A large request is a new page or tool, a new protocol, an integration with another product, a new background service,
+or a rework of a whole screen. Large ones have to be community plugins. Requests and pull requests for them are closed.
+
+## No more breaking changes
+
+An update never removes something people rely on and never makes you do a setup step before the app works again.
+
+## Releases
+
+One stable release a month. Each one is a beta for at least 7 days first. Security fixes can ship any day.

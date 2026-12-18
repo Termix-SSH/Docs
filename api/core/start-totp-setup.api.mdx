@@ -1,0 +1,68 @@
+---
+id: start-totp-setup
+title: "Start TOTP setup"
+description: "Returns a new secret and QR code. With TOTP already on, a current code or backup code in `credential` returns the existing secret instead, to add another authenticator."
+sidebar_label: "Start TOTP setup"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVcFu2zgQ/ZXBnBU5DRZYVLe02ALpHprGXgSLwNiOpYnFWCJVchhba/jfF0Oqjhu3hx5XB1um33DePM487rHhUHsziHEWK7xjid4GILC8hcC1ZwGyDXy+g9o1XMK9kRYWnxa3QJ1nakZwtgCCOnrPVhIKnIcV1Zs45J/Gwpfac8NWDHVfwE9ZpGXgnQli7PpbMmODMDUFiANqGiDrpGUPFKXV+JrE+RILFFoHrB5QueCyQM9fIwd555oRqz3Wzgpb0Vcahk7jjLOzp6B17jHULfekbzIOjBW61RPXggUO3g3sxXBI2xxpn2CDeGPXeEiPZg6DsyEHXF1e6tf3ss7PhcRDgb/9CHs9aRZAKzKemwn75hx7Y5+pM83Jjldvz1EL56AnO8LWO7tO4FCiMu9ZWtdghYMLqXaSFiucDV1cG3tBg5mJk2EWWOKABQb2z+xV9j1G32GF+7x0wOJV0r9d9LBg35sdZAwW+Eze0KrLSk2rie4jxU6wwlZkCNVsJimw5B31Q8dl7XpVe6kM6uiNjInCismzv45K+mF5KPTU3cbw6QoN5k8ejysnW8y1BTKV042Op6xctOYEw2oCYTG9fHC+J+X88X5xVv2cQzDOgrgNWwg6GMamftckzpt/UztCy9Rocwd4lzZNLaKwFJiO9LSkI7dcFRZoNFuGYIGWEtOnrfyU0cf7BWQ8BG1JgWDW9sLYEu5btjB4VroFGAGhDQddqXUIagb3zP6nVSS2p3L/spLXtzew4RGCkE+esFWzkX73z1k5R+ivS7vhsYBta+o2JwovaUq4EaBagoZNWHBbO0XXZK1LAP2f7OgsA3eB8zSpt9y9uNAfuXlfu8jRPfTwHl2SyYjicBqX69sbnRX2Idd69Xv5prw8k+C985xoraLp5MJYeGSS6DmU8N71fbRGRsijHKBxdexVLGnZeC0KvIuSnKBI899Tcsaph+YqTTb6b9P/XfoTh/1f3Rq5I4V3Mhs6MlarT1a2n9zvAV/cTwNc7t2kwbLAVp2yesD9fkWB//Ld4aDLXyN7NaXli8llB8Lch8mvNjymc0u6XSyUisK7mEf61S2lXnU06NtPc3WZ1XS79a7RGE9bLNJnhVigS2eTHC2t7bEju460TqaQ9tTnPwvrw5I=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Start TOTP setup"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/totp/setup"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns a new secret and QR code. With TOTP already on, a current code or backup code in `credential` returns the existing secret instead, to add another authenticator.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"type":"object","properties":{"credential":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Secret and QR code."},"400":{"description":"A code is required."},"401":{"description":"Invalid code."},"429":{"description":"Too many wrong codes."}}}
+>
+  
+</StatusCodes>
+
+
+      

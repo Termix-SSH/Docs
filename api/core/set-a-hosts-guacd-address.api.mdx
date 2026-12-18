@@ -1,0 +1,70 @@
+---
+id: set-a-hosts-guacd-address
+title: "Set a host's guacd address"
+description: "Sets or clears the guacd address this host's sessions use. Admins only, since it decides where the server opens a connection."
+sidebar_label: "Set a host's guacd address"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVVFv4zYM/isEX7YBjtPdDhjgt17vhuUGDMW1h2IogkGx2ViNLflEuqln+L8PlNymbdoB28vykkQiqY/kx48jVsRlsJ1Y77DACxIGH6BsyAQGqQm2vSkrMFUViPXEMtSe5TsGJmbrHUPPlMNp1VrH4F0zZMDWlQRWoKLSVsSwrylQjMcU7iiA78gxGCi9c1Tq8zlmKGbLWFzjF2q9EHwk3onvcJ0hU9kHKwMW1yNuyAQKp73UWFyvp3WGnQmmJaHA0cBqMp2RGjN0piUsUEGvKsww0LfeBqqwkNBThlzW1BosRpShU0vrhLYUcNLAak0sH3w1qMlL59I7ISd6ZbqusaXRVJa3rOUcj2P7zS2Vghl2wXcUxBLrrYJLOB8tWYJ1W5wy7HyQV+HpRxFy5x2nQO9OTvTrRVfNHVU5fGo7GeDOND1x6jBYyfWF9695rdydaWwVuw2rj7PhT8eGv3sB48AoAWar98dWv2oY5wVufO8qJZnzQJUVMGVJzDlqMi1J7SttXh+rpC0scNk1/da6hensMkRqLKpEjWWk50IxLsfU4gmVLUqyxIU+NFjgmI708jmuP3wf4JJCa+9nbmKGdyZYs2lSTefTmNGN6RtRNol0XCyXEh1zujdt11Be+lb78oSvF8qAFOcpax+7qYFwJqH+T0aYzT9+8aE1+uDnq8sj6BdpAEH8jhwwOQHr4pDpIz7YvyIboSZTUQDD8CEGBeOqaBYdY8tK73eWXmAznf2NBszSOCWTw0Dd7uVNRJ+vLiHZA5OAEWC7dQvrcriqyUEXSOFmKhFidsR6UlJFKhte9eGtLCLaBOw/VvL0fAU7GoDFBLFuC3srNUh7/+dROo+m/760Oxoy2Ne2rNNDfHgmh5WSXljdZlvwezd7l8bpmJhS9N64wTsCapjShKi0fDmI0qfEvOci8iAeD9pxMmkPb3yslhU1x5nyp+cr5TsFTim/+zn/MT85qsSZDxTRbXrbyMI6uCEjfSDO4cy3be+sDJDGlKHyZd9qzaQmGzQ3CL4X4jzpGUtroj7OcC+UIw9r5dnCeQlkPCju/7+sEu+E7mXZNcY6TS6qzTgL1zUehCtunqfShRkexAszLOYNtc5iJ9V7HDeG6WtopkmPv/UUdAGuDwIVFa6yrL8rLG5Mw/QPJfv+y7y/foC3EniYfTdEHWx6/YcZ7mg4bNFpPWWYuB8RpMuz9M7iUkMcnI8Wo+rjo9Cff1Vh28z7tfWVugSz13qZfXrbx1SiiMazERvjtr3ZRh2KIXU0zHNBeCEAEeir2Y1jsrhUOZymx2SjPGqu0/Q3nsArvw==
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Set a host's guacd address"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/plugin-api/remote-desktop/guacd-host/{hostId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Sets or clears the guacd address this host's sessions use. Admins only, since it decides where the server opens a connection.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"hostId","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"hostname":{"type":"string"},"port":{"type":"integer"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Saved. Empty values clear it."},"400":{"description":"Invalid host ID."},"403":{"description":"Not an admin."},"404":{"description":"Host not found or no edit access."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,68 @@
+---
+id: turn-totp-off
+title: "Turn TOTP off"
+description: "Turn TOTP off"
+sidebar_label: "Turn TOTP off"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVVFv2zgM/isEn1WnKwYM57duuAO6YVhxzVAcimBQbCZWY4ueRDf1jPz3AyVfmku3h+UhcaiP5EdS/Dyh2G3E8gGXX5a3uDIY6PtAUd5zPWI5pb8uUI2lhIEMVuyFvOiR7fvWVVYc+8VjZK+2WDXUWX2SsScskdePVAka7AP3FMRRTKcs/beKazqBRgnOb/GQPkok9uxjxl9dXupPTbEKrteUWCbKwJtNgQeDb3+G+OxidH4Lmgk4QPJwETwLsJ/93rz2u/FPtnV18suoqz9+kp8ZOutH2Aeek8QClfsZbgge/iOLBjuShmssseeYWmOlwRIXfTtsnb+wvVtofxa1i3bdEhqMFJ4o6JwmHEKLJU7ZdMDzZP/wEGBJoXPPkDFo8MkGp6FSL2drKmdjh1awxEakj+ViIcmxoGfb9S0VFXc6j5UyqIbgZEwU1mQDhetBaT+sDmbCinnn6NRie/eJxqPlJMSd3pFM5TTQ8R4oF605wbCcQWjmh784dFY5f7xfvqr+jmJ07EF4Rx4ieQHnQRoCTcLB/Uj3FRqyNQWwEd6noGB9nWDJMY38tKQjt1wVGnSaLUPQoLeJ6eNefsno4/0SMh4iCViB6Lb+wvkC7hvy0AdSugacgNgdRbVUVJOvCPiJwi+rSGxP2/3bnby+vYEdjRDFBtF92TtpQLrnb6/KOUJ/v7U7Gg3sG1c1OVF8SVPAjYCtJKrbjAXe+9m7sl431lai59aP7AmojZS3TcXn7xfZ+jNf3jOZOcqLzm7D6dSJwnDeluvbG10VCjGXevWueFNcvurABw6UWK0H18qF87AhK0OgWMAH7rrBOxkh73KEmquh015JQy5oTRB4kCQUJglAZ5NyzlfoXCv+l/s4WKFnWfStdV6jJEWYZhl5wBcZQZM6oGFmKVkZbFR0ygecprWN9DW0h4Oavw8UdLtXL2qRVxnzQNPi72hMHUjvgIulklF4O+TdOHsf6NIfte72y52u63p+r3R5KMHu0aTvEtEgp0KTNCTbhK3128Fu03almPr5F36GUEk=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Turn TOTP off"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/totp/disable"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Turn TOTP off
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"totp_code":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"TOTP off."},"400":{"description":"Missing code or TOTP is not on."},"401":{"description":"Invalid code."},"429":{"description":"Too many wrong codes."}}}
+>
+  
+</StatusCodes>
+
+
+      

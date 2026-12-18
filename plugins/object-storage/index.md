@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/object-storage"
 description: "Browse and manage S3-compatible object storage buckets and files."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Object-Storage/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "object-storage"
 plugin_version: "1.2.0"
 plugin_latest: true
@@ -79,3 +79,94 @@ Set a size or object limit in the Settings tab. Termix sends an alert once when 
 | Manage     | Add logins, create and delete buckets, change bucket settings and limits |
 
 Admins have all three by default. Users can view. Logins are shared by everyone who can view, so give each login only the access you want others to have.
+
+
+## Reference {#reference}
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `object-storage.view` | admin, user | Open the Buckets tab, browse objects and download them. |
+| `object-storage.edit` | admin | Upload, copy, move, rename and delete objects and make temporary links. |
+| `object-storage.manage` | admin | Add storage logins, create and delete buckets, and change bucket settings. |
+
+### Actions
+
+Run these from Operations Center, Automations, the CLI (`termix ops`), the phone app or the API. See [actions](/develop/operations).
+
+| Action | Runs on | Risk | Inputs |
+| --- | --- | --- | --- |
+| `object-storage.list-accounts`<br />List storage logins | The server | Read only |  |
+| `object-storage.list-buckets`<br />List buckets | The server | Read only | `account` |
+| `object-storage.usage`<br />Check bucket limits | The server | Read only |  |
+| `object-storage.list-objects`<br />List objects | The server | Read only | `account`, `bucket`, `prefix` |
+| `object-storage.create-bucket`<br />Create a bucket | The server | Changes | `account`, `name` |
+| `object-storage.delete-object`<br />Delete an object | The server | Destructive | `account`, `bucket`, `key` |
+| `object-storage.share`<br />Make a temporary link | The server | Changes | `account`, `bucket`, `key`, `seconds` |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `network:outbound` | Medium | Reach the internet. It can send requests to outside services. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `notify:send` | Medium | Send alerts. To you or other users, and through the channels they set up. |
+| `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `kv:own` | Low | Remember small settings. Kept separate from other plugins. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### Services
+
+Services are how plugins call each other. Plugin authors can use these.
+
+| Provides | Version | Permission |
+| --- | --- | --- |
+| `object-storage.files` | 1.0.0 | `object-storage.view` |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/object-storage/object-storage-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.2.0
+
+#### Added
+
+- Other plugins can keep small files in your buckets, like Import and Export's host backups. They use your own access: reading needs view and writing needs edit
+
+### 1.1.0
+
+#### Added
+
+- More buckets on a login: add buckets by name that the service does not list, for keys that can reach a bucket but not list them
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- Its process stops when it has nothing to watch or run, and Termix starts it again when there is work, which saves memory on Termix 26.11.2 and later
+
+### 1.0.0
+
+#### Added
+
+- A Buckets tab to browse and manage S3-compatible object storage
+- Works with Amazon S3, MinIO, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces, Hetzner and other S3-compatible services
+- Folders, upload (large files go in parts), download with resume, preview for images and text
+- Copy, move, rename and delete for objects and whole folders
+- Temporary links to share an object
+- Create and delete buckets, and edit versioning, lifecycle rules, CORS, policy, tags, encryption and public access
+- A daily size history for every bucket and alerts when a bucket passes its limit or a login stops working
+- Actions for the assistant, rules and the CLI, and a dashboard card

@@ -1,0 +1,68 @@
+---
+id: settle-every-conflict
+title: "Settle every conflict"
+description: "Desktop only. keep 'mine' puts this device's version of each one back, and the next sync sends them to the server. keep 'server' drops them all."
+sidebar_label: "Settle every conflict"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVUtv4zYQ/iuDufTCyOmiQAHdstsWzfbQoE4RFIlR0NTYYkSRWnJkRxX03xdDaW036R72Vh1saR6cb14fR6womWg7tsFjiT9Rajh0ELwbCmiIOnjC1np6Quh6TsC1TVDRwRr6LsGBYrLBQ9gBaVND8ARbbRoF2lfANYGnF4Y0eAOJfCX+1AKHrEsUDxRPYebPJ4Qqhm6x1M4VqJD1PmH5iOvBG9wojPSpp8TvQzVgOeZPG6nCkmNPCk3wTJ5FpbvOWaMlvdVzkhxHTKamVssbDx1hiWH7TIZRYRdDR5EtJdEKrgurxNH6PSok37eCRuqCasGNmyk/Ai51waf5jHfX1/L37yqvidlRVcCvwVUJ6nCEVvsBjhSlKlmZK3jS7LQVB5wU/vBfJ+YS2gQ+MAgsCPFLeVEwtcR1qLDELqScqOYaS1xJZ1bO+mZlgt85azidMpKKj9hHhyWOs2hC9SrwX6GPcE+xtS9LQFR40NHqrZsrsEgz5J3uHWOJNXOXytWKs2NBL7rtHBUmtDhN00YQmD5aHjKELelI8aYXyI+bSY1oQmgsXUp0Z3+j4SS5OGIt3Z6hXB50aqtgkZyzGZaLEarl5ZcQWy2YPz7cv8l+TSnPP4eGvEw4g/V5tiVIiPafPHlQk64ogk7wPh96Wo/smNt6mdIJ25wVKrQSbTZBhV5npM9H/iqijw/3MNvLQIFmSHbvr6wv4KEmD10kgavAMrBuKInEUEXeEIQDxa9mkdFelvubK3lzdwsNDZBYR7Z+D0fLNXD78vebdE6m317ahgYFx9qaeg6UzmEKuGXQhpO4LbYQjn7xNtrLHmnDotd+EFojl2jeJaGRP84E9PM8vGfCmHlhkqbtQi6PZdHjsiY3d7eyIzN1Yonvfiy+L67fpP4hRMpwtr11fGU97EhzHykV8CG0be8tD9C5fm99giqYvpUicU02SjIQQ8+Ucrtk61udyW+ZnZmCgA4UB/iy+68xjGcm/d/eDPPoMb3wqnPaekk3c9a4kNwjShBUKDSH+XJYiG6jsBY6LB9xHLc60Z/RTZOIP/UUhXs2Zy6biQbnccu01NCQ25QrdHUvQMTc9fPmvrp3hJJOLHz3+1rIZLvcX22oxCfqI6r8WyIqDLkLmbiybESn/b7X+7z7+Ux5PgOTorHY
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Settle every conflict"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/sync/link/conflicts"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Desktop only. keep "mine" puts this device's version of each one back, and the next sync sends them to the server. keep "server" drops them all.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"keep":{"type":"string","enum":["mine","server"]}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Settled. Holds how many were settled and how many failed."},"400":{"description":"keep is not mine or server."}}}
+>
+  
+</StatusCodes>
+
+
+      

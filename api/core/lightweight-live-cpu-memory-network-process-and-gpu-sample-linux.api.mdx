@@ -1,0 +1,69 @@
+---
+id: lightweight-live-cpu-memory-network-process-and-gpu-sample-linux
+title: "Lightweight live CPU, memory, network, process and GPU sample (Linux)"
+description: "Lightweight live CPU, memory, network, process and GPU sample (Linux)"
+sidebar_label: "Lightweight live CPU, memory, network, process and GPU sample (Linux)"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVVFvGzcM/isEX5YCip11AwbcS+EmWecubYMlaTAEQaHc0T7Nd9KVlOJ4xv33gTrbceb1ocBefBZFkd9HkZ/WGO1csLjD34JE+ECRXSl4b7CzbFuKxLq7RuexwM7GGg162xIW6Co0yPQ1OaYKi8iJDEpZU2uxWGNcddnLR5oTY9/fq7d0wQuJOrw+OdFPRVKy66ILmuKTJ2jcI4HYtmsIDUptmSroiKFWjNZXwJSEKkg+ugZiTWCr1nlonXdtakFz8qNtoLMiJCO4dbGGNxKZbAsughNgshXMOLRgoaamgs3uNg8WPjWNwWXtyhqCz0aBpUayHj5+np5NJxAYJh/O4N3lDdhGApSW2ZHAvEsZ6LxLk10oNeTzb3xYWoWhbGRJLNCRr5yfg1YRnJeo8MIM1E/ts8CZ6IDyB4GZY4kw00uSEUx92aSKREsw3bC/Gg2Je4M/n/x0WOqPAWxZkggaDDxUPXWVjSRgmaByYh8aquCoDBXBxfTz+Zez6dXk7cX52att7N78K+qFm9dxSfo7hDy9vDHQUht4ZcBTXAZeGOg4aOpcJK3ecN1wdOF8enqFBluKdaiwwDlFNEPrFTjumjR3/th2bqwXctwOHfty0Vpv58QyVgDjtat67SPix203J26wwPVg0s2XHP4MieGauHVPMPigwUfLTuuRe3djzTWd2dRELLCOsZNiPI754IieMqVRGVrsc/cLlYldXGUID2SZeJKU1t19b9ZYhrBwtG+xnfudVjvLXogrHbMByn6g3dQpFtxMo64HJzSbP78Gbq1ifn97fcD+ikRc8BDDgjwI+QjO5+bTJIHd31Y9oSZbEYMVeJuD5rtUt3xwhL15QWmHbWCFZtCUweVZVf5axm8ien97DYM/CEWwEcTN/bHzI7ityUPHpHCNDla0CxK1lFSRLwnCI/E3WWS0++X+7kpOLqewoBVItJwnNk96bJ++HNDZuX5/aRe0MjBIUk4kz2lGMI1gyyh6bOMLYek3p0vrfcgOum/9KngCaoRGqEPs/Cxk1i42SnPT/ZPLqbY+sQzQX/8y+nF0csDoNDDlLA/JNfHYeZiRjYlVmk5D2ybv4gqG2RWoQpla5R5rcqwYgUOKJPkWuiCxtV7BbFri/5KUF5h3FxzpKY67xjqv2bMyrDdyc4fPcoMG9zXmcLkVHTSoINFg4Sp9SYfX5A7X6wcrdMNN36v5ayJWKbh/lpYsDFvZxWJmG6ED2GXwkby23NEfm8f3FaD5bzrbkfOrrGBN0hUaXNBqeMH7+35Pa9+dX2Pf/wOsp8x3
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Lightweight live CPU, memory, network, process and GPU sample (Linux)"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/host-metrics/host-metrics/managers/live/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Lightweight live CPU, memory, network, process and GPU sample (Linux)
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"One live sample","shared per host and reused until the admin minimum interval passes. With ?stream it is read from a held stream per host":null,"which on hosts with an NVIDIA or AMD GPU also carries gpu and gpuAt":null,"and with ?nowait it answers pending true instead of waiting for the stream's first frames. Includes minIntervalS.":null},"403":{"description":"No access","or live updates are disabled (code LIVE_DISABLED).":null}}}
+>
+  
+</StatusCodes>
+
+
+      

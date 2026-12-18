@@ -1,0 +1,69 @@
+---
+id: list-networks
+title: "List networks"
+description: "Networks on the session's host."
+sidebar_label: "List networks"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVW1v2zYQ/iuH+7IVYOQ02DBA37Ju7dINQ7F4CIbAGBjpbLGWSPXuFEc19N8HkortLsmwfrJ4vJfnOd493mNNUrHr1QWPJf5Ougu8FQgetCEQEnHBfyPQBNECDardCJa3+FOotsS4Mthbth0pcbTv0cU8vdUGDXrbEZY4Z7mq0SDTp8Ex1VgqD2RQqoY6i+UedeyTs7LzG5ymVXSWPnghifcX5+fx51nAwGEnBU4Gv3vO6/r6l0cq4IPCOgy+hsDpUAXvqVKqc/zFxdP4ZUOpAWC97Iiphp3TBqwHYg4c475/ru5b61qqQQO0ThT83N0Cp8lgR9qEGkvckKLJLStx0bfDxvkz27tFnXq8eAxb7A+NnNCgEN8/Nn3gFkvcZ1O8/BLHX2FgWBJ37gGyDxq8t+zsXZubO1sTg7UdWsUSG9VeysVCU2BBD7brWyqq0OGUnkeoGtjpmCDckWXiyyGyuF1NZo9VCFtHpxbbu19pPFhOUlzHMchQThMdpiJiwXla4jk7oZk/3gbubMT8/mb5hP31/PIatuRByCu4PN6xSGD32UZPaMjWxGAFfkxJwfo6uaXANB2nlA7YMis0efSzy3H4P+70RUTvb5aQ/UFIwSqI2/gz5wu4achDzxThGnAKarck0VJRTb4iCPfEL7JIaE/b/dWdvPxwBVsaQdSyOr/JI6/dw99P6Bxcv761WxoN7BpXNbmQHMsUcKVgK5UYNvtC2Pk5urI+bq+tNN5bPwZPQK1Q3i7n1yGxdtpGmvP0X364iqNPLBn6xQ/F6+L8CaM3gSlVuRtcq2fOw5qsDkxSwJvQdYN3OkJeVYE6VEMXuWtDjiNG4DAoZUXqg2hnfQQzj8Rvp2Lw79pxb7yS1/8nx/lRlR500bfW+VgxqcF+VpRbPCpKrJV12+BJ/fIo0CuDMXUM2+/vrNCf3E5TNH8aiOOmr47Kkfa+dhK/ayzXthX6Dzbf/jFr/yt4CfnjRvkxCVQ7xBMa3NL4xf/ItDoV0Hc/L3Ga/gFafFoD
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"List networks"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/networks/{sessionId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Networks on the session's host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Network rows."},"400":{"description":"SSH session not found or not connected."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to list networks."}}}
+>
+  
+</StatusCodes>
+
+
+      

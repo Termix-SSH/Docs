@@ -1,0 +1,70 @@
+---
+id: stop-metrics-collection
+title: "Stop metrics collection"
+description: "Closes the tab's connection and drops its viewer, which stops polling when it was the last one."
+sidebar_label: "Stop metrics collection"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VU1v4zYQ/SuDubQFZDndSwHdskGLZouiwSZFUARGQUsTi7FEcjmjOKrg/14MqdhO3RTYS3WRRM7Hm8eZxwkb4jraINY7rPCq80wM0hKIWX/DUHvnqNZdMK6BJvrAYIXh2dKOYgG71tYtsOh68F1n3QZ2LTmwAjuTQ3WGBbyjEgsUs2GsHvBnzwK/kkRbM64KDCaanoSi7k5oFU0w0mKBzvSEFdoGC4z0ZbCRGqwkDlQg1y31BqsJZQzJygltKOJ+v8rWxPLRN6Oa1N4JOdFPE0Jna6OFLZ9Ya5/OY/n1E9WCBYboA0WxxLqbS78lZuvddXPiwBKt2+A+PZqeg3ecvT5cXOjrLd8zAVD7rptpVioDNSVqhJ6k9Y1S4TkBUUYqXIZu2Fi3MMEuW8+y6HOc5etbgywn2+yxQKb4/ErrEDuscMpLuvkWzh9+iHBHsbcvkG2wwGcTrVl3uYp5NRXyaIZOsMJWJHC1XEpyLOnF9KGjsva9MrFSBPUQrYwJwppMpHg5aCEPq32hx+K3lk5XTLC/0HhYOQlxq2eUoZwGOpyAYsG5LfQ/G2Exf/zkY28U86f7u7Pq5xMF8VtywOQErEsNrEl8tH+lfoGWTEMRDMPHFDRNRhoZdSxxX7wp6YAtV4VFbu5scmzvp528i+jT/R1ke2ASMAJsN25hXQn3OmshksItdOjEbIl1paaGXE3gnym+W0VCe0r3VzN5eXMNWxqBxURJ02+lBelf/jwr52D69dRuaTxqjYnCxzQlXAuYWhhmudEUfudm79o455OB7hs3ekdAHVOeMB3+z0eZ+DE377+O+WG89QQffeLKihrjPDOXN9c6MBQ5F/zhh/L78uKMhysfKWFbD7aThXXwSEaGSFzCle/7wVkZIc84Q+ProVfGpCUbtTKIfhDidHYqDL1J+jU30q34AP2ZsPwTxYkc/h+yn5tK6EWWoTPWKfakRtMsag94FDUs8FTWMAnh/KU5scDKNnptqJn6TtPaMP0eu/1el78MFFVuVkf5SuLTWNbvBqtH0zH9ByXffp5vmu/gPfivY+3GpJLdoH9Y4JbGfF3tV/sCc0un7HnjKudY3Kn70fHsRlLZO+j/zW+3Kljr+SbrfaM+0ez0TjS7nNinOpI4prUJO+M2g9kkfUkx9fkbE1HFXg==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Stop metrics collection"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/host-metrics/metrics/stop/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Closes the tab's connection and drops its viewer, which stops polling when it was the last one.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"type":"object","properties":{"viewerSessionId":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Metrics collection stopped."}}}
+>
+  
+</StatusCodes>
+
+
+      

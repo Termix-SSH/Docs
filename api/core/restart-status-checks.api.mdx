@@ -1,11 +1,11 @@
 ---
 id: restart-status-checks
 title: "Restart status checks"
-description: "Re-reads the user's own hosts and restarts their status checks."
+description: "Re-reads the user's hosts and restarts their status checks."
 sidebar_label: "Restart status checks"
 hide_title: true
 hide_table_of_contents: true
-api: eJytVMFu2zAM/RWCl11cpy2GHXzrgA1rd1jRZCiGIhhUmY202JIn0k0yw/8+SHLTtF0PBXZKQD+S71HkG7Am1sF2Yr3DCq/oKJCqGcQQ9EzhHYPfODCehUG5GgKxqCAJYQOwKOkZtCG95hILFLVirG5wPv+CywIDcecdE2M14Onxcfx52nJ+WOGhPNUljgW+Pz75RwIxW++Atp0NVMMRdA0pJmj8CqwDtVLWlTiOBbYkxtdYYedZsMBOicEKZ1HOLFOfBboLxAYLZAr3FCL7AfvQYIVDDo1YPOPww/cBFhRau4WMwQLvVbDqtslap2hif6f6RrBCI9JxNZtJSixpq9quoVL7FsdxXEYGug9WdonCLalA4ayPlG+WYzGg9n5t6TCiOvuVdvvIQYm5NtRmKoeFBpRdRxOXqDnBsJpAWEx/PvvQqsj54nrxQv3DC4hfkwMmJ3HucWViEx/sHxWRYEjVFEAxfExF0wJFWEpML3woac8tq8ICbeyWIVigU4npr428yujiegEZD0wCSoDtyh1ZV8K1IQddoEi3ACsgak0cI5pqcprA31N4VUViezjuN0/y7PIc1rSDtODWrWBjxYC0258v5Oyhbx/tmnYFbIzVBqZD3bcp4VxA6XjI/ICN1z1la+WcT4D4XbmddwTUMOVbsu7OJ9VWmihz2v6zy/O4+hQ4Uz/9UJ6clicvJC0MgfaB4DGvhE9KG+iafmUd1F73LTlhsJJNJ/heiNPg4/22ysX+0xZcZaN4akDPu8aTcUJO/o+15fcW2sqsa5R1kVkyimFylhs02WhyLkb/y+6yLPKn6gaH4VYxfQ/NOMbw755CPPjlo4Hk6350r8tv8wWO41+zXvgX
+api: eJylVFFr2zAQ/ivHvexFcdIyGPitK4y1g60sGWWUMBT7EmuxJU93bpIZ//chyW3Thj6UPdncfaf7Punu67EkLrxpxTiLOX6niSddMkhF0DH5dwyVY2HQtgRPLNpLzBoPLFo6hqKiYssZKhS9Yczv8LNjgXnM4lKhJ26dZWLMezyfzcLnedv58UkPbajMcFD4fnZ2WvDVCehOKrJiCp2gg8KGpHIl5tg6FlTYaqkwx2lbdxtjJ7o106BmkphPPa09cYUKmfw9+UC+x87XmGOfQgOqF61/us7Dgnxj9pAwqPBee6NXdZI4RiPpte5qwRwrkZbz6VRiYUZ73bQ1ZYVrcBiGZWBQdN7IIVJYkfbkL7rA/m45qB4L57aGjiO6NV/o8Bg5OmJeVNQkKscH9SiHlkYuQXOEYT6CUI0/n5xvdOB8fbs4UT8nZuMsiNuSBSYrYGycltDEefNXByRUpEvyoBk+xkPj/ARYLIwPeyzpkVtShQpN6JYgqNDqyPT3Tl5ldH27gIQHJgEtwGZjJ8ZmcFuRhdZToKvACIjeEodIQSXZgsDdk39VRWR7fN1vvsmLmyvY0gHiXBu7gZ2RCqTZ/zqR8wh9+9Vu6aBgV5mignFPH9tkcCWgi7DH/IAFt7NjdaGtdREQ8toenCWgmimtlbFrF1UbqYPMcfovbq7C6JPnRP38Q3aWzU4UXTpPscuqM7VMjIU1aek8cQaXrmk6a+QAaUUZSld0TdCePMbtLHjXCXF8hbDXjbaBzDgS35NZPDejlxzC/lghK/9vcenhhfYybWttbGAVHaMf3eYOn9wGFR75DQYrTI6zTImA7vuVZvrh62EI4T8d+WACyydTSRv/ZG433+YLHIZ/D2oARw==
 sidebar_class_name: "post api-method"
 info_path: api/core/termix-api
 custom_edit_url: null
@@ -29,7 +29,7 @@ import Translate from "@docusaurus/Translate";
 
 <MethodEndpoint
   method={"post"}
-  path={"/host/status/refresh"}
+  path={"/plugin-api/host-status/refresh"}
   context={"endpoint"}
 >
   
@@ -37,7 +37,7 @@ import Translate from "@docusaurus/Translate";
 
 
 
-Re-reads the user's own hosts and restarts their status checks.
+Re-reads the user's hosts and restarts their status checks.
 
 <ParamsDetails>
   
@@ -50,7 +50,7 @@ Re-reads the user's own hosts and restarts their status checks.
 </RequestSchema>
 
 <StatusCodes
-  responses={{"200":{"description":"Status checks restarted."},"401":{"description":"Session expired - please log in again."}}}
+  responses={{"200":{"description":"Status checks restarted."},"401":{"description":"Not authenticated."}}}
 >
   
 </StatusCodes>

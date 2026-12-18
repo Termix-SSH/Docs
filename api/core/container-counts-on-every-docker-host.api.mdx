@@ -1,0 +1,69 @@
+---
+id: container-counts-on-every-docker-host
+title: "Container counts on every Docker host"
+description: "Running, stopped and unhealthy containers on each host the caller can reach with Docker turned on. Results are kept for a minute; refresh=1 checks again."
+sidebar_label: "Container counts on every Docker host"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVMFuG0cM/RWC5/XKyaWAih5ctwmcHhokLozCEAp6ltJOtcvZznBkb4X994I7kqXE8SG3niRx3gzfeyLfHhtOLvpBfRBc4qcs4mVTQdIwDNwASQNZWqZO2xFcECUvHBMEASbXQhuSgrYMjrqOIzgSiPPJo9cWfgluyxE0R+EGgtTwiVPuNAFFhi0PCusQgaD3kpV/hMjryKn96Q24lt02AW3IS40VKm0SLu+xPImrCgeK1LNytPoevSn4J3McsUKhnnGJRu+mwQqTa7knXO5Rx8FOvChvOOI0Vd++emDyrbtJo5cNTtOqwshpCJI42fnby0v7+NLU34WBReMIA8fZsNq6Ys/ahgaXuGFFU6MtLnExdHnj5YIGv2hmqYuU+55maonj7ig3xw6XuC+lCauvuv4ZcoRbjr1/goLBCncUPT10heyhOvNdU+7U/FId0nKx0PlizU/UDx3XLvQ4zXITuxy9jjOFB6bI8Sob8fuVGelC2Ho+r9Dgf+PxuXL2xGeztVA5f+jZZeNydN9+FxBWhy/vQuzJOH+4u32h/jOn5IOAhi0LJBYFL/OcWpMQ/b9kSGiZGo5ACX6eH50H3mDzxRqn6gtJz9yKKqzK5BTIaXT+ftRXGX24u4WCh8QKpJD8Ri681HDXssAQ2ehW4BWUtpys4rhhcQxhZ8v0ioqZ7bnd3+3k1ccb2PIISSmql03ZYe2f/noh5xn6/dZueazgsfWuLY3SqU0NNwrkLB7SEQvhUQ63HYmEGWDnJGOw1eoSl4Xysg6zaq+dyTxM/9XHGxt9jqlQf/tD/aa+fKHoOkSeuzxk3+mFF1gzaY6cargOfZ/F6whlOxM0weXetGvLPhpHiCErp/lfGELSnsTIHEbi+hid4EIWLQG64zgeI9Jy4WtOtk+iLPp/j+YyZspPuhg68mIezPm0P8TaPZ5izVSWDK/wGG2rao5qA+73D5T4j9hNk5VLKlvaND5ZdjW4XFOXuMItj+cRv6MuGw202HkFfAr1E3p1ysUSWqdkfv/rLU7Tfz41e5o=
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Container counts on every Docker host"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/summary"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Running, stopped and unhealthy containers on each host the caller can reach with Docker turned on. Results are kept for a minute; refresh=1 checks again.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"hostId","schema":{"type":"integer"}},{"in":"query","name":"refresh","schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"One entry per host."}}}
+>
+  
+</StatusCodes>
+
+
+      

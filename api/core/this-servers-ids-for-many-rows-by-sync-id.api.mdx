@@ -1,0 +1,68 @@
+---
+id: this-servers-ids-for-many-rows-by-sync-id
+title: "This server's ids for many rows, by sync id"
+description: "The batch form of /sync/v2/hosts/{syncId}. Send lists of sync ids by type (hosts, snippets and so on). Hosts are the ones the caller can connect to, other types only the caller's own rows. Unknown ids are left out. Up to 1000 ids in all."
+sidebar_label: "This server's ids for many rows, by sync id"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVU1v4zYQ/SuDuWwLaGVvUKCAbtlFi2Z7aNA4CIogKGhqbDGWOFrOKI4q+L8XQ7mxm3QPe64ONjl8JN98PU5Yk/gUeg0cscJVQ7B26hvYcOqAN7CQMfrF08WiYVFZTDa9qg8l3FCsoQ2iYjAzQ6gF1iPo2BN8l/EFSAx9TyrgYg3CwPH7En6xNXCJQBsCjiR54F3bUgLvIniOkbyCcgGsDaV8qgDHdjzDvhPgfYTEeynhNu6izYyGnd3SRoEHLeG2B2X4sFwu82KI4Nq2xALVbQWre7wZo8eHAhN9GUj0I9cjVlOehkQ1VpoGKtBzVIpqS67v2+CdxW3xKBa8CcU31DkbGVmskNeP5BULdHUdDOra68Q9JQ0kZziXkhuxwKDUndtFU4hbPOTP2EnPUeatF8ul/f07f1enDBQWpmizY25KPBT4w3/tylnneoQgEFnfZrUATtA4AWWGzsWxROPTkTZcY4U9i3nZO22wwpeSCbVggULpiZKFecIhtVjhNJsOWLwi8gcPCVaUuvAMMwYLfHIpuHU7e320Zhc2bmgVK2xUe6kWC80bS3p2Xd9S6bmzyD0YAz+koGOmsCaXKF0ORvX+4VBM6Jl3gc4trg+/0vhiOTvixlI8Uzk/6CVjxsV8zjCsjiAsjoOfOXXOOH++W73x/oZEAkdQ3lEEoahWqVbsdgmn8FcuN2jI1ZTACXzMh+bWMljemNN87tKpyrJXVmZ22wzBAqPLTB/3+lVGn+9WMONBSMEpSNjG9yGWcGdF1icyugUEBXU7ErN4qil6An6y7v2KF5ntebi/OZKX11ewoxFEXdIQt7AP2oB2z3++cecF+u2h3dFYwL4JvpkvktM1JVwpOG+CJv9gTZWOu72L1lPOq627OHIkoFZo7iHTjt9PqvPTXLxYTQfL04ZzRIKaCY+dcXl9ZW1BSWa3Ln4sP5TLN95+4kSZwXoIrb4PETbkdEgkJXzirhti0BH6dtiGKFCzHzqLizYU0lFVByXJGbIG71wWuWO5rJogxx59J1lVN5yyNmQ1Ls6E5zWz6aSj/78HZy5upWdd9K0L0aKbVXE6yuc9mmuW4Atr1VrsXTLfbGma1k7oNrWHg5m/DJRM1R5OKjlLGM6FnAVvR2Ouhhzy9ysjYPB2mDXh1TNmYvei69e/3ZhMrY/PYce17Uluj0X+rRAL5JzWLInZNmHr4nZw26wq+Uz7/gbQpelf
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"This server's ids for many rows, by sync id"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/sync/v2/ids"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The batch form of /sync/v2/hosts/\{syncId\}. Send lists of sync ids by type (hosts, snippets and so on). Hosts are the ones the caller can connect to, other types only the caller's own rows. Unknown ids are left out. Up to 1000 ids in all.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":{"type":"array","items":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Ids by type, then by sync id."},"400":{"description":"The body is not lists of sync ids, or has too many."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,68 @@
+---
+id: create-a-delivery-rule
+title: "Create a delivery rule"
+description: "Sends every alert whose category matches and whose severity is at least minSeverity to the listed channels."
+sidebar_label: "Create a delivery rule"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VVFv20YM/isEHwtFdosBA/SWBhuQ7mHBkiEYHKOgT4x1sXSn3lFxNMH/feBJtdSkfejL9GKZ4pEfP5LfDVhyNMG2Yr3DAm/ZlRH4mUMPVHMQOFY+MhgS3vvQQ0NiKo5Arpw+RfW20oONQAI1UxRorLv9ahcPUjHUNgqXYCpyjuuYY4ZC+4jFBi81U8RthoG/dBzloy97LIb01wYusZDQcYbGO2En+onatraGFPfqKSr4AaOpuCF9k75lLNDvntgIZotAG3TUMGY4AbkuU+I2+JaDWI56PLnMYaIE6/Z4yjCV//ZL9orGB3z3gBk8IHXimwQy5u8eEHwAcsAvZOTMaZ4Cz4R9Lzy7rlHs1j16zDB2xnCMmOGRghtdTLBiDdW4PX1T3ByNQqAeM7TCzdJunfCeA55Omoh2tfJ0/rrzvmZyeEqPUhlb7+JI1If1e/35tvq7isHxEUJXcyrul/X6+17qoXPjvMAz1bbME4iGpfIlFtj6qN1rSSoscNXW3d66C2rtKg1nXGkApSFyeOagwzRgF2oscBhNpze9+cd3Ae44NPYFRh/M8JmC1cJTUZM1IX6krhYssBJpY7FaSTqY8ws1bc258Y0Ss1UEphu7txlwxxQ4XHYKe7M9ZQMa7w+WlxZq7R/cny2LELc6xiOUZaBzRxSL1pzctEPJCbPp5XcfGlLMn+7v3lR/yzFa70D8gR1EdgLWpf3UJD7Yf9O0QsVUcgCK8DEFTQuvbulg6uqypHnGUlU6ZJptdMFsWih8OsoPEX26v4PRHyKLSkm0e3dhXQ73FTtoAyvcDKyA0IGjWgyX7AyDf+bwwyoS2iXdP83k5c01HLiHKBTEuj0crVQgzcvnN+WcXX+e2gP3GRwra6oxUZzT5HAtQEaiHpt8wR/ddNqQ0xVSVSHV5t47Bq4jj/uk+vjXrKy/jcM7C92sM5O+LQxLXfoqP0t12ay3C9VQmT5lo5/SbEXz4LRulzfXumsc4sjVh1/z9/n6DYVXPnAqa9fZWi6sg0cm6QLHHK5803ROr5VRDCKU3nSNki0V26CkQPCdcExtVwVpyC1qvQpMwkBQcm3TRaci8hrEMN81//elOI6m8Ius2pqs0zKSpg2TEG5wFkLMcJRCveSSGG4zrFQ2iw0Ow44i/x3q00nNXzoOqk/bWe9GMcJxJJN0HbhPLUjFX9wpGHWvu3G7X126Kltntb7581YFZzdd3o0v9Uygo2KjIxaIGfpEcBK3ZBuwJrfvaJ/0IcXU5z8nEfx7
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a delivery rule"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/alerts/rules"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Sends every alert whose category matches and whose severity is at least minSeverity to the listed channels.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["name","channelIds"],"properties":{"name":{"type":"string"},"match":{"type":"string","description":"\"*\", \"automations.*\" or an exact category."},"minSeverity":{"type":"string","enum":["info","success","warning","critical"]},"channelIds":{"type":"array","items":{"type":"integer"}},"enabled":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"201":{"description":"The new rule."},"400":{"description":"The rule is not valid."}}}
+>
+  
+</StatusCodes>
+
+
+      

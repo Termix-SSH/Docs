@@ -1,11 +1,11 @@
 ---
 id: upload-a-tmxplug-to-install-from-a-file
 title: "Upload a .tmxplug to install from a file"
-description: "Developer mode only. The body is the raw .tmxplug (at most 50 MB)."
+description: "Developer mode only. The body is the raw .tmxplug (at most 50 MB). The release's .sig may come base64 encoded in the X-Termix-Plugin-Signature header; an official one makes the file install as an official plugin, and it may then fill in a plugin whose download failed. The file is checked (archive, manifest, plugin API) and held for 30 minutes, but nothing is loaded. The answer lists what it asks for so the admin can agree, then POST /plugins/upload/{token}/install installs it. A file can replace an earlier upload with the same id, never a bundled or registry plugin."
 sidebar_label: "Upload a .tmxplug to install from a file"
 hide_title: true
 hide_table_of_contents: true
-api: eJztVttuGzcQ/ZXBvCQB6JVzaYBun5xegKRoa8AK0sI2ihF3tMuKS25IruSNoH8vhtzYip0UCNDHPEmi5nJmeM4M99hw1MEMyXiHNf7EW7Z+4AC9bxi8s1MFy45h5ZsJTITUMQTaQZX6m8GOLTymBL2PCb47hd9ePamuXLYPbJkiP4pQRdNCTxNo3zOsKPLLF8BO+4YbME4iXjn482TJoTc3J+d2bI07uTCtozQGho6p4fADkAO/XhttyIJ3DD1tuOBZGyshjIuJrAWKn9gOOaACcg2YlJGkjp14WclPs8WVg13nI0Pjd856amBNxnJTXbnlnEQaoDvWG27gMQXdmS0r6MmZNcek5kBwdv76SU7XsW1g7QM8P4XeuDFxVLAaEzifOuNaiSeZuClNJhd3HMCamCLsOkoCmOIm5iDR52qp6Y0DTQ6oDcyqVHP+x8USFgVAXIyDhF3sk9+wOyw+dmb+jGBSBWelJAkUeLCkJT8wBWs4QIkAO5O6nDVSz2AaBY63HIBgNbrGcgM+QODWxBSmuf7qyqHCRG3E+hLLfUa8Vhj4/cgxvfLNhPU+/zSBG6xTGFmh9i6xS/IXDYM1moSUC68Tp5OYAlMv/0XdcU/yLU0DY40xBeNaVLj2oaeENa6MozDh4XA4SNY4eBc5isuz01P5+JT0Z5D7JPALoUodj2IpmHpWsOUQjXf5WjUNtDLWJMOxwoPCF5+L+rtPQLAla5o7tfhwS5fZ8/lDz3siNFHIrCCa1nEzg4tAQVRWWqgksCDXZK0wiPQmFqZUs33Vk6OW56zfP8wqBDQNrNh610ZI/j8vWR01SggPjecovIaeku7UXCm13MBqAgJrnMgmcthyKCiefqb2Y6lZCi1LXeTKdKlQLrTn1PkGaxx8TKhwoNRhjffIjwpLLmHhHsdgscZ9OTqgupf2Lz8GKBNohogKtxQMrWxhznyaAa9ptMKzLqUh1otFyo4V31A/WK6074V714JAj8GkKUNYMQUOZ6Ogvbw+qD1q7zeGj09oML/ydHtyFOJCaF+gHAe6VYFgkZqzmWggG6Gav/zyURtv3i0fVH/BMZO7yCCyS/NgBknig/mQpTiPYhmwr3LQrAYxy475Uo9LusVWqkKFRrIVE1QoysIa/9mlLyJ6824JxR4iJ6CUVXBiXAXvZOwNgQWukkGZ8kIYAmtu2GkGv+XwxSoy2uN2f3UnhfUbniAmCkmmeRmW/c3fD8q5Nf361m54UrDrjO5KoniXpoLXCUinKG6zLfidm701OdEj6VRW4iRbk23kIiPj1j5XbZKVMmf2n52/FuqXcYc1PntZPX1WPX1QkghV+8Bw51fBz6S7j0Oh8Xrs2SXZNlFgQfCyAXPjRbo9Ock/s+BtWTh0NyuTv13p6+B7oDwY7gPZ3+2Nb6+Xb6+X/+v1UkZB4pu0GCwZJ6TNO2Q/75tLnOGiwnnjXCvsZCXVl7jfC1XeBns4yPH7kYMsgeu7pVImPhZ+5P2w4Qlr/LGw+WQpCMTcjmWEfuFFJDvidiNKH2VQzS8sUQHWmGVzOBz+BV5rJyY=
+api: eJztVk1vGzcQ/SsDXpIA9Mr5aItuT06KAknR1oAduIVrFCPuaJcVl9yQs5K3gv57MeRaVuykQNBrTpKo4cx75Hsz3KmGkol2YBu8qtWPtCEXBorQh4YgeDdVcNkRLEMzgU3AHUHELVTc3w5ubOEpMvQhMXxzCr+8flaiIznCRE8SVMm20OMEJvQES0z07Ssgb0JDDVif8/1+ckmxt7cn525srT+5sK1HHiNBR9hQ/AHQQ1itrLHoIHiCHtdUsKysI7A+MToHmD6KHHI6DegbsJxRcEde9jipjXMEbLuQCJqw9S5gAyu0jprCpORPYDoya2rgKUbT2Q1p6NHbFSXWd1nOzt8+y7U6cg2sQoSXp9BbPzIlDcuRwQfurG8lnxS6q4E+bSmCs4kTbDtkQYtpnXKSFDJRbHrrwaAHbCORLlTOf7u4hEUBkBbjIGkXOw5r8vvF3bHMnwksV3BWKEmiSINDI/WBMDpLEUoG2FructWEPYFtNHjaUASE5egbRw2ECJFamzhOM//qT6+0YmyTqq9VucqkbrSK9GGkxK9DM6l6l3/aSI2qOY6klQmeybP8hcPgrEHR4iIYJj5JHAl7+S+ZjnqUbzwNpGqVOFrfKq1WIfbIqlZL6zFOar/f76VqGoJPlGTLi9NT+fhY62eQz0ngFy0VHk9SIYw9adhQTDb4fK0GB1xaZ9lSqtReq1efyvprYEDYoLPNvUlCPMhl3vny8c4H3rNJlKwh2dZTM4NLgFHsVY5QS2JBbtA5URCadSpKqeb4qkePLc1Vv39cVQRoG1iSC75NwOE/L1kfHZQIHppASXQNPbLp9MwUW2pgOQGCs15skyhuKBYUzz/B/dhqDmNLwgt9aSqVkgvtibvQqFoNIbHSakDuVK0eiF9pVWqJCndqjE7ValeW9ko/KPtHGCOU5jNDVFptMFpcuqKceTUDXuHoRGcd85DqxYLzxopusR8cVSb0or0bQWDGaHnKEJaEkeLZKGivb/Z6p0wIa0vHKzjYn2k6rByluBDZFyjHiQ4uECzCOYeJB3KQ0vOXn+688e7q8hH7C0pZ3MUGiTzfdWQpEqL9J1tx7sLSXV/npNkNEpY35ks9pnTAVlgpraxUKyFKK3GWqtXfW/4sondXl1DiIREDcnbBifUVXEnbGyIJXC2NkvMsGCIZasgbgrCh+FkWGe3xcX/xSYrq1zRBYows3bw0y/72r0d0DqFffrRrmjRsO2u6Uijdl6ngLQMaTrJtjoWw9fNug178iIbLPJxkYJJLVGxk/Spk1pad0JzVf3b+VqRf2p2q1YvvqufV6SNGb0KkXGU5Wscn1sOK8qhOFbwJfT96y9OhVzXBjL1w545sFIwQg4zDfAvi4x69gJkl8b5MH7xvnBwOw30VQw+Yu8RDWLv7IfL1BfP1BfM/XzClHTDd8mJwaL1oNc+R3TxzrtUMV2k1T50brToZS/W12u1EI++j2+9l+cNIUQbBzf1gKV1fFWnkGbGmKZsri/jkUhBIuBtLG/3Mq0jmxGEqyjlKs5pfWSJ+Vavslv1+/y8EXyWS
 sidebar_class_name: "post api-method"
 info_path: api/core/termix-api
 custom_edit_url: null
@@ -37,12 +37,7 @@ import Translate from "@docusaurus/Translate";
 
 
 
-Developer mode only. The body is the raw .tmxplug (at most 50 MB).
- The release's .sig may come base64 encoded in the
- X-Termix-Plugin-Signature header; an official one makes the file
- install as an official plugin, and it may then fill in a plugin
- whose download failed.
-The file is checked (archive, manifest, plugin API) and held for 30 minutes, but nothing is loaded. The answer lists what it asks for so the admin can agree, then POST /plugins/upload/\{token\}/install installs it. A file can replace an earlier upload with the same id, never a bundled or registry plugin.
+Developer mode only. The body is the raw .tmxplug (at most 50 MB). The release's .sig may come base64 encoded in the X-Termix-Plugin-Signature header; an official one makes the file install as an official plugin, and it may then fill in a plugin whose download failed. The file is checked (archive, manifest, plugin API) and held for 30 minutes, but nothing is loaded. The answer lists what it asks for so the admin can agree, then POST /plugins/upload/\{token\}/install installs it. A file can replace an earlier upload with the same id, never a bundled or registry plugin.
 
 
 <Heading

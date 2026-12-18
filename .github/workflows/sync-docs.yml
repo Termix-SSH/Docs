@@ -1,12 +1,10 @@
 name: Sync Docs
 
-# Pulls every official plugin's docs (latest from main), the API specs, the env
-# var list, the app downloads and the overview video, then commits what
-# changed. The push redeploys the site.
+# Refresh the core reference and community catalog.
 
 on:
   repository_dispatch:
-    types: [registry-updated, core-released, overview-video]
+    types: [registry-updated, core-released]
   schedule:
     - cron: "23 4 * * *"
   workflow_dispatch:
@@ -70,12 +68,12 @@ jobs:
 
       - name: Commit
         run: |
-          git add plugins develop/reference api static/openapi src/data sidebars-plugins.js
+          git add develop/_theme-tokens.md develop/reference api static/openapi src/data
           if git diff --cached --quiet; then
             echo "Docs are up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: sync plugin docs"
+          git commit -m "chore: sync core docs"
           git push

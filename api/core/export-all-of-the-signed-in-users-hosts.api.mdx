@@ -1,0 +1,69 @@
+---
+id: export-all-of-the-signed-in-users-hosts
+title: "Export all of the signed-in user's hosts"
+description: "By default the hosts come with their passwords and keys decrypted. With share set, every secret is left out and hosts that use a saved credential point at a scrubbed credentials list by name. Every export is written to the audit log."
+sidebar_label: "Export all of the signed-in user's hosts"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVU1v20YQ/SuDufRCU07aogBvTuAEToEigFUYhWEUK3IkbrXcZXaGkliB/72YXUZS7Bpozr2I4vDNzpu383HEhriOthcbPFb4boSG1mZwAtIStIGFoQ4dwd5KqzYboTfM+xAbBuMb2NLI0FAdx16oKeFBgdyaSMAkBdCO4ghMdSQBy+BoLRAGSc45gLRGYGACA2x21EAdqSEv1jjog/UCRvRbHYfV6pvPDM6ywGoEbzoq4TYFo0MfYgq2j1aEPEhI+ZihsQIubEosUMyGsXrEuy6hlc5tcsSnAnsTTUdCUSFHtCrOl4HiiAVqKKww5YgFRvoy2EgNVmvjmArkuqXOYHVEGfuElGj9Bqfimdr3JMrsjf7MnFVmFSfrxSVOTxqB++CZWM98e32tj29PWrY0n0CzqKWG++n6x5fY34KAcS7sqbkIfHb6+d8CZGVgbayjpsRpKrAjaUODFW5IUBWTFitc9G7YWH9leruwSdmrHGGRH1ggU9x9FXaIDis8ZtOEzxX6IwwRlhQ7e4CMwQJ3JlqzclmO2ZoIp8LFCluRnqvFQpJjSQfT9Y7KOnQ4TSooUz1EK2OisCITKd4MSv/xaSqOWIewtXRpMb39lcaT5eKIe73sTOXyoNPdKxeca0LfMwiL+c+HEDujnD89LF9kf0/MNmj1bskDkxewPhWyBgnR/m0UCS2ZhiIYhnfp0FTLCkuO6VIvUzpxy1lhkcs7Q871/ddeXmX06WEJGa9Nru3JduOvrC/hoSUPfSSlW4AVELMlVkutXVsThB3FV7NIbC/l/m4lbz7f6VACFhPF+s08urrDny/SOUG/X9otjQXsW1u3ORCfw5RwJ2BqYXWbsRD2fvaujfchAfS78WPwBOSYcltZvw4paytO05yr/+bznZY+Rc7U3/5SvimvX2T0PkRKUVaDdXJlPazJyBCJS3gfum7wVkbIPcrQhHroNPc82MPeQwyDUB4EfWDpjFcyc0nMU8A4B2GdUtNrp0bjDEzxB85z5DktbSkv5OX/tmJy5QodZNE7Y73KmkbecZ6Xj3iel9qIlxMTC6TTQtI0FH48rgzT79FNk5rzTtIx1ljWoXheQ6/ewH9ZO69w39J4sfl2xg2KSUvq61TOI/O8HT7eLnGa/gG3KPHz
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Export all of the signed-in user's hosts"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/import-export/export"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+By default the hosts come with their passwords and keys decrypted. With share set, every secret is left out and hosts that use a saved credential point at a scrubbed credentials list by name. Every export is written to the audit log.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"share","required":false,"schema":{"type":"string"},"description":"Set to 1 to export without secrets."}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The exported hosts."},"403":{"description":"Not allowed to export hosts."},"500":{"description":"Export failed."}}}
+>
+  
+</StatusCodes>
+
+
+      

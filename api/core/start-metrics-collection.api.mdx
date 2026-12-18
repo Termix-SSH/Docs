@@ -1,0 +1,69 @@
+---
+id: start-metrics-collection
+title: "Start metrics collection"
+description: "Opens an SSH connection from the tab, where a TOTP prompt can be answered, and starts collecting metrics for the host."
+sidebar_label: "Start metrics collection"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVd9v2zYQ/lcO97QBjJwWHYbpLStQNB2GBLOHYAiM4SydLc4SqZKnOJqg/304SnbceSnQpz2JIu+O33c/Pg5YciyCbcV6hznetewikIPl8iMU3jku9AS2wTcgFYPQxsCh4sBAsLpb3UMbfNMKFORgw0AuHjhwaYBcCVEoSITC17UGcjtoWIItImx9SPEqHyVDg0K7iPkjfvRR4NfJCNcGWwrUsHDQ0wGtgmxJKjToqGHM0ZZoMPDnzgYuMZfQscFYVNwQ5gNK3yYrJ7zjgOO4VuvYehc5qsHb62v9fJmHGcEJuXcTFyXmw5F64UsGG+F4e4ajwXfXby7jrWaq4JjLCATR7tyV1ajcwtYGzUJyfnfpnHLivMDWd+54yU9fuWTPvcJSFwldFC6hZ1HgFUUoKnK7GewP/0X+A9maSxA/cT7V7CUZGY6jwYal8qUWxEdBM9Ulx0Vbdzvrrqi1C4VzNfsvjt8UdTHYckSDkcPTsbpdqDHHYdrSwy9x/eG7ACsOjX2GyQYNPlGwtKmnWs67idGWulowx0qkjfliIckx42dq2pqzwjc4pm6IXHTBSp8gbJgCh5tOmTyuRzNg4f3e8vkOtfYX7k87ZyGW2nYTlPNApy5ULDh3p/5PRmjmxQcfGlLMnx5WF+yXHKP2ofg9O4jsBKxLM6SX+GD/ptSnFVPJASjCzyloGsQ0uuqYqn5O6YRtYoVmmrHJ5GXK/jrIq4g+PaxgsofIAiTH7s7goWIHbWCFa8AKCO056k7BJbuCwT9xeJVFQnue7m/O5M39bRqH1HMqQAcrFUjz/OcFnZPpt6d2z72qoi2qo+SdrsngVoAKieo224I/uNm7IKdjSoXoObneOwauI08jZt3WJ9ZWaqU5d//N/a22Poc4QX/7Y/Ymu75g9N6rTLsSNp2tReVmyyRd4JjBe980nbPSwzSuEUpfdI1yl4ptUIwQfCccUxV0xhtyCmZuieUr4vBvGDpCTtjJ//q+TG0j/CyLtibrlFPSm2HWrUd80S00eK5cmLRuXqU70WBuS32g1E6dh2FDkX8P9Tjq9ueOgyrK+kWhkr6UNuq6xHxLdeSvpOq73+ZX5Xt4Df9xcl2fhLDu9A8N7rmfHsZxfS7T93fLFY7jP1CmwAs=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Start metrics collection"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/host-metrics/metrics/start/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Opens an SSH connection from the tab, where a TOTP prompt can be answered, and starts collecting metrics for the host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Metrics collection started, or a TOTP code is required."},"401":{"description":"The host needs a sign-in step first."},"404":{"description":"Host not found."},"409":{"description":"The host key is not trusted yet or has changed."},"500":{"description":"Failed to start metrics collection."}}}
+>
+  
+</StatusCodes>
+
+
+      

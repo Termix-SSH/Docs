@@ -1,0 +1,68 @@
+---
+id: download-a-file
+title: "Download a file"
+description: "Downloads a file from the remote host. Uses SCP legacy mode (cat over exec) when the host has scpLegacy enabled, otherwise uses SFTP."
+sidebar_label: "Download a file"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVU1v4zYQ/SuDObWALKeLFgV0y6YNkG0XNRovgiIwirE0thhLpJYcxXYF//fFkPLHJtnD3qqDLZEzw/fm43HAikPpTSfGWSzwN7e1jaMqAMHKNAwr71qQmsFz64ShdkFy+BQ4wP3NDBpeU7mH1lUMP5Qk4J7ZA++4/BG2Ndvoqj5QU4BQdn8mB7a0bLjKwEnNfmsCQx9j3s5nOWYotA5YPOKtYvhIltbscZGh5889B3nvqj0WQ/w0nissxPecYemssBXdoq5rTEnKa/oUlNyAoay5JX2TfcdYoFs+cSmYYeddx14Mh2jHIRhn76oL0yDe2DUeMuxI6jc3lOdXPsYKK/BDhn1g/2a8+Cix0Dkb0vnvrq707+vSzGtOJRlJ5hr257csP5oQjF3DMTvQkaeWhX0A51MQcQ4a8muOYX55K8wtmYYrEAfV2BXRNUfF27LUrsICOxdiAmNScNo1/drYCXVmqsaTNtVuegyhBcUMA/tn9lriAXvfYIFDWjpg9gLGP673MGffmh0kG8zwmbzRDhrLFVcjgRX1jWCBtUgXiulUomPOO2q7hvPStZryhSIoe29kHyEsmTz76145PC4O2YClcxvDlyvUmT94f1q5CHGvbZWgXAY6lVqxKOdohsVohNn4cut8S4r5w8P8Ffv71IogbsMWAlsBk6ZKD3He/BdbHGqmij1QgPcxKJCtoll0jEW+pHTCllhhhkZPSyaYoaWI9Gkr30T04WEOyR4CC5BAMGs7MTaHB538zrPCzcAICG046ErJFduSk0x8i0VEe5nu787k9ewONryHIORFR2FrpAZpd/++onMy/f7UbnifwbY2ZZ0OCudjcrgToFKCuo224LZ29C7JWhcNdJ/s3lkGbsI4XKpXf5+V7vfUvC+U6aggp9k7fR916OosOxcqZezKxZQa0Zg4jtb17E7nin1IeXn3a/5TfvUqXTfOc6Sw7E0jE2NhxSS955DDjWvb3hrZQ1KBAJUr+1YTKzUbrwkA73rhEEus0tFSVOax347Xz3j7vDx9OAv8/+emSp0pvJNp15CxUe1V0oaxMI94FkXM8FIWleClMC5S8dRnGJYU+JNvDgdd/tyzV61anLUvCROm9owytuF9LFHM0WSuyNS86dOkv7gQVcJOMj77617FZzlerJomLNDTFrP4WyBm6GIdotDFtQEbsuue1lErYkx9vgDX1eOC
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Download a file"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/downloadFile"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Downloads a file from the remote host. Uses SCP legacy mode (cat over exec) when the host has scpLegacy enabled, otherwise uses SFTP.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"path":{"type":"string"},"hostId":{"type":"integer"},"userId":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The file content."},"400":{"description":"Missing required parameters or file too large."},"500":{"description":"Failed to download file."}}}
+>
+  
+</StatusCodes>
+
+
+      

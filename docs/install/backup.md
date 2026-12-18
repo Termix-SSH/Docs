@@ -5,22 +5,22 @@ description: Back up your data and get it back.
 
 # Backup and restore
 
-All of Termix's data lives in one folder: `/app/data` in Docker, `db/data` when you run from source.
+Termix keeps its local files in `/app/data` in Docker, `db/data` when you run from source.
 
 ## What is in it
 
 | Path                  | What it is                                                                     |
 | --------------------- | ------------------------------------------------------------------------------ |
-| `db.sqlite.encrypted` | The database, encrypted. Only with SQLite.                                     |
+| `db.sqlite.pages`     | The database, encrypted. Only with SQLite.                                     |
 | `.env`                | The keys Termix made on first boot. Without them the database can't be opened. |
 | `plugins/`            | Installed plugins and their files.                                             |
 | `ssl/`                | The HTTPS certificate, if you use one.                                         |
 | `session_recordings/` | Recordings, if you use [Session Recording](/plugins/session-recording).        |
-| `backups/`            | Copies Termix made before a big upgrade.                                       |
+| `db-*-backup.sqlite*` | The SQLite copy made before an upgrade and its metadata, if present.           |
 
 ## Back up
 
-The safe way is to stop Termix and copy the whole folder.
+The safe way is to stop Termix and copy the whole folder, including .env and any journal files. The old encrypted snapshot and its matching metadata need the original DATABASE_KEY to open.
 
 ```bash
 docker compose stop termix

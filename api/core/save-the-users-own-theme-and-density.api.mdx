@@ -1,0 +1,68 @@
+---
+id: save-the-users-own-theme-and-density
+title: "Save the user's own theme and density"
+description: "The theme file is cleaned the same way as an import; values that can't be used are dropped. Null clears the own theme. Follows the user to their other devices."
+sidebar_label: "Save the user's own theme and density"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVcFu3EYM/RWCl1xkrRO0KKCenKAGnAKBUTswCmNRcCV6Nd7RjDLDWVld6N8LjtT11nYOOVaXHXDJ4SP5+OaADcc6mF6Md1jhbcsgLXcMD8YymAi1ZXLcqBUidQwDjUARyIHpeh/kV9iTTRxBWhKoyb0T2DCkyA1QYGiC73tuSviSrM3XhZhv84Obc5Vw6a31w2xOkQOI17MJ4KXlAA3vTc2xxAKFthGre/yqbteBHziwqzniusDA3xJH+eibEasD1t4JO9Ej9b01NWmVq8eopR4w1i13pCcZe8YK/eaRa8EC++B7DmI45n8V41tuLllLG8tYSUg8Fdiwi0bGE98owbgtFsgudQq79l1Pc7QPHVksMHjfjbie8qdFxN67OOf+cH6uP/8d0p02eqAIkfbclDgV+NNbfl+8AJ2O0wdw2bYAXULfvx0azVYHb1x2+/mtDJdkrHLDZyglKv6OpfUNVtin3EuSFitc6VjP+ud5raz3u5UfHBYYOew56FgPmILFCg+zacLiRcY/fQpwy6EzTzD7YIF7CkYHkVu2WDPWB0pWsMJWpI/VaiU5sOQn6nrLZe07nKZprQjqFPLo7g+4YQocLpICv19PhTLJ7wyfWqg3v/N4tJxccaO0mqGcXnSkhGLRmuuZVosTFsvhUmmhmD/f3b6q/oZjNN6B+B07iOwETF4i0CQ+mL8zxaFlajjomn7MlwK5eYNzYJ7naUlHbHNVWKDRbLOLUpUy0sdBvovo890tzP4QWYBm+pwZV8Jdyw76wAq3ACMgtOOolpob5QL4va78d6rIaE/b/cOdvLi+gh2PEIWCGLeFwUgL0j399aqco+uPt3bHYwFDa+p2ThSf05RwJUC1RA1bfFX+luiaXF7LWmZhHb1jYBuXhVK9+uNZ2X6byXuqTKfSc1SYSaf44LOfEQ3AZW8urq90aTjEuegPv5Tvy/NXvfjkA2d8m2SsnBkHD0ySAscSPvmuS87ICL1NW+MiNL5OnXZt0e3BQfBJVLSnAnsfpaMsuwuZbmjPR71/F59fg5zy33JeYDrR9P/DUzXTVPhJVr0l47QTWd8Oiyze40tZxAJVGLFAlcZ1ga2Poo6Hw4Yifw12mtT8LXFQtVo/q98sTTgTNAvZjsc8x9yys1uFo+42zbv+4klUETuK9/VXVZ/N8pJ2vtGQQIO+VzRghYowTyUrXbYd0JLbJtpmschX6vcP+Wno/Q==
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Save the user's own theme and density"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/user-preferences/look/own"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The theme file is cleaned the same way as an import; values that can't be used are dropped. Null clears the own theme. Follows the user to their other devices.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"type":"object","properties":{"theme":{"type":"object","nullable":true},"density":{"type":"string","enum":["compact","normal","roomy"]}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"What was saved."},"400":{"description":"Not a theme file or not a density."},"401":{"description":"Not signed in."},"500":{"description":"Failed to save."}}}
+>
+  
+</StatusCodes>
+
+
+      

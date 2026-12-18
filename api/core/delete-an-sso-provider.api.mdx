@@ -1,0 +1,69 @@
+---
+id: delete-an-sso-provider
+title: "Delete an SSO provider"
+description: "Refused while users still sign in with it. Needs sso.manage."
+sidebar_label: "Delete an SSO provider"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVe9r20gQ/VeG+dSCIud6haP6lmtTSK+9hjohlGDKRhpbW0u76s5sElXofy+zkhP3TAqF+2Rp9HbnvfnxPGBFXAbbifUOC/xE68hUwV1tG4LIFBhYbNMA240D6+DOSg1WcviXqGJg9nlrnNlQjhmK2TAW17hcfsRVhp0JpiWhoMEBrWbojNSYoTMtYYG2wgwDfYs2UIWFhEgZcllTa7AYUPouoZzQhgKO40rR3HnHxAp4cXysPz+LOA/+1lYUoKKGhKocxwxfHv95iPxgma3bQEeh1UfvZuzLX9zqvMDaR7e799Uh9jIVzgSai9dYt6UKxGvlcBwzbElqX2GBE0fMpsIUuOiauLHuyHR2wewX3ZyWF4OtRsyQKdzuKhpDgwUOU0g//kzjs48BLlTbPUwYzPDWBGtumql+czQJWJvYCBZYi3RcLBaSDuZ0b9quobz0LY6pA0xlDFb6ROGGTKBwEpX89WrMBiy931raj5jO/kP9Q2TviqW2eqKyf9FD55ULzhOh7xMIs/nhrQ+tUc7vri4O1C8pdRTEb8kBkxOdX6kJNIkP9rtRJNRktK2G4e90KRhXJVg6mJq8L+mB26QKs2muJ8jjZH+9kycZvbu6gAkPTAJG0nYdWZfDVU0OukBKNwMrIGZLrJGSKnIlgb+l8KSKxHa/3L9dyZPzM9hSDywmiO5GWnhp778cyHmA/n5pt9RnajJlPSXixzQ5nAmYUliPzVjwd24+XRqnC2hK0e/G9d4RUMM07ZV1a59UW2lU5jz9J+dnOvoUeKL+4q/8j/z4QNFrHyhluYm2kSPrYE1GYiDO4bVv2+is9DBtKEPly9iqdqnJBuUIwUchTl3oPEtrnJKZR+JNWnUwDpbLj7Bb7P+S0AVyQk7+BzueWi90L4uuMdYpr+QZw2w31/hoNzod7NWJdpaDGRa2UievPYuih+HGMF2GZhw1/C1SUBtYPdpKMoXKsj5XWKxNw/QLhc8+zeb/HJ4ivFs31yf3aqK+YYZb6qd/kHG1b6hvTt+fXpziOP4Ax1Vc0g==
+sidebar_class_name: "delete api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Delete an SSO provider"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/plugin-api/sso/providers/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Refused while users still sign in with it. Needs sso.manage.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Provider deleted."},"403":{"description":"Missing permission."},"404":{"description":"Provider not found."},"409":{"description":"Users are still linked to it."}}}
+>
+  
+</StatusCodes>
+
+
+      

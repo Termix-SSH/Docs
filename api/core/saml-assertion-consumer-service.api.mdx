@@ -1,0 +1,68 @@
+---
+id: saml-assertion-consumer-service
+title: "SAML assertion consumer service"
+description: "Public. The ACS URL to register with a SAML identity provider (HTTP-POST binding). Keeps the answer for a moment and sends the browser on to the callback, where the login is checked and finished. Only answers to a login Termix started are taken."
+sidebar_label: "SAML assertion consumer service"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVd9r40YQ/leGeWpBltNeoaC3XKA0d9cmxD5CCaasV2Nrz6td3c4ojmr8v5dZCcc99yj3XD/Y8ujbmW9+fXvAmtgm14mLASu879fe2RKWDcH1zQI+PnwAiZBo61gowd5JAwYW1799AFdTECcDdCk+u5oSfPfrcnk/u79bLGHtQu3C9vsS3hN1DNIQmMB7SrCJCQy0saUgYEINTKEeEesU90wJYtCoarHG+7WxuwL2DSXKNh+3LoBjsA3ZHdXZycYFxw3VJdwFP0yxWN2Y6cCSUutegMUk0UPqzewolFigmC1j9YSLxR2uCkz0uSeWt7EesDqgjUEoiD6arvPOGi3X/GW23+9nm5jaWZ88BRtrqhXEtqHW6JMMHWGFcf2JrGCBXYodJXHE+lbL+EDcxcB0hmZJLmzxWOADeTMsxMi/vc4f5To6yB7fXL3Rn3829e6imqU6/+nq6hL7e3wt7944cWGbGyaN46moJWrYlqSJNVbYRc6ZGWmwwnnn+60LM9O5OXOcs2n93FjGApnSMyUt8wH75LHCw2g6YvEFiz9in079yhgs8NkkZ9Z+THSyZv4b03vBChuRjqv5XPLBkl5M23kqbWy1WCtlYPvkZMgU1mQSpeteaT+tjoW2Oe4cnVtM597TcLKcuVhoi0cq545OTVIumnOGYTWBsJgefompNcr53ePyIvsFMbu8AjsKuh0CLuT+aZCY3F95/qAho1tnGN5mp3kPFJYP5h6fp3TiNmaFBTqNNkKwwGAy0097+Sqjd49LGPHAJGAE2G3DzIUSHhsK0CVSugU4ybvFarFUU7AE8ZnSV7PIbM/L/c2VvL6/hR0N437r2Gatkvblz4t0TtBvL+2OBpUiZ5sxEL+GKeFWwFhhPTZhIe7DdNqaEGIG6HsThhgIyDON++TCJuasnXhNc5r+6/tbHX1KPFL/8efyh/LqIqObmChHWffOy8wF2JCRPhGXcBPbtg9ZqPNuMtTR9ll9pSGXlCOk2Atx7oIudGuCkplGIsu9YVbligFsDNy3lPJqOktfsjkTzP/vhTIOr9CLzDtvXNDKZtU7TFL5hK9SqfPNUb9N67FAFcxVgY1Ka/WEh8PaMH1M/nhU8+eekmrY6lUTR8HCcWyzvO1oyHORGzFbKh2F+35UgP+6xVTrThKvDdCFm67DNtbq5AxdnP9RKsfj33O05ug=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"SAML assertion consumer service"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/sso/saml/acs"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Public. The ACS URL to register with a SAML identity provider (HTTP-POST binding). Keeps the answer for a moment and sends the browser on to the callback, where the login is checked and finished. Only answers to a login Termix started are taken.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/x-www-form-urlencoded":{"schema":{"type":"object","properties":{"SAMLResponse":{"type":"string"},"RelayState":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"303":{"description":"On to the callback."},"400":{"description":"No login is waiting for this answer."}}}
+>
+  
+</StatusCodes>
+
+
+      

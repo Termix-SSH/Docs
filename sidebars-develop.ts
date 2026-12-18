@@ -23,7 +23,6 @@ const sidebars: SidebarsConfig = {
         "operations",
         "services",
         "auth",
-        "layouts",
         "themes",
         "repair-view",
         "mobile",

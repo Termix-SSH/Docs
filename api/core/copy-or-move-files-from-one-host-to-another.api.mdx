@@ -1,0 +1,68 @@
+---
+id: copy-or-move-files-from-one-host-to-another
+title: "Copy or move files from one host to another"
+description: "Starts a background transfer between two of the caller's file manager sessions."
+sidebar_label: "Copy or move files from one host to another"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1Vktv20YQ/iuDufRCS27aooBujtugThHUqBUYhSEEK2okbkTuMDtDy6yg/17MrizRlnzIobqI3J3HN69vuMUFSRl9q54DTvBOXVQBB3NXrleRu7AAjS7IkiLMSTdEAXTDwEvQiqB0dU3xB4GlrwkaF9yKIgiJeA4ywgLVrQQnD/jBBD5lAZwVGOlbR6LvedHjZJtefaQFTjR2VGDJQSmoXbm2rX3pDOH4qxjMLUpZUePsSfuWcII8/0qlYjEw9IDCXSzpLqO5WWBh0erwPUvcOq1kf2vPhq+N3FJUT5L8vbJ0dCwafVjh7rXtcxJDb8d7F6PrsUCv1MgZvd0A2DmrDWnFi9tIS4oUSjoVKpBC11hGXKecihL3Dr/IUlucmRl+HKrOmWtyIWdl0CG/UU1Kqfg5HHBLpQgOpCtLEll2NZTc9iPD1rpoHVLf0aqhoNfc5ZrunfigZP2wSz8rnrQcJOf83eWl/b10P60IAm2OTekXydHP54Q/eREfVmAoGlKKApyQ5iqBFwisUHIIVCo9W/rp1NLVQWdONYeVgDIIN8SBgGqhpPrLW4gPaEvu6kVyKjZpo1TdXECcYMtiLdymSuO4rbuVDxeu9WMbr4v9eI2frU35j6wgFB8p2phtsYs1TnCbj3Yn5fuHuwhTio1/giyDBT666N283rd6Pk1xLF1XK06wUm1lMh5rUhzRk2vamkYlN1a6mSEou+i1TxDm5CLFq86ieJjtii2WzGtPwxPX+j+pP5wMTNzZaGcoQ0OHnjEsFnMSs0ZNQljsHz5wbJxh/ng/PYl+P56gvKYAQkHBh9TL5oSj/zfRDFTkFtbTAu+TUXDGg1ZIU0y1HoZ0HOUUlY2WecsiWGBwCenXjb6J6OP9FLI8CCk4BfGrcOHDCO4rCtBGMrgFeAV1axI7KWlhAw/8SPHNKBLaYbq/O5NXtzewpj63rM3TxmsF2jx9OQnnIPr9qV1TX8Cm8mWVHcnRzQhuFFxpi0meZYE3Ya9dumAT5Uq1exf6wVDuCrSd8fdx2/yem/csqx8J8xWZHy9ecPjD8/lsyNFH4VNqfmbgzLZ5150nycudtdGSU8G8GmLcD+7V7Y1NLUXJWX/36+jH0eVJMa45UkrQvPO1XvgAS3LaRZIRXHPTdMFrD5llBBZcdubeEuyjpRcid0qSiZxFG5d2776br7ntjU4tkrT+BZaRG7DkVyxqDOkCa5Va6gWy7XG9/x9fHLm7lZ503NbOB8OfaHG7p9YHPFIrFjgkV9N/Sa+zAi0c09pu507oc6x3Ozv+1lE0xpsdGTTTG+YmT2S4pj4lK8V7MTVsJl53mS9efdoYER7Wwe1fd0Zh8/0nUsML04luY585boMTxAI55TTRZTrbYu3CqnOrxDjJpv3+A46Wd2A=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Copy or move files from one host to another"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/transferToHost"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Starts a background transfer between two of the caller's file manager sessions.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["sourceSessionId","destSessionId","sourcePaths","destPath"],"properties":{"sourceSessionId":{"type":"string"},"destSessionId":{"type":"string"},"sourcePaths":{"type":"array","items":{"type":"string"}},"destPath":{"type":"string"},"methodPreference":{"type":"string","enum":["auto","tar","item_sftp"]},"move":{"type":"boolean","description":"Delete the source after a successful copy."},"parallelSegmentCount":{"type":"integer"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The new transfer id."},"400":{"description":"Missing parameters or a session is not connected."},"403":{"description":"A session belongs to someone else."},"500":{"description":"The transfer could not start."}}}
+>
+  
+</StatusCodes>
+
+
+      

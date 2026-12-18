@@ -1,0 +1,69 @@
+---
+id: upload-the-old-plugins-file
+title: "Upload the old plugins file"
+description: "For servers with no internet. The body is the termix-old-plugins .tar published with the release (application/octet-stream). It is saved in the data folder and the plugins still waiting are brought back from it in the background. Every package in it still has its official signature checked."
+sidebar_label: "Upload the old plugins file"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVd9v4zYM/lcIPm2A4/RuA4b5rXfYYb1hW4H2UAxdMTAWE2uWJZ9EN/UC/+8DZTfN2hXYve8pDsUfH8WPnw5oONXR9mKDxwo/hAiJ4z3HBHsrDfgA1gtHz1LCdcOwCWYEm0AaBuHY2YdVcGbVu2FnfYJSKEI/bJxNDZs5h7pGdkyJ4Svqe2dr0nrrUAvLKklk6r4u4UI0caJ7NmB9DjMkBNvgDEcgb7LtsVQS6xzsyYr1O6DIsIlh2DUCG6pb2MbQgZXHTGrbxTB4U8IP9xxH6KluacfqYGXJ1lACKwnCdmtrSw6S3XmSITLUDdctm/J3jwUK7RJWt3g5Y8G7AiN/HjjJu2BGrA75r41ssJI4cIF18MJe9Oi1K9CzVDfckX7J2DNWmCRav8MCtyF2JFjhxnqKI07TNGnV1AefOGnI27Mz/fnnSH8Me+jIj8u9PbY9T3BrHUMTnEklTgV++28JfgkC5CE4c7x6DVsCvnkZoDSpyTmO4KhuE5DprC+X4LIjT7vH8O9fhv+czw1sRiBw1rdsFk7OMW9eKZl7UWaGAI5iLjEV2LE0wWCFfUiCBfYkDVa4XuCsaSscV0NvSHitObDAZQWwuj3gEB1WeJhNExbPKv8WhgjXeREWlFjgPUVLGzdPZbFmzFsanM6wEelTtV7PG1TyA3W947IOnc71ThHUQ7QyZggbpsjxfFDgt3dTccA6hNbyqYV6+xOPR8tJiiul1AzlNNGRYYpFe85uyq/shMXy8eGRdx9vrl90f8Up2eBBQsseEvvjvmmREO1fmebQMOUVTvAuJz0ucw7Mcz1t6Yht7goLtFptdsECPWWkf+7lVUQfb65h9ofEAiR5lVfWl3DTsIc+ssItdPeFWk5qqdmwrxnCPcdXu8hoT6/7i2/y/PICWh4hCcUsXrNMdg9/vGjn6PrlV9vyWMC+sXUzF0pPZbLWUi1JwxZfCHu/RNfkfcgOek5+DJ6BXVo2yvptyF1bcdrmwv7zywulPsc0Q3/7XfmmPHvR0fsQOVfZDNbJynrYclbYVML70HWDtzIelcaEeui0d2nYRsUIMQzCs17pSnfkFcxCiU+9CzT3/1ywniM5PGny/+/ef333ZqILP8i6d2S9TiEr5GER1ltccGKBp9KqL5gO4a7ARoW4usXDYUOJP0U3TWr+PHBUvbt70s9Z3HCmeJbClsfMoTy41bXCUXc3zGrxysOqcnh8By5/vVIh2ywPdReMxmZw0zT9Da1gLVQ=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Upload the old plugins file"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugins/after-update/file"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+For servers with no internet. The body is the termix-old-plugins .tar published with the release (application/octet-stream). It is saved in the data folder and the plugins still waiting are brought back from it in the background. Every package in it still has its official signature checked.
+
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/octet-stream":{"schema":{"type":"string","format":"binary"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"How many plugin packages the file holds."},"400":{"description":"Not an old plugins file."},"403":{"description":"The caller lacks admin.plugins.manage."},"409":{"description":"Managed by a linked server."},"413":{"description":"The file is too large."}}}
+>
+  
+</StatusCodes>
+
+
+      

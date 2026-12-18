@@ -1,0 +1,69 @@
+---
+id: proxy-favicon-fetch
+title: "Proxy favicon fetch"
+description: "Fetches and caches a site favicon server-side to avoid CORS issues."
+sidebar_label: "Proxy favicon fetch"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVO9r3EgM/VeEPl1h4k3LHQf+lgttL71CQ34QjhAOxdaudWvPuDPyZn2L//dDtrNZkqZQ6Kf1ap5G70mat8OSUxGlVQkec/zAWlScgHwJBU2fkEQZlrSRInhIHDccj5KUDBqANkFKOP1ycQmSUscpQ4dKq4T5Lf4ZGm5pxXjnsKVIDStHO9mhWLWvHcceHXpqGHPsYo0OI3/tJHKJucaOHaai4oYw36H2rcGSRvErHIY7A6c2+MTJzt8dH9vPM0Uzb2loxRkODn/9FuzMb6iWEq4vPo+g3759l9Rcmuyl9emxJxkOg8OGtQol5rhiRdOrFea4aOtuJf6IWllUczsWcx46nLo5tcTk57ibQgO6Z8X/Dl2EK46NbOchoMMNRaH7etI/R0faS+pqxRwr1Tbli4WOiRlvqWlrzorQ4DB2MHHRRdF+pHDPFDmedEb99m5wOyxCWAsfRqiVv7jfRw6uuLRJTVQOL9oPzrjgPFD7P4HQzR8fQmzIOH+6uXqh/pJTkuBBw5ptCb2CeNCKwYqEKP+RIaFiKjkCJfhjvHTcZIONieNoDyXtuU2q0E2LOUGeNvPfB32V0aebK5jwkFiBFJKs/JH4DG4q9tBGNroOREFpzckiBZfsC4aw4fiqipHtYbt/uJMn52ew5h6SUlTxK3gQrUCb7T8v5OyhP97aNfcOHiopqqlQeiqTwZkCFZosbcZCePBzdkHehxFg5+T74Bm4Tjw9KfHLMKoWrU3mvP0n52e2+hzTRP3d79nb7PiFotMQeaxy30mtR+JhyaRd5JTBaWiazov2ML3PBGUousa0a8USjSPE0KkZ2uCwDUkb8kZmXonzGLb93hVHP3jOwF6PV/b684x1Gr/yVhdtTeKN2+gbu9lwbvHJcNDho+Wgw0fTubNoUoPudveU+DrWw2DhyY7NB0pJ5iol5kuqE39H1y8Xs12/gdf4rbnfm/uG6s4QaL7xaF6TszwZ6Mf3VzgM/wPtlEdU
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Proxy favicon fetch"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/homepage/favicon"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Fetches and caches a site favicon server-side to avoid CORS issues.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"url","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Favicon image."},"400":{"description":"Invalid URL."},"500":{"description":"Failed to fetch favicon."}}}
+>
+  
+</StatusCodes>
+
+
+      

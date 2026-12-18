@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/reverse-proxy"
 description: "Reverse proxy for TCP, UDP, HTTP and HTTPS with free certificates and Termix login, managed per host."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Reverse-Proxy/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "reverse-proxy"
 plugin_version: "1.2.2"
 plugin_latest: true
@@ -92,3 +92,155 @@ Pick TCP or UDP, choose the public port and the target port. Use the allow list 
 - Routes use the address Termix has for the host. If the host is behind a jump host, set the target address to one the Termix server can reach directly.
 - Ports below 1024 need extra setup in Docker. Map a public low port to a high container port as shown above.
 - Not included yet: wildcard certificates, DNS challenges and load balancing across several targets.
+
+
+## Reference {#reference}
+
+### Settings
+
+#### Admin
+
+Set by an admin in **Settings**, under the plugin's name. It applies to everyone.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| HTTP port | number | `8081` | The port this plugin listens on for HTTP. Map your public port 80 to it. Needed for Let's Encrypt. |
+| HTTPS port | number | `8444` | The port this plugin listens on for HTTPS. Map your public port 443 to it. |
+| Listen address | string | `"0.0.0.0"` | Use 0.0.0.0 to accept connections from anywhere, or 127.0.0.1 to keep routes local. |
+| Termix address | string |  | The address people use to open Termix, like https://termix.example.com. Needed for routes that ask for Termix login. |
+| Certificate email | string |  | Let's Encrypt uses it for expiry notices. |
+| Use Let's Encrypt staging | boolean | `false` | Test certificates that browsers do not trust. Use while setting up to avoid rate limits. |
+| Custom certificate authority | string |  | The ACME directory address of another CA, like a private step-ca. Leave empty to use Let's Encrypt. |
+| Login length in hours | number | `12` | How long a visitor stays signed in on a protected route. |
+| Web endpoint domain | string |  | A domain with a wildcard DNS record pointing at this proxy, like *.apps.example.com. Web Endpoint's Through Termix mode opens each page on its own temporary name under it. Needs the Termix address above. Add a port after a colon if visitors use one. |
+
+#### Host
+
+Set per host in the host editor, on the plugin's tab. Host defaults can set them for many hosts at once.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Allow reverse proxy routes | boolean | `false` | Routes for this host are managed in the Reverse Proxy tab. Turn this off to stop them. |
+| Target address | string |  | Where routes send traffic. Leave empty to use this host's own address. Set it to reach a container or another machine. |
+| Default login for new web routes | select | `"none"` | What new web routes on this host start with. |
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `reverse-proxy.use` | admin | Open the Reverse Proxy tab and add routes to hosts you can edit. |
+| `reverse-proxy.access` | admin, user | Sign in to web routes that ask for a Termix login. |
+
+### Actions
+
+Run these from Operations Center, Automations, the CLI (`termix ops`), the phone app or the API. See [actions](/develop/operations).
+
+| Action | Runs on | Risk | Inputs |
+| --- | --- | --- | --- |
+| `reverse-proxy.list-routes`<br />List proxy routes | A host | Read only |  |
+| `reverse-proxy.failing`<br />Proxy routes failing | A host | Read only |  |
+| `reverse-proxy.enable-route`<br />Turn a proxy route on | One item on a host | Changes |  |
+| `reverse-proxy.disable-route`<br />Turn a proxy route off | One item on a host | Destructive |  |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `network:sockets` | High | Open its own network connections. It can listen on ports and connect to any address directly, without Termix checking each connection. |
+| `users:impersonate` | High | Act as other users. Runs background work with another user's access, such as scheduled jobs. Every use is written to the audit log. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `network:outbound` | Medium | Reach the internet. It can send requests to outside services. |
+| `notify:send` | Medium | Send alerts. To you or other users, and through the channels they set up. |
+| `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `hosts:read` | Low | See your host list. Names and addresses for hosts you can already see. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+| `kv:own` | Low | Remember small settings. Kept separate from other plugins. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### Services
+
+Services are how plugins call each other. Plugin authors can use these.
+
+| Provides | Version | Permission |
+| --- | --- | --- |
+| `reverse-proxy.endpoints` | 1.0.0 | `reverse-proxy.access` |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/reverse-proxy/reverse-proxy-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.2.2
+
+#### Fixed
+
+- Phone keyboards no longer start the username on the route sign in page with a capital letter
+
+### 1.2.1
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later. It asks for the new Open its own network connections permission, which its listeners need
+
+#### Fixed
+
+- Updated node-forge and follow-redirects to releases with security fixes
+- After signing in to a route, the browser always stays on that route's site
+
+### 1.2.0
+
+#### Added
+
+- Web endpoint domain: one wildcard domain that lets Web Endpoint open internal web pages through Termix, with no route or DNS record per app (Plugin-Web-Endpoint #7)
+- Proxy routes across hosts in the All hosts table with their addresses, turning routes on and off through Termix actions, and failing routes as a status tile
+- Sign in to Termix right on the login page of a protected route, with password, LDAP, passkeys, two-factor codes and security keys. SSO opens in a new tab and the page continues by itself
+
+#### Changed
+
+- The login page in front of a route now looks like the Termix sign in screen and follows your theme, language and branding
+- Pages use the Termix tile look, with lines between sections instead of separate boxes
+- Toolbars, loading screens, back buttons and Save bars match the rest of Termix
+
+#### Fixed
+
+- The Open Termix button on the login page opened an error page instead of Termix
+- The Reverse Proxy tab shows a loading message instead of a blank screen while it loads
+- The sign in page no longer fails on PostgreSQL when the link has no valid route
+
+#### Changed
+
+- Needs Termix 26.11.1 or newer
+
+### 1.1.1
+
+#### Fixed
+
+- Redirects from an app no longer send visitors to the target's own address, like a Tailscale IP. They now point at the route's domain, and plain http redirects move to https
+
+### 1.1.0
+
+#### Added
+
+- Reverse proxy dashboard card: how many routes are running, the ones that are not, and certificates by expiry
+
+### 1.0.0
+
+#### Added
+
+- TCP, UDP, HTTP and HTTPS routes for your hosts, managed from each host
+- Host settings to turn routes off, set a target address and pick the default login
+- Let's Encrypt, self-signed and uploaded certificates, renewed automatically, plus a setting for another ACME certificate authority
+- Termix login in front of web routes
+- WebSocket support, HTTP to HTTPS redirect, custom headers and IP allow and block lists
+- A Reverse Proxy tab with every route, its status, traffic and certificates

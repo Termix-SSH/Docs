@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/databases"
 description: "Browse and edit MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, Redis and MongoDB databases on your hosts from one tab."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Databases/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "databases"
 plugin_version: "1.4.0"
 plugin_latest: true
@@ -98,3 +98,147 @@ The same view opens as a panel beside the host's SSH terminal, from the terminal
 - Only the first result of a script with several statements is shown.
 - SQL Server console results show up to 8000 characters of a value.
 - Users, grants, creating databases, dumps and imports are not managed here.
+
+
+## Reference {#reference}
+
+### Settings
+
+#### User
+
+Each person sets these for themselves in **Settings**.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Open the databases panel with a terminal | boolean | `false` | Show the databases panel when a terminal opens on a host that has it. |
+| Databases panel side | select | `"right"` | Where the panel sits next to the terminal. |
+| Databases panel size | number | `480` | Width, or height at the bottom, in pixels. |
+| Databases panel edge button | boolean | `true` | Show a small button on the terminal edge to open the panel. |
+
+#### Host
+
+Set per host in the host editor, on the plugin's tab. Host defaults can set them for many hosts at once.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Databases | boolean | `false` | Show the Databases tab for this host in its menu. |
+| Panel beside the terminal | boolean | `true` | Offer a databases panel next to this host's SSH terminal. |
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `databases.use` | admin, user | Open the Databases tab and work with databases on hosts you can access. |
+
+### Actions
+
+Run these from Operations Center, Automations, the CLI (`termix ops`), the phone app or the API. See [actions](/develop/operations).
+
+| Action | Runs on | Risk | Inputs |
+| --- | --- | --- | --- |
+| `databases.list-connections`<br />List database logins | A host | Read only |  |
+| `databases.status`<br />Database logins | A host | Read only |  |
+| `databases.check-connection`<br />Check database login | One item on a host | Read only |  |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `ssh:connect` | High | Run commands on your servers. Any command, on hosts you connect it to, with your access. |
+| `credentials:use` | Medium | Connect to your servers. It cannot see your passwords or keys. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `hosts:read` | Low | See your host list. Names and addresses for hosts you can already see. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+
+### Services
+
+Services are how plugins call each other. Plugin authors can use these.
+
+| Provides | Version | Permission |
+| --- | --- | --- |
+| `databases.logins` | 1.0.0 | `databases.use` |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/databases/databases-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.4.0
+
+#### Added
+
+- SQL Server logins, through sqlcmd on the host. Tables, views, routines, rows and the SQL console work like the other SQL databases
+- Redis and Valkey logins, through redis-cli on the host. Browse and filter keys, see and edit strings, hashes, lists, sets and sorted sets, read streams, set expiry, rename and delete keys, and run commands in a console
+- MongoDB logins, through mongosh on the host. Browse collections, find documents with a filter and sort, insert, edit and delete documents, see indexes, and run mongosh code in a shell
+- The table list can be made wider by dragging its edge
+- Copy a table name from its row, or by right clicking it
+- The table list shows in the SQL tab too, and clicking a table adds its name to the SQL
+- Row counts from MySQL and Postgres are marked as estimates, and the exact count shows once a table is opened
+- Edit in SQL opens a procedure or function in the SQL tab, ready to change and run
+- Saved scripts can be opened, changed and saved again, or saved as a new script
+- Clear the recent queries
+- Several SELECT statements in one run show one result each
+
+### 1.3.0
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+
+### 1.2.0
+
+#### Added
+
+- See saved database logins across hosts and check that one still works through Termix actions
+- Other plugins, like Backups, can use the saved logins of a host
+
+#### Changed
+
+- Needs Termix 26.11.1 or newer
+- Pages use the Termix tile look, with lines between sections instead of separate boxes
+- Toolbars, loading screens, back buttons and Save bars match the rest of Termix
+
+#### Fixed
+
+- The table structure view now shows a loading message instead of a blank space while it loads
+
+### 1.1.1
+
+#### Added
+
+- A Routines view lists stored procedures and functions with their code, for MySQL, MariaDB and PostgreSQL
+- Save SQL scripts in the console and load them again with one click
+
+#### Fixed
+
+- The table list and the data grid scroll again instead of cutting off after the first rows
+
+### 1.1.0
+
+#### Added
+
+- Databases panel beside an SSH terminal: the host's saved logins, tables and SQL console next to its shell
+
+### 1.0.0
+
+#### Added
+
+- A Databases tab for each host to browse and edit MySQL, MariaDB, PostgreSQL and SQLite over SSH
+- Saved logins per host with sealed passwords, socket logins and running the client as another Linux user
+- Table browser with paging, sorting, a filter and row add, edit and delete by primary key
+- Structure view with columns, types, keys and indexes
+- SQL console with history and CSV or JSON export
+- Read only logins, and read only console sessions for users without edit access to the host

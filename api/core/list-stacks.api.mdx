@@ -1,0 +1,69 @@
+---
+id: list-stacks
+title: "List stacks"
+description: "Stacks in the host's stacks folder plus any other compose project that exists on the host."
+sidebar_label: "List stacks"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VU1v20YQ/SuDubQFaMp1WxTgzU2bwEkPQa3AKAwhGJMjcSNyl9kZWmII/vdgd2lJju0COfQkanY+3pudeTtixVJ606lxFgu8Viq3AsaC1gy1E/1BQJJx7ZqKPXRNL0B2AKc1eyhd2zlh6Lz7xKWC1qTAeyMq4I5pcsxQaSNY3OKfrtyyx1WGHXlqWdkH+4gmQOhIa8zQUstYoLCIcfaqwgw9f+6N5woL9T1nKGXNLWExog5ddFZv7AanaRWcpXNWWML5xfl5+HnMdVnzTC3HKcNfn/O5TuXBOoW1620Fzh84gZF4IH3XOa9czXl+eSZPqAMtWdpwyzaGuvU6BVxcPA8u1iArO/Zcwc5oDWSBvXc+xP32HODXZBquQB00RvTIb8qwZa1dhQVuWDFLfS5w0TX9xtgz6syiihezSEGL8dD7CTMU9vcP99T7BgsckykcPsbwr+s9LNm3Zg/JBzO8J2/orkn3MVsj+jX1jWKBtWonxWKhMTDnPbVdw3npWpzijQqXvTc6RAh3TJ79ZR843K6mbMTSua3hUwt15h0PB8tJiuswOQnKaaLDIAUsOA9Y+J+cMJs/XjvfUsD89mb5hP3DyKjbsgWJl532IBRx3nyh4Ak1U1gnEvgjJgWyVXSLgXEyTikdsCVWmKVtSS7Hffm00xcRvb1ZQvIHYQVSELOxZ8bmcFOzhc5zgJuBUVDasgRLyRXbksHds3+RRUR72u7v7uTl+yvY8hAG1quxmzTu2u4/PqFzcP3+1m55yGBXm7JOheRYJocrBSpVQtjsC25n5+iSbFh1KjWckx2cZeBGOO2WsWsXWRttAs15+i/fX4XRZy8J+sXv+c/5+RNGr5znWOWuN42eGQtrJu09Sw6vXNv21ugAaVEFKlf2UUO0ZuMDRvCuV04y1jnRlmwAM4/E30ch+LZy2BqrbPV/l/40Dcp7XXQNGRugRhkZZyG6xaMQBZjpjcjwALw4PgWrDEPiEDSOdyT8wTfTFMyfe/ZBIFZHwYlyURkJ3xUWa2qE/6MNP/4zvzI/wUu4HxbRDlHXmj78wwy3PDx6sabVqeq++WuJ0/QVtWKUHQ==
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"List stacks"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/stacks/{sessionId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Stacks in the host's stacks folder plus any other compose project that exists on the host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The stacks."},"400":{"description":"Session not found or the host is not supported."},"403":{"description":"Stack management is off."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to list stacks."}}}
+>
+  
+</StatusCodes>
+
+
+      

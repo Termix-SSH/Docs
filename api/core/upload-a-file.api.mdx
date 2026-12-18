@@ -1,0 +1,68 @@
+---
+id: upload-a-file
+title: "Upload a file"
+description: "Uploads a file to the remote host."
+sidebar_label: "Upload a file"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVVFv4zYM/isEnx2nO2wY4LfeYYf1htuKpYdiKIKBkZlYjS35JLqtZ+S/D5TcJGt7wM4PiU1R5MdP5KcJa44m2F6sd1jhl771VEcg2NqWQTxIwxC488LQ+CglFii0i1jd4Ud1+UyOdhxwXWDgrwNHee/rEaspfdrANVYSBi7QeCfsRJeo71trSJMu76NmnjCahjvSNxl7xgr95p6NYIF98D0HsRyTH8dovbuqz1yjBOt2eCiwJ2neXDjL/mpNa/2dOn5jMT1aWuy9ixnBu4sL/fsvc4mMIdHHNcTBGI5xO7TtWGqKH9/a89nGaN0OnpmCngJ1LBwi+ACr1a9gvHNs1B+cF+AotGltbLhOYX96EwrZlms9vIwnnWWJWkfH0vgaK+x9TNQmunDZt8POugX1dqnOiy6f6jIH0NqwwMjhgYMe/YRDaLHCKZsOWLyA8JcfAtxw6OwTZB8s8IGCpU37fIzJmsBvaWgFK2xE+lgtl5I2lvxEXd9yaXynB7FWBGYIVsYEYcMUOFwOWsHd+lBMaLzfWz63UG9/4/FoOQux0nbLUM4DHRtAsWjNyQ2r2QmL+eWjDx0p5k+3N6+qX+UWBfF7dhDZCViXJkmT+GD/Sa0PDVPNASjC+xQUyNXJLW0sc9ueSjpiy1VhgVazZRcs0KUWxvtH+SaiT7c3kP0hsgAJRLtzC+tKuG3YQR9Y4RZgBYT2HNViuGZnGPwDh29WkdCe0/3dTF5eX8GeR4hCQXQsHq00IN3T36/KObp+P7V7Hgt4bKxpcqJ4SlPClQAZibpt9gX/6ObdhpyOIBnRdXKjdwzcxnm0VMf+PCngL7l5XyjWs64cJ+/4fdSnk+kkS2daZd3WJ3KtaHSch+zy+konjEPMDL37ufyhvHhF3AcfOBWzGWwrC+tgyyRD4FjCB991g7MyQlaDCLU3Q6cUS8M2KBUQ/CAc02GrhHSUtHvuvHx7zJfHy9zTWYn/75rJ7SP8JMu+Jes0adKdaWbvDk+6NfP1rFxY4Jl2rQvUqLpjmjYU+UtoDwc1fx04qJysT/KUtQNzByWl2fOYuEvwFzeKS93bIQ/ji7tMVeaos9d/rFQfNvOd2Pla9wR6xCL9VogF+kRR0qJkm7Altxtol8Y5xdTnX/M6qgE=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Upload a file"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/uploadFile"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Uploads a file to the remote host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"path":{"type":"string"},"content":{"type":"string"},"fileName":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"File uploaded successfully."},"400":{"description":"Missing required parameters or SSH connection not established."},"500":{"description":"Failed to upload file."}}}
+>
+  
+</StatusCodes>
+
+
+      

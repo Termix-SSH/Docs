@@ -29,7 +29,8 @@ for (const spec of apiSpecs) {
 
 const config: Config = {
   title: "Termix",
-  tagline: "Self-hosted, plugin-based server management.",
+  tagline:
+    "Connect to and look after your own servers from web, desktop and phone.",
   favicon: "img/favicon.ico",
 
   url: "https://docs.termix.site",
@@ -159,12 +160,6 @@ const config: Config = {
           docsPluginId: "api",
           position: "left",
           label: "API",
-        },
-        {
-          type: "docSidebar",
-          sidebarId: "cli",
-          position: "left",
-          label: "CLI",
         },
         { to: "/contact", position: "left", label: "Contact" },
         { to: "/donate", position: "left", label: "Donate" },

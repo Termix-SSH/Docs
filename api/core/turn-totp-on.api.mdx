@@ -1,0 +1,68 @@
+---
+id: turn-totp-on
+title: "Turn TOTP on"
+description: "Checks a code from the secret /setup returned, turns TOTP on and returns backup codes. Signs the caller out everywhere else."
+sidebar_label: "Turn TOTP on"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVcFu4zYQ/ZXBnBk7uyhQVLds0ALZotigcREUQbCgqbHFWCK1w2EcVfC/F0NpHW/cPeypOlgy+Th8M5z3OGJNybHvxceAFV435HYJLLhYE2w4diANQSLHJLBMJLkHJskcqDag7wSrT6tbiAFsqOe5BGvrdrkvYdIC7vw2pBLJ2bYlhpgF6Jl42DfEBNQmWqBBsduE1QNqRHw0yPQlU5IPsR6wGstfz1RjJZzJoItBKIhO2b5vvbOaxvIpaS4jJtdQZ/VLhp6wwrh+IidosOfYE4unVGaj9J+V6Qk0CfuwxUN5lEjqY0gT/v3lpb6+rdxcBAN7L8236ePB4E//teYPn5IP2wIzYFsmWw8lSGSYah2iQBLLQvUc5915nJvwbFtflzgz6pdz1HVkgjpSKkFt28a9HmwMNWysk8gJ2G8bgRD3C9SsO5Im1lhhH1Mpm5UGK1z2bd76cGF7v9TaLSnYdUtoMBE/E+sRjpi5xQrHaeiA5g2bv2NmWBF3/gUmDBp8tuw1VCnzPFry2NjcClbYiPSpWi6lLFzQi+36lhYudnpUj8rAZfYyFAprskx8lZX1w+PBjOhi3Hk6HbG9/52G48hJiDttn4nKaaBjiygXzbnAsJpBaOaP3yJ3Vjl/vF+dZX9HKfkYQOKOAiQKAj4Ugegmkf0/pZWhIVsTg03woQQtGlNYWVjO+jSlI7cpKzTodbcJggaDLUyf9vJdRh/vVzDhtQPBCiS/DRc+LOC+oQA9k9I14AXE7ijpiKOagiOIz8TfzaKwPS33D1fy6vYGdjRMglDhFK1J9/L5LJ0j9MdLu6PBwL7xrpk2Sq/bLOBGwDpJumzGQtyHebWzoUjLic7bMMTw1dtUTupLf7462q9T875xoKPz6NltYpn1ojCc1XJ1e6NSIU5Tqu9/XrxbXJ5VoMhdWa2zb+XCB9iQlczqx9ex63LwMsAk5QR1dLnTWklDnjUn4Jhldi/Vf2eLqc4ttMocvhr/263HV2P+3y+UqcGEXmTZt9YHzaY40zi72QO+upkuiKUVZ0d7NNio9VUPOI5rm+gvbg8HHf6SidVkHl9Na3IUnPqq+M+OhnIQpRgXK+Wi8DZPEn1zY6n3HB339tOdusZ6vvm6qTfY7tGU3wrRYCwFLw5VxkZsbdhmuy0iLzH1+RfkAb3A
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Turn TOTP on"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/totp/enable"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Checks a code from the secret /setup returned, turns TOTP on and returns backup codes. Signs the caller out everywhere else.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"totp_code":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"TOTP on, with backup codes."},"400":{"description":"Missing code, already on, or setup not started."},"401":{"description":"Invalid code."},"409":{"description":"Core does not allow second factors right now."}}}
+>
+  
+</StatusCodes>
+
+
+      

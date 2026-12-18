@@ -1,0 +1,70 @@
+---
+id: test-a-saved-host
+title: "Test a saved host"
+description: "Logs in once and hangs up. The host's owner may send changed values from the edit form, and missing values keep what is saved. Anyone else tests the host as saved. The answer gives a reason code, never the server's error text."
+sidebar_label: "Test a saved host"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVd1v4zYM/1cIvtwGuE53uGGA39piw/U2YMUlh2IogoGxmFiNLfkkOaln+H8fKDkfu7QP97y8WGL48SMp/jigYl863QZtDRb4h9140AasKRnIKKjIbDx0bQ6LiqGyPrzzYPeGHTTUg2ejoBQlVrCjumMPa2cbCBUDKx1gbV2TRVeN9l6bzUFty9zCvqIA2oOnHascbkxvDQPXniGwDz76kahARyUBQsbv2cFG79gDgWPy1kBpFWdgeMcuGnp2O3bvPLBz1kHgl5BjhoE2HosnnM8/4jLDlhw1HNiJcEAtdWgpVJihoYaxQK0wQ8dfO+1YYRFcxxn6suKGsBgw9G3UMoE37HAcl0mbfbi1qheV0prAJsiR2rbWJUnBZ89eqj5c+rKrZy4DjuM4ii/fWuPZi8L762v5/LdtA9htAYILRrAO0n1NtefsUJwRxww/vGZ9SyrVWKuk8+FS56P8b6z0szNKYhgLVJbsvdj8/JpfaZR0EUrb1Spau86gpNRwqKySQlsfMEv1LnAmMGZqlb6DVuNMHGCGqZWpQ52rJeckGjH7JuxftnOwYNfol+kFYIY7cppWdarhJI2A19TVAQusQmh9MZuFaJjzCzVtzXlpG+nCUhCUndOhjxBWTI7dTSeon5ZjJh22W83nEmr179wfJWcu5tLuBOXc0bH7ggWnFyb3pITZdPjNuoYE86fHxUX2c/ZeWwPBbtnIfAaZZ5kGCWKd/ic+PaiYFDsZq9voNI6oqEXDXJp6ntIRW8oKszQnSeU0Kc/78CaiT48LSPrgOQAF8HpjrrTJ4bFiA61jgZuBDhBoy14kJSsWLrKHmX4ti4j2vNzfXcmbh3vYcg8+kAtCUnsdKgjNy98X6RxVv7+0W+4z2Fe6rFIgfwqTw30AKoMXs0l34lmxLsnI+FAZiZBONJnHcRIe+XxinF/T48ViGKVPaxsrooOIcJqMm4d7GQt2PqX1/pf8p/z6Its769IiWHW6DlfawJopdI59Dne2aTqjQw9t3W208aBs2TVSl1CxdoIfnO0C+9ghmfWGIuFNz2Uh7ECJ2CMFfRv/jDn/J7spvVu5ztqatJHCRcIbJpJ8wkOhVpgdzkVcUZErl5OweMJhWJHnL64eRxF/7dgJfS1PdBjJTGkvZ4VF2hhvt+CHz9MS/BHewnqgCdNH1q07uWGGW+7TJh2XY4ZpRGL09MddinG1EPOT4cWyFBo9Lo+HP+dCgKtpyTZWiY2jvaxr2qfANuYRyTbKBqzJbDraRL6KPuX3L2jzHqg=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Test a saved host"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/host/db/host/{id}/test"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Logs in once and hangs up. The host's owner may send changed values from the edit form, and missing values keep what is saved. Anyone else tests the host as saved. The answer gives a reason code, never the server's error text.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"type":"object"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"{ ok: true } or { ok: false, reason }"},"400":{"description":"Bad host id"},"404":{"description":"Host not found or no access"},"500":{"description":"The test could not run"}}}
+>
+  
+</StatusCodes>
+
+
+      

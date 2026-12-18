@@ -1,0 +1,68 @@
+---
+id: create-a-snippet
+title: "Create a snippet"
+description: "Create a snippet"
+sidebar_label: "Create a snippet"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVU1v40YM/SsETy2gyN5FgQK6ZYMWyC6wGzQpgiIICnrEWBNLM7MzVGzV8H8vOJI/EmcP64MtkxzyPQ75tEWhZcLqAW+dDYEl4WOBkb/3nOSTrwestvmvjVxjJbHnAo13wk7URSG01pBY72bPyTu1JdNwR/okQ2Cs0C+e2QgWGKIPHMVyUq+jjk+ikkTrlrh7lf/MV3My0QYt+K7/ybc1x3ddPr72WCe85Kgum756OQWz8L5lcvimIN437CB3AaRhSGPTwCYgcF4YfjE+DLNASRi8a4dCzVDbyEbaAXjDphdatOoFgsYn+bXEXf5o41PwLo39+Tj/oD+vAUzXBCYyCdelov9tPj8P/EodA7kapm4CRYb9TWrFt9SuckagPSkssGNpfI0VBp/y/ZE0WOEstP3SugsKdpb2Y1Ng4vjCUYdpi31sscLtaNqdtfEf30e449jZDYwxWOALRaudyeQna6b1RH0rWGEjElI1m0k+WPKGutByaXynDXxUBKaPVoYMYcEUOV72CvnhcVds0Xi/snxqoWC/8HCwnKS41SEeoZwmOgyIYlHOOUwHJgdhMT386WNHivnz/d0Z+1tOyXoH4lfsIOnlWJfnSYv4aP/LCwUNU80RKMGnnDRfp4blg+W4KkdKB2wjKyzQarUxBItp3/B5LT9E9Pn+DsZ4SCxAAsku3YV1JeTJD5EVbgFWQGjFSS2Ga3aGwb9w/CGLjPa03T/dycuba1jxAEkoinVLWFtpQLrNv2d0DqE/39oVDwWsG2uasVA6linhWoCMJD02xYJfu+m0IaerTkbUT27wjoHbxOOyqTr+ddTVP8bhPergXqhO5O9oek3vYN6L3dEyadz8KGkqVqpw7snnplvRqjgt3+XNtW4exzSm/vh7+aGcn1W88nEUk0VvW7mwDp6YpI+cSrjyXdc7KwOMspCg9qbvtPXSsI3aIoi+F055CFRLOnInzN9RnvdlXngjs9CSdZooa8x2EqUHPIqSTtPJ20w1VgO22wUl/ju2u52av/ccVSkej8ozygKOw5FFZMVDpp9v5OJOYWh424979ublpwJy0Mybb7e6+ovpJdr5Ws9EWmORvyvU+8oUs8xk2xZbcsuelnlTc079/A8SlKgA
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a snippet"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/snippets"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Create a snippet
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string"},"content":{"type":"string"},"description":{"type":"string"},"folder":{"type":"string"},"order":{"type":"integer"},"isNote":{"type":"boolean","description":"When true, the snippet is a note (copy/paste only, not directly executable on a host)."}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"201":{"description":"Snippet created."},"400":{"description":"Name and content are required."}}}
+>
+  
+</StatusCodes>
+
+
+      

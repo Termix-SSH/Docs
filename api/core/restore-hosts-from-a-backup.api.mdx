@@ -1,0 +1,68 @@
+---
+id: restore-hosts-from-a-backup
+title: "Restore hosts from a backup"
+description: "Opens one of your backups and imports its hosts. Leave the passphrase empty to use the saved one."
+sidebar_label: "Restore hosts from a backup"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VVFv2zgM/isEnx2nt5cD/NYVO1y3A1asPRSHIhgYm4nV2JIm0Ul8Rv77gVKaZO3tYS/zSxSKpL6PpD5N2HCsg/FinMUKP3u2EZxlcCsY3RBgSfVm8BHINmB674JEMBKhdVFiCX8xbRmkZfAUo28DRQbuvYwgDoaY9yJtudG0JRYotI5YPeFtypYSf9jrEhcFBv42cJT3rhmxmtJfE7jBSsLABdbOClvRLfK+MzUp8PlzVPQTxrrlnnQlo2es0C2fuRYsLhI94YZHPcoH5zmI4agBajzHRQnGrvFQ4JnW/267LYddMHK5u3SuY7J4SJ+eHb2zMZ/z7upKf74v+59uBz3ZMVcVdhwYqGm4KWDwDYku4sZ4r1UMsCLTcVOiJu9ZWtdghd5FJepJWqxw7rthbeyMvJnnts04FXmeGzoPHMUFxgIjhy0HbcmEQ+iwwimbDli8wvmPTsQDh97sIftggVsKhpZdpne0JoYrGjrBClsRH6v5XFJgyXvqfcdl7Xot0UIR1EMwMiYIS6bA4XpQGk+LQzFh7dzG8KWFvPnE48lykeJeJyBDuUx06o1iUc7JTXuVnLA4Lv5woSfF/PHx4Q37e47ROAviNmwhshUwNs23HuKC+TdNI7RMDQegCO9T0jTi6pYCSx2bS0onbJkVFmj0tOyCBVpKSJ938kNEHx8fIPtDZAESiGZtZ8aW8NiyBR9Y4RZgBIQ2HNVSc8O2ZtAR/iGLhPay3D9dyeu7W9jwCFEoiLFr2BlpQfr91zd0Tq4/X9oNjwXsWlO3+aB4PqaEWwGqJWrY0Rfczh6ja7LWJQfdJzuq+nEXOd8vlZYvZ1H6kIf3pBgvUvC9UJytF/qgCnbQ5q5cKqMRzYPH63R9d6t3iUPMtXj3e/lbefWmRDdOpcE2sBxMJzNjYcUkQ+BYwo3r+8EaGSFf/giNq4deiyktm6CkIbhBOKa2qmL0lITzOGNfsigcZWgVXA90fAFeI5nOWvxrXo08dcJ7mfuOjFUGSa6mo+Y94Vnz9BJdqp6O5QuNF+VbFKhwNHCalhT579AdDmr+NnBQMVqcxS0rD+b5SzqV23+TizB7UHjq3g35Kr96nFSjTlJ99/le1WV5fOR612hMoJ2iox1WqJOTCp2ULNkm7MiuB1onMUg59fsPyTa2vw==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Restore hosts from a backup"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/import-export/backup/restore"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Opens one of your backups and imports its hosts. Leave the passphrase empty to use the saved one.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["key"],"properties":{"key":{"type":"string"},"passphrase":{"type":"string"},"overwrite":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"How many hosts were added, updated, skipped or failed."}}}
+>
+  
+</StatusCodes>
+
+
+      

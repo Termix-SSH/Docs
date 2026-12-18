@@ -204,4 +204,4 @@ The Authelia, Traefik and Caddy setups and the nginx block above were tested wit
 
 ## Callback URLs
 
-Sign in plugins like [Single sign-on](/plugins/sso) build callback URLs from the request. If they come out as `http://` behind an HTTPS proxy, make sure the proxy sends `X-Forwarded-Proto`, or set `EXTERNAL_FORCE_HTTPS=true`.
+Sign in plugins like [Single sign-on](/guide/login) build callback URLs from the request. If they come out as `http://` behind an HTTPS proxy, make sure the proxy sends `X-Forwarded-Proto`, or set `EXTERNAL_FORCE_HTTPS=true`.

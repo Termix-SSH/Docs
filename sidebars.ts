@@ -4,6 +4,7 @@ const sidebars: SidebarsConfig = {
   docs: [
     "intro",
     "roadmap",
+    "releases",
     {
       type: "category",
       label: "Install",
@@ -63,6 +64,20 @@ const sidebars: SidebarsConfig = {
       label: "Guide",
       items: [
         "guide/interface",
+        "guide/terminal",
+        "guide/files",
+        "guide/remote-desktop",
+        "guide/docker",
+        "guide/stats",
+        "guide/tunnels",
+        "guide/snippets",
+        "guide/alerts",
+        "guide/sync",
+        "guide/login",
+        "guide/usage-stats",
+        "guide/split-screen",
+        "guide/shortcuts",
+
         "guide/dashboard",
         "guide/manage",
         "guide/hosts",
@@ -115,29 +130,6 @@ const sidebars: SidebarsConfig = {
     "translations",
     "self-hosted-ai",
   ],
-  cli: [
-    "cli/overview",
-    "cli/installation",
-    "cli/authentication",
-    "cli/configuration",
-    "cli/scripting",
-    {
-      type: "category",
-      label: "Commands",
-      collapsed: false,
-      items: [
-        "cli/commands/hosts",
-        "cli/commands/exec-and-ssh",
-        "cli/commands/files",
-        "cli/commands/fleets",
-        "cli/commands/tunnels-and-docker",
-        "cli/commands/snippets-and-credentials",
-        "cli/commands/admin",
-        "cli/commands/plugins-and-api",
-        "cli/commands/actions",
-      ],
-    },
-  ],
+  cli: ["cli/overview"],
 };
-
 export default sidebars;

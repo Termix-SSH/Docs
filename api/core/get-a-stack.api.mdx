@@ -1,0 +1,69 @@
+---
+id: get-a-stack
+title: "Get a stack"
+description: "The compose file, env file and services of a stack."
+sidebar_label: "Get a stack"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VW1v40QQ/iuj+QTSNinlEJK/lYM79ZDQiQZVqIrQ1J7ES+xd3+64qbH839Hs+pIcaZHKBz55PTsvz7w9O2LFsQy2E+sdFriqGUrfdj4ybGzDBtg9phOQqyByeLQlR/AbIIhC5W6BBoW2EYt7/NGXOw64NthRoJaFg8pHtOq7I6nRoKOWscDIMVrvbio0GPhTbwNXWEjo2WAsa24JixFl6JKyBOu2OE3meV8K5Bc9v8bXWpVj513kqPdXl5f6OS/InOdk8M3lt+cqt3oNLTnacstOwGp9NrPBm5cMnBfY+N5VWfHq6vngtY8C5OKeA1ewt1IDOeAQfFC7754D/Y5swxWIh8ZTBXKSw2SwZal9hQVuWdDkUha47Jp+a90FdXZZpT4uk01cjodWTcvxUOoJDeo4fG5xHxoscMwivfwS0u++D7Di0NonyDpo8JGCpYcml3+WpmQ21DeCBdYiXSyWS0mGC36itmt4UfoWp9TAyGUfrAwJwgNT4HDdaz73a52V0vud5VMJdfZnHg6SExe3OigZyqmjw9woFpznSf+zEpr58M6HlhTzh7vVWfa3uYIgfscOYhoSl/qiQXywf5FqQs1UcQCK8ENympZO1ZJhGpTTlA7YclZo8nJkleN6/LmXFxF9uFtB1ofIAiQQ7dZdWLeAu5oddIEVrgErILTjqJKSK3Ylg3/k8GIWCe1puV9dyeuPN7DjQWc3iHXbPP3SPv1xls5B9fWl3fFgYF/bss6B4jHMAm4EqJSoZrMu+L2brUtyusRUit6TG7xj4CZy3jPrNj5lbaXRNOfpv/54o6PPIWboV98vvllcnmX01ofMuQ+9beTCOtgwSR84LuCtb9veWRkgL22Eypd94h6p2QbFCMH3wjF1ofNRWnIKZh6J99rrTAr/jKxb44Sd/PfnILdZ+EmWXUPWKYbED+PMNvd4ZBuNn98Nk4k8osHi9Hkojvy+NqiEqB7G8YEi/xaaaVLxp56D0sD6SCuJFCob9VxhsaEm8r8k+9Wv89PxNbyUxOd1c0Nir6bXPzS44+GLJ02Z5v8MfKjPtD4l+Pc/rXCa/ga5OLSu
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get a stack"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/stacks/{sessionId}/{stackName}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The compose file, env file and services of a stack.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"path","name":"stackName","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The stack."},"403":{"description":"Stack management is off."},"404":{"description":"Stack not found."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to load the stack."}}}
+>
+  
+</StatusCodes>
+
+
+      

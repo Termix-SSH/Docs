@@ -72,3 +72,9 @@ A listed version can't be swapped for another file. Releases are immutable, so a
 - The name and icon don't pretend to be an official plugin.
 
 A plugin can be removed if it breaks these rules later, stops working, or its repo goes away. To remove your own, open a PR that deletes its file.
+
+## Adopt an old plugin
+
+Fork the original repo, keep its manifest id and use the template release workflow. Submit your community entry with the same id and `"adopts": "<id>"`. Reviewers check capabilities and the changes since the last official release. After approval and signing, admins can choose Switch. Built-in features and ids already adopted are excluded.
+
+Community plugins use the frozen kit. The stable API is recorded in `packages/plugin-sdk/stable-api.json`. Expect six months of notice before a breaking change, except when a security fix requires earlier action. Layout and theme plugins are refused. Share a [theme file](/develop/themes) to change the look.

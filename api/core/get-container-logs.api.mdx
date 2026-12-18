@@ -1,0 +1,69 @@
+---
+id: get-container-logs
+title: "Get container logs"
+description: "The container's log output."
+sidebar_label: "Get container logs"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VU2P4zYM/SsEL20BTzIdbFHAt+m0u53tZdFJMSgGQcHYTKzGlrwSNRnX8H8vZDmOd+PsR4GekijvkY/iE9lizi6zqhZlNKa4Khgyo4WUZvuNg9LswHipvSwwQaGdw/QJfzbZni2uE6zJUsXCNpy3qEKMmqTABDVVjCk6dk4ZfZ9jgpbfe2U5x1Ss5wRdVnBFmLYoTd2DxSq9w65LZmONyv5jtPeebXMKJ6RKnOEpLbxj+wmiqtgJVbWbo2+MKZn0ZbpTOuM55ucEey3zikfiOlyLq4127ML/N9fX4ePDJt8drzG01y2wS/DVHO7h4VcY2gfaCGyN1zkY2//IjNacCecD/9Wn8ozsCL65OQcH5xXGCZB2B7acw0FJAaSBrTU28H6YE/maVMk5iIEdy8m7x9K6BCuWwuSY4o4Fk2ipFJd16XdKX1Gtlnnv5+VIdst2tG23bCe265YhbmgB2+ej670tMcU2HnWYfKTwT+MtrNhW6gUiBhN8JqtoU8YuDad9bVvypWCKhUjt0uVSeuKCX6iqS15kpsKu77PjzFslTS9hw2TZ3vpQ2tM6+CczZq94ekK1+o2b8WQS4iH4KUqZBhrtFbQcbdc7vAdhMnx5bWxFQfPbx9VZ9Q+DgcTsWYNjLaA0SMEQkhir/qGAhIIpZwvk4Kc+KJDOe1hP7H0zLWnUFqvCJD6YCDm9mL8PclHR28cVRDw4FiABp3b6SukFPBasobYc5CagBIT27MJJxjnrjME8s71YRa92et1ffZO37+5hzw04IStK7+JjkOrlr7NyRujXX+2emwQOhcqKmMid0izgXoAycYE2YMEc9MDOSIc3TZmE/0k3RjNw6Tg+OaW3pq9aSRnKHNx/++4+WJ+ti9Jvflx8v7g+q+jOWO6zbLwq5Upp2DKJt+wWcGeqymslDcT36yA3ma9C7VKwskEjWOOF42CrjZOKdBAzWOLN2Zj4WEDbLxrW8vmFGLsq/CLLuiSlQ8p+HLTDnHnC05wJeeLmTE6rLGRPp0sy/XDL9QLXCYbZGMK17YYc/2HLrgvHcUOEEZArFwZKjumWSscJ7rk5LblnKn2QimESXIJO19qXEI6L7Euwx911wq5PU3C+gItN+fb3YfV/B5eacJwOupnmHIWP9z2r+P9LPO1tt54upze/rLDr/gWEQUW9
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get container logs"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/containers/{sessionId}/{containerId}/logs"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The container's log output.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"path","name":"containerId","required":true,"schema":{"type":"string"}},{"in":"query","name":"tail","schema":{"type":"integer"}},{"in":"query","name":"timestamps","schema":{"type":"boolean"}},{"in":"query","name":"since","schema":{"type":"string"}},{"in":"query","name":"until","schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Container logs."},"400":{"description":"SSH session not found or not connected."},"404":{"description":"Container not found."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to get container logs."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,69 @@
+---
+id: open-the-provider-to-link-an-account
+title: "Open the provider to link an account"
+description: "The address /links/start gave, opened in a browser tab. Only the person who asked can use it, once, within two minutes. Sends the browser on to the provider."
+sidebar_label: "Open the provider to link an account"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVdtq5EYQ/ZWiXpJAe8a7WQjozVmS4A3ES+zFBDOEHqk86oxUre0qzSWD/j1USx6PmfXCPuZJUvXp7nPqcnTAiqRModMQGQu8qwl8VSUSgXkTeC1zUZ8UVn5DDmJHTBUEBg/LFLdCCdQvZ3DDzR60JugoSWTY1hG8rKmC0jP0QhDUQeSSHGyD1oFBtxHawL2SzOCWuJJ8wNOxkUHjeGSKm1BRmqFD9SvB4gFvb29w4bDzybeklCx4wGASOq81OmTfEhaocU2MDhN97kOiCgtNPTmUsqbWY3FA3XcGFE2BVzgMCwNLF1lIbP3Hy7f2eJmnmy+wGxy+u3xzjv0jKkhYjYmbYO/OYZ94zXHLzrJVOaBdZ3whJpDYUmQCaoS+E7CyzHAYHLakdaywwBUpulF5gfOu6VeBL3wX5iJxKuMqzg85GQM6FEqbp6T1qcECD2PIFl/S+iv2Ce4otWEHIwYdbnwKftmMCZqiWdCj7xvFAmvVTor5XPPGGe182zU0K2OLQ06xUNmnoPtMYUk+Ubrqjf7DYnAHLGNcBzqN+C78Tvtj5OSIWyvlSOX0oGNljQtOFbfvEYRuevk1ptYb5w/3d2fqb0kk5FZcE4MQqzW/1d0uiSn86w0JNfmKEniBn/Oh4LnKsLwxF/1U0pHbqArd2Loj5Ll5/9nqq4w+3N/BiAchBT/22EXgGdzXxNAlMroOgoL6NYlFSqqIS4K4scF9RUVme5rub87k1cdrWNMesnUEXuWRB213f5/JOUK/PbVr2jvY1qGsx4vk+ZoZXCv4UsW2TViIW552l545ZoCte94/Tdc4VoEfY1YdtDGZU/dffby21qckI/W3P83ezC7PFL2PifItyz40ehEYHslrn8zm3se27TnoHsYZFahi2bemXWsKyThCitkTrQpdFG09G5mpJW464he+Yz5kEw6ewZdl7PmsZ2ycWIn1/2DwY6cp7XTeNT6wpSFb1GHytwd89jdrRonoMCtBhyv7KEbTXziso6jtOByWXuhTaobBwp97SuY8i2cnyz5UBbH3CotH3wh9JY3f/zn9T36A10g/TTjvs2E2vX2hwzXtj/+lYXHq4r/9cofD8B/fdp4d
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Open the provider to link an account"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/sso/links/go/{token}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The address /links/start gave, opened in a browser tab. Only the person who asked can use it, once, within two minutes. Sends the browser on to the provider.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"token","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"302":{"description":"On to the provider."},"401":{"description":"Not signed in."},"404":{"description":"Unknown, used, expired or someone else's link."}}}
+>
+  
+</StatusCodes>
+
+
+      

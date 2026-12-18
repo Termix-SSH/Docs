@@ -1,0 +1,69 @@
+---
+id: get-host-metrics
+title: "Get host metrics"
+description: "Returns the latest sample for a host, including CPU, memory, swap (Linux), disk, network, processes and system information."
+sidebar_label: "Get host metrics"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVVFv2zYQ/iuHe2oBxs66AQP0lgZbl3YbgjZFUARGQUtni7VEqrxjbE3Qfx+OUhy3QQb0aU+SyCPv+767+zRgRVxG14kLHgt8T5KiZ5CaoLFCLMC27RqCTYhgoQ4sBpwvm1Q5v4XL648GWmpD7A3w3nbw4k/n0+GlgcrxzoAn2Ye4M9DFUBIzMVhfAfcs1ILzmxBbq8kXaFDslrG4wz8CC/xFEl3JuDLY2WhbEoq6O6BTpJ2VGg162xIW6Co0GOlrcpEqLCQmMshlTa3FYkDpuxzlhbYUcRxXGs1d8EysAa/Oz/XxrRgZRjvBgMqKNRAi+NQ0sKZNiJRl2rh4VGmBo8Ffzn9+etffAWypAoAEkNpxlnKB42iwJalDhQVuSdBMzApcdk3aOn9mO7fU2LMZyfLhObhqRINM8f5BmRQbLHCYlnTzWxCfQopwQ7F1B5hi0OC9jc6um0mHeTXD39jUCBZYi3RcLJeSDy7oMFEtQ4tjVpKpTNFJnyGsyUaKF0k53K1GM2AZws7R6Yrt3DvqjysnV3zQkk1QTi86VlCx4FxZ/Z6C0Mwvv+duwgLf3t48Yf+BmF3wIGFHHpi8gPO5hJokRPdPbkSoyVYUwTK8zpfmhtWwfDCX+JTSEdvECs3Un1PIY4d+2cuziN7e3sAUD0wCVoDd1p85v4Dbmjx0kRSuAScgdkesKyVV5EuCcE/xWRYZ7ancP6zkxfUV7KgHFhtFR37vpAZpD5+f0DmG/ri0O+oN7GtX1lMifkyzgCsBWwrrsTkWwt7Pp0vrfcgBum99HzwBNUzTbKnDZNZOGqU5d//F9ZW2PkWeoL/6dfHT4vwJo0sdcs2yTq6RM+dhQ1ZSJF7AZWjb5J30MA0qQxXK1Cp3qclFxQgxJCHOVegCS2u9gplb4g1JdoEHj/k+vY6OF/Ly/xvz1DNCB1l2jXVeCWWzGWa7usNHu0KDp4aF2eHmt8JV6ui6r4eGYW2ZPsZmHHX5a6KoNrJ6tKVsKpVjfa+w2NiG6T90evF+/gm8hOdwP4yr77P7NUm/0OCO+ulPMq5OTfnNbzc4jv8C4zd7NQ==
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get host metrics"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/host-metrics/metrics/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns the latest sample for a host, including CPU, memory, swap (Linux), disk, network, processes and system information.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Host metrics data, or null before the first sample."},"403":{"description":"No access to this host."}}}
+>
+  
+</StatusCodes>
+
+
+      

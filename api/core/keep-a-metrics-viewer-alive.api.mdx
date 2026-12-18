@@ -1,0 +1,68 @@
+---
+id: keep-a-metrics-viewer-alive
+title: "Keep a metrics viewer alive"
+description: "A viewer without a heartbeat for two minutes is dropped."
+sidebar_label: "Keep a metrics viewer alive"
+hide_title: true
+hide_table_of_contents: true
+api: eJylVVFv2zYQ/iuHe5btrCgwQG9p0aFuMSxYsgVDYAxn6WIxlkiWPNrxBP/34UjV9pL2oZgeLPl0R37fd7xPI7Ycm2C8GGexxmvYGd5zgL2RziUBgo4pyJpJ4NEFkL2DwdgkHMFEaIPznts5Vii0iVg/4EcXBX5lCaaJuKow8JfEUd659oD1mP+awC3WEhJX2DgrbEVfkfe9aUihLJ6i4hkxNh0PpE9y8Iw1uvUTN4IV+uA8BzEc9W2BfcsxGmeX7UVBlGDsBo/5UjjROxtL1ZurK739V4OPJ8LJtyTK7ljh22+lLu2OetPCi92ngrevC/4s6saSCdapqslqxbHCgaVzLdboXcwUSTqsceH7tDF2Rt4sOhdlNhR1F1/vpxZhhZHDjoN2YsQUeqxxLKEjVi/A/OVSgDsOg3mGkoMV7igYWvdFnymaaTxS6gVr7ER8rBcLyYVzfqbB9zxv3KAarxRBk4KRQ4awZgocrpMSeVgdqxEb57aGLyPkzWc+nCIXS9xq9wuUy4VOvVUsyjmnYT0lYTU9/OLCQIr50/3dK/ZTt0Dcli1EtgLGgnQMuokL5p98EvX8txyAIrzLiwLZNqflwtzqS0onbIUVVmh0t5KCFVrKSJ/28l1En+7voORDZAESiGZjZ8bO4b5jCz6wwq3ACAhtOWqk4ZZtw+B2HL7LIqO9lPuHlby+WcKWDxCFghi7yUYBMjz//YrOKfXHpd3yoYJ9Z5qubBTP28xhKUCNRC2bcsHt7VTdkNWhokb0PdmDswzcRy4Tprby+9mQPpTD+00DORmHdvDRZa2MaDJOM3N9s9SB4RAL4Tc/z3+aX73S4b0LnLGtk+llZiw8MkkKHOfw3g1DskYOUGY8QuuaNKhi0rEJygyCU7vNvVNjGCg743SQPjN7IJis4Kt9U292/BLJeDbb/2X05cQIP8vC92SsAstWM06O9YBnx8IKLz0Ls8tNT2ffWpUsLR3HNUX+I/THo4a/JA5qJauzNRXfwHJ6ssts+ZCFzuxmdwpQ0/tUBvHFZ0Ud5mS1N7/dqjesp8/T4FqtCbTHKv/WiBW6rGD2oRwbsSe7SbTJo5zX1Otfw3+NWg==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Keep a metrics viewer alive"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/host-metrics/metrics/heartbeat"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+A viewer without a heartbeat for two minutes is dropped.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"viewerSessionId":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Heartbeat updated."},"400":{"description":"Invalid viewerSessionId."},"404":{"description":"Viewer session not found."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/ldap"
 description: "Sign in with your LDAP or Active Directory username and password."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-LDAP/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "ldap"
 plugin_version: "1.1.0"
 plugin_latest: true
@@ -55,7 +55,7 @@ Group roles work the same way for custom roles: a user gets each mapped role whi
 
 ## With other sign in options
 
-LDAP works next to passwords, [Single sign-on](/plugins/sso), [TOTP](/plugins/totp) and [Passkeys](/plugins/webauthn). To ask for a second factor after an LDAP sign in too, turn on Ask for a second factor after external logins in Settings, General.
+LDAP works next to passwords, [Single sign-on](/guide/login), [TOTP](/guide/login) and [Passkeys](/guide/login). To ask for a second factor after an LDAP sign in too, turn on Ask for a second factor after external logins in Settings, General.
 
 Use `$external.username` as a host's username to fill in the name someone signed in with.
 
@@ -67,3 +67,77 @@ Use `$external.username` as a host's username to fill in the name someone signed
 - Too many attempts: Sign ins are rate limited per user to stop guessing. Wait a few minutes.
 
 Who can add and change directories is set by `ldap.manage`. Only admins have it at first.
+
+
+## Reference {#reference}
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `ldap.manage` | admin | Add, change and remove the LDAP directories people can sign in with. |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `auth:provide` | High | Handle sign in. It can add a login method, a second factor or an SSH sign-in type. |
+| `network:sockets` | High | Open its own network connections. It can listen on ports and connect to any address directly, without Termix checking each connection. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/ldap/ldap-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.1.0
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- On Termix 26.11.2 and later the sign in form is drawn by Termix itself, and the settings screen runs in a sandboxed frame
+
+### 1.0.3
+
+#### Fixed
+
+- Password fields with the show button are the same height as the other fields next to them
+
+### 1.0.2
+
+#### Added
+
+- Default roles and group roles per LDAP directory, so new users get their custom roles at their first sign in
+
+#### Changed
+
+- The plugin name and description show in your language
+
+### 1.0.1
+
+#### Changed
+
+- Translated into every supported language
+
+### 1.0.0
+
+#### Added
+
+- First release
+- Sign in against LDAP or Active Directory
+- More than one directory, each with its own login button
+- LDAPS checks the server certificate, with a CA field and a skip check switch
+- Make members of an admin group Termix admins

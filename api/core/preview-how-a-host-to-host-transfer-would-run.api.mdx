@@ -1,0 +1,68 @@
+---
+id: preview-how-a-host-to-host-transfer-would-run
+title: "Preview how a host to host transfer would run"
+description: "Says whether tar or per-file SFTP would be used, and why, without moving anything."
+sidebar_label: "Preview how a host to host transfer would run"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1Vk1v20YQ/SuDOVOSGxQowJsT1IBTGBVqFUZhCMGKHIlrkbvM7KxlVuB/L2bJmIytHHIoDyK5Ox9vZh7f6owlhYJtK9Y7zPHedAFOFUlFDGIYPENLvNjbmuD+ZrOGk491CTuCGKjMwLgSTlWXwclK5aNA45+tO4BxnVTWHZaYoZhDwPwRbzTInXHmQIzbDJm+Rgry0Zcd5uf0aplKzIUjZVh4J+REt0zb1rYwCnL1FBTpGUNRUWP0SbqWMEe/e6JCMJsFesTgIxd0TyFY725LzLRgmb8PFmsjVRh39VnxtexbYrEUUr43kabEQdi6A/ZvY1+ymGeb9g2z6TBDK9SEC379DNilqA1J5cs1056YXEHvjTIkFxvtiIni01B4TPgl7KXFbZ8u7V5ovQtD0R+urvT2PUk2FUFR+UAOhsSJBVIRMJng3VIh/XrJ886GoOxoDZuGhDgsU3FDGMyx9UEn2KZCcdXW8WDdwrR2pQxcNAN5VsLGhT3x3be6ny2ddJbEz8RKtjNGrjHH87DUD6OdQfnHR4YNcWNfYLDBDJ8NW7Orx4EPq6mIvYm1YI6VSBvy1UqS45JeTNPWtCx8g33fbxVBEdlKlyDsyDDxddRiHrd9dsbC+6Ol+Ypp7R/Uva7MQtwrwQco80Cvk1UsWnMyw3w0wmx8uPHcGMX8+WHzrvqRpCD+SA4COQHr0gg1iWf7b/rYoCJTEoMJ8DEFfZ10ckyDnpc0ETpVpQTTbIMJZuhMQvp0kh8i+vywgcEeAgkYgWAPbmHdEh4qctAyKdwMrICYIwVdKahU2oN/Vtn6QRUJ7bzdP93J6/UtHKmDIIZFeayiB9K8fHlXzqvpz7f2SCqnlS2qIVGY0izhVsAUEtRttAV/cqN3YZzzyUD3jeu8I6A60PCVqXL+NWnu7wN5L2rbJBtvJG3a+E7JHr+tb+dKNRm/F6hBh3plyN6nWVhRMDh+k9frW/0gicPQ0A+/LX9ZXr3r8yfPlGrfRVvLwjrYk5HIFJbwyTdNdFY6GHQkQOmL2OhEpCLL2jlgH4VC4oaKT2PS4TISdVQWqPwJDFQ+CIgf76MEjQciR/cW23k6wf6nc3Vgr9CLrNraWKdFJNk7jwr6iJOCYoZzDVX/iyq6zVALVOfzeWcC/c113+vy10iswradhHJQMRy4nDTvSF0aS6p8sVGIal7HQRbenOOqd6/iv/7zXpVqN/4faHypPmxU2fU3R8zQp+4mVUxrZ6yNO0RzSMKSYur1H8HIF4g=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Preview how a host to host transfer would run"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/transferMethodPreview"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Says whether tar or per-file SFTP would be used, and why, without moving anything.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["sourceSessionId","destSessionId","sourcePaths","destPath"],"properties":{"sourceSessionId":{"type":"string"},"destSessionId":{"type":"string"},"sourcePaths":{"type":"array","items":{"type":"string"}},"destPath":{"type":"string"},"methodPreference":{"type":"string","enum":["auto","tar","item_sftp"]}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The chosen method and the reason."},"400":{"description":"Missing parameters."}}}
+>
+  
+</StatusCodes>
+
+
+      

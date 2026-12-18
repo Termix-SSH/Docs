@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/step-ca"
 description: "Connect to hosts with short-lived SSH certificates from a smallstep step-ca server."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Step-CA/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "step-ca"
 plugin_version: "1.1.0"
 plugin_latest: true
@@ -43,3 +43,91 @@ The certificate is kept until it expires, so you only sign in again after that. 
 ## More than one Termix server
 
 Several Termix servers behind one load balancer already share a database, and sign in state goes through it, so a sign in started on one server finishes there even when the identity provider sends you back to another. Nothing else to set up.
+
+
+## Reference {#reference}
+
+### Settings
+
+#### Admin
+
+Set by an admin in **Settings**, under the plugin's name. It applies to everyone.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| CA URL | string |  | The https URL of your smallstep CA. Leave the CA URL, fingerprint and provisioner empty to turn Step CA off. |
+| Root fingerprint (SHA-256) | string |  | The root certificate fingerprint, as shown by step ca bootstrap. |
+| OIDC provisioner name | string |  | The name of the CA's OIDC provisioner. Then choose "Step CA" as a host's authentication type. |
+| Allowed private Step CA hosts | textarea |  | Private hosts the Step CA certificate flow may contact: the CA itself and, if internal, your identity provider. Separate them with commas or new lines. |
+| Require the host username in the certificate | boolean | `true` | Turn off when your CA puts other principals in the certificate and the server maps them to the login name, for example with AuthorizedPrincipalsFile. |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `auth:provide` | High | Handle sign in. It can add a login method, a second factor or an SSH sign-in type. |
+| `network:outbound` | Medium | Reach the internet. It can send requests to outside services. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+| `kv:own` | Low | Remember small settings. Kept separate from other plugins. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/step-ca/step-ca-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.1.0
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- Several Termix servers share sign in state through their shared database, so Redis is no longer needed
+- Terminals load its sign in part only for hosts that use it or go through a jump host, so they open faster and use less memory
+
+### 1.0.3
+
+#### Changed
+
+- The page you land on after signing in now matches the Termix look and follows your theme and language
+- Needs Termix 26.11.1 or newer
+
+#### Fixed
+
+- Generated SSH keys always work. About 1 in 256 ed25519 keys used to come out unreadable
+
+### 1.0.2
+
+#### Added
+
+- Require the host username in the certificate, an admin setting that is on by default. Turn it off for a CA that puts other principals in the certificate and lets the server map them
+
+#### Changed
+
+- The plugin name and description show in your language
+
+### 1.0.1
+
+#### Changed
+
+- Translated into every supported language
+
+### 1.0.0
+
+#### Added
+
+- First release
+- Adds the Step CA auth type to hosts
+- Sign in with your identity provider in the browser
+- Certificates are kept until they expire
+- No `step` binary needed
+- Several Termix servers can share sign in state through Redis

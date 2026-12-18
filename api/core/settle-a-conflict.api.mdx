@@ -1,0 +1,69 @@
+---
+id: settle-a-conflict
+title: "Settle a conflict"
+description: "Desktop only. keep 'mine' puts this device's version back, and the next sync sends it to the server. keep 'server' drops it."
+sidebar_label: "Settle a conflict"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVVGL4zYQ/ivDvLQFnbM9Dgp+214p7BXapdmylN1QFHkST21LPmmcjRv834+Rfdlcly3cW59ijT5pvm808+WEFSUXuRcOHkv8iVIjoYfg27GAhqiHR+zY0yNCP0gCqTlBRQd29E2CA8XEwcPWusaA9RVITeDpKJBG7yCRrxKwgIS8kygeKJ4vnpePCFUMveIKNCh2n7B8wPXoHW4M9jbajoSiRk/ISrO3UqNBbzvCErlCg5E+DhypwlLiQAaTq6mzWJ5Qxj6jvNCeIk7TRtGpDz5RUsDbqyv9+bISaxJpqSpwMvju6t1LwK8B0uBqcMHvWnZS4DQZ7EjqUCnFkATNzLTElZZj1bJvVp/xaXXiakKzVGFWN8QWSzzNId38MuefYYhwR7Hj41JLNHiwke22nbUs0cx2Z4dWsMRapE/laiX5YEFH2/UtFS50OOVqJHJDZBkzhS3ZSPF6UN4Pm8mc0IXQMF1GbM+/0HiOXFyx1rLPVC4vOr+CcsHldXQ9g9AsHz+H2Fnl/OH+7oX6NaXcbRIa8tpbAuxzX2mSEPkfq0ioyVYUwSb4MV96bsx8ML/opaQzt1kVmrnHZshzl/39JK8y+nB/BzMeEglYgcR7/4Z9Afc1eegjKV2TR8E2lDTiqCLvCMKB4qsqMtvLcn91Ja9vb6ChEZLYKOz38MRSg3THv17IOUO/vrQNjQaeanb1nCg9pyngRsA6SXpswUJ48stpZ70PGaD71o/BE1CbaB4o9ruQVbO0KnPp/uvbG2392X+wxLc/FN8XVy8UvQ+RcpbtwK28YQ87sjJESgW8D103eJYR+nbYs09QBTd0ql1q4qgcIYZBKOVX0InurFcyS0vMHgH27AH/zq+z44W8/E+sde4coaOs+tayV1nZck6LUT2gXo4G1apQ52QxKzRYcqV+XKuxlQ94Om1toj9iO00a/jhQVAPZPBtStpOKk35XWO5sm+g/CvTt74uFfwevcf08qH7MvtcOukKDDY3z/8C0ufTg29/WdzhNnwBYAWB1
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Settle a conflict"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/sync/link/conflicts/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Desktop only. keep "mine" puts this device's version back, and the next sync sends it to the server. keep "server" drops it.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Settled."},"404":{"description":"No such conflict."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/ip-kvm"
 description: "See and control machines through PiKVM, NanoKVM and JetKVM devices."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-IP-KVM/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "ip-kvm"
 plugin_version: "1.1.0"
 plugin_latest: true
@@ -75,3 +75,107 @@ The `ip-kvm.power` service lets other plugins read and set the power of the mach
 | manage     | admin         | Add, change and remove KVMs       |
 
 A KVM linked to a host also needs the right access to that host: connect to see it and edit to use the screen or change anything.
+
+
+## Reference {#reference}
+
+### Settings
+
+#### Admin
+
+Set by an admin in **Settings**, under the plugin's name. It applies to everyone.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Longest screen session (minutes) | number | `240` | A screen session ends after this long. Use 0 for no limit. |
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `ip-kvm.view` | admin, user | Open the KVM tab and see which KVMs are online and what power state they report. |
+| `ip-kvm.power` | admin | Turn machines on and off and reset them through their KVM, or wake them with Wake-on-LAN. |
+| `ip-kvm.console` | admin | See the screen of a machine and use its keyboard and mouse. |
+| `ip-kvm.media` | admin | Mount and eject ISO images on a machine. |
+| `ip-kvm.manage` | admin | Add, change and remove KVMs. |
+
+### Actions
+
+Run these from Operations Center, Automations, the CLI (`termix ops`), the phone app or the API. See [actions](/develop/operations).
+
+| Action | Runs on | Risk | Inputs |
+| --- | --- | --- | --- |
+| `ip-kvm.list-devices`<br />List KVMs | The server | Read only |  |
+| `ip-kvm.poll`<br />Read a KVM now | The server | Read only | `device` |
+| `ip-kvm.power-state`<br />Get power state | The server | Read only | `device` |
+| `ip-kvm.power-on`<br />Power on | The server | Changes | `device` |
+| `ip-kvm.graceful-shutdown`<br />Shut down | The server | Destructive | `device` |
+| `ip-kvm.power-off`<br />Power off | The server | Destructive | `device` |
+| `ip-kvm.reset`<br />Reset | The server | Destructive | `device` |
+| `ip-kvm.wake`<br />Wake on LAN | The server | Changes | `device` |
+| `ip-kvm.eject-media`<br />Eject image | The server | Changes | `device` |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `network:sockets` | High | Open its own network connections. It can listen on ports and connect to any address directly, without Termix checking each connection. |
+| `users:impersonate` | High | Act as other users. Runs background work with another user's access, such as scheduled jobs. Every use is written to the audit log. |
+| `events:core` | Medium | Watch everything happening. Including activity from other users, not just yours. |
+| `network:outbound` | Medium | Reach the internet. It can send requests to outside services. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `notify:send` | Medium | Send alerts. To you or other users, and through the channels they set up. |
+| `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `hosts:read` | Low | See your host list. Names and addresses for hosts you can already see. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### Services
+
+Services are how plugins call each other. Plugin authors can use these.
+
+| Provides | Version | Permission |
+| --- | --- | --- |
+| `ip-kvm.power` | 1.0.0 | `ip-kvm.power` |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/ip-kvm/ip-kvm-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.1.0
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- Its process stops when it has nothing to watch or run, and Termix starts it again when there is work, which saves memory on Termix 26.11.2 and later
+- Its page part no longer keeps running in the background just to refresh the device list, which saves memory in the browser
+
+#### Fixed
+
+- JetKVM screen shows again on firmware 0.5.9 and later, which only takes the connection over a WebSocket. The Info tab shows its version again
+- Refuses private addresses written in IPv4-compatible (`::10.0.0.1`) or NAT64 (`64:ff9b::10.0.0.1`) form
+
+### 1.0.0
+
+#### Added
+
+- Manage PiKVM, GL.iNet Comet (GLKVM), NanoKVM and JetKVM devices
+- Screen, keyboard and mouse in the browser through the Termix server
+- JetKVM screen over WebRTC straight from the browser
+- Power on, shut down, power off and reset
+- Wake-on-LAN, shortcuts, paste text and screenshots
+- Virtual media for PiKVM and NanoKVM
+- Link a KVM to a host, offline and power change alerts
+- Dashboard card, host menu button, operations and the `ip-kvm.power` service

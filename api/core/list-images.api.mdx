@@ -1,0 +1,69 @@
+---
+id: list-images
+title: "List images"
+description: "Images on the session's host, marked in use when a container was made from them."
+sidebar_label: "List images"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VcFu40YM/RWCl26BiZwGLQrolm67rbc9LBoXQREYC0airamlGS2HiqMa+vdiZhTb2yQF9tCTJIocvkc9Ph2w5lCJ7dV6hyUuO9pyAO9AG4bAIVjvvgrQ+KAGOpId12AdDIFh37ADgso7JetYYE8BOqoZNuK7eEBXoEGlbcDyDn/01Y4F1wZ7EupYWWL8gDY27kkbNOioYyxxbrys0aDwp8EK11iqDGwwVA13hOUBdexTsop1W5ymdUwOvXeBQ3x/dXkZLy8wBPH7UOBk8NuXcm5ufnniDs4rbPzgavCSHirvHFfKda6/unpev2o4TQzIhT0L17C32gA5YBEvse67l/q+I9tyDeqhtUHBpo9R4DQZ7FgbX2OJW1Y0eVwlLvp22Fp3Qb1d1Gm+i1y0OBxHOKHBwPLwNO5BWizxkEPx5ecY/vSDwIqls4+Qc9DgA4ml+zaPdY4m9BsaWsUSG9U+lIuFpsKCH6nrWy4q3+GUPkzgahCrY4JwzyQs10PkcLeezAEr73eWzyPU2195PEbOjriJAshQzg866iFiwVkn8TknoZlv3nnpKGJ+f7t6xv5m/urqd+wgsNOo9rgLsYkX+zfFTGiYahagAD+kQ4FcndJSYVLGOaUjtswKTRZ9TjnJ/q+9voro/e0Kcj4EViCFYLfuwroCbuMi9sIRrgGroLTjECMV1+wqBv/A8iqLhPZ83F88yesPS9jxCEFJ1Lptlrt2jx+f0Tmmfvlodzwa2De2anKjcGpTwFKBKg2xbM4Fv3dzdUUubi5VGt+TG71j4DZw3i3rNj6xttpGmrP6rz8so/RZQoZ+9X3xTXH5jNFbL5y63A+21QvrYMOkg3Ao4K3vusFZHSEvaoDaV0MXuWvDViJGED8oZzfqfdCOXAQzS+K3kxH8u3PcGqfs9H/y7awB5Udd9C1ZFwEm8zjM9nOHJ/uJ4LLBGzzCLU8+vjYYscSiw+GeAv8h7TTF8KeBJdrC+mQzySRqG+J9jeWG2sD/Qf7N7/Mv4mt4DffT+rkxuVk7xCc0uOPxs9/NtD732p9/WuE0/QPeqHcO
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"List images"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/images/{sessionId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Images on the session's host, marked in use when a container was made from them.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Image rows."},"400":{"description":"SSH session not found or not connected."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to list images."}}}
+>
+  
+</StatusCodes>
+
+
+      

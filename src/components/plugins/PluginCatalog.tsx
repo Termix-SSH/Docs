@@ -59,9 +59,7 @@ export default function PluginCatalog(): React.ReactNode {
       docs: `/plugins/${p.id}`,
       repository: p.repository,
     }));
-    const officialIds = new Set(official.map((p) => p.id));
     const community: Entry[] = (live.community ?? COMMUNITY_PLUGINS)
-      .filter((p) => !officialIds.has(p.id))
       .map((p) => ({
         ...p,
         capabilities: byRisk(p.capabilities),
@@ -100,9 +98,9 @@ export default function PluginCatalog(): React.ReactNode {
 
   return (
     <div className={styles.catalog}>
-      <h1>Plugins</h1>
+      <h1>Old plugins</h1>
       <p className={styles.intro}>
-        Everything in Termix past hosts, credentials and users is a plugin.
+        Old plugins are no longer maintained. Community plugins have their own maintainers.
         Install them from the Plugins tab in Termix.
       </p>
 
@@ -121,7 +119,7 @@ export default function PluginCatalog(): React.ReactNode {
             {(
               [
                 [null, "All"],
-                ["official", "Official"],
+                ["official", "Old plugins"],
                 ["community", `Community (${communityCount})`],
               ] as [Source | null, string][]
             ).map(([value, label]) => (

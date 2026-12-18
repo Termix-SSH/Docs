@@ -1,0 +1,69 @@
+---
+id: read-a-hosts-guacd-address
+title: "Read a host's guacd address"
+description: "Returns the guacd address an admin set for this host, if any, and whether the caller may change it."
+sidebar_label: "Read a host's guacd address"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VU2P20YM/SsEL02AWXsbBCig2zZJW6eXYONiUSyMgpZoa2ppRpmh1qsK+u8FZ7Tr/UqA5tCTpdEb8vGRfB6x4lgG24n1Dgu8ZOmDiyA1w76nsgKqqsAxAjmgqrUOIgvsfACpbYTaRzFgd0BuMECugmPNUnNIEUpqGg7Q0gBlTW7PYGWBBoX2EYtrvOTWC8N7jgfxHW4MRi77YGXA4nrELVPgcNFLjcX1ZtoY7ChQy8IhJoBVyh1JjQYdtYwFKqFVhQYDf+lt4AoLCT0bjGXNLWExogydIq0T3nPASQMHjp13kaMC3pyf689jZdY132vxittOBi3VpTo1KfSRZ90av6Umy/c6aVKS+1Bp6ZPBty8FX7kbamyVA63ez8C3z4G/KcB57UDvqgVOk8GWpfYVFrhnQZP1KHDZNf3eujPq7DIknc+qrPMyMTvTXMsx6zWhSh9u7oTtQ4MFjvlIPz5m8afvA6w5tPYWMgYN3lCwtG2yhPNp4r+jvhFtjUgXi+VS0sUF31LbNbwofYtTasJd8z9rq3KchyNw3zkNhHNH9T2D0MwPv/jQkib8eLV+Rv0zx2i9A/EH1ll2AjY3UZP4YP8hRULNVHEAivBzCpr6qLB0MTWo9P5g+Qk36uzvPKDJs5khp+n8+yhfZfTxag0Zn1aMBKLduzPrFnClg9YFVroGrIDQgaOelFyxKxn8zbxyL1WR2GZi36nkxacVHHiAKBTEuj0crdQg7e1fz8q5h/53aQ88GDjWtqxzonhKs4CVAJUS9dqMBX908+2SnC4FlaLfyQ3eMXATOW+IdTufqrbSaJnz6F58WunccoiZ+pufFj8uzp9V9M4HTlm2vW3kzDrYMUkfOC7gnW/b3lkZIK9bhMqXfau1S802KEcIvheOqQudj9KSUzLzSFwyVUBp83+Ijz33KZMRS++Enfx/Rp3HRPhWll1D1mkNyRzG2Weu8eQzyXUfOg0aPHkNGixmd96Y5NN6exy3FPmP0EyTHn/pOaj5b05+kgypslGfKyx21ET+hjCvLmfjfw1fK+BuVd2QbKvp9Q0NHng4/YNMm4fW+usHtRJ6vD1PtiURfTH2OGbEWr1jmu5TJS/RTNP0LxlHmVA=
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Read a host's guacd address"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/remote-desktop/guacd-host/{hostId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns the guacd address an admin set for this host, if any, and whether the caller may change it.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"hostId","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The address (empty when the host uses the global guacd) and canEdit."},"400":{"description":"Invalid host ID."},"404":{"description":"Host not found."}}}
+>
+  
+</StatusCodes>
+
+
+      

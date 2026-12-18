@@ -1,0 +1,68 @@
+---
+id: push-a-clients-changes
+title: "Push a client's changes"
+description: "Each op carries the revision the client last saw. Ops are applied in dependency order and each gets its own result, ok with the new revision, conflict with the server's version, or rejected with a reason."
+sidebar_label: "Push a client's changes"
+hide_title: true
+hide_table_of_contents: true
+api: eJzdVU1v2zgQ/SuDufSiyNlgiwV0a4sWSBeLBJssgkVgFDQ1sRhLJMsZ2dEa/u+LIVXHm7SHXlcHWyLn4/HNzOMeW2KbXBQXPDb40dgOQgRrUnLEIB1Boq1jF3z+sL0jL9AbFmCzq+EqMphEYGLsHbXgPLQUybfk7QQhtZTA+BZII69JGJwwhJ2HRDz2UkHYwM5Jl8N72h3zVWCDf+idled9prSl9IZhS6nYhASJHskKtcXMQCLDwddYoZg1Y3OPN5O3uKww0deRWN6HdsJmjzZ4IS/6muFbozQsHlm52CPbjgajbzJFwgbDShNhhTGFSEkcse6GyCdGJiUzYYVOaODXzofyKBaOwXMJcXF+rn//LcaVp5kkiJQgxErZVRoKrUxeajxU+Ov3vP8w/UNIA7UQImeehpAIpDMe3p6fZ8e333P8ZFxPLUjINZ3AdsaviWtU1ANJF1psMAbOTBjpsMEFT94utheLOHKHFZY6Kfd7HFOPDe7L0gGrF+n+DmOCW0qDe5rLixVuTXJm1Rdy5tUM9MGMvWCDnUjkZrGQ7FjTkxliT7UNgzK8VAR2TE6mDGFFJlF6NyrW++Wh0tKHjaPTFRPd7zQdV05C3GgfFCingY6VVSx65myGzWyE1fzyKaTBKObPd7evTn9DXGYrbMjnin6rsSYJyf2TexI6MnmSGN7noHmm1Cw75mKeHum5G/OptB01WzHBCr3JSB938kNEn+9uodgDk4ARYLf2Z87XcNeRh5hI4VbgBMRsiHXFks49QdhS+uEpMtpTun+ayXfXl7ChCVhMEufXs0AMT19eHedo+vPUbmiqYNc525VE/JymhksBY4XVbbZVUZu9rfE+ZAPdN34KnoB6pjJEKjB/PkvRx9K8Rym53x+WB63YQ8jcONFNnGfk3fWlDkjRP2zw4rf6l/r81bk/6LArltXoejlzHh7IyJiIa/gQhmH0TiaI/bh2nqENdhyUIenIpSLPYZQ89VWe9cFkTZwb53pkVdpyG7zhbxrxEsWJxP7vrpbSsUJPsoi9cV6JylK3n0XxHlUUtVYXKpQqjMsKO9XN5h73+5Vh+iv1h4Mufx0pqVYtn7WvCBOW9swytqEpVzZTenarCNS8H8ukv7jBVMKOcn19daPis5pvviG06pPMDqv82yBWGHLZstDltT32xq9Hs85akWPq8y9D7tpt
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Push a client's changes"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/sync/v2/push"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Each op carries the revision the client last saw. Ops are applied in dependency order and each gets its own result, ok with the new revision, conflict with the server's version, or rejected with a reason.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"content":{"application/json":{"schema":{"type":"object","properties":{"ops":{"type":"array","items":{"type":"object"}}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"One result per op, in the order sent."},"400":{"description":"Malformed ops, or more than 500."},"500":{"description":"Failed to apply changes."}}}
+>
+  
+</StatusCodes>
+
+
+      

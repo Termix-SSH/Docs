@@ -1,0 +1,70 @@
+---
+id: check-a-compose-file
+title: "Check a compose file"
+description: "Runs compose config on the given text and returns any errors."
+sidebar_label: "Check a compose file"
+hide_title: true
+hide_table_of_contents: true
+api: eJylVU1v40YM/SsET11AsdO0RQHdsmkXyPbQIEkRFIFR0BItTSzNaGeoOKrg/15wRv5InC2wWF1sUSTnPQ75OGLJofCmE+Ms5njb2wCFazsXGApnV6YCZ0Fqhso8swXhFwGyJXiW3tsAZAdg750PM8xQqAqYP+Jvrlizx0WGHXlqWdirfUSjp3QkNWZoqWXMMXAIxtnrEjP0/KU3nkvMxfecYShqbgnzEWXoorN4YyvcbhfJmYN8dOWgHm9jC2eFregn6rrGFKQk509BmY6nqd3yiQt5BeIRp1pEJt517MVw0KDdh1NoO2KnmPXR9KFzNqQ0F+fn+vP6Fh5qlpp9LPvKNAwmwDM1psxgY6SOdtdL18tMj/v5vRz3R7HiHCxNNTn/dOp8J1SsoSVLFbdsRYPcapUCLi7ez167oK0QNuy5TMDIpl7QuF/eQ/WJTMMliIOi5mK9ZzhDrUzLUrtSG8QFvYjYJznOu6avjD2jzszL2FjzoIDDfNz3znYeC0TCmGFg/7xruN43mOOYTFvM3gD62/Ue7tm35gWSD2b4TN7Qskk3NFkjlRX1jWCOtUgX8vlcYuCMX6jtGp4VrtVbXiiCovdGhghhyeTZX/ZK5nGxzbR53NrwsYU68wcPe8tRijvt0wTlONG+uxQLTpOi78kJs+nPJ+dbUsyfH+5P2N+l8oG4NVsI8ebTtOshzpt/48xAzVSyBwrwMSaNCqBuMTC2yTGlPbbECrM09snlMPhPG/kqos8P95D8IbAACQRT2TNjZ/BQs4XOs8LNwAgIrTmopeCSbcHgnqfheY9FRHtc7m+u5OXNNax5gCDkxdhqGsr25Z8TOnvXby/tmocMNrUp6nRQOBwzg2sBKiRo2OQLbmOn6IKsddFBv5MdnGXgJkxTpgJ4e5DO31PzvtK0nWQdNHqvbcauXKyZEQ3CaXYub651cNiHRPzi19mPs/OTelw5zxHjsjeNnBkLKybpPYcZXLm27a2RAdK8Byhd0Uc5kpqNV4bgXS8c4h2qSLQUtXxCeRU1hfYLTJXlLYTxsBe+f9ulvlGvedeQsQorCs44adcjHrRLkaS1mGHSL8wwP95+ewlbZKjqqvHjuKTAf/lmu1Xzl569qsrioFJRY0oT9H+J+YqawP9D+ofbab19gK9R2E2vHRKoXt8wwzUPr/b1drHNMDVwBJG+X6Wjzu41yyH+ZAeryO0V/+bPO5Wn5bTLW1dqjKeN7mPapPNdpBOlMNpGbMhWPVVRTWJOff4DdmQOZg==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Check a compose file"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/docker/stacks/{sessionId}/validate"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Runs compose config on the given text and returns any errors.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["compose"],"properties":{"compose":{"type":"string"},"name":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Whether the file is valid, with the output."},"400":{"description":"The file is too big."},"403":{"description":"Stack management is off."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to check the file."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,68 @@
+---
+id: test-image-storage-visibility-admin-only
+title: "Test image storage visibility (admin only)"
+description: "Reports which storage mode an upload would take for one of the caller's already-connected terminal sessions. Uses the bounded local-mapping probe only; it never opens new connections."
+sidebar_label: "Test image storage visibility (admin only)"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVlU1v20YQhv/KYC5tAUpy0xYF2JMTNIBTFDUSp0ZhGMWIHItrLXeZnaFlltB/L2ZJS6qdHHKsDhK1nJ195+vZEWuWKrlOXQxY4nvuYlKBXeOqBkRjog1DG2sGCtB3PlINu9j7GpS2DHcxQQwM8Q60YajIe07fCJBPTPWwqGIIXCnXoJxaF8iDsIiLQZbwUVjytnXsQ801+FiRX7TUdS5soEtxzRCDH34BpxD4gRPEjoNA4B3MrrMrLFBpI1je4NV8Dt4WmPhTz6KvYz1gOea/LnGNpaaeC6xiUA5qr6jrvKvIvK3uxVIxolQNt2RPOnSMJcb1PVeKBXYpdpzUsdhbF0QpVHxRn9iKJhc2uM8fUyJdDDJteHV2Zj//zfyfTtzaeacDKItCYum9LnFf4I+fs//diViWnucVjnLmzT+83Hxety4AVRWLwFNasvlPnzvrLTlvJYyQ+pArZhKXaJG1rE2sscQuSs4NaYMlrjrfb1xYUOdWIs3iSebKtbThxdxZK/ODBQqnB05WvxH75LHEcVraY/FMy1+xT5CL/AiTDRb4QMnR2k/pnVdzFHfUe8USG9VOytUqy3hc8iO1nedlFVsr0a0pqPrkdMgS1kyJ03lvkdzc7osRqxi3jk9XqHO/8XBYOXHxwfpmknLq6NAapsVizmZYzkZYzA9vY2rJNL+7vnoR/Ye5yBq3HEA4KLipInZITO6f3MPQMNWcgAReZ6dAoZ4KZxtzpU9DOmibosICnZ02mWCBgbLS+51+UdG76yuY7EFYgRTEbcLChSVcNxygS2xyCxtlQ4fYSsU1h4oh2mh/KYqs9jTdX53J88sL2PIAopTUhmbntAFtH/9+Ec7B9OtTu+WhOICTMkWfjlnChQJVKrZttoW4C/PuikKI2cDeUxgMqeyFpxEzIL0/ouzXqXmfo+eAHCveXcxpcmp2OI/L+eWFzQonmWJ99fPy++XZixS8iYmzrHXvvC5cgDsm7RPLEt7Etu2DQWqab4E6Vn1rydKGXbKgIMVeWXLZDAotZZzOPXRlcMsQOFwvD0f0fUuZTAb9754LG4/A/j/fU1PrKj/qqvPkgqUpM2+c2XmDR3Zad5/Q0wbzlJ/mzwh6W2Bj+C1vcBzXJPwx+f3elj/1nAxqt0dITgTDqY8z77Y85Lrn7C6uTKGZ+35CwrOr0Vh3oP7lHx+MUuv5irUKYImJdljk7xKxwJgrmImY10b0FDa9BVDi5NM+/wLE2QD1
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Test image storage visibility (admin only)"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/ssh-terminal/image-storage/test"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Reports which storage mode an upload would take for one of the caller's already-connected terminal sessions. Uses the bounded local-mapping probe only; it never opens new connections.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"instanceId":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Visibility test result."},"400":{"description":"Missing terminal session instanceId."},"403":{"description":"Admin access required."},"500":{"description":"Failed to run the test."}}}
+>
+  
+</StatusCodes>
+
+
+      

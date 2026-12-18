@@ -1,0 +1,68 @@
+---
+id: write-to-a-file
+title: "Write to a file"
+description: "Writes content to a file on the remote host and preserves the existing permissions when the file already exists."
+sidebar_label: "Write to a file"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVt9v20YM/lcIPity2nU/4D2l3YqmQ7FgzhAUQTCcJdq6WLpTj1QcT/D/PpDn2G6cPvRpfrClO5LHj/z4nUesiavke/Ex4BRvkhdiqGIQCgISwcHCtwQxgDQEibooBE1kARdq6BMxpQdi26VHz+LDEnpKnWf2MTCsG8q+Fse1iVy9yaZcYoHilozTW3yv259ccEtKeFdgoi8DsbyN9Qano736RDVOJQ1U4C5F3XJ93/rKKYTJPSuOEblqqHP6JJuecIpxfk+VYIF9ij0l8cRmR5bmZX1kypJ8WOK2wN5J8+LG0eknexSqWOvzyabuDZ2CHWTxCxY4d0w/vVG0X7fhQ1zve+AZLCLVJfxGCze0wtoYDVHi1j5aLe5j4Azq9fm5/nwd0+q7Tl6EAvBQVcS8GNp2U2rSb15y+aQ9DEt4qj30LrmOhBJDTDCbfdAsA1VqDyEKEIubt54bqndhfzgNe7VnB9QUPNW/QiCqeTbUUeEySWaNA9al3jGvY6phHYe2hoba3oL/+CJM51uqtUCKNbNOy1RgR9LEGqfYRzYiWHNx0rfD0ocz1/uJGp91mYMT89eqYYFG8qQ8HXFILU5xzEtbfN67z3FIcK0QHyHbYIEPLnk3b584Z6uWuvUTp9iI9DydTMQcS3p0Xd9SWcVOW3ynGVRD8rKxFObkEqWLQQHc3m2LEasYV56OV1zv/6DNfuUoxExnI6dyHGjPVs1FMZsZTndGSld7eB9T5zTnjzfXJ+hneZ5A4kppZgTO46+HxOT/tTmFhlxNCRzDWwtqaqJm5ljmGTtA2ueWUWGBXk/LJlhgcJbp/Vq+mdHHm2vI9kYwJ8B+Gc58KOFGyWZSFqQALyBuRawrFdUUKoL4QOmbKCzb43J/dyUvri5hRRtgcckEdO2lAeke/zmBszf9/tKuaFPAuvFVkw/iwzElXAq4SljddrYQ12HnXbmg0+0q0X0XNjEQUMu7yVLR/esg179n8j6T14MI7gZv/74X02OdfNLQLJVbbfgiWmm9aGzcjdjF1aXOFyXO9Xn9c/mqPD8p27uYyKDMB9/KmQ+wICdDIi7hXey6IXjZQJYChjpWQ2cXYEM+aSEgxUGIrdWqH52za2bHO7s2D7fl89PHI4j/xw2bySj0KJO+dT4oCFOxcdeLWzyIIBZ4LINY4EEI7wrUxNRhHPXy+ju1260ufxkoqTbdHbQuCxFmOppsrWhjrTDoZ9ealpq3Q57sZ7e4StZes6/+nKnYzHf/BrpYq09yayzse4pYYLR6m7DZ2oitC8vBLU0bLKZ+/gPq7B//
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Write to a file"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/writeFile"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Writes content to a file on the remote host and preserves the existing permissions when the file already exists.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"path":{"type":"string"},"content":{"type":"string"},"encoding":{"type":"string","enum":["utf8","base64"],"description":"How content is encoded. Defaults to utf8."}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"File written successfully."},"400":{"description":"Missing required parameters or SSH connection not established."},"403":{"description":"Permission denied; needsSudo is set when a sudo password would help."},"500":{"description":"Failed to write file."}}}
+>
+  
+</StatusCodes>
+
+
+      

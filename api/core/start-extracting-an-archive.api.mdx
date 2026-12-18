@@ -1,0 +1,68 @@
+---
+id: start-extracting-an-archive
+title: "Start extracting an archive"
+description: "Starts extracting an archive on the remote host and answers at once with an operation id. Poll /extractArchive/status/{operationId} for progress and the result. The same formats as /extractArchive are supported."
+sidebar_label: "Start extracting an archive"
+hide_title: true
+hide_table_of_contents: true
+api: eJzdVU1v40YM/SsEz4qdpgUK6JZd7KLZYtGgThEUQVDQEmNNLM1oh1QcV/B/Lzij2F4nOey1OtgSh5+P5JsRa5Yqul5d8FjiQimqAD9rpEqdXwF5oFg17okheNCGIXIXlKEJokC+BvKy4ShACsFXDBunjZmFniOZX3D1DK5D28J8cnyZPc5FSQeZj3vVq3oHDyFCH8MqskgKkIPK0OoMbhoGoY5NqyMVIDn1ChQZZOj7EJXrGRaotBIs7/Czaxm+kqcVR7wvMPK3gUU/hHqL5Zg+XeQaS40DF1gFr+zVjqjvW1elFOePYlCNKFXDHdmbbnvGEsPykSvFAvtoBaljSXoskko7UhWNzq9wV+AE7jVp8+b5VNs75+mxQqQPXnK8i/ML+/u+sZ+mjgYPYj02YHYF/nJ+/lr3qxOx1r/gAT1F6lg5SgGLxW9QBe85O/NBgUVp2TppuC4gRBj8Hv397OR2TTF/fh1zkUECqipre83epRR3BXasTaixxD5IQjdBgfO+HVbOn1Hv5g+u5bMuN/aNGYtmJhyfONocjDjEFkscs2iHxUkyf4chwg3Hzj1D1sECnyg6WrYvPU3SVMYDDa1iiY1qL+V8rslwxs/U9S3PqtBZn+4tg2qITrcphSVT5Hg5WC1397tixCqEteNjCfXud97uJUcuFjZ7OZVjR/v5sFys5qSG5aSExfTyOXUDS/xye/Oq+pdWaFizB2Gv4PLmW5AQ3b95qxummqMt4IfkdL+ryTC1+rikfW65KizQWbSsggV6Spk+bvTdjL7c3kDWB2E1whG38mfOz+C2YQ99ZEu3AKegtGYxScU1Gy2FJ47vVpGyPYb7h5G8vL6CNW/zdtn2JBrU7vmfV+XsVX8c2jVvC9g0rmpyIDmEmcGVAlWZEiddCBs/WVfkbVepUjsnvw2egVvhvGRGan8e6PBTHt4T+nqhnRPWOoi/I6sjEnP+ISRMnZpTnHbr8vrKFoujZGAufp39NDt/hdfHEDnVsBxcq2fOwwOTDpFlBh9D1w3e6RYyHQjUoRo6Q1YbdtEQgBgGZUk9Ng7pKPH3NHDpynv7xjvNZDxcCf/XmzIPvfKzzvuWnDfMEluOE+/e4YF3scBj5j0MwOUev8y+9wUaCGY9jksS/iu2u52Jvw0cjRDvDwSb2Q/zDiSuXPM2jUHC/uzGcjT1dsh0cnI1G0/u74zrPxbGcMvpiu9CbTaRNlik3xKxwJD6m9g0yUZsya8GWiVCSj7t+Q9BIDym
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Start extracting an archive"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/extractArchive/start"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Starts extracting an archive on the remote host and answers at once with an operation id. Poll /extractArchive/status/\{operationId\} for progress and the result. The same formats as /extractArchive are supported.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"archivePath":{"type":"string"},"extractPath":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"202":{"description":"Extraction started."},"400":{"description":"Missing required parameters, SSH connection not established, or unsupported archive format."},"403":{"description":"Session access denied."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,70 @@
+---
+id: save-the-hosts-health-checks
+title: "Save the host's health checks"
+description: "Save the host's health checks"
+sidebar_label: "Save the host's health checks"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVttu4zYQ/RViXtoCip1uWxTQWzZo0WzRNtikCArDKMbSWGIskVpyZEcr6N+LIRXJXjso1i8W58YzFx6yB8bCQ7qC36xn9Qex05mHdQINOqyJyYm2B20ghQa5hAQM1gQp6BwScPSp1Y5ySNm1lIDPSqoR0h64a4KVYSrIwTCsozV5fm/zTky+dM6sYTIsKmyaSmfI2prls7dGZGex7eaZMj5BsYKspGwXU3C2IceavPiM8tkbncMOEtBMtb8U9dRf50c2np02BQyvxbigiIJLCnQF8UVVYx1fql0SS3/JJUdfbiy6Y3QbaytCA8MwDEmI4vZYPVBmTe4v9iZaOvKNNT7m++76Wv5y8pnTjTQCUngsSXncU65iORcC4cdLlndmj5XOlTZNy6PZD+dmf1qFWUbeK7aKS1Kl9VJ76xRVtA8DoHIymvIFpKatqiGBn96Cltm6RpOrLeqKcmXNFHIBkuCpxwPuaTL4xquSsOJyzAwSqIlLm8vcR0yxB7BsqrbQ5gobvRTPqzqemtNFjQYLcn4Zoy57nQ/LzJqtLiABT27/erRaV0EKfRQN8CXKf2zr1CO5Wr+oaAMJ7NFp3FSxU6M0VGSLbcWQQsnc+HS55OC4oBesm4oWma2l22tBkLVOcxcgbAgduZtW8luth6SHzNqdpmMJNvp36ibJUYgHOZcRynGgacwEC4zUEMYzGEEyfvxqXY2C+cPT41n2D+S9jADbHRnlybDSsauyiXX6cxyRkjAnp9Cr9yGokjEQs+AY5u84pZkEQlbCArJbNJkp7vnAbyL68PSoor3yxApZeV2YK20W6qkkoxpHAjdRmhXjjrxIMsrJZKTsntybWQS0x+X+6kre3N+pHXXKMzrWplAHzaXi+uXfs3Qm068v7Y66RB1KnZVxIz9vs1B3rDBjL26jrbIHM3pnaIwNBqJH01lDiipP8ZgK4X+cr4pf4vAek/gq8vErD04Nm9anPDmT7iyJXHs9HetJccSoci3JpJ9R6HXg1a0NvdEs4GA8ozf3d3JAyflY4Hc/L75fXJ/V/dY6CrXYtLriK23UlpBbR36hbm1dt0ZzpyLVeJXbrK2lQ1ySdlJJ5WzLFAlY+KnGcEeOdfg/ajvBMo0X0wsvmwq1kaiBl/qxPCuYWQ8SOKa68+Ur94kmbAwJpOG5MBLgOrpI2L7foKe/XTUMIv7UkhNOWs8cF7qday/fOaRbrDydZTA9HeDbj+Nj4Ds1z8FpZq9n33SBSqtWVpDAjrr4rhnWQ4CeC62u+lFxG/e4ehT32fHsqSITM90d9389CKttxidPbXPxcXiQZwse4sY25BEYNMh6qNAULRaBhEJM+f0HtDtV4w==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Save the host's health checks"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/host-metrics/host-metrics/managers/health/{id}/config"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Save the host's health checks
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["checks"],"properties":{"checks":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"type":{"type":"string"},"target":{"type":"string"},"port":{"type":"integer"},"path":{"type":"string"},"dashboard":{"type":"boolean"}}}},"intervalSeconds":{"type":"integer"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The saved checks."},"400":{"description":"Invalid input."},"403":{"description":"No access to the host","or elevation denied.":null},"500":{"description":"The command failed on the host."}}}
+>
+  
+</StatusCodes>
+
+
+      

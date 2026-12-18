@@ -1,0 +1,68 @@
+---
+id: continue-after-a-browser-sign-in
+title: "Continue after a browser sign-in"
+description: "Answers the parked keyboard-interactive round once the user finished signing in in the browser (an SSH gateway's approval, for example)."
+sidebar_label: "Continue after a browser sign-in"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVW2L40YM/itCX9qCk+wdBy3+llt6dK+ULs2WpYRQFFuJZ2PP+GY0SVyT/1409ia53TvKfasJxNZIGj16edRjyaHwphXjLOY4t+HAPoBUDC35HZew427tyJcTY4U9FWL2DN5FW4KzBSfVGNjDxlgTKi4hmK01dgvG6k/P194dVOV7srBY/AJbEj5Q910Aalvv9lRnsHEe+EhNW/MPU8xQaBswX+IHUzP8Rpa27HGVoedPkYO8d2WHeZ8+jecSc/GRMyycFbaiR9S2tSlIoc2eguLrMRQVN6Rv0rWMObr1ExeC2ZWjJQYOwTh7V+qFrXctezEckoPz0cVHEG/sFk/pUU+hdTYM+m9vbvTv8zQvzNZyCcZmKR2Fs5YLPQMOQus65XGKpwzf3bx5bT6PUrGVERtsyNRcgvMQLUWpnDf/nM3fffn2ibEwQgE+tgp8NPjpvw3ENOyiTFHRNiyVKzHH1gXNY0tSYY6zto5bYyfUmtnG1DxphhLORrCTsScmYXCOGQb2e/Za9B6jrzHHfhCdMHsR0V8uenhg35gjDDqY4Z68oXX9XKckTVg2FGvBHCuRNuSzmSTD6dht08I1WruVRlBEb6RLIayZPHvNNebL1SnrsXBuZ/haQq35lbuz5MrFQhttCOXa0blnNBbFnNQwH5UwG18+ON+Qxvzx8eEV+sVzHdyOtSpWngdtPpZ/aIyKqWQPFOB9cgpky6SWDFO9ryGdYxtQYYZGbxtUMENLKdKng3w1oo+PDzDoQ2ABEhjLO4XHii20njXcDIyA0I6DSgouWZnE7dl/FUWK9jrd35zJ+f2dkhkEIS/KTwcjFUhz/PsVnLPqt6d2x10Gh8oU1XBRuFwzhTsBKiSo2agL7mBH64KsdUlBz8l2zjJwHXiYM2WwPy7c9/PQvC8o6UxFWruNS1kyomo4Tsv8/k5HhX0YoL79cfpmevMqA7fOc4pqHU0tOvwbJomewxRuXdNEa6SDYcYDlK6IjeZKKjZeMemGEA6pakoMDSX6HVvo1lkxNjLQRhT9eUFcyOCzcPoLrf+vVtTQgMJHmbU1GatoE3P1Iw0u8UKDmOE1EWLaVV+kwlWGlZJpvsS+X1PgP319Oqn4U2Sv7LS6sN1ARTg0ZCKuHXdjjtnK5EGDVPU6DrP9YikqaZ05/P73hdLNelyujSvVxtNBFyQdMEfM0KWqJGpLsh5rsttI28QOyac+/wKas+zu
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Continue after a browser sign-in"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/connect-browser-sign-in"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Answers the parked keyboard-interactive round once the user finished signing in in the browser (an SSH gateway's approval, for example).
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["sessionId"],"properties":{"sessionId":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Signed in, SSH connection established."},"401":{"description":"Authentication failed or unauthorized."},"404":{"description":"Sign-in session expired."},"408":{"description":"Sign-in session timeout."}}}
+>
+  
+</StatusCodes>
+
+
+      

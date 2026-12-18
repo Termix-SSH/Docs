@@ -1,0 +1,68 @@
+---
+id: register-a-metrics-viewer
+title: "Register a metrics viewer"
+description: "Starts polling a host while something shows its metrics. Answers skipped instead of failing when the host has no metrics."
+sidebar_label: "Register a metrics viewer"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVcFu40YM/RWCZ9lOFwUK6JZdbFFvUTTYpA2KwChoibYmlma0QyqOK/jfC84otjfpHvZUXyRz3nDeI4dPI9YsVXS9uuCxxFulqAJ9aFvnt0DQBFHYN65lkNCxNhaWJuwFnAp0rNFVModrL3uOArJzfc81OC/KVEPYwIZcSrZv2IM2nHM2JODDKQEWqLQVLB/wF1v+LcdxVWDkLwOLvg/1Acsx/XWRayw1DlxgFbyyV1uivm9dRaZl8SgmaESpGu7I3vTQM5YY1o9cKRbYx9BzVMdiq0ZqWV/gnFfecsRj+hkN6YOXjH53dWWPr4v3p+M9R4i8daIcuS4gxFNF9k4bIIhMEvwcjwX++F9Jlv6JWldD5jNHO9rqHmossQ+SmJM2WOKib4et8zPq3cLgs6mYi5fnC5PZU2KGBQrHJ45W5hGH2GKJYw4dsXhF5K8wRLjj2LlnyBgs8Imio3WbizBFk4QNDa1iiY1qL+VioWnjnJ+p61ueV6GzQq6MQTVEp4dEYc0UOV4PJudhdSxGrELYOb6MUO9+5cMpcpHi1lqbqVwmOnXQuJjmBMNyAmExvfwcYkfG+dP93Rv1tyziggcNO/Yg7BVcvr12SIjun3TNoGGqOQIJvE9JgXydYGljavOlpBO3rAoLdHZahmCBnhLTx71+k9Gn+zvIeBBWIAVxWz9zfg73NmF9ZKNbgFNQ2rFYpOKafcUQnjh+U0Vie1nu767k9c0SdnwAMRtJM2+XXrvnv9/IOUG/v7Q7PhTmSVWTD5LzMXNYKlClYtsmLIS9n3ZX5H1IAFsnfwiegVvhPGfmGZ/PbvMxX95Ld7g6Wsc2IdXGqS3iNCPXN0sbEI6SBb77af7D/OqN7g8hcuKyHlyrM+dhw6RDZJnDh9B1g3d6gDzZAnWohs4qpA27aEoghkFZUq/MDjpKNjddnM/TxAO9OCucZv8rHuPZN/9f088XTPlZF31Lzpuu5EzjZHMPeLY5LPDS6DBZ4/T22uxWGWsJxnFNwn/E9ni08JeBo/nP6uxn2WwwX7lkTTs+pG6lIs3ujKbB2yFP76sPjdnSyaVvfr81Q1lPH6wu1LYn0t5Y0h5LxAJDakQyrxQbsSW/HWib5j/ltN+//oes/w==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Register a metrics viewer"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/host-metrics/metrics/register-viewer"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Starts polling a host while something shows its metrics. Answers skipped instead of failing when the host has no metrics.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"hostId":{"type":"integer"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Viewer registered, or skipped with a reason."},"400":{"description":"Invalid hostId."}}}
+>
+  
+</StatusCodes>
+
+
+      

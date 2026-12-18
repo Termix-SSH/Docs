@@ -5,14 +5,14 @@ sidebar_position: 0
 slug: "/scim"
 description: "Create, update and remove Termix accounts and roles from your identity provider with SCIM."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-SCIM/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "scim"
 plugin_version: "1.0.1"
 plugin_latest: true
 ---
 SCIM Provisioning lets your identity provider manage Termix accounts. When someone is assigned to Termix in Entra ID, Okta or another SCIM provider, they get a Termix account. Their name and email stay in step, their account is turned off when they are unassigned, and the groups they are in can give them Termix roles.
 
-SCIM only manages accounts. People still sign in with [Single sign-on](/plugins/sso) or [LDAP](/plugins/ldap), so set one of those up too.
+SCIM only manages accounts. People still sign in with [Single sign-on](/guide/login) or [LDAP](/plugins/ldap), so set one of those up too.
 
 ## Add a connection
 
@@ -71,3 +71,56 @@ Create roles in Settings, Roles first. Roles you give by hand, and roles no grou
 - Too many failed attempts: Twenty bad tokens from one address in ten minutes block it for a while.
 
 Who can add and change connections is set by `scim.manage`. Only admins have it at first.
+
+
+## Reference {#reference}
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `scim.manage` | admin | Add, change and remove the identity providers that create and update Termix accounts. |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `users:write` | High | Create and change user accounts. It can add users and change their roles. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `users:read` | Medium | See usernames and roles. Never password hashes, never two factor state. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/scim/scim-provisioning-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.0.1
+
+#### Fixed
+
+- Copy buttons work on servers opened over plain HTTP
+
+### 1.0.0
+
+#### Added
+
+- SCIM 2.0 server so an identity provider like Entra ID or Okta can create, update, turn off and remove Termix accounts
+- More than one identity provider, each with its own URL and token
+- Map pushed groups to Termix roles, plus default roles for every user
+- Optional mapping of a group to the admin role
+- Choose whether a deleted user is turned off or deleted
+- Optional take over of existing accounts with the same username or email, never admins
+- New accounts link to their SSO or LDAP sign in by email
+- Recent changes per connection on the settings page

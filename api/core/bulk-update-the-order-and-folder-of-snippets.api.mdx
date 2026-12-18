@@ -1,0 +1,68 @@
+---
+id: bulk-update-the-order-and-folder-of-snippets
+title: "Bulk update the order and folder of snippets"
+description: "Accepts a 'snippets' array, and the legacy 'updates' key."
+sidebar_label: "Bulk update the order and folder of snippets"
+hide_title: true
+hide_table_of_contents: true
+api: eJylVU1v2zgQ/SuDOSuyt1hgAd2Sogukewk2KYJFYixoaSwxlkiWHMbRCv7viyHljyQtiqK6WCYfZ948zjxN2FCovXasrcEKL+uaHAdQ8IjBaOeIwyOC8l6NBSjTAHcEPbWqHuERo2sUkyC2NJZYIKs2YPWAt/NZXBXo6WukwFe2GbGa0l/tqcGKfaQCa2uYDMuWcq7XtRIui6cghCYMdUeDkjceHWGFdv1ENWOBzltHnjWFhDtkPCETayxQMw3hxxF0c4bRhqklj/sCrW/If3trY/vXe4G9Ni3uD49UH5w1Iaf4sFzKz2vND1qBp5SKmlJi//4t7LV5Vr1uYNa0REkxEHe2wQpdTFUp7rDChetjq82FcnpxEGcxp8ACA/ln8nJZE0bfY4VTXtpj8SbpPzZ6uCM/6BfIGCzwWXmt1v0sfl5NdDcq9owVdswuVIsFp4MlvajB9VTWdhB5VsKgjl7zmCisSXnyl1GoP6z2xYS1tVtN5yvK6b9oPK6chbiVJslUzgMdr0W4SM0JhtUMwmJ++dP6QQnnz/d376q/pRC0NcB2SwYCGQZt0hhIEuv1f6lhoSPVkAcV4CoFPU5LOpiu9LykU5emqqRNJVuGYIFGJaZPO/4uo8/3d5DxEIhBMQTdmgttSrjvyIDzJHQL0AysthRkpaaGTE1gn8l/t4rE9lzun1by8uZaPAECK8/atLDT3AEPL/++K+cI/XlptzQWsOt03eVE4ZSmhGsGVYuXhQMW7M7Mp2tljE0A2VdmtIaA+kB5pMR9/j751qfcvK995iFbxvLoEMuTIRyNYLWXi93YJKFmiYHzKF3eXMsckQ9Zhw9/lL+Vy3fyfLSeEuV11D1faAMbUhw9hRI+2mGIRvMIedgDNLaOgwjJHWkvBYO3kSmkK3U28KCSr879dRX7LWQbTyqlUlK6XArYDRxLfkNtOnn3r384cnsxvfDC9UoboZt8aZoN7QFPhiYdeCJ1MLVVgZ0NLNBpWqtAX3y/38vy10hefGZ18q1sKphbK13mlsYkdyrp4k4ICbyPeUrffJrEfo7Ge/NFfGM9f+EG28gRr3ZCTu2wQizQJtWSR6W1CXtl2qjaNOYppDz/A6vRoHU=
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Bulk update the order and folder of snippets"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/plugin-api/snippets/reorder"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Accepts a "snippets" array, and the legacy "updates" key.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"snippets":{"type":"array","items":{"type":"object","properties":{"id":{"type":"integer"},"order":{"type":"integer"},"folder":{"type":"string"}}}}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Snippets reordered."},"400":{"description":"Invalid request."}}}
+>
+  
+</StatusCodes>
+
+
+      

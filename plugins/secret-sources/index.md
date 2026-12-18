@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/secret-sources"
 description: "Pull host passwords and keys from 1Password, Bitwarden, Infisical, HashiCorp Vault, KeePass, AWS, Azure or Google Cloud when you connect instead of storing them in Termix."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Secret-Sources/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "secret-sources"
 plugin_version: "1.2.0"
 plugin_latest: true
@@ -95,3 +95,108 @@ Your vault key is kept encrypted for you only until the session ends, then Termi
 - Blocked address: Add the server to the private endpoint allowlist.
 - The vault is locked: With `bw serve`, unlock it again there. With each user sign in, unlock your own vault in Secret sources.
 - Too many failed attempts: wait 15 minutes, then try again.
+
+
+## Reference {#reference}
+
+### Settings
+
+#### Admin
+
+Set by an admin in **Settings**, under the plugin's name. It applies to everyone.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Private endpoint allowlist | textarea | `"localhost\n127.0.0.1\n::1\nhost.docker.internal"` | Private or loopback hosts a secret source may reach, one per line. A self-hosted server, like 1Password Connect, Vault or bw serve, usually needs its own address listed here. |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `auth:provide` | High | Handle sign in. It can add a login method, a second factor or an SSH sign-in type. |
+| `users:impersonate` | High | Act as other users. Runs background work with another user's access, such as scheduled jobs. Every use is written to the audit log. |
+| `network:outbound` | Medium | Reach the internet. It can send requests to outside services. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+| `kv:own` | Low | Remember small settings. Kept separate from other plugins. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/secret-sources/secret-sources-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.2.0
+
+#### Added
+
+- Bitwarden or Vaultwarden where each user signs in: everyone unlocks their own vault with SSO, email or a personal API key plus their master password, and `bw://` references read only what their own account can see. No `bw serve` needed
+- Connecting to a host whose vault is locked shows Verify to open the unlock page (needs Termix 26.11.3 and SSH Terminal 1.5.0)
+- KeePass: read entries from a .kdbx file served over HTTP(S), like a WebDAV share, with the master password and key file
+- AWS Secrets Manager, Azure Key Vault and Google Cloud Secret Manager sources, with whole secrets or one key of a JSON secret on AWS
+- Pick from a vault works for KeePass, AWS, Azure and Google Cloud sources too
+- Pick from a vault: browse a Bitwarden or Vaultwarden (bw serve) source by name or folder and fill the username and password with its references in one click (needs Classic Layout 1.2.0)
+
+### 1.1.3
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+
+#### Fixed
+
+- The API docs list the path parameters and answers of every route
+
+### 1.1.2
+
+#### Fixed
+
+- Vault KV v1 references work with a token that can only read the v1 path
+
+### 1.1.1
+
+#### Added
+
+- Test a secret reference in the sources panel. It says if the secret was found, is missing, is refused or the source cannot be reached, and never shows the secret
+
+#### Fixed
+
+- Saving a new source no longer fails with error 500 on a server first set up before 26.10
+
+### 1.1.0
+
+#### Added
+
+- Infisical, Bitwarden Secrets Manager and HashiCorp Vault sources, with `infisical://`, `bws://` and `vault://` references
+- Bitwarden and Vaultwarden vaults through `bw serve`, with `bw://item/field` references
+- Pick the type of a new source, and Test shows what it found for each type
+
+### 1.0.2
+
+#### Changed
+
+- The plugin name and description show in your language
+
+### 1.0.1
+
+#### Changed
+
+- Translated into every supported language
+
+### 1.0.0
+
+#### Added
+
+- First release
+- Works with a self-hosted 1Password Connect server
+- Use `op://vault/item/field` references in a host's password or key fields
+- Secrets are fetched each time you connect and never stored in Termix

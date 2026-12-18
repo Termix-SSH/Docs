@@ -52,5 +52,5 @@ Another admin can reset it in Settings, Users. If there is no other admin and pa
 ## Make a takeover harder
 
 - Keep more than one admin, and turn on the [admin wait](/security/your-server#admin-wait). A new admin, turning off password login or a plugin with dangerous access then waits, and the other admins can cancel it.
-- Set up an [alert channel](/plugins/alerts) for every admin, so the security alerts reach you outside Termix.
+- Set up an [alert channel](/guide/alerts) for every admin, so the security alerts reach you outside Termix.
 - Download the audit log head now and then with [Audit Tools](/plugins/audit-tools) and keep it somewhere else.

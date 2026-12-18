@@ -1,0 +1,69 @@
+---
+id: saml-service-provider-metadata
+title: "SAML service provider metadata"
+description: "Public. The metadata XML of one SAML provider, to give to the identity provider."
+sidebar_label: "SAML service provider metadata"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VF1v41QQ/SujeQLJdcpqJSS/lRWgLluoSFBBVYUm9iQeYt/rvXec1kT+72iu3SSlKtI+8BLH4zP3njMf54AVxzJIp+IdFnjbrxspc1jVDC0rVaQEv998Ar8B7xiWVzefoAt+LxWHDNTDVvZsT60ZpGKnosMRkWOGStuIxT0ul7/gQ4YdBWpZOVjwgGK3fu45DJiho5axwOdszDDw514CV1ho6DnDWNbcEhYH1KEzrDjlLQccxwdDx867yNEA7y4v7fFS382ZphzHDN9fvn+N+tkDO1o3XL0UDI+iNWhNClLlOI4Ztqy1r7DALSuaOq2xwEXX9FtxF9TJIka/iNQ2i+d6YoaRw/65An1osMDDFBox+xeXP3wfYMWhlSeYMJjhnoIYvyR0jiYVG+obxQJr1S4Wi4WmxJyfqO0azkvf4phKFbnsg+iQKKyZAoer3rjfP4zZAUvvd8LnEerkJx6OkbMjltaTicr5QccWGRecW2fvEwiz+c8PPrRknD/erV6pX3KM4h2o37GDyE5BXJo1u8QH+ZsMCTWT9YcifJcOBXJVgqXE1OlzSUdukyrMpjmcIKdB/OtR32T08W4FEx4iK5BClK27EJfDXc0OusBGNwNRUNpxtEjJFbuSwe85vKkisT0v9xdX8ur2GnY8QFQKKm47z2379OcrOUfol5d2x0MGj7WU9XRRPF2Tw7UClRotbcaCf3RzdknO+QSw7+QGsxZuIk87JW7jk2rRxmTO0391e22jzyFO1N99m3+TX75S9MEHTrese2n0QhxsmLQPHHP44Nu2d8mh0oJGqHzZt6Zda5ZgHCH4XjmmLnQ+akvOyMwjkfzANk5KPvnC2Wq/IGOL5JSd/k/WOo2F8pMuuobEGefkJ4fZie7x5EQ2OdHbL7UNJuuaSD9kWPuohj4c1hT5t9CMo4UnYzaLqCQmQ8RiQ03k/9D51a+zZ38Nb1Hc8fDS5vfU9AZD85Vnc5uc5+SwP36/wnH8B6zNTsk=
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"SAML service provider metadata"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/sso/saml/metadata"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Public. The metadata XML of one SAML provider, to give to the identity provider.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"provider","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Metadata XML."},"404":{"description":"No enabled SAML provider with that id."}}}
+>
+  
+</StatusCodes>
+
+
+      

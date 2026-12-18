@@ -1,0 +1,68 @@
+---
+id: answer-a-verification-prompt
+title: "Answer a verification prompt"
+description: "Sends the code (or password) the host asked for and waits for the next step of the connect."
+sidebar_label: "Answer a verification prompt"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VUtv20YQ/iuDObUAJblBgBa8OU4LKD3UqFUYhSEUK3IkrkXubnaGllRC/z2YXVpSreSQQ3mROJzHN69vBqyJq2iDWO+wxAdyNYM0BJWvCX7wEYJh3vlY/5jEjWcBw1uqYe0jGFfDzljh9KYKjvYCLBTAr0dHzlElUyxQzIaxfMKPvtpSxGWBkT73xPLB1wcsh/RqI9VYSuypwMo7ISf6yYTQ2sooztkzK9gBuWqoM/pPDoGwRL96pkqwuHD0hEzM1rt5rQi8hDtfk8YO0QeKYomTr5PW2R1LtG6Dxwu764/p0YgcvOPs7N3Njf78t7Z3uRBUF5Aq56WhCCH6LshUg7z/mtVDxgXzj6nYqS2v2SVHWuMRPFgG5yV1xLpN7lAyGf2/v/a/OLcIaB/U7aj8y9eV0wTUtk6RjOMdRbAOxHYa5VhgR9L4GksMnrUXwUiDJc5C22+sm5hgZ3UagBlzMxtjT7TCWCBTfKGoUzJgH1sscciiIxZvwPzt+wgLip3dQ9bBAl9MtGbVvvY0SVMaa9O3giU2IoHL2UyS4ZT2pgstTSvfaSuXiqDqo5VDgrAiEyne9prB0/JYDFh5v7V0KTHB/k6Hk+TCxYPOZ4Zy6eg0QopFc05qWI5KWIx/fvOxM4r50+PiKvvXuRC/JQdMTlIXGgIN4qP9N+0KNGRqimAYPiSnaYpULRmmVl+mdMKWs8ICrUbLKligMwnp806+iejT4wKyPjAJGAG2GzexbgqPDTkIkRRuAVZAzJZYJRXV5CoC/0Lxm1kktJfl/u5K3t7PYUsHYDExrcjOSgPS7f+5Suek+v2l3dKhgF1jqyYH4nOYKcwFTCWsZqMu+J0brSvj0lpVSrJg3ME7Amp5XC0lvj/PlPlrHt439PXKTJesdUFl1q19qpwVNcVxg27v57o+FDmn/+7n6U/Tm6uq3PlICemqt61MrIM1Gekj8RTufNf1zsoB8qoz1L7qO62fNGSj5gnR90KcOqn80JnE5ONY3WY6MfBC0a5Huh8p8i2U4Xwd/u+zlWdMaC+z0BrrFHwip2Ektyc8k5vizPetQOYG0xU7U9yyQAWjNsOwMkx/xfZ4VPHnnqKyzvLMYpliMA9aIqQtHfIp0cwnC0Wm6m2fd/bNjVQyOtHx/R8PSiOr8dZ2eTCi2em9NDssEQv0qbqJspJswNa4TW82aeuTT32+ADYT2uI=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Answer a verification prompt"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/docker/ssh/connect-totp"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Sends the code (or password) the host asked for and waits for the next step of the connect.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["sessionId","totpCode"],"properties":{"sessionId":{"type":"string"},"totpCode":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Connected, or another prompt."},"400":{"description":"Session ID and code required, or the session is not waiting for a code."},"404":{"description":"The connect expired."},"408":{"description":"The host did not answer in time."}}}
+>
+  
+</StatusCodes>
+
+
+      

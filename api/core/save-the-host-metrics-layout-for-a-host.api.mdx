@@ -1,0 +1,70 @@
+---
+id: save-the-host-metrics-layout-for-a-host
+title: "Save the Host Metrics layout for a host"
+description: "Saves the current user's card layout for the host. For the host's owner it also updates the host's enabled widgets."
+sidebar_label: "Save the Host Metrics layout for a host"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVdtu4zYQ/ZXBvGwLKHa6LVBAb9mgi2Z7CzYpgiIwCloaW4wlUssZ2VEF/XsxpBIr602BfapebJJnOGcuPDNgSVwE24r1DnO8MXtikIqg6EIgJ9AxhTcMhQkl1Kb3ncDGhwipPMsC3s9Wbxj8wVEAK2Bq9tC1pZHpxglAzqxrKuFgyy0JLzBDMVvG/B5/9izwG0mwBeMqw9YE05BQ0NMBrTJsjVSYoTMNYY62xAwDfepsoBJzCR1lyEVFjcF8QOnbiHJCWwo4jquEJpZ3vuwV8rlx4Z2QEz0ybVvbwmhqlg+s+RlO7/brByoEM2yDbymIJY642gvPYCYE02OGVqjhU/NxVM911zj+Im/9lDq33nHy8Pb8XH9e1u/XVCE2eyoXOGb4w5dQV25vavtUzwn3/Snudw+mKIgZxINUllPJI9uGpPKlFsRzDF/rkuOyrbutdWemtUsFnzWpnC8XbaANBXIF8XKw5YgZMoX9U6G7UGOOQ9rSw5e0/vJdgFsKjX2EhMEM9yZYbayU/bQbA9qYrhbMsRJpOV8uJRou6NE0bU2Lwjea35UyKLpgpY8U1mQChYtOg7pfjdmAhfc7S/Md09pfqH/emV1xo12SqMwvei6scsGpUXWdQJhNf9770Bjl/OHu9iT6G2K23oH4HTlgfaPWxQemTnyw/8SOhYpMSQEMw7t4KRhXRlg0jEWfh3Ts1BiVtqp6S5Djg3s4yKuMPtzdQsIDk4ARYLt1Z9Yt4K4iB20gpZupOojZEetOQaX2Afg9hVejiGzn6f7qTF5cX8GOemAxQazbwsFKBdI8/n0SzjP061O7oz6DQ2WLKjnio5sFXAmYQljNJuwklmpdGOd8BOi5cb13BFQzpdem8vPxKFw/peadCc39oP33LCHno9Zv42OmrCgUpxdzcX2lz4UCp3Df/rj4bnF+koVLHygyW3e2ljPrYENGukC8gEvfNJ2z0kN67QylL7pG8yUV2aBxQfCdEMfKqUQ0Jurn1EY6Z2IW5pI/ny8mSs3nrIajPP9foyq1ndCjLNvaWKfxRb0aJgm8x6MEYoZz3TtdzoQQM8xtqWMvRp7f4zCsDdOfoR5H3f7UUVBxWh3FLkpVaTnSxHxjaqb/SNk3H6dh9y28FsqTCLg+amrd6Qoz3FGfxu24GjNMDyB6TweXycfZrZofDU8mqDbp8+S4/uNG5W09TeLGl2oTzEFnujkkxz7GEaU07g1YG7ftzDaqUbxTv38BlJYMow==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Save the Host Metrics layout for a host"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/host-metrics/host-metrics/preferences/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Saves the current user's card layout for the host. For the host's owner it also updates the host's enabled widgets.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"slots":{"type":"array","items":{"type":"object"}},"columns":{"type":"integer"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Layout saved."},"400":{"description":"Invalid layout."},"403":{"description":"No access to this host."}}}
+>
+  
+</StatusCodes>
+
+
+      

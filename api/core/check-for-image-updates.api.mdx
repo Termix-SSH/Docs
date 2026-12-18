@@ -1,0 +1,69 @@
+---
+id: check-for-image-updates
+title: "Check for image updates"
+description: "Compares the image of every container with the registry. Results are kept for 30 minutes unless refresh is set."
+sidebar_label: "Check for image updates"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVU1v40YM/SsET11AkdO0RQHd0rTbZntZbLIIisAoaIm2ppZmtBxOEtXQfy9mRv7IJjnsqSfbNDl8j+Qjd9iwr8UMapzFCq9cP5CwB20ZTE8bBrcGfmAZoXZWyVgWeDTaJg/hjfEqYwmf2IdOPZAwbHlQWDuBH86hNzYoewi2Y+9BeC3sWzAePGuJBSptPFb3+Kurtyy4LHAgoZ6VJdp3aCKugbTFAi31jBV69t44e91ggcJfghFusFIJXKCvW+4Jqx3qOCRnFWM3OE3F/NaXwDIeH5sh4SuhK+c6JovTtIyJ/OCsZx8dLs7P48fz4t22DGFoSBm8kgafakd1mytZ4lTgj68F3tz8ATMnsC7WLtgGnKQftbOWa+Umx19cvJ64dV6BrH9k4SZ3iCywiJMY99Nred+T6bgBdVC3XG9TzzIBX8aCYc/augYr3LBikbtQ4WLowsbYMxrMokltW8xRi92hNVMsKMvDvo1BOqxwl03xz+dQ/nJB4JalN0+QfbDABxJDqy6XfLYmEmsKnWKFrergq8VCU2DJT9QPHZe163FKTfNcBzE6JggrJmG5DJHE/TLOQ+3c1vCphQbzJ48Hy8kTN3E6MpTThw7DErHshygNT3LCYv7y3klPEfOHu9sX7G/m5qvbsgXPVsHYpLCYxIn5l6IntEwNC5CHX9KjQLZJbikwDcgppQO2zAqLLIDsclTAP4/6JqIPd7eQ/aNggRS82dgzY0u4a9nCIBzhFmAUlLbso6Xmhm3N4B5Y3mSR0J6W+5srefnxGrY8RrGJGruZ91L/9PcLOgfXby/tlscCHltTtzmRP6Yp4VqB6rj2/N4X3KOdo2uyUcBUa/yf7OgsA3ees7iMXbvE2mgXac7Tf/nxOo4+i8/QL34uvy/PXzC6csIpyyqYTs+MhTWTBmFfwpXr+2CNjpCV6qFxdegjd23ZSMQI4kLWeYGD89qTjWDmkbg67IN8BGZ9f40iKsgqW/1/TkceF+UnXQwdGRu5pD2zm1fVPR5XVcSeb0yBRzrV8ZYsC4xLNEbtdivy/Fm6aYrmfDHiCmmMjwupwWpNnecCtzw+uyEP1IUICuPq2O+v10PfrOR3n+ab9g7eYrnXtR1Pc+7hHDlNy9Mt/vtvtzhN/wHiicDC
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Check for image updates"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/updates/{sessionId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Compares the image of every container with the registry. Results are kept for 30 minutes unless refresh is set.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"query","name":"refresh","schema":{"type":"boolean"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The update status of each image."},"400":{"description":"SSH session not found or not connected."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to check for updates."}}}
+>
+  
+</StatusCodes>
+
+
+      

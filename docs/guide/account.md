@@ -14,11 +14,11 @@ Your username, role, how you sign in and the Termix version. Delete Account remo
 ## Security {#security}
 
 - Change Password.
-- Second factors from plugins: an authenticator app with [TOTP](/plugins/totp), or a passkey or security key with [Passkeys](/plugins/webauthn). Each shows here once its plugin is on.
+- Add a second factor: an authenticator app with [TOTP](/guide/login), or a passkey or security key with [Passkeys](/guide/login).
 
 ## Sign in methods
 
-Besides a username and password, plugins can add other ways in: [Single sign-on](/plugins/sso) (OpenID Connect, GitHub, Google), [LDAP](/plugins/ldap) and [Termix Identity](/plugins/termix-identity). Admins turn these on. An admin can also link an SSO or LDAP account to a local one, so both work.
+Other sign-in options include [Single sign-on](/guide/login) (OpenID Connect, GitHub, Google), [LDAP](/plugins/ldap) and [Termix Identity](/plugins/termix-identity). Admins turn these on. An admin can also link an SSO or LDAP account to a local one, so both work.
 
 If you sign in with SSO or LDAP, use `$external.username` as a host's username to fill in the name you signed in with.
 

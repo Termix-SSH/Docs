@@ -1,0 +1,69 @@
+---
+id: list-the-callers-alerts
+title: "List the caller's alerts"
+description: "Newest first. Brings in any Termix announcement the caller has not seen yet."
+sidebar_label: "List the caller's alerts"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VduO20YM/RWCL33Rytu0QAG9bYKk2PQWIC4WxcIoxhJtTT2aUYcce1XD/15Q41vq9SL70Ccb1OHwHF632BDX0fZig8cKf6UNscDCRpYS3kbrlwzWg/EDTCl29gmM9yH5mjryAtIS1MY5itAaBh8EmMjDQFJigWKWjNUj3jmKwjgrsDfRdCQU1b5Fq0H/ThQHLNCbjrDC5COZBgvkuqXOYLVFGXr9Mg/BkfG42xXPu3JIsabnXFlUywuetKZoZXjBt0DyqVM51i+CAlNdEzMWuDHRZ0gdrdjaOJxdDeVsZ+W5ONYLLSleJzmnRYgq78ui/ebdAGZMMWystGDAhQ1FsE0BixChN0vrl+XLMWcFRuI+eCZWwJvbW/35MtS0pUMk45ux/LlcUIfkpcRdgd/ffnfp+Itltn45euQHysQEvfYUsw2+VNnYkbShwQqXpCnqjbRY4aR3aWn9jentJDtPrFCnmWeK60Mzpeiwwm027S7S9EdI8dDEGYMFrk20Zu6y5L11JL8wyQlW2Ir0XE0mMjqW9GS63lFZhw53Y9KY6jR2jlKYk4kU75LSfpxpHesQVpbOLaa3P9FwtJw98Vmrk6mcP3QslnI5FDH3g4Kw2P/5EGJnlPPHh+mF+s80phkkrMgD6/BaP5ZDg4Ro/zGKhJZMQxEMw9vx0WOdR8exwOeSjtyyKixy42bIqXP/2shVRh8fppDxwCRgBNgu/Y31JTy05KGPpHQLsAJiVsRqqakhXxOENcWrKka25+l+dSbvPt3DigZgMVG0f8f5ku7pzws5R+jrU7uioYBNa+s2B+JTmBLuBUyt88YHLISN33vXuo1HgH43fgiegBxTHqdxUalqK05l7rv/7tO9tj5FztTf/FB+W95eKHoXIo1R5sk6ubEeFmQkReIS3oWuS97KAHk2GZpQp8NNsFE5QgxJiMcq9IGlM17J7FviZ8vn9+Mb3u+F/9LQEfJCXv6H85SbQehJJr0z1ivTcYts96vnEU+rBws8MszrZ1ZgG1gUtt3ODdPv0e12as6LWzdCY1n3S4PVwjimAlc0nB+5tXFJSaCuhivg41n7KvDpkn0N/HCNXsZercgrbs+z2c4kjoftxGJ22s15cZ5uw4/vp7jb/Qv1JP/Y
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"List the caller's alerts"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/alerts/items"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Newest first. Brings in any Termix announcement the caller has not seen yet.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"unread","schema":{"type":"boolean"}},{"in":"query","name":"source","schema":{"type":"string"}},{"in":"query","name":"severity","schema":{"type":"string","enum":["info","success","warning","critical"]}},{"in":"query","name":"limit","schema":{"type":"integer"}},{"in":"query","name":"before","description":"Only alerts with a lower id, for paging.","schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The alerts and the unread count."},"403":{"description":"Missing the alerts.use permission."}}}
+>
+  
+</StatusCodes>
+
+
+      

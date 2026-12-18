@@ -1,0 +1,69 @@
+---
+id: list-volumes
+title: "List volumes"
+description: "Volumes on the session's host, marked in use unless no container uses them."
+sidebar_label: "List volumes"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVVFv3DYM/isEX7YCii8NNgzwW9atXbo9FMttwRAcBsXmndWzKVekcrka/u+DLOfuuiQDCuzJFkWK30eRnwasSargenWescQ/fRs7EvAM2hAIiTjP3wg0XtRAZ8OWanAMUQgityQC7KHyrNYxhWSXFNoVaFDtRrC8xZ98taWAK4O9DbYjpZDsA7qUs7faoEG2HWGJc8qrGg0G+hRdoBpLDZEMStVQZ7EcUPf95KzB8QbHcZWcpfcsJGn/4vw8fZ4jB8HvpMDR4HfPOV1f//JIG9grrH3kGnyYFpVnpkqpzvEXF0/jlw1NxQLLsqNANeycNmAZKAQfUtz3z+V9a11LNaiH1onCfb6IAsfRYEfa+BpL3JCiyQUrcdG3ceP4zPZuUU8VXsxRi+FQxRENCoX7x4rH0GKJQzalzS9R/OVjgCWFzj1A9kGD9zY4e9fmys7WCf/axlaxxEa1l3Kx0CmwoAfb9S0Vle9wnO5GqIrB6X6CcEc2ULiMicTtajQDVt5vHZ1abO9+pf3BcnLEdeqBDOX0oENLJCw4t0paZyc0889bHzqbML+/WT5hfz3fu/otMQixplZPg5CS+OA+2+QJDdmaAliBH6dDwXI9uU2BU2+cUjpgy6zQ5L7PLsfO/7jTFxG9v1lC9gchBasgbsNnjgu4aYihD5TgGnAKarckyVJRTVwR+HsKL7KY0J6W+6srefnhCra0B1Eb1PEmN7x2D38/oXNw/frSbmlvYNe4qsmJ5JimgCsFW6mksNkX/I7n6Mpyml1badq3vPdMQK1QHi7Haz+xdtommnP3X364Sq1PQTL0ix+K18X5E0ZvfKApy110rZ45hjVZjYGkgDe+6yI73UOeVIHaV7FL3LUhFxJGCD4qZT3qvWhnOYGZW+K3Eyn4d+o0NqzE+v/Ldr5/pQdd9K11nMBNwjHM2nOLR+1JuLK+GzxCLY86vjKYYKSoYbizQn+EdhyT+VOkkDRhddSYSSFqJ+m/xnJtW6H/IP7t7/MT8QpeAv44e7yfpKyNaYUGt7T/4rkZV6dK++7nJY7jPwbSd70=
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"List volumes"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/volumes/{sessionId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Volumes on the session's host, marked in use unless no container uses them.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Volume rows."},"400":{"description":"SSH session not found or not connected."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to list volumes."}}}
+>
+  
+</StatusCodes>
+
+
+      

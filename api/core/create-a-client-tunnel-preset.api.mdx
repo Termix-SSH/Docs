@@ -1,0 +1,68 @@
+---
+id: create-a-client-tunnel-preset
+title: "Create a client tunnel preset"
+description: "Create a client tunnel preset"
+sidebar_label: "Create a client tunnel preset"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVVGP2zYM/isEn33OtRgwzG/XwwZcC2yHXYbDEAQDYzOxLrbkSvQlnpH/PlByE7fZoagfEpv6SPGjyE8jCu0CFitc9tZyE3CdoefPPQf54KoBizF+Gs8VFuJ7zrB0VtiKLlHXNaYkMc4uXoKzagtlzS3pmwwdY4Fu88KlYIaddx17MRx01VLLM1QQb+wOTzH+1uxmS+Q9DZihEW7DdeDTKcOuIdk6374RsO16Yf/7/+8YH2UdOmdDSu797Tv9qziU3nTKDwt89BxYoPRMwlWuoX+6vb3GPdhXakwFyhCch0Rowv9yjb+DLkU+GKlBapLkSo1nqgbgowkS8kj0a8/7mAoQlI1hKyDxEKdwmGHLUrsKC+xciCdAUmOBi67pd8beUGcWySUskk/ADAP7V/baFCP2vsECx2Q64bf7/+16D0v2rTlCwmCGr+QNbZpUyMkaOW+pbwQLrEW6UCwWEh1zPlLbNZyXrtXDWGsGZe+NDDGFDZNnf9dr5qv1KRuxdG5veG6hznzi4WyZhXjSbkypzAOdm0BzUc4RhsUEwmx6+c35ljTnj8/LK/ZPHIJxFsTt2ULQAzAWpGbQTZw3/8bJgJqpYg8U4EMMCmSrCIuOeWrRC6VL30dW2vi6W4JgNg0OvhzkzYw+Pi8h4UH7igSC2dkbY3N4rtmmBrGSgREQ2nNQS8kV25LBvbJ/k0XMdl7uH67k3eMD7HmAIOTF2N3U9e3xnys6Z+iPl3bPQwaH2pR12ihctsnhQYBKCeo2YcEd7ORdkrUuAnSd7OAsAzeB0wCqzP15EchfU/NeBO2LrFx0bDVqQ14Uao6YC9NMsYzdulhaIxobpxG7e3zQ+WIfUn3e/5y/y2+vynbvPEcqm940cmMsbJmk9xxyuHdt21sjAyQNCFC5sm+jeNRsvBYCvOuFQzxqFY6W7Izf9zTnq1zO3SF8lEXXkLEaNcrKOMnRCi9yhBlOghTviyRJ6wxr1a9iheO4ocB/+eZ0UvPnnr2qxPqiOkkSMDVGFJA9D7Eo8da6WWo+Cm/6NGPf3GB6VmfZfPzjScd+M92EravUx9MBs/hbIGboItcoMdE2YkN219MuTmmMqc9//rWTxA==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a client tunnel preset"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/tunnels/presets"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Create a client tunnel preset
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string"},"config":{"type":"array","items":{"type":"object"}},"platform":{"type":"string"},"computerName":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"201":{"description":"Preset created."},"400":{"description":"Invalid name or config."},"409":{"description":"A preset with that name already exists."}}}
+>
+  
+</StatusCodes>
+
+
+      

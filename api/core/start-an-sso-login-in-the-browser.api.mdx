@@ -1,0 +1,69 @@
+---
+id: start-an-sso-login-in-the-browser
+title: "Start an SSO login in the browser"
+description: "Public. Sends the browser straight to the provider, so a link can start a login. The provider is picked by the provider query parameter, or the default one."
+sidebar_label: "Start an SSO login in the browser"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVE1v20gM/SsEz4qcdgssoFu2aBfpHhrUXgSLICjGEi1xLc2oQ8qO1tB/X3BkO06DHnrsxR+cN+R7HPIdsCIpI/fKwWOBd8O65TKHJflKQBuCdQx7oQii0XHdKGhI8T6GHVcUM5AADlr2WyidB1EX1QKhZp/D6gIKLNBzuaUK1uOLJPBtoDhC76LrSC1piAlQ0cYNrULwlGOG6mrB4gGXy8/4mOEZb8EDsilImTBD7zrCAk8VMEMpG+ocFgfUsbcz0ci+xml6zDCS9MELiZ3/dv3Wvl625gtVHKk8N4Ar8so6nkXkOGX47vrd66vL5WfT7oNCGfyG6yFSleM0ZdiRNqHCAmtSNEXaYIGLvh1q9leu54VIWKSmmgSKu5PaIbZY4GEOTZh9V/OfMERYUez4CWYMZrhzkd26nVUeo4lt6jIW2Kj2UiwWmi7m9OS6vqW8DB1OqU9C5RBZx0RhTS5SvBmM88PjlB2wDGHLdBlxPf9F4zlykWJp7zFTuUx0fh7jcno2+z+DMDv++Bhi54zzp/vVK/VLEuHgQcOWPAh5Bfbp2axIiPyfMyQ05Gz8nMAfKSk4XyVYuphe9FLSmdusCrN55mbI89D9u9cfMvp0v4IZD0IKTkG49le2K/cNeegjGd0MWEHdlsQiJVXkS4Kwo/hDFYntZbt/upM3d7ewpXHeYfY17Fkb0O7p6ys5Z+jPt3ZLYwb7hstmLiTPZXK4VXClil07YiHs/fF26bztkCvVzp0fgyegVmjeJfabkFSztibzOP03d7c2+hRlpv729/xNfv1K0fsQKVVZD9zqFXvYkNMhkuTwPnTd4NOyp8UUqEI5dKZdG+JoHCGGQUnSK/RBtHPeyBxHYjnbogfzguSNp64dDfZ7PrZLXsnrL+DK85QpPemibx17a0Gyp8PR0B7w2dBsECXYZzK1xwybIGqYw2HthP6O7TRZeHZy85mKxVyrwmLjWqEMtzS+9PadawfjgGYwJ5ebLejZYv/8sMJp+h8ITGom
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Start an SSO login in the browser"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/sso/start"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Public. Sends the browser straight to the provider, so a link can start a login. The provider is picked by the provider query parameter, or the default one.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"provider","schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"302":{"description":"Redirect to the identity provider."},"404":{"description":"SSO is not configured."}}}
+>
+  
+</StatusCodes>
+
+
+      

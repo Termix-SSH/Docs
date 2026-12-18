@@ -1,0 +1,69 @@
+---
+id: run-a-snippet-on-many-hosts-as-a-job
+title: "Run a snippet on many hosts as a job"
+description: "Starts the run and answers at once. Up to 4 hosts run at a time. The run shows as a job and its results stay in memory for the last 20 runs of each user. Needs edit access to every host."
+sidebar_label: "Run a snippet on many hosts as a job"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVk1v20YQ/SuDObUATamuiwK8OYZbKEVcI3JqFK4RrMiRuDa5y+wMLbOC/nsxu4ykSMkhx+oiajUfb2bfvOEGK+Iy2E6sd1jgXEwQBqkJQu/AuAqM4zUFBiPgXUk5fOhAPFxA7Vk4mQkYENtSDnejJ9d+zWAYDDz5RQxk1Zq4b4SBxQxgHbTU+jDA0oeYszEscD7VCAx+CWTKGnqmkMMNUcVAlRUwZUnMCoJeKAwRSP6PwwzFrBiLB5w723UkjI8ZBvrUE8sbXw1YbOJPG6jCQkJPGZbeCTnRv0zXNbY02orJE2s/NshlTa3RJxk6wgL94olKwewg0ANyyjerMENFM6ti6i74joJY4hhqZ7SPZp3QigJu9377P00IZsAMW/M6E2oZi/PpNEObnk9jbDO0ruvlL9P0xF/DbKrKanmmuf0C2mjHEqxb4TZ9tETuvONkcz49168v+bK7buUNVTlom6E2kRezKt77k1/MqlxLvJhOT0O8s8zWrcAHWJgKbMVZ5MLYLrDKIeeFMjUxwFSGdNyOnj+UviJ4N5vPZze/f5xfX72/vpv/OGb8+TTjjT/mkXekdNO0kdWj78Wp78gsBQRL37tU2C9fK2zmhIIzDVAIPuTxflqS2ldYYOdZL6QzUmOBk67pV9admc5Oxrp5okOAGTKFFwpK6w32ocECN+loi9lRxr99H+COQmtfIdlghi8mWLNoRg6m04h1afpGsMBapONiMpHomNOrabuG8tK3yoRHRVD2wcoQISzIBAqXveJ+eNxmGyy9f7Z0eGI6+wcNu5ODEHMdpwTlMNCOgYpFa45mWIxGmI0Pv/nQGsX89v7upPo5MVvvQPwzOWByogqjd6pJfLD/xtGGmkxFQbXpTQwaSapm0THe52FJ+3GMVaEOGRajCWboTET6tJZvInp7fwfJHphE5ZLtyp1Zl8N9TQ66QAo3Aysg5plYT0qqyJUE/oXCN6uIaA/b/d2dvLydwTMNaYJ1mtZWapD29eNJOTvT72/tMw0ZrGtb1ikR79PkMNNRlLgtRlvwazd6l8bprJlS4jZxg84qNUxpoFSn3+8V/jqR90hupwfq+jB9PJbJJJxLH7tnRd1xnKLL25mOEAVOLTj/Nf8pn5505soHimgXvW3kzDpYkpE+EOdw5du2d1YGSEPOUPmyb7WHUpMNWisE3wsl2VFlaE1cPiO13uuK3emhd9AaN4zr9/OGPYa02S+2//1ST4QWepVJ1xjrtEtRCTejfj7gXj+V85+3f4ZRQx/T9avdZrMwTB9Cs93q8aeegsra414mk4ZhYnJUvGca4hXHdp7dKRo1b/okCkfvDKp2O5W//XOuOrUY3z1aX6lPMGuFZtZYIGbo45VFTYxnG2yMW/VmFWUlxtTPf67xV4g=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Run a snippet on many hosts as a job"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/snippets/runs"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Starts the run and answers at once. Up to 4 hosts run at a time. The run shows as a job and its results stay in memory for the last 20 runs of each user. Needs edit access to every host.
+
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["snippetId","hostIds"],"properties":{"snippetId":{"type":"integer"},"hostIds":{"type":"array","maxItems":200,"items":{"type":"integer"}},"inputValues":{"type":"object","additionalProperties":{"type":"string"}}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"202":{"description":"The run started. Body has runId and jobId."},"400":{"description":"Missing or bad ids, the snippet is a note, or a secret is missing (code MISSING_SECRETS)."},"403":{"description":"No edit access to one of the hosts."},"404":{"description":"Snippet not found."},"500":{"description":"Internal error."}}}
+>
+  
+</StatusCodes>
+
+
+      

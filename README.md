@@ -1,31 +1,6 @@
-<div align="center">
+# Termix Docs
 
-<img src="https://termix.site/img/logo.svg" width="120" alt="Termix Logo" />
-
-<h1>Termix Docs</h1>
-
-<p>Guides and reference docs for Termix</p>
-
-<p>
-  <img src="https://img.shields.io/github/stars/Termix-SSH/Docs?style=flat&label=Stars&color=F39044&labelColor=1a1a1a" />
-  <img src="https://img.shields.io/github/forks/Termix-SSH/Docs?style=flat&label=Forks&color=F39044&labelColor=1a1a1a" />
-  <a href="https://discord.gg/jVQGdvHDrf"><img alt="Discord" src="https://img.shields.io/discord/1347374268253470720?color=F39044&labelColor=1a1a1a" /></a>
-  <a href="https://donate.termix.site/"><img alt="Donate" src="https://img.shields.io/badge/Donate-Support%20Termix-F39044?style=flat&labelColor=1a1a1a" /></a>
-</p>
-
-</div>
-
-<br />
-
-## Overview
-
-This is the source for [docs.termix.site](https://docs.termix.site/), the docs for [Termix](https://github.com/Termix-SSH/Termix). Termix is self-hosted, plugin-based server management.
-
-Core pages live here. Each official plugin keeps its own docs in its repo, and a sync job pulls them in at every release, along with the API reference and the environment variable list.
-
-Want to try Termix first? Use the [demo](https://demo.termix.site/), any username and password works.
-
-<br />
+Guides for [Termix](https://docs.termix.site). Edit the guides and archived plugin pages here. The sync script reads the core API, theme tokens, settings and environment variables from Termix. Community plugin maintainers host their own guides.
 
 ## Sponsors
 

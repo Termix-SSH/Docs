@@ -1,0 +1,69 @@
+---
+id: this-servers-id-for-a-host-by-its-sync-id
+title: "This server's id for a host, by its sync id"
+description: "For a linked desktop that asks the server to act on a host (a tunnel through it), which needs the server's own id. Only for hosts the caller can connect to."
+sidebar_label: "This server's id for a host, by its sync id"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVVFr3DgQ/ivDvLQF1ZsLhQO/5Upb0oO7ctkjHGEpWnt2ra49cjXjJD7j/14kudltQwp97JPt0afR982MPk9Yk1TB9eo8Y4lvfQALreMD1VCTHNT3oI1VsHIQ0IZAKNxSAPVgKwXPYKHxovDcgg7M1II2wQ/7Bpy+MHDXuKoBJqpPtz8T8HcMri7gb25H2PmQsmRMZduWAlSWofLMVCmoL9Cg2r1geYNXI1e4MdjbYDtSCjE6oYsSeqsNGmTbEZYoI1eXNRoM9HlwgWosNQxkUKqGOovlhDr2CanB8R7neRPB0nsWkrh+fnYWH98Wat1QIvxMwNVguYZ4YIGzwVdnrx7j//IgQ9XkUv1A4zwb7EgbX2OJe1I0WVCJqyhldXu+SnVaTVnZjAZzSXMJhtBiiVMOxcVvafznhwBrCp27XzqBBm9tcHbbZrVLNAnY2aFVLLFR7aVcrTRtLOjedn1LReU7nFO9hKohOB0ThS3ZQOFiiKxvNrOZsPL+4Og0Ynv3J40PkZMUV7Evmcppooc2RS64tC9+ZxCa5eWtD52NnN9frx+pvyIR5xnUH4hBiBUcp27EQ3xw/9uIhIZsTQGswB8paepvhKWNqcmnkh64ZVVo8iBmyHEUP93pk4zeX68h40FIwSqI2/NLxwVcN8TQB4p0DTgFtQeSGKmoJq4IfLqPT6hIbE/L/dOVvPhwCQcaQdQGdbyHO6cNaHf/8ZGcB+jPl/ZA41ezSAfJ8ZgCLjWajcRtCzbax7K7ssw+AeK65dEzAbVC+TY53vmk2mkbZS7Tf/HhMo4+BcnUz38vfivOHil67QOlU7aDa/WlY9iR1SGQFPDad93ATkfo22HvWKD21dBF7dqQC8nigh+UJHWh96Kd5UhmGYl14+ToiK5OPpj91MB2BKcC8Z6Dq79nFm8VK7H+Aq6d503pXld9ax3HYiSjmhZzu0k+HftxjgZTSjRYLua9yaEIm6atFfo3tPMcw58HCtF0NkcTSxZUO4nvNZY72wr9oHTP/1n+Cy/gKaZfLzePySvbIX6hwQONxx/MvDk17ndv1jjPXwD4Col/
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"This server's id for a host, by its sync id"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/sync/v2/hosts/{syncId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+For a linked desktop that asks the server to act on a host (a tunnel through it), which needs the server's own id. Only for hosts the caller can connect to.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"syncId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The host's id and name."},"404":{"description":"No such host the caller can connect to."}}}
+>
+  
+</StatusCodes>
+
+
+      

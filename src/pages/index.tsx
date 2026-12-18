@@ -3,7 +3,6 @@ import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
 import Sponsors from "../components/sponsors";
 import { PLUGINS } from "../components/plugins/data";
-import overviewVideo from "@site/src/data/overview-video.json";
 
 import styles from "./index.module.css";
 
@@ -14,9 +13,9 @@ const PARTS = [
     to: "/guide/hosts",
   },
   {
-    title: "Plugins",
-    text: "The terminal, files, remote desktop, Docker, metrics, sign in and more. Keep the ones you want.",
-    to: "/plugins",
+    title: "Built-in tools",
+    text: "Open a terminal, move files or check Docker from a host.",
+    to: "/guide/interface",
   },
   {
     title: "Apps",
@@ -48,8 +47,8 @@ const PLATFORMS = [
 export default function Home(): ReactNode {
   return (
     <Layout
-      title="Self-hosted, plugin-based server management"
-      description="Termix is a free, self-hosted server manager with SSH, remote desktop, files, Docker and more, built from plugins."
+      title="Connect to and look after your own servers from web, desktop and phone"
+      description="Termix is a free, self-hosted server manager with SSH, remote desktop, files, Docker and more."
     >
       <header className={styles.hero}>
         <div className={`${styles.inner} ${styles.heroGrid}`}>
@@ -57,7 +56,8 @@ export default function Home(): ReactNode {
             <span className={styles.kicker}>Free and open source</span>
             <h1 className={styles.title}>Termix</h1>
             <p className={styles.tagline}>
-              Self-hosted, plugin-based server management.
+              Connect to and look after your own servers from web, desktop and
+              phone.
             </p>
             <p className={styles.lede}>
               SSH, remote desktop, files, tunnels, Docker and metrics for all
@@ -77,15 +77,6 @@ export default function Home(): ReactNode {
                 Try the demo
               </Link>
             </div>
-          </div>
-          <div className={styles.video}>
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${overviewVideo.id}?rel=0`}
-              title="Termix overview video"
-              loading="lazy"
-              allow="encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
           </div>
         </div>
       </header>
@@ -107,7 +98,7 @@ export default function Home(): ReactNode {
         <section className={styles.section}>
           <div className={styles.inner}>
             <div className={styles.sectionHead}>
-              <h2>{PLUGINS.length} official plugins</h2>
+              <h2>{PLUGINS.length} old plugins</h2>
               <Link to="/plugins">See them all</Link>
             </div>
             <div className={styles.categories}>
@@ -150,9 +141,8 @@ export default function Home(): ReactNode {
               <Link to="/develop">Plugin docs</Link>
             </div>
             <p className={styles.muted}>
-              Every feature above is a plugin built on the same SDK you can use.
-              Start from the template and have a tab running on your server in a
-              few minutes.
+              Use the plugin SDK to add a tool of your own. Start from the
+              template and have a tab running on your server in a few minutes.
             </p>
           </div>
         </section>

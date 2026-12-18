@@ -1,0 +1,70 @@
+---
+id: save-the-env-file
+title: "Save the env file"
+description: "Replaces the .env file of a stack in the stacks folder."
+sidebar_label: "Save the env file"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VW1r40YQ/ivDfOqBIqfplYK+5dIe5AolJDlCCaaMpbG1sbSr2x3ZcYX/+zG7iu3EyUEoVF8kzc7MPvP2zIAVh9KbToyzWOA1dw2VHEBqhpztCuamYXBzIAhC5RKMjWfxJ8DcNRX7HDMUWgQs7vF3Vy7Z4zTDjjy1LOxVPqBR/x1JjRlaahkLDByCcfaywgw9f+uN5woL8T1nGMqaW8JiQNl0UVm8sQvcbrPXfSmgv/T7Pb6mSZmDfHLVRjVe2pbOClvRI+q6xpSkqZo8BM3XcOzazR64lGcg7ndONCvedezFcFCjA+8voemjXkLnbEjaZ6en+npeshtacZXjNsOPp7+8chyr1pKlBbdsBUwAN5+PBh/fMrBOYO56O3o+OztWvK0ZahcEyIY1e65gbaQGssDeO692v74G+DOZhisQB4FWnGtFsWWpXaVF7TV3sbQFTrqmXxh7Qp2ZVLGvJqnvJsOudbaTYVf67YTtCjMM7FdPbdf7BgsckmiL2Qswf7vewy371jxC0sEMV+QNzZqU9FEaw5hT3wgWWIt0oZhMJBrm/Eht13BeulYLN1UEZe+NbCKEGZNnf95rTPdT7d/SuaXhQwl15k/e7CQHLm60wxKUQ0e7hlEsOPa4/iclzMaPz863pJi/3N0eRX+TsgjilmwhxPZI862XOG/+jd0ONVPFHijAp+gUyFZRLRrGFjkMaYctRYVZGtiksh/Zh7W8iejL3S0kfQgsQALBLOyJsTnc1Wyh86xwMzACQksOKim5YlsyuBX7N6OIaA/T/e5Mnl9dwpI3yoFejF2kvpf28Z+jcHaq70/tkjcZrGtT1umisL8mh0sBKiWo2agLbm1H65Ksji+VoudkN84ycBPGWVPqut6T3h+peZ+x0Y6FtHJzF3NkRJVwnJXzq0sdFPYhBXr2W/5zfnoU/4XzHDHNetPIibEwZ5Lec8jhwrVtb41sII15gMqVfeQoqdl4jQi864VDrFnngrQUWXdsIKW+GP/Tonp5/2FI/2G1pfYQfpRJ15CxiibyyjAy1T3umUoxpB2YpaUUMMPicNUVh7tKGWuaoRKp+hmGGQX+6pvtVsXfevZKItM9KUVKqUzQ7wqLOTWBfxD2T9fjHvoAb4XyNKx2E7mv6fUPM1zy5tmSVp76Py/eZWk73WaYBiVGn84v0lUnt+plb3+0pZVMd/vl6quy4Gxc9q2r1MTTWhc2rdP1LkYTGTfKBmzILnpaRNKKLvX5DiS6LVk=
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Save the env file"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/plugin-api/docker/stacks/{sessionId}/{stackName}/env"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Replaces the .env file of a stack in the stacks folder.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"path","name":"stackName","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["content"],"properties":{"content":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Saved."},"403":{"description":"Stack management is off."},"404":{"description":"Stack not found."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to save."}}}
+>
+  
+</StatusCodes>
+
+
+      

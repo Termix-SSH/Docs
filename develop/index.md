@@ -7,7 +7,7 @@ description: How Termix plugins work and where to start building one.
 
 # Build a plugin
 
-Every feature in Termix past hosts, credentials, users and sharing is a plugin. The SSH terminal is a plugin. So are the file manager, Docker, single sign-on and the rest. A plugin you write has the same tools they do.
+Use the frozen plugin SDK to add a tool to Termix. Community plugins run in their own backend process and show their screens in sandboxed frames.
 
 A plugin is:
 
@@ -27,7 +27,7 @@ Then pick what your plugin needs from Building, and read Shipping when you are r
 
 ## Look at real plugins
 
-All 36 official plugins are open source and built the same way. When the docs don't answer something, read one that does what you want:
+The archived plugin repositories contain working examples. When the docs don't answer something, read one that does what you want:
 
 | You want to                      | Read                                                                                                             |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------- |

@@ -5,6 +5,8 @@ description: Termix CPU, RAM and disk usage from scale tests and a 26.12.0 devel
 
 # Benchmarks
 
+These measurements are for the older plugin-based releases named below.
+
 The scale tests below used Termix 26.11.2, where every plugin runs in its own process. For the short version, see [what it needs](/install#server).
 
 ## Test setup

@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/hosts-config"
 description: "Keep hosts, folders and sharing in a YAML or JSON file. Termix loads them as read only hosts and reloads when the file changes."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-Hosts-Config/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "hosts-config"
 plugin_version: "1.2.1"
 plugin_latest: true
@@ -206,4 +206,111 @@ Unset `TERMIX_HOSTS_CONFIG`, or turn off the plugin, and the hosts it made becom
 
 ## Environment variables
 
-This plugin reads some environment variables on the Termix server. See the [reference](/plugins/hosts-config/reference#environment-variables) for the list.
+This plugin reads some environment variables on the Termix server. See the [reference](/plugins/hosts-config#environment-variables) for the list.
+
+
+## Reference {#reference}
+
+### Settings
+
+#### Admin
+
+Set by an admin in **Settings**, under the plugin's name. It applies to everyone.
+
+| Setting | Type | Default | What it does |
+| --- | --- | --- | --- |
+| Alert when the hosts file has problems | boolean | `true` | Send admins an alert when the hosts file cannot be read or some hosts are not applied. |
+
+### Environment variables
+
+Set these on the Termix server, for example under `environment:` in your compose file. See [environment variables](/configure/environment-variables) for the ones core and other plugins read.
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `TERMIX_HOSTS_CONFIG` |  | Path to the hosts file (.yaml, .yml or .json). Unset means the plugin loads nothing and locks no hosts. |
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `hosts-config.manage` | admin | See the hosts file status and reload it. |
+
+### Actions
+
+Run these from Operations Center, Automations, the CLI (`termix ops`), the phone app or the API. See [actions](/develop/operations).
+
+| Action | Runs on | Risk | Inputs |
+| --- | --- | --- | --- |
+| `hosts-config.status`<br />Hosts file | The server | Read only |  |
+| `hosts-config.reload`<br />Reload hosts file | The server | Changes |  |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `users:impersonate` | High | Act as other users. Runs background work with another user's access, such as scheduled jobs. Every use is written to the audit log. |
+| `config:secrets` | High | Read secrets the server holds. Environment variables and files on the server, except Termix's own keys. |
+| `hosts:write` | Medium | Create and change hosts. It can add hosts and edit the ones you already have. |
+| `hosts:lock` | Medium | Manage hosts as read only. Hosts it manages can't be edited, deleted or reshared by anyone else. |
+| `credentials:use` | Medium | Connect to your servers. It cannot see your passwords or keys. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `notify:send` | Medium | Send alerts. To you or other users, and through the channels they set up. |
+| `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `hosts:read` | Low | See your host list. Names and addresses for hosts you can already see. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/hosts-config/hosts-config-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.2.1
+
+#### Fixed
+
+- Load the hosts file when TERMIX_HOSTS_CONFIG is set
+
+### 1.2.0
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- Termix reads the hosts file and the `{ env }` and `{ file }` secrets it points at for the plugin. Secrets need the new Read secrets the server holds access, which an admin approves with the update. Termix's own keys and data folder can't be used as secrets
+- The hosts file must sit outside Termix's data folder
+
+#### Fixed
+
+- A reload only writes the hosts that changed, so a large hosts file no longer times out when one host changes
+
+### 1.1.0
+
+#### Added
+
+- Reload the hosts file through Termix actions and see whether it applied as a status tile
+- An alert to admins when the hosts file cannot be read or some hosts are not applied, with a setting to turn it off
+
+#### Changed
+
+- Needs Termix 26.11.1 or newer
+
+### 1.0.0
+
+#### Added
+
+- Load hosts, folders and sharing from the YAML or JSON file named by TERMIX_HOSTS_CONFIG
+- Hosts from the file are read only in Termix and keep their id across reloads
+- Secrets from env vars, files or saved credentials by name
+- Per host plugin switches and settings
+- Reload when the file changes or from the admin settings, with every problem listed
+- Strict mode that blocks adding hosts by hand

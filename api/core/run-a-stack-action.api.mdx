@@ -1,0 +1,70 @@
+---
+id: run-a-stack-action
+title: "Run a stack action"
+description: "Deploy, redeploy, pull, start, stop, restart, pause, unpause, down or destroy a stack, or run most of them on one service."
+sidebar_label: "Run a stack action"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVltv6zYM/isEnzZATbpuwwC/9fTsAD0DtqLtVgxFMDA2E6uxJR9dmvoY+e8DJefSpt3Ql80vlimS4uXTRw9YsS+d7oK2Bgv8yF1jewWOq3HVxaZR4AO5IC/byeb42VH0rCCacVHZtQHroGIfnO2BxK5cKZG5aKC1PoBdQKi5BWvAGgbP7lGXPEGFgZYei3v8aMsVO5wp7MhRy4GdyAfUEmJHoUaFhlrGAj17r625rFCh4y9RO66wCC6yQl/W3BIWA4a+S8rBabPEzUa97kuC/VXW7/E1y8rswwdb9aLx0ra0JrAJskVd1+iSpNrTBy8lH45d2/kDl+FZEPdIZWqRFMXZjl3Q7JPHLD8OTOFY2lf3HLf2kf+wTWyzn1Fjbm3DZPYqn3TzukJ6RMt31visc3Z6Kq/nmLqtGXKU4MgoWOtQgw4ebAxdDBM564fXDC/NIzW62hpbtwdLMvn+2ORGWggtGVpyyyaA9mAXi2xwdvZ6cLXAkoxfs+Mqh0cG2DnrxO7Hf0lqQbrhaiKwwpZDbStBlvXSwQSwAqddE5fanFCnp1VC9zSBzU+HHYA302EHwM10bGtu4hb/0TVY4JBFG1QvYvrTRge37Fr9BFkHFT6S0zQfezhKUzYLik3AAusQOl9MpyEZTviJ2q7hSWlb6fFMIiij06FPIcyZHLvzKGndz+QildauNB9KqNO/cL+THLi4EajnUA4d7cAlseB42RLYkhKqcfHJupYk5s93t0fZ3+RCQrArNuBT841QDcgh1umv6dpBzVSxA/LwITkFMlVSS4YJKYcp7WLLWaHKzJFV9tzxsA5vRvT57hayPngOQAG8XpoTbSZwV7OBzrGEq0AHCLRiL5KSKzYlg31k92YWKdrDcr+7kudXl7DiPhO8NssM/9A+/XWUzk71/aVdca9gXeuyzgf5/TETuAxyk7yYjbpg12a0LskYmxRkn0wvM4Mbz/m+CYde79n35wzeQ17cct4BHe5FL1gw0/Uz3hPRRnq+sKm6Ooh7HG/Z+dWlXDF2Pp919tPku8npUeUurOOUzTzqJpxoAwumEB37CVzYto1Ghx4yR3iobBkTd4WatZNagLMxsE/dFmJpKRH+CL3raLaTFna08SyAYT+C/ucJn8EZ+ClMu4Z0mjOJ1YaRKu9xT5WSRv4VUHk2e1RYHE784nBk7yekELq4GoY5ef7dNZuNiL9EdsJisz0rJk6rtJd1hcWCGs//ULxvrseJ/C28lc2WLUyfyLeJ8oUKV9w/+10RovwvD94VajPbKMw3NWWf9y/yUSe34mVvf/S/Imy+G3JXv90ID8/H/57WVmLjaC1Xi9b5fJvSSZyfZAM2ZJaRlok2k095/gaLRqUy
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Run a stack action"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/docker/stacks/{sessionId}/{stackName}/action"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Deploy, redeploy, pull, start, stop, restart, pause, unpause, down or destroy a stack, or run most of them on one service.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"path","name":"stackName","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["action"],"properties":{"action":{"type":"string"},"service":{"type":"string"},"removeVolumes":{"type":"boolean"},"removeFiles":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The action ran, with its output."},"400":{"description":"Invalid action or service."},"403":{"description":"Stack management is off."},"422":{"description":"The host answered with an error"},"500":{"description":"The action failed."}}}
+>
+  
+</StatusCodes>
+
+
+      

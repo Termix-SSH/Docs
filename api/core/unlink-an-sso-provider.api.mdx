@@ -1,0 +1,69 @@
+---
+id: unlink-an-sso-provider
+title: "Unlink an SSO provider"
+description: "Removes the provider from the signed in user's account."
+sidebar_label: "Unlink an SSO provider"
+hide_title: true
+hide_table_of_contents: true
+api: eJylVGFr3DgQ/SvDfOkdKN60FI76W5rLQXKFlm5KKGEpij27VteWXM14Nz7j/15GdjYbQgrlPtkaPc28pxm9AUviIrpWXPCY42dqwo4YpCJoY9i5kiKsY2hShN3GUwnOQ8cUXzHYogidlwwNit0w5re4XH7ElcHWRtuQUNTggE6Tt1YqNOhtQ7qa06PBSD86F6nEXGJHBrmoqLGYDyh9q1iW6PwGx3GlYG6DZ2Ldf3N6qp+nIr742vktlRmOBt+evnuOuBRwk8hZSPB1D3vbg4SkEpzPcBwNNiRVKDHHkmoSQjOpyHHR1t3G+RPbugVzWGhJXgwPqkY0yBR3DxfQxRpzHKaQbj4l9DV0Ea4pNu4eJgwa3Nno7F09KZ2jScradrVgjpVIy/liIelgRve2aWvKitDgmO6Kqeiikz5RuCMbKZ51Sv92NZoBixC2jo4jtnX/Un+IHKVYak8mKseJDi1SLji3TtcTCM3880+IjVXOVzfXz9QvidkFDxK25IHJi86YtkeLhOj+s4qEiqzOo2V4n5KC9WWCpYOp3ceSDtwmVWimMZwgj4P4fS8vMrq6uYYJD0wCVtJ0nDifwU1FHtpISteAExC7JdZIQSX5giDsKL6oIrE9vu7fvsmzT5ewpR5YbBTnN7B3UoE099+eyTlAf/9qt9Qb2FeuqKZC/Fgmg0sBWwjrsRkLYe/n04X1PiSA7lvfB09ANdP0spxfh6TaSa0y5+k/+3Spo0+RJ+pv/speZ6fPFJ2HSKnKXedqOXEe1mSli8QZnIem6byTHqY3ylCGomtUu1TkonKEGDohTl1oA0tjvZKZR2JyELAelsuPcORUT0joA/JCXv6fcU5dF7qXRVtb55VSsoth9ppbfPQaHQwOaDD5DRrMD+xWBqvAovhhuLNMX2I9jhr+0VFUD1g9ekpyhNKx/peYr23N9At5f3yeLfpPeInyw1vzfbKuutMVGtxSf+z24+rYVf+++HBxfYHj+BN4ZUI9
+sidebar_class_name: "delete api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Unlink an SSO provider"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/plugin-api/sso/links/{provider}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Removes the provider from the signed in user's account.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"provider","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Unlinked."},"409":{"description":"It is the user's only way to sign in."}}}
+>
+  
+</StatusCodes>
+
+
+      

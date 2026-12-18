@@ -1,0 +1,69 @@
+---
+id: containers-on-one-host
+title: "Containers on one host"
+description: "Name, state and status of every container on a host the caller can reach with Docker turned on, for host tree layouts. Results are kept for 15 seconds."
+sidebar_label: "Containers on one host"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVdtuGzcQ/ZUBnxpgvbKNBAX05roXOAWKIHFhFIZQjLgjLSvucEPOWt4K+vdgSFlSfEPyUvTJ69FweM7wzJmNaSjZ6Hpxgc3U/IEdVZAEhQC5yV9DgrAAuqM4gg0s6JgiBAaENiQBaQksek8RLDJEQtvC2kkLPwe7oggyRKYGAlewCHF3KBKBxzEMkmr4SGnwkgAjwYp6yXln7yCRDdyk2lRGcJnM9NaUmmZWmR4jdiQUNb4xTvF/HiiOpjKMHZmp0auuGlOZSJ8HF6kxU4kDVSbZljo0042RsddMx0JLima7rZ4vZdG29HWpBfpE1aMO3ijxswqQ0zq3yY+wiKGDdYsCLgH6SNiMsOKw5txk1t5qa5ms1OCEuqSZPHgP65YYOEjreKnBcmwk0aa8QmOmSFMfOFHShPPTU/3zNdhrfbqHJ0212Vbm7XN5pY96fedScrzcpb59vmR+YSUQsjoiVfkzKwPnnmA+HqtGNYHpQS1hscjV352ev1LdhsE3ueqcSmFqan0905G0oTFTsyQxqhJpzdRMej8sHZ9g7yZNvmiiEtQeUrx70NAQvZmaTQltzeO3/SsMEa4pdu4eSo6pzB1Gp6Ryl3fRjHuBgxdtnkifppOJ5IM13WPXe6pt6Mw2v1MiO0QnY4YwJ4wULwZFfTtTNdoQVo6OI9i732ncR45KfFJBFCjHhfb6UCwPutH/S5Kpdh+/htihYn5/c/2E/SdKyQUGCStiSMQCjvM76iUhun9RM6ElbCgCJvgpF80a17R8ML/tMaU9tsLKVGX8Ssph/v5Zy4uI3t9cQ8mHRAIokNySTxzXcKPj00dSuBU4AcEVJY1YaogtQdDhe4lFRnvc7u/u5MWHK1jRqE4aRWc4O6N0938/obNP/f7WrmisYN0625aL0uGaGq4E0Kq7podcCGvenbbIOkVoRX9HHgMTkE9UpsnxImTWTrzS3Kn/4sOVSp9iKtDPf6zP6tMnjC5DLHtkPjgvJ45hQShDpFTDZei6gZ2MUEYzQRPs0Cl3aclFxQgxDELFmPqQpENWMDtJXO6dS7eR4lZreAxCB4iFWP7f662oSuheJr1Hx0o529FmZ2G35mBhyrHswcpkG5tV2aM1a7OZY6I/o99uNVzWmDpL45L61AuL67hNP3zc7bg38BK0FY3H+/UO/aBJRu3p2y/6T5flKzz2y/3AY3Zw9mK7h8Xy2y/XZrv9ArRyMhw=
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Containers on one host"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/tree"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Name, state and status of every container on a host the caller can reach with Docker turned on, for host tree layouts. Results are kept for 15 seconds.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"hostId","required":true,"schema":{"type":"integer"}},{"in":"query","name":"cached","required":false,"description":"With 1, answer only from what is already known and never connect. items is null when nothing is known yet.","schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The containers."},"400":{"description":"hostId is missing."},"404":{"description":"The host is not there, not reachable by the caller or has Docker off."},"502":{"description":"The host could not be reached."}}}
+>
+  
+</StatusCodes>
+
+
+      

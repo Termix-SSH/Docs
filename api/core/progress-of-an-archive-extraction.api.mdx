@@ -1,0 +1,69 @@
+---
+id: progress-of-an-archive-extraction
+title: "Progress of an archive extraction"
+description: "Reports whether an extraction started with /extractArchive/start is running, done or failed, with the number of entries written so far and the total when they are known."
+sidebar_label: "Progress of an archive extraction"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVcFu3DYQ/ZXBXNoCtNYNAhTQzQ2awilaGMkWRmEsCq40u2JXIpXh0LvqQv9ejKjYchwHyLEniTND8r3H4eMZa4oVu15c8Fjie+oDS4RjQ9IQg/VAJ2FbaR6iWBaq4eikgdWcuOKqcfe0mpLgInDy3vm9gTp4gsCws66l2uRp0hD41G2JIeyAvLCjCEd2IuQhBthZ3baeCiWIbRWM1+EAlgkOPhx9gQbF7iOWd/jWtQS/W2/3xLgx2Fu2HQmxZs/olFdvpUGD3naEJYae2Cqj6xoNMn1MjqnGUjiRwVg11FkszyhDr+VR2Pk9juNGi2MffKSo+VeXl/p5KuG6oYVm30VVTVIscDT4+vL18wl/BIipapZC7wKDNC5CisQFjqPBjqQJNZa4J0GTCZW46tu0d/7C9m61cy1ddFmHLxyOpLg6L5iPaDAS33/SKXGLJZ5zSJNPUf4VEsOauHMnyDVo8N6ys9s2qzFHJ347m1rBEhuRPparlUwTCzrZrm+pqEKH46RnpCqxk2GCsCXLxFdJqd1tRnPGKoSDo2XE9u43Gh4iiyU+6LllKMuFHo5RseB8vDrORWjmn7eBO6uY392un7H/QDHqwUg4aJeSF3BTT4JuEtj9O6kKDdlar02En6dFF518ID/1wJLSA7bMCk3u1lzy2K//HOVFRO9u15DrIZKAFYhu7y+cL+BW703PpHANOAGxB4oaqagmXxGEe+IXWUxol3J/s5JXN9dwoCH7hvP72QG609/P6DyUfru0BxoMHBtXNXmj+LhNAdcCtpKo0+ZaCEc/z66s92Eq0Lz1gxoWtZHylXN+FybWTlqlOXf/1c21tj5xzNBf/VT8WFw+Y/QmME27bJNr5cJ52JGVxBQLeBO6LnknA+T7G6EOVeqUuzTkWDEChySUfaMPUTrrFczcEjcc9kwxqolaDzbf84WHfI5H75IX8vJ/c/ncckInWfWtdV71mLzqPJvgHT6aIBpc2iAafIpfu3ayQjRYLp+BjcEmRNHVzuetjfQnt+Oo4Y+JWO1p82h3k1nVLup/jeXOtpG+Ivf37+cX5gd4idAnG/DD5Kpt0hEaPNDw2Xs1bpaPwa+/rHEc/wP+t7mJ
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Progress of an archive extraction"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/file-manager/extractArchive/status/{operationId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Reports whether an extraction started with /extractArchive/start is running, done or failed, with the number of entries written so far and the total when they are known.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"operationId","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The extraction's status."},"404":{"description":"No such extraction for this user."}}}
+>
+  
+</StatusCodes>
+
+
+      

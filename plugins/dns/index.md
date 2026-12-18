@@ -5,7 +5,7 @@ sidebar_position: 0
 slug: "/dns"
 description: "Manage DNS records and domains across Cloudflare, Route 53, Namecheap and other providers."
 hide_title: true
-custom_edit_url: "https://github.com/Termix-SSH/Plugin-DNS/edit/main/docs/index.md"
+custom_edit_url: null
 plugin_id: "dns"
 plugin_version: "1.1.0"
 plugin_latest: true
@@ -109,3 +109,95 @@ The actions in DNS can be used by the assistant, rules and the CLI: list zones, 
 | Manage DNS logins  | Admin         | Add logins, watch domains, create links and restore copies                 |
 
 Logins are shared by the whole server. Anyone who can see DNS can see the records of every login.
+
+
+## Reference {#reference}
+
+### Permissions
+
+Give these to roles in **Settings**, **Roles**.
+
+| Permission | Who has it at first | What it allows |
+| --- | --- | --- |
+| `dns.view` | admin, user | Open the DNS tab and see zones, records, domains and health checks. |
+| `dns.edit` | admin | Add, change and delete records, import zone files and refresh domains. |
+| `dns.manage` | admin | Add provider logins, link records to hosts, watch domains and restore zone copies. |
+
+### Actions
+
+Run these from Operations Center, Automations, the CLI (`termix ops`), the phone app or the API. See [actions](/develop/operations).
+
+| Action | Runs on | Risk | Inputs |
+| --- | --- | --- | --- |
+| `dns.list-zones`<br />List DNS zones | The server | Read only |  |
+| `dns.list-records`<br />List DNS records | The server | Read only | `zone` |
+| `dns.list-domains`<br />List domains and expiry dates | The server | Read only |  |
+| `dns.check-zone`<br />Check a zone | The server | Read only | `zone` |
+| `dns.upsert-record`<br />Set a DNS record | The server | Changes | `zone`, `type`, `name`, `content`, `ttl` |
+| `dns.delete-record`<br />Delete a DNS record | The server | Destructive | `zone`, `type`, `name`, `content` |
+| `dns.snapshot-zone`<br />Save a copy of a zone | The server | Changes | `zone`, `label` |
+| `dns.sync-links`<br />Update linked records | The server | Changes |  |
+
+### Capabilities
+
+What the plugin's code is allowed to do. Termix shows this list before you install it. See [capabilities](/develop/reference/capabilities) for all of them.
+
+| Capability | Risk | What it means |
+| --- | --- | --- |
+| `users:impersonate` | High | Act as other users. Runs background work with another user's access, such as scheduled jobs. Every use is written to the audit log. |
+| `network:outbound` | Medium | Reach the internet. It can send requests to outside services. |
+| `network:probe` | Medium | Check if ports answer. Can open a plain connection to any address from the server, to see if it is reachable, and look up host names. |
+| `network:serve` | Medium | Accept connections. It opens a port on the Termix server. |
+| `events:core` | Medium | Watch everything happening. Including activity from other users, not just yours. |
+| `notify:send` | Medium | Send alerts. To you or other users, and through the channels they set up. |
+| `operations:provide` | Medium | Offer actions. Its actions can be run from Automations, the CLI, the phone app and other places, by people allowed to use them. |
+| `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
+| `kv:own` | Low | Remember small settings. Kept separate from other plugins. |
+| `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
+| `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
+| `hosts:read` | Low | See your host list. Names and addresses for hosts you can already see. |
+
+### Services
+
+Services are how plugins call each other. Plugin authors can use these.
+
+| Provides | Version | Permission |
+| --- | --- | --- |
+| `dns.records` | 1.0.0 | `dns.manage` |
+
+### API
+
+The plugin's HTTP routes are in the [API reference](/api/dns/dns-api).
+
+### Platforms
+
+Linux, Windows, macOS
+
+
+## Changelog {#changelog}
+
+### 1.1.0
+
+#### Added
+
+- Spaceship as a provider, with DNS records and the domain list
+
+#### Changed
+
+- Runs in its own process on Termix 26.11.2 and later, with no access to the server beyond what Termix allows it
+- Its process stops when it has nothing to watch or run, and Termix starts it again when there is work, which saves memory on Termix 26.11.2 and later
+
+### 1.0.0
+
+#### Added
+
+- A DNS tab to manage records at Cloudflare, Amazon Route 53, DigitalOcean, Hetzner, Namecheap, GoDaddy, Porkbun and Gandi
+- A domain list with expiry dates, auto renew, transfer lock and name servers from Route 53, Namecheap, GoDaddy, Porkbun and Gandi
+- Watch any domain by name through RDAP
+- Alerts when a domain is about to expire
+- Links that keep a record pointed at a host or at this server's public address
+- Health checks for name servers, DNSSEC, mail records and broken CNAMEs, and a check against public resolvers
+- Zone copies before each change, with compare and restore, and an alert when a zone changes outside Termix
+- BIND zone file import and export
+- A dns.records service for other plugins, and actions for the assistant, rules and the CLI
+- A dashboard card with domains close to expiry

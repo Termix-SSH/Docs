@@ -1,0 +1,70 @@
+---
+id: turn-on-or-retry-a-plugin-from-before-the-update
+title: "Turn on or retry a plugin from before the update"
+description: "Brings back one plugin from before the update now, from the old plugins file when it has it, else the official registry, with the usual signature checks. Turns on one that stayed off, or tries a failed or waiting one again."
+sidebar_label: "Turn on or retry a plugin from before the update"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVcFu40YM/RWCl7bArJxuFyiqW7JAgWwPDRoXQZEGBS3R1tTSjJZDxVEN/XtBjZK4m90Ae+7JMofkPD6Sb45Yc6rE9+pjwBIvxIddgg1Ve4iBoW+HnQ+wldjBhrdRGLRhGPqalCHEg8tnZoxtvfgn2PqW4dBwAK/QUAKvDrhNOTxut77y1ILwzieV0cHBa5NTp4FaSH4XSAdhqBqu9qmA9SAhQQwzLG1IISmNXFsyB1FAxXMCgi351swCB/Lqw26OoB35UPwZ0KHSLmF5i1cZK9457EmoY2WxgyN6o6InbdBhoI6xRF+jQ+GPgxeusVQZ2GGqGu4IyyPq2JtXUuMPp+nOnFMfQ+Jk52/Pzuznv2Svm0eCv0nAQWUE2irLzIPKWODk8N3ZD5+PrKhtWaClap+A6s6HYmG/6CjQjpfwd69dDAdKEKIasS/6uyT46WWCi8G3Cj5ohDVL5x/yKESBfHUNmxEIWh/2XENiuWcpcJocdqxNrI3emBRdZrnE1QJ9NRPwJt+/Ovp6WgknjcLoMOfJLRqkxRKP2TSh+wTgH3GQR2jZBx3ek3jatLkji3UubUtDq1hio9qncrXSObDgB+r6losqdjjNPU1cDeJ1nCFsmITlfLACbu8md8Qqxr3nUwv1/hcenywnKa5tdjKU00RPo2RYcBkx+5+d0C0fP0fpyDB/uFm/qP6aU/IxgMY9B0gcrFdzY+2SKP4fMk9omGoWoAQXc1KgUOfhs8C5/aclPWHLVaHLi5Jdnlfl74N+EdGHmzVkf0isYFvsd+GNDwXcmFr0wgbXmWwo7TmZpeKaQ8UQ75fd+FwVM9pTur+ayfOrS9jzaLois25kTeoe/npRzpPr11O7Z1O7xldNvig9X1PApQJVmixs8YV4CEt0RcE2lSq1cwqj6Zppat4sH7Zxrtpra2Uu039+dWmjz5Iy9Lc/Ft8XZy8qem+rb7dsbLXfmObzLMCpgPex64bgdXyS9zpWQ2e1a8NeDCNIHJTT3AVb7Y6CgVlGwsR71m4B4VnnXn9ZPoVnqxWUg/5fnqg8ucoPuupb8sFonSXvuCjmLS51oMNTzUSH5fJWZdm8c9iY1Ja3eDxuKPHv0k6TmT8OLKZkd8/KOOta7ZN911huqU38Siu+/W15EL+DL4F+VIwwzgLcDvYPHe55zK/qdHf6Klz9er3GafoXT6r8pw==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Turn on or retry a plugin from before the update"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugins/after-update/{id}/restore"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Brings back one plugin from before the update now, from the old plugins file when it has it, else the official registry, with the usual signature checks. Turns on one that stayed off, or tries a failed or waiting one again.
+
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The plugin's entry after the try."},"403":{"description":"The caller lacks admin.plugins.manage."},"404":{"description":"The plugin was not on before the update."},"409":{"description":"Built into Termix now, or managed by a linked server."}}}
+>
+  
+</StatusCodes>
+
+
+      

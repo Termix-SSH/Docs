@@ -1,0 +1,68 @@
+---
+id: set-how-long-trashed-items-are-kept-admin-only
+title: "Set how long trashed items are kept (admin only)"
+description: "Set how long trashed items are kept (admin only)"
+sidebar_label: "Set how long trashed items are kept (admin only)"
+hide_title: true
+hide_table_of_contents: true
+api: eJydVduO2zYQ/ZXBPLWAfEnSC6C3TdoAm6LooutgUSyMYiyNLa4lUiGH61UN/XsxpGo7u8lDqhfLo8OZc4acwyMK7QKW9/jetAy/k6Ude1wX6PlT5CBvXT1geUx/jecaS/GRC6ycFbain6jvW1ORGGcXD8FZjYWq4Y70TYaesUS3eeBKsLhIdI+eNYdx9hcaghbtvevZi+GQa15+PucyVlhZFtgZa7rYYfmqwI6e8vubn35cjunRaqF3NuR8r5dL/ak5VN70mhhLXDUMlg9wKjbHscAfvgT9Iwq4LXiyO55Qb16irurOWKCq4hDgP7VzVDafA29ZoHEHaJ3dgXgKDddghLsA5Bn23At8Rymbs+3wveplaVyNJfZRe9mTNFjiom/jztgZ9WaxNS3PuryNi5R0dlKGBQb2j+x1w48YfYslHnNoxOf0/nLRw4p9Z54gY7DAR/KGNm3u5xRNHdhSbAVLbET6UC4WkhbO+Ym6vuV55Tocx3GtDKrojQyJwobJs7+KKuN+PRZHrJzbG76MUG9+4+EUuUhxq4csU7lMdDonykU1JxiWEwiL6eW98x0p5w93qxfqbzkE4yyI27OFwFbAWJCGQYs4b/5JBx4appo9UIC3KSmQrRMsLUyn5FLSiVtWhQUarZYhWKClxPThIF9l9OFuBRkPgQVIIJidnRk7h7uGLfSelW4BRkBoz0EjFddsKwb3yP6rKhLby3Z/cyevbq5hzwMEIS/G7uBgpAHpnv5+IecE/fbW7nko4NCYqsmFwrnMHK4FqJKgyyYsuIOdVldkrUsA/U52cJaB28B5PtW9/jz73q/58H7BipajbtzWpRYZUQxOo3J1c61zwj5kna9/nr+aL1/If+c8J0qbaFqZGQtbJomewxzeua6L1sgAebAD1K6KnTZKGjZeBYF3UTikLetdkI6S707n539Yy2f0Thsv/CSLviVjtVByjONkO/d4th0s8NJ4sMDn1rMusHFBdNnxuKHAH307jhr+FNmrG6zP7pJHH/MBSEax5yE1LV06s5WSU3gb8yw9u4DUJE5WefNRp3sz3WOdq3WJp4PeRXTAErFAl3TnS0djR2zJ7iLt0jCmlPr8C/8DfmU=
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Set how long trashed items are kept (admin only)"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/plugin-api/file-manager/trash-retention"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Set how long trashed items are kept (admin only)
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["retentionDays"],"properties":{"retentionDays":{"type":"integer","minimum":1,"maximum":3650}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The new retention."},"400":{"description":"Out of range."},"403":{"description":"Admin access required."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,69 @@
+---
+id: open-an-ftp-web-dav-or-smb-session-for-a-host
+title: "Open an FTP, WebDAV or SMB session for a host"
+description: "Open an FTP, WebDAV or SMB session for a host"
+sidebar_label: "Open an FTP, WebDAV or SMB session for a host"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVd9v2zYQ/lcO97QCjJwWAwboLc0QIB2CBou3YAiMgZbOFmuJVMmTHU3Q/14cKdta3T7kSeLpjvd99+PTgKy3AfMXvDM1wYO2ekseVwpb7XVDTF6+Dmgs5thqrlCh1Q3JyTt2hatRoaevnfFUYs6+I4WhqKjRmA/IfSu+gb2xW1RItmsk3YZbVHigdan3qDA0a1yN40quCq2zgYJEf7i+lkdJofCmZeMExa2zlgqmMsNR4a8/cnkwIRi7BefB2L2uTQlnPlPY+8uwm44rsmwKLQY4sspwHNV3rp9bsqAt3C0fFTzT+vebvyXb08NHCBSChG+cBw2VC4wKG+LKlVK1dI6lzHHR1t3W2CvdmsXG1HTVpA4shmN1x0WR+EqVyO+PDel8jTkOyTTi9/j+cZ2HJfnGvELyQYV77Y1e16m2kzUWYaO7mjHHirkN+WLBMTCjV920NWWFa3CM3QlUdN5wHyGsSXvyUjTMX1ajGrBwbmdobtGt+YP6k2V2xZPMSIIyv+g0MoIFp1GSc3JCNb3cOd9owfzpeXnB/mlqAbsdWQhkGYwFrggkifPmv9ThinRJHnSAj/FS0LaMbjEwDsqc0glbYoUqrUVyOS/GlwP/FNGn5yUkfwjEoBmC2dorYzN4rshC60ngKjAMrHcUxFJQSbYgcHvyP2UR0c7L/eZK3jzew456CKw9y/ocDFfAzeu/F3ROrm8v7Y56BYfKFFVKFM5pMrhn0AUHCZt8wR3sFF1oa110kO/a9s4SUB0oLaixGxdZG66F5jT9N4/3MvrkQ4L+4bfsfXZ9wejWeYpZ1p2p+cpY2JDmzlPI4NY1TWcN95DWNUDpiq4R7lyR8YIRvOuYkrjIjjfaCphpJN4qF//Ddmok0ysv2lobK1miAgyTkrzgWUlQ4VxLUGE+0+qjnKwUxmT5Cw7DWgf6y9fjKOavHXnZ8NVZMeK+lybIe4n5RteBLlAWzjJZmaRf/pyk8x2g+jH64ybZPgpT3ckJFe6on/9bxtU4E8/Hz09LHMdvez1PAQ==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Open an FTP, WebDAV or SMB session for a host"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/{protocol}/connect"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Open an FTP, WebDAV or SMB session for a host
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"protocol","required":true,"schema":{"type":"string","enum":["ftp","webdav","smb"]}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Connected."},"400":{"description":"Missing or invalid parameters."},"401":{"description":"Authentication required."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,69 @@
+---
+id: get-stack-logs
+title: "Get stack logs"
+description: "The recent logs of a whole stack or one service."
+sidebar_label: "Get stack logs"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1Vd9v20YM/lcIPq2AYmfZhgF6y7q1cAcMxeIiGAJjYCTaulm6U+8oO56h/33gnWyrtf3QAHuSRH0kP/7eY8mh8KYV4yzmOK8YPBdsBWq3CuCWQLCtXM0QhIo1OA/OMgT2G1PwBDMUWgXMn/BXV6zZ4yLDljw1LOxVvkejhluSCjO01DDmGDgE4+ysxAw9f+6M5xJz8R1nGIqKG8J8j7JrI1i8sSvs++yyLeX1h76/xtbnjv1uTCzGha9QFTL1JT1jhVfsse8XSjC0zgYOCri7vdXHeQU09RPsM/zxEmJmN1Sb8lSDCPzhHPgQK9aQpRU3WlKjBV0mhbu7y74rFwTIhi17LmFrpAKywN47r3o/XWL0jkzNJYiD2lF5oN9n2LBUrsQcVyyYpcLlOG3rbmXsDbVmWsaumcYihun+2Bj9dH8sbD9Vi5pb9ptDV3W+xhz3SdRj9hWlv1znYc6+MS+QMJjhhryh5zplf5DGYJbU1YI5ViJtyKdTiYoTfqGmrXlSuAb7WL/AReeN7CKFZybP/r7ToJ4W2heFc2vDYwm15nfeHSUjEw/aKInK2NCxb5TLoZ/0O4EwG17eOd+Qcv7wOD+L/iGlEcSt2UKItbcgFYM6cd78S4qEiqlkDxTgl2gUyJYRFhVjo4xDOnJLUWGWBiFBTpPwz1auMvrwOIeEh8ACJBDMyt4YO4HHii20npVuBkZAaM1BJQWXbAsGt2F/NYrIdpzub87k/ccZrHmnm86LsavU/dK8/H0WzhH67ald8y6DbWWKKjkKJzcTmAlQIUHVBiy4rR20C7LWRYD+J7vTTcx14DRsxi5djNpIrWEO3X//caatzz4k6nc/T76f3J5F9NZ5jl6eO1PLjbGwZJLOc5jAW9c0nTWygzS5AUpXdHGlSMXGK0fwrhNOa6t1QRqySmZoifcswwEZRvkL5zo4VtjKKy9QKrPwi0zbmoxVDnE/7IeV84SnlaPO06nK0u1QOvn4IuXjkxL5LjLUvaiG9vtnCvzJ132v4nQEdBuUJuhuKTFfUh04wzXvvrgoG6o75Ym6F66ghyNygi5OW+uyl6uJ/O7P4Ri+gWs5Okyz3Y19npgfUnKR8P/o+Jj+fjE+Iu9/m2Pf/wfRRfl2
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get stack logs"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/docker/stacks/{sessionId}/{stackName}/logs"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The recent logs of a whole stack or one service.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"path","name":"stackName","required":true,"schema":{"type":"string"}},{"in":"query","name":"service","schema":{"type":"string"}},{"in":"query","name":"tail","schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The logs."},"400":{"description":"Invalid service."},"403":{"description":"Stack management is off."},"422":{"description":"The host answered with an error"},"500":{"description":"Failed to load logs."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,68 @@
+---
+id: upload-an-image-into-a-terminal-session
+title: "Upload an image into a terminal session"
+description: "Stores an uploaded or pasted image where the terminal's programs can read it, over SFTP on the connected host or in the backend's mapped local storage, depending on the image storage settings. A PNG or JPEG of up to 16 megapixels (8 for a 16-bit PNG) is stored as an upright PNG without its metadata, or as it came when that PNG would be over the size limit; a larger PNG or JPEG, an interlaced PNG, GIF, WebP, AVIF, HEIC/HEIF, TIFF, JPEG 2000 and JPEG XL are stored as they came. A file over the size limit is refused. Returns the path to hand to the program."
+sidebar_label: "Upload an image into a terminal session"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVttuGzcQ/ZUBX9IC1MVuk7Tqk2PEidKbUCt1C8MoRtyRltEuuSFnbSmC/r0YcnVJrBbwe/ziFTmXM7Nz5uxGFRRNsA1b79RIXbMPFAEdtE3lsaACfIAGI1MBtsYFwUNJgYBLAqZQW4fVswhN8IuAdQSDDgJhAZY1+HsKcH01nYB3ycN458hIrNJHltA2X8zQLMkVzyLU2DRUQOUNVhDZB1yQhoIacoV1i12kjKW7h0jM1i1iHy5g8tsbCfxu8voN+Dm0DbCHsxdQ0wIbu6Iqwjc/wNwHQDh70ZtZFpdvwcYUjgrArgHBLsp0CQ+WS98yWI5QE2OBjFqyYATLYLBOfRFo2Hn4tipgRrkHgjjaTwSVrS3/BAgVhgWFY7BaklrHFCo0VMiVhjfjKw03NJtouPhTnt++Hl8O3r6Wx+n46krnOs+HwyGgK/Kvv34BDHRUDZe0TiClP3NbnUQlDQg0byMVffiDuA0ueUKDXEoPS0nAPp/l991XWjEuohrdqmk3DepOq0AfW4r8yhdrNdqknzZQoUYcWtLKeMfkWK7qtmLbYODB3Ie6J42V42hKqtMTrxtSI+VnH8iw0qoJvqHAlqLcpjE4MoscrFsorSQashqpmXUY1mqrlXWR0RkaF48dtlpF3wZzMha5tpYKpXNKK1PZZuYxFOpum36R4/eJLVNbU2SsmxMJ0p90JjbexYz+fDiUf59TcFruX12qTtiFXPYF4/enHH61MSZmCJvusbI7pvoAkWK03nXOP57OtuOxTIDzfGBpdjv77rRbTpLGycZTE5Xcnw/PH7vfBCt83U1ToNoz5Z0wR1t1mZ8PT2Qef0Z8G6F1eI+2wlmVKs57Cww2aCyvxYJWJbaR91Ff/l89u8iZEw8opEBTJuetVjVx6Qs1Uo2PaRyRSzVSg6ZqF9b1sLGDGMverqWDFLSXQSmtIoV7CsKXjWpDpUZqk4+2Sn8B6W/fBkikWkG2UVrdY7BSaRqf7jQVM8e2knEvmZs4GgwSgFWfVlg3FfWNr2UE7wSBaYPldYIwIwwULlqp4fZuqzfKeL+0dHyCjf2Z1vuToxDXQtIM5TjQfvQFi9SczISKyUjp7uFqR9F3N9NH1V/nwQX2S3IQyfFOKiSJD/YTiiWUhAWlPfwqBU1bMImTOKYXflzSHluuSslWUKPORGnlMCH98MD/iejdzRSyvcgOIEO0C9ezrg83IgFNIIGrRRgYlyTiSIYKcuZo756qIqE9bveTO3kxGcOS1hAZQyKYCBdwvfrnUTl706e3dklrDQ+lNWVOFA9p+jBmQMOxk52Uwj+4ztugkwWDhrPIrr0joCpSJpd1c5+qtlxJmd30X0zGMvoUYoZ+/rJ/1h8+qujSB0pZZq2tuGcdzAm5DRT7cOnrunWyDzJRIxTetLXUziXZIBgh+JYpprcg7K7RCZhuJPKGTxqd9oR17AEPu7PbtF+i2hzE7uvH1dePqyd/XGX+M6140FRonQxnEo5NJz236iA9siKOxEe227H83GklkyE+m80MI70P1XYrxx9bCqIIdweFyetf5SWQxGJJ68SyNM69qSAT86oVhKe+40Qr9no5+f1atvys+ySsfSFuYpxs9eFREm+3/wJ0XlLp
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Upload an image into a terminal session"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/ssh-terminal/image-upload"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Stores an uploaded or pasted image where the terminal's programs can read it, over SFTP on the connected host or in the backend's mapped local storage, depending on the image storage settings. A PNG or JPEG of up to 16 megapixels (8 for a 16-bit PNG) is stored as an upright PNG without its metadata, or as it came when that PNG would be over the size limit; a larger PNG or JPEG, an interlaced PNG, GIF, WebP, AVIF, HEIC/HEIF, TIFF, JPEG 2000 and JPEG XL are stored as they came. A file over the size limit is refused. Returns the path to hand to the program.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"multipart/form-data":{"schema":{"type":"object","properties":{"image":{"type":"string","format":"binary"},"instanceId":{"type":"string"},"source":{"type":"string","enum":["file","clipboard"]},"clientUploadTimestamp":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The stored image's path."},"400":{"description":"Missing or invalid image or session."},"409":{"description":"The terminal is not connected."},"413":{"description":"The image file is over the size limit."},"502":{"description":"Writing to the remote host failed."},"503":{"description":"Image storage is unavailable or upload capacity is exhausted."},"507":{"description":"The image storage limit was reached."}}}
+>
+  
+</StatusCodes>
+
+
+      

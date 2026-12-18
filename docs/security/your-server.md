@@ -11,7 +11,7 @@ description: What to turn on in your own Termix, and how sessions, alerts and th
 - Turn off Allow User Registration unless you want strangers to make accounts. Use [invite links](/guide/users#invites) instead.
 - Give people the least they need. Use a [role](/guide/roles) like Helpdesk or Auditor instead of making them an admin, and [turn off accounts](/guide/users#disable) of people who leave.
 - Check [access review](/guide/access-review) now and then for shares nobody needs any more.
-- Turn on a second factor with the [TOTP](/plugins/totp) or [Passkeys](/plugins/webauthn) plugin.
+- Turn on a second factor with the [TOTP](/guide/login) or [Passkeys](/guide/login) settings.
 - Back up the data folder and keep the backup private. It holds the keys.
 - Only install plugins you trust. Read what a plugin can do before you install it.
 - Keep the server keys out of the data folder if you can. See [Data and keys](/security/data-and-keys#keys).
@@ -37,7 +37,7 @@ Every admin gets an alert for changes that matter when an admin account is taken
 - a new API key
 - a plugin revocation list that could not be checked
 
-Alerts go through the [Alerts](/plugins/alerts) plugin. Set up a channel like email or ntfy, so they reach you outside Termix.
+Alerts go through [Alerts](/guide/alerts). Set up a channel like email or ntfy, so they reach you outside Termix.
 
 ## Admin wait {#admin-wait}
 

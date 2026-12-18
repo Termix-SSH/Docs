@@ -1,0 +1,68 @@
+---
+id: move-a-file-or-directory
+title: "Move a file or directory"
+description: "Moves a file or directory on the remote host."
+sidebar_label: "Move a file or directory"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVVFv4zYM/isEnx2nu23Y4LfeYcVyQ4Fg7aEYimBQZCZWY0s+iUrqGfnvB0ppkrXpQ/2Q2BRJffxEfhqxpqC96dk4ixXeui0FULAyLYHzUBtPmp0fwFnghsBT55igcYFLLJDVOmD1iDfif6usWpPHRYGevkcK/NnVA1Zj+jSeaqzYRypQO8tkWZZU37dGK9l/+hQExIhBN9QpeeOhJ6zQLZ9IMxbYe9eTZ0Mh+VEIxtlZfeYa2Bu7xn2Brq3nipuLa5Z276ylRwoIvbMh7/Pp6kr+/k/VjKmDzm2phhC1phBWsW2HUtL/cing1oRg7BpeyIBeedURkw9C9d3dn6CdtaTFH6xjoMBq2ZrQUH1I+/PbtHPynUk8QE3WHF1/v4DAbQmEwEQ3sOmoBhc5Rfx6CfONMi3VwC5VCoapK1H46YgbV2OFfUznksjEad/GtbET1ZuptNCkyy0xlWghDAsM5LfkpWtGjL7FCsds2mPxavd/XPRwL/U9Q/bBArfKG7VsXzogWRPulYotY4UNcx+q6ZRTYEnPqutbKrXr5HQXgkBHb3hIEJakPPnrKPgfF/tiRO3cxtC5RfXmLxqOlrMUd9KpGcp5omNXCRapOblhdXDC4vBy43ynBPPXh/s31d/l7gZ2G7IQyDKYPISyifPmv3yMDamaPKgAn1NSULZObikwne15SUdsuSos0Mhu2QULtCohfdrxu4i+PtxD9odADIohmLWdGFvCQ0MWek8CtwDDwGpDQSyaarKawG3Jv1tFQntO94eZvJ7PYEMDBFaeZdx2hhvg7vnfN+UcXT9O7YaGAnaN0U3eKJy2KWHGoDQHCTv4gtvZQ7RWVkZbaZZ1ZQdnCagNlOdKJPDvk3j+kZv3ldi9iNWZxp1MR2k7kztjVy5xaViS4WGmruczGSjyIRPy6bfyp/LqDU9fnKeEfRlNyxNjYUWKo6dQwhfXddEaHiCPfoDa6dgJo9yQ8VI5eBeZQjrb3gXuVFL5Q6MlUbpw47yGMZ5ujY9fU7mHmJ552rfKWIGSxGc8SNcjnqQLCzwXLyzwKF+LAiWn+I/jUgX65tv9XszfI3lRlMVJobJ8YG6iJDYbGhKfqY7JvaAS9zbmeXx1E4rQHHV2/k0UYnm4UDtXS4hXOyzSb4XSDYmqpEbJNmKr7DqqdRrolFKeHzauw0g=
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Move a file or directory"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/plugin-api/file-manager/moveItem"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Moves a file or directory on the remote host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"oldPath":{"type":"string"},"newPath":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Item moved successfully."},"400":{"description":"Missing required parameters or SSH connection not established."},"403":{"description":"Permission denied."},"408":{"description":"Move operation timed out."},"500":{"description":"Failed to move item."}}}
+>
+  
+</StatusCodes>
+
+
+      

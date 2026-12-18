@@ -1,0 +1,68 @@
+---
+id: change-file-permissions
+title: "Change file permissions"
+description: "Changes the permissions of a file on the remote host."
+sidebar_label: "Change file permissions"
+hide_title: true
+hide_table_of_contents: true
+api: eJydVW1v4zYM/isEPztOd9iwwd96xYr1hsOKpUMxFMGgyEysxpZ8EtXUM/rfD5TcxH25ATd/SGyKpB4+Ih+NWFPQ3vRsnMUKLxpldxSAG4KefGdCMM4GcFtQsDUtgbNp0VPnmKBxgUsskNUuYHWHl+LyWVm1I4/rAj19iRT4o6sHrMb0aTzVWLGPVKB2lsmyLKm+b41WgmN5HwTMiEE31Cl546EnrNBt7kkzFth715NnQyH5UYJ5Vc9cA3tjd/hUYK+4eX/hVOA76+mRCkLvbMgbfTg7k7+XnF3PeNKJvxpC1JpC2Ma2HUrZ68f3Ij9LmN3BMy3QK686YvIBnIfV6jfQzlrS4g/WMagHZVq1aWlK+st/wZnQAJuOanCRU9BP7yG5VKalGtg9x8y4KVF46IgbV2OFvQvpBBKruOzbuDN2oXqzlP5YdPnwlznPjBssMJB/IC+NMmL0LVY4ZtMTFq8A/e2ihxuJfoTsgwU+KG+k+OnQkzWVslWxZaywYe5DtVxyCizpUXV9S6V2nZznWhDo6A0PCcKGlCd/HqWQu/VTMaJ2bm9oblG9+Z2Go2WWYiXNmaHMEx37SLBIzckNq8kJi+nl0vlOCeZPtzdvql/lhgZ2e7IQyDKYPHeyifPm3zQo0JCqyYMK8DElBWXr5JYC03HPSzpiy1VhgUZ2yy5YoFUJ6f2Bv4no0+0NZH8IxKAYgtnZhbEl3DZkofckcAswDKz2FMSiqSarCdwD+W9WkdDO6f5uJs+vr2BPAwRWnmWuDoYb4O7xnzflHF2/n9o9DQUcGqObvFE4bVPCFYPSHCRs8gV3sFO0VjbNsGZZV3ZwloDaQHnCRPX+POnlr7l5X+nbszwdB/D0PVezmcoZu3WJTMOSDaehOr++kokiHzIjH34ufyjP3hB14Twl8JtoWl4YC1tSHD2FEi5c10VreIAsAgFqp2MnlHJDxkvp4F1kCulwRTk6lZR96rR83eSLpX8hFS9QjKeL4v/fULmXmB552bfKWEGURGicqLzDk5ZhgXM1wwLf6tm6QEkugeO4UYH+8u3Tk5i/RPIiMeuTZGU9wdxVSX32NCR+U2GLG4En7m3MA/rqNhTlOUrw9R8r0YzNdKt2rpYYrw5YpN8KsUCXyEv6lGwjtsruotqlEU855fkKPfDMKQ==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Change file permissions"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/changePermissions"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Changes the permissions of a file on the remote host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"path":{"type":"string"},"permissions":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Permissions changed successfully."},"400":{"description":"Missing required parameters or SSH connection not available."},"408":{"description":"Permission change timed out."},"500":{"description":"Failed to change permissions."}}}
+>
+  
+</StatusCodes>
+
+
+      

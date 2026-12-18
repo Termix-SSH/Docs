@@ -33,20 +33,6 @@ Pages are plain Markdown. No MDX, no components, no HTML scripts.
 
 `termix-plugin validate` warns when `docs/index.md` is missing.
 
-## What you don't write
-
-The site adds these from your plugin for you, so don't repeat them by hand:
-
-- The header: name, description, version, category, links.
-- Features, from `features` in your manifest.
-- A Reference page: settings at every scope, permissions, capabilities, environment variables, services and the plugins it works with. Labels come from your `locales/en.json`.
-- An API reference from your `@openapi` comments.
-- A Changelog page from `CHANGELOG.md`.
-
-## Official plugins
-
-Official plugins' docs are on this site at `docs.termix.site/plugins/<id>`. When a plugin is released, the docs site rebuilds with that release's docs, so the docs always match a version you can install. Older versions stay readable with the version picker.
-
 ## Community plugins
 
 Community plugins host their own docs anywhere: a `docs/` folder on GitHub, a site, a wiki. Put the link in `docs` in your manifest:
@@ -120,7 +106,7 @@ Sign in is described for you: every route takes a session cookie, a session toke
 
 ## Environment variables
 
-List them in `env` in your manifest. They show up in your reference page and on the site's [environment variables](/configure/environment-variables) page. See [manifest](/develop/manifest#environment-variables).
+List them in `env` in your manifest. Document each variable in your own guide. See [manifest](/develop/manifest#environment-variables).
 
 ## Style
 

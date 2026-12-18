@@ -22,7 +22,7 @@ npm ci
 npm run build
 ```
 
-`npm run build` builds the plugin SDK, the web UI, the server and the bundled plugins into `dist/`. It bundles the standard plugin set. Set `TERMIX_PLUGIN_PROFILE=minimal` or `full` to pick another, see [plugin sets](/install/server/docker#plugin-sets).
+`npm run build` builds the SDK, web app and server.
 
 ## Run
 
@@ -57,7 +57,7 @@ WantedBy=multi-user.target
 
 ## Remote desktop
 
-The [Remote Desktop](/plugins/remote-desktop) plugin runs RDP, VNC and Telnet itself.
+The [Remote Desktop](/guide/remote-desktop) plugin runs RDP, VNC and Telnet itself.
 
 ## Build your own image
 

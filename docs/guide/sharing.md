@@ -48,3 +48,5 @@ Credentials have their own sharing. See [credentials](/guide/credentials#share).
 ## Roles
 
 Admins make roles and put users in them. See [roles](/guide/roles).
+
+In All hosts, select several rows to share them with the same people or roles in one form.

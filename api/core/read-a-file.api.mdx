@@ -1,0 +1,69 @@
+---
+id: read-a-file
+title: "Read a file"
+description: "Reads the content of a file from the remote host."
+sidebar_label: "Read a file"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VW1r20gQ/ivDfOrBRs6VlgN9y5WmpKVQWpdQgjkm0tjas7Sr7o6S6Iz+e5ldJXbzUshBP9mefWbmmbfHO6w5VsH2Yr3DEj8z1RGkYai8E3YCfg0Ea9syrIPv0lPgzgtD46MUaFBoE7G8wFMFfSRHGw64MthToI6Fg77u0Gr87wOHEQ066hhLjByj9e6sRoOBvw82cI2lhIENxqrhjrDcoYx9AkuwboPTZB4P1pM0z4qzUnDsvYsc9f3l8bF+/NyR5c+90Pq1GwVOBl895vDRxmjdBm55wL4P4ENupXgPLYXNbZhXD8OkbjovsPaDqxPu9WPpTsm2XIN4CEz1LbfJYMfS+BpL3LCgyd0pcdG3w8a6I+rtQrFHXR7YQr01JxqMHK5upzaEFkvcZdOE5l72b34IsOTQ2RvIGDR4RcHSZZubOlsT7zUNrWCJjUgfy8VCkmPBN9T1LReV73BKY4lcDcHKmChcMgUOJ4Pyv1jp9Cvvt5YPLdTbDzzeWQ5CfNHxZyqHge62QbngvCX6O4PQzF9OfehIOb8/Xz6o/kteXxC/ZQdRV8S6tCKaxAf7HykSGqaaA1CEv1NQIFcnWHJMsz0s6Y5brgpNXvcM2e/7v9fyJKP350vIeIgsQALRbtyRdQWcN+ygD6x0DVgBoS1HtVRcs6sY/BWHJ6tIbA/b/exOnnw6gy2PEIWC6KVcW2lAupt/HpRzB31+a7c8GrhubNXkRHGfpoAzAaokqtuMBX/tZu+KnN4dVaLv5EbvGLiN811Zt/apaiutljlv/8mnM119DjFTf/lX8Wdx/KCiNz5wynI52FaOrIM1kwyBYwFvfNcNzsoI+Ugj1L4aOq1dGrZBOULwg3BMU+h9lI6ckplXQuV7luv7mfVqkor9X5XPQxa+kUXfknXKIKnDbtaWC9xrCxo8VJcky7O+rAxqTMXvdpcU+Wtop0nNWc/15GsbVUBqLNfURv5FKS8+zzL7BzxFcsvjvb+aK2oHxaFKx2/INf8T7dOs9qKYFWuvzu/eLnGafgCurJZY
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Read a file"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/file-manager/readFile"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Reads the content of a file from the remote host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"query","name":"path","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The content of the file."},"400":{"description":"Missing required parameters or file too large."},"404":{"description":"File not found."},"500":{"description":"Failed to read file."}}}
+>
+  
+</StatusCodes>
+
+
+      

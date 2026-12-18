@@ -1,0 +1,68 @@
+---
+id: save-the-hosts-backup-setup
+title: "Save the hosts backup setup"
+description: "Where backups go, how often and how many to keep. A new passphrase replaces the saved one; leave it empty to keep it."
+sidebar_label: "Save the hosts backup setup"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFlU2P2zYQhv/KYM6y7OZSQD1tggRwell0HSyKhVHQ0tjiWiIZcmhbFfzfiyEdy/uRQ07VwZbIGfKdDz4csaFQe+1YW4MVPrbkCTaq3kcXYGcLaO0R7JbJgDJN+uqVGYAt7IlcCXdg6AhOheBarwKBJ9epmgJwSxDUgRqwhv6AjtSBQDNQ7/i6AGgusUBWu4DVEy57Zz2nrT6f5BXXBXr6HinwR9sMWI3pU3tqsGIfqcDaGibDMqWc63StJJj5c5CIRgx1S72SNx4cYYV280w1Y4HOW0eeNYXkW9c2Gl42N6baMO3I47nATaz3xDdzgb02O5lynrb69O6UbN7Ejt5OFkgm9hKz3W6xwEbpbsACj0T7bsD1ucDWRv++GMnc+zNTId7Rkx7JZ3DWhBz2h8VC/l62wepaukAcXYni1hO3tsEKXUzZU9xihXPXxZ02M+X0XKfqzShVbp67CAsM5A/kpb4jRt9hhWMeOkvcLzb+20YPK/K9PkG2wQIPymu16bLey2iSvFWxY6ywZXahms85OZZ0Ur3rqKxtLzGvRUEdveYhSdiQ8uTvosh/Wp+LEWtr95puR5TTf9JwHblZ4kHaKUu5Xeiaa9GCufC9fGcjLC4vX6zvlWj++rh6E/0DhaCtAbZ7MhDIMGiTzpFsYr3+N7U2tKQa8qACfEyLpvMiZsmxlD64DemqLUeFBWrZLZtggUYlpc9H/qmir48ryPbSEaAYgt6ZmTYlPLZkwHkSuYWcb1Z7CjJSU0OmJrAH8j+NIqm9TfcvZ/Lufgl7GiCw8qzNDo6aW+D+9M+bcK6mv57aPQ0FHFtdt3mjMG1TwpJB1RzE7WIL9mgu3rUyxiYDmVdmsIaAukD5WAmn/poI9zk37ysiLSYATQD5wZ1pZMLNhSoZIYsfxFi8BMQNqLTZ2pR7zcn9cgbv7pdyAMmHnMAPv5e/lYs3ef1kPaVYN1F3PNMGtqQ4egolfLJ9H43mATIpAjS2jr1UgFvSXjIF3kamkHrB2cC9Sui+NOaDXByS19YGDpfbKZPptZJxug3+v7ssty/TieeuU9pIVIl74wWaTzhBU07jLTalvzM411K+wGI+jhsV6JvvzmcZ/h7JC8vWExszuDC3b8LcnoZUmZSO2UpEiXkXMwleXZSCuCvg778JmzaX+7a3jbh4dcQi/VaIBdqU8cTBNDZip8wuql1CSVpSnv8A+G/nsQ==
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Save the hosts backup setup"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/plugin-api/import-export/backup"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Where backups go, how often and how many to keep. A new passphrase replaces the saved one; leave it empty to keep it.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"accountId":{"type":"integer"},"bucket":{"type":"string"},"prefix":{"type":"string"},"schedule":{"type":"string","enum":["off","daily","weekly"]},"hour":{"type":"integer"},"keep":{"type":"integer"},"passphrase":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The saved setup."}}}
+>
+  
+</StatusCodes>
+
+
+      

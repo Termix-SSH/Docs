@@ -1,0 +1,69 @@
+---
+id: download-a-folder-as-an-archive-from-a-link
+title: "Download a folder as an archive from a link"
+description: "The same download with sessionId, path and format in the query, so the browser can save it straight from the server."
+sidebar_label: "Download a folder as an archive from a link"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVW1r40YQ/ivDfGphI6dHS0Hf0rum5MrB0aSEEkwZS2Nra2lXNzuy4xj997K7im3ychDo0U+SVvPyPDOzz+yx5lCJ7dV6hyXeNAyBOobab13rqYat1QYCh2C9u6oN9KQNkKth6aUjBetAG4YvA8vOQPDpayF+G1igIgeBNgxWIaiQXTUKS/FdsgosG5YCDSqtApZ3eGlbhk/kaMWCc4M9CXWsLPHvHm2EmDKhQUcdY4kHaGhQ+MtghWssVQY2GKqGO8Jyj7rrk7GKdSscR/NysEjuv4iTa/OGSAbZDV0swYPtU0GkWD3gfBznMUjovQscot+78/P4eN42kqqxG451ZuoKHA3++JLtJxuCdSs41ha8gPOPTU6eP73k+eFxJpZkW66LyB871sbXWOKKI+FUwRJnfTusrDuj3s6WtuWzLjd19jhXl76tWa4TVjSYRyF3eZAWS9znoxHNExR/+UHghqWz99MEocENiaVFm0s0nSb8SxpaxRIb1T6Us5kmx4LvqetbLirf4ZiKHLgaxOouQVgwCcvFELnczWOXK+/Xlk9PqLe/8+5wchLiOjY5QzkNdOh5xILTLMTvbIRmernMw1Pix9ubZ+yvc5NA/ZodBHaHGxiTeLEPFC2hYapZgAL8koKmKxvNkmPq8SmlA7bMCk0e62xynOt/tvoqoo+3N5DtIbACKQS7cmfWFXDbsINeOMI1UQuU1hziScU1u4rBb1heZZHQnpb7zZW8+HwFa95BUBKNw59UTbv7v5/ROZi+vbRr3hnYNrZqcqJwTFPAlQJVGqLbZAt+6ybvipzzySD+J7fzjoHbwPmOWbf0ibXVNtKcpv/i81UcfZaQob/7ufihOH/G6L0XTlkWg231zDpYMukgHAp477tucFZ3kC9sgNpXQxe5a8NWIkYQPyiH1IXeB+3IRTDTSBxEgWCZ7nRmcJCjpPYErXXrp8jirXLKTv/HxZPnSPleZ31L1kWSSYD2k5Td4VHK0OCpmEU+L8nZ3GDjg0bf/X5Bgf+UdhzjcV4TUWFqG6Je1VguqQ38lcp898e0Q76H1wCvefdkE26oHaIdRqX6BrmmRfmt0xz26DHR/Cj2WYmPG+i3X29wHP8FfjwMhg==
+sidebar_class_name: "get api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Download a folder as an archive from a link"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/plugin-api/file-manager/downloadFolderStream"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The same download with sessionId, path and format in the query, so the browser can save it straight from the server.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"query","name":"sessionId","required":true,"schema":{"type":"string"}},{"in":"query","name":"path","required":true,"schema":{"type":"string"}},{"in":"query","name":"format","required":true,"schema":{"type":"string","enum":["zip","tar.gz"]}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The archive stream."},"400":{"description":"Missing parameters or no session."},"500":{"description":"Download failed."}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,68 @@
+---
+id: copy-a-file-or-directory
+title: "Copy a file or directory"
+description: "Copies a file or directory on the remote host."
+sidebar_label: "Copy a file or directory"
+hide_title: true
+hide_table_of_contents: true
+api: eJydVVFv4zYM/isEn92kd9gwwG+97orlhsOKpUMxFMGgyEysxpZ8FNXUM/LfB8ppkra5h5sfEpuiyI+fyE8DVhQtu05c8FjidegcRTCwcg1BYKgck5XAPQQPUhMwtUEI6hBlggWKWUcsH/BG/b8ab9bEuCiQ6VuiKJ9C1WM55E/HVGEpnKhAG7yQF10yXdc4axTA9DEqigGjrak1+iZ9R1hiWD6SFSyw49ARi6OY/ShGF/ysOnGNws6vcVdgDIkt3Rqpzy6L4TXJr47PrmqBr+I6L6TF7QpMkfhszvxo8bELPo4YP15e6t9rnmdCLVglu4KYrKUYV6lp+omG/+ncjq8uRufX8MIkdIZNS0Ic9Zzm89/ABu/Jqj/4IEBRzLJxsaYqh/35XNgb4xqqQIKi6cEJtRPUGlqSOlRYYhdiJj7TiNOuSWvnL0znptojF+145lPdrlVhgZH4iVjbYsDEDZY4jKYdFm/S/x0Swx1x655h9MECnww7s2xejjhbM/CVSY1gibVIF8vpVPLGCT2btmtoYkOrR7BQBDaxkz5DWJJh4quk+B8Wu2JAG8LG0anFdO536g+WkxBzbcURymmgw9ErFq05u2G5d8Ji/3ITuDWK+cv93bvq52P7goQNeYjkBdw4ZZoksPs3jwXUZCpiMBE+5aBgfJXd8sZ8uKclHbCNVWGBTrONLligNxnp41a+i+jL/R2M/hBJwAhEt/YXzk/gviYPHZPCLcAJiNlQVIulirwlCE/E360ioz2l+4eZvLqdwYZ6iGJYdCS2TmqQ9vmfd+UcXH+c2g31BWxrZ+sxUTymmcBMwFiJum3vC2Hr97ut8Tp+xoquG98HT0BNpHGwVOP+PKrj57F536jZi6K8FrGj9US7jsYXybo8KtSJoDm/CpltJ5oO91N3dTvTkSOOI2Uff5l8mFy+Y/I6MOXqlsk1cuE8rMhIYooTuA5tm7yTHkZxiFAFm1rlXGpyrNwAhyQU8+mrorQmC/2+Fa9Ve85cOm9hDMeL439cVWObCT3LtGuM81nKVZ+Gvbo94FHdsMBTfUMdsb3CLUaq1X8YlibSX9zsdmr+lohVdBZHERsVBsc+y3q0oT7Dz4Vc3CkqdW/SOLJvbkPVooMW3/4xVxVZ7m/VNlS6h80Wi/xbIhYYMllZsbJtwMb4dTLrPPQ5pj7/ARrhxbk=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Copy a file or directory"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/copyItem"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Copies a file or directory on the remote host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"sourcePath":{"type":"string"},"targetDir":{"type":"string"},"hostId":{"type":"integer"},"userId":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Item copied successfully."},"400":{"description":"Missing required parameters or SSH connection not established."},"500":{"description":"Failed to copy item."}}}
+>
+  
+</StatusCodes>
+
+
+      

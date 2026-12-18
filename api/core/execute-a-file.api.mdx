@@ -1,0 +1,68 @@
+---
+id: execute-a-file
+title: "Execute a file"
+description: "Executes a file on the remote host."
+sidebar_label: "Execute a file"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVdtu20YQ/ZXBPFOUEzQowDcnSFCnCGJULozCEIIRORbXIneZ3aElldC/FzOkJcV2gIYPErmcyzlzORyw4lRG14kLHgv8uOOyF05AcO8ahuBBaobIbRCGOiTJMUOhdcLiDj+pyRfytOaIywwjf+85yftQ7bEY7NFFrrCQ2HOGZfDCXvQVdV3jStKs84ekqQdMZc0t6Z3sO8YCw+qBS8EMuxg6juI4mR2n5IK/qs5Mk0Tn13jIUGFfk9SvvLRLUaYu+DQGe3txoX8/VsF4sZXCBQ+RU99IrtF/e838i0vJ+TU88YWOIrUsHBOECIvFH1AG77m0aD4I0CO5hlYNW9B3r2Ig13AFEiYgbA3JURm0LHWosMAuJKuP8cV51/Rr52fUubkaz9qxNfMpgtLCDBPHR47awAH72GCBw3h0wOwZiH9CH+GGY+t2MNpgho8UnWKfmmGnBv+e+kawwFqkS8V8LuaY847aruG8DK32YKkIyj462RuEFVPkeNkrhbvlIRuwDGHj+PyEOvcn748nZyEWOjQjlPNAx94rFuVsZlhMRphNN59CbEkxf769ecF+MQ4aSNiwh8RewI37oElCdP/aAEPNVHEESvDeggL5yszM0Vp8TumIbWSFGTrNNppghp4M6cNWforo8+0NjPaQWIAEklv7mfM53NbsoYuscDNwAkIbTnpScsW+ZAiPHH/KwtCel/uXK3l5fQUb3kMSiqJrsXVSg7S7by/oHE1/vbQb3mewrV1Zj4nSKU0OVwJUSlK3yRbC1k/eJXlbwVL0Pfl98AzcpGm3VI3+OunYx3F4n+nOk6Scy82ZBjl/H6xyTtQVpw26vL7S9eGYRvpvf8/f5BcvqvIhRDakq941MnMe7pmkj5xy+BDatvdO9jDueoIqlH2r9ZOaXVSeEINKuHVSBaIlk9dprCaFnwT+efLhJNL/91swTofwTuZdQ85rWpOVYdKlOzzp0lSxJ2XCDM+1aZmhhlWXYVhR4r9jczjo8feeo8rF8iQ/ozbgOCGmJBveW/mMwOxGgal504/L9uyLoypyFNLrrwvd/9X05WpDpT6RtpjZb4GYYbAimdbY2YAN+XVPa1tXi6nXfzDoi+Y=
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Execute a file"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/executeFile"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Executes a file on the remote host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"filePath":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"File execution result."},"400":{"description":"Missing required parameters or SSH connection not available."},"500":{"description":"Failed to execute file."}}}
+>
+  
+</StatusCodes>
+
+
+      

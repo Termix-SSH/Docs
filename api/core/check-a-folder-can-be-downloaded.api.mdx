@@ -1,0 +1,68 @@
+---
+id: check-a-folder-can-be-downloaded
+title: "Check a folder can be downloaded"
+description: "Checks the folder can be read and picks the archive format the host can make (zip, else tar.gz), before the browser starts the download."
+sidebar_label: "Check a folder can be downloaded"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVdtu40YM/RWCL90FJnK63aKA3rJBA2SLRYMmi6AIgmIsMdbE0oyWQ8VxBP97wRn5srkU2Lf6wZYpknNIHp4ZsaZYsevFBY8lnjZULSNIQ3AX2poYKuthTsBka7C+ht5tHSxXjXtQR+6sJFMToqSIzi4J3j253gC1kUAsF4un9wbmdBeYkvOcwyoSQxTLklPWYeXbYOsCDYpdRCxv8My1BF+stwtivDXI9G2gKJ9CvcZyTH8dU42l8EAGq+CFvOgr2/etq6yWNruPWt+IsWqos/ok656wxDC/p0rQYM+hJxZHMflRjC748/rANQo7v8CNwd5K88qL9FGEsQ8+5kQfjo/15/s2XzW7tmlPU7u1TG87+q63C5JY6IkfX0vzxcXo/AJ6y7YjIY4GfIAJu4HA4MlJQwxPrgcfWAcBwe+H9a4KNYEPJ/lAfj+d9stboLek+Em2tJgiPv5nRB0ogg8C9OiipJBf3+pMpSSEKgxtnUJ48AVqYzuSJtRYYh9iGlkaA876dlg4f2R7N9M2HnWZLbMtnc4ShsRtNBiJH4iVWyMO3GKJYzZt0DxD83cYGK6IO/cI2QcNPlh2dt5ueZKsqY47O7SCJTYifSxnM0mBBT3arm+pqEKnFLlVBNXATtYJwpwsE58MWsrN7caMWIWwdHRosb37g9Y7y0GKS+VzhnKYaEdNxaI1JzcsJyc008NZIiGW+Pn66kX1l5lHIGFJHiJ5AZepo4cEdk9pt6AhqyO2ET6lpDtOp8A068OSdthyVWjQ6WnZBQ3qEmCJ9yt5E9Hn6yvI/hBJwApEt/BHzhdw3ZCHnknhGnACYpcU1VJRTb4iCA/Eb1aR0B62+4c7eXJxDktaZ1nT7Vw5aUC6x39elLNz/fHWLmltYNW4qtnq5+6YAs4FbCVRwyZfCCs/RVfW61LZSvS99evgKYl03jEVyr/2Evt7Ju8zSdwq3m4F99Lo/F1IXXOiYThtz8nFua4Occylf/it+Lk4ftGRU70cFOV8cK0cOQ93ZGVgigWchq4bvJM15H2PUIdq6LR30pBjrRE4DEJZMlUkOptUf6JUUgCwz662rUpQ/RzOuL9N/lc3Yyak0KPM+tY6r9UmJRunedzgXhLR4KEoao2vyOKtQYWooeM4t5G+crvZqPnbQKxKdbtXvixLmMmZRGxJ6zS91K2jKwWo7u2Q9/zZPawCttPyiz8vVXrm033ehVpj2K7QpO8S0WBIE0kyl2wjttYvBrtISpFy6udfBSQO0A==
+sidebar_class_name: "post api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Check a folder can be downloaded"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/file-manager/downloadFolderCheck"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Checks the folder can be read and picks the archive format the host can make (zip, else tar.gz), before the browser starts the download.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sessionId":{"type":"string"},"path":{"type":"string"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"The format and the file name the archive gets."},"400":{"description":"Missing parameters, no session, or neither zip nor tar on the host (code noArchiver)."},"403":{"description":"The folder can't be read."},"404":{"description":"The folder does not exist."},"500":{"description":"The check could not run."}}}
+>
+  
+</StatusCodes>
+
+
+      

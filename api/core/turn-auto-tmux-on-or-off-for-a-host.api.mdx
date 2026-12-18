@@ -1,0 +1,70 @@
+---
+id: turn-auto-tmux-on-or-off-for-a-host
+title: "Turn auto tmux on or off for a host"
+description: "Sets the host's autoTmux terminal setting. Used by the 'enable Auto-Tmux' action shown when a persisted session expires. Needs edit access to the host."
+sidebar_label: "Turn auto tmux on or off for a host"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVW1r40YQ/ivDfGkLsp1eCwV/y4UWcoUjXBxCyZkylsbWxtKubnfWtir038usFNuNLwf3rf5ie972mbdnOiw45N40YpzFOd6zBJCSoXRBfghAUdyijgcQ9rWxVEFgEWM3U3gIXMCqTdafkS2tKobrKG6iDp8RKNegEEq3t7Av2QJBwz6YIFxA4BBUzYfGeA5T+MhcBODCCFCecwgg7ghlihkKbQLOn3AxQsFlhg15qlnYq6ZDozk0JCVmaKlmnKN63xaYoecv0XgucC4+coYhL7kmnHcobaOWxgpv2GPfLwdrDvLeFa2avHbOnRW2oipqmsrkpLnOnoNWsbuM7VbPnAtm2HjXsBfDQbVD1Yozw5VzFZPFPn0UR2icDYP5u6sr/XrVMtpxMcU+w1+/pr61O6pMkaoIpgDnYUdV5NHjl0uPj+7tLiikmqV0hRY6poy03HOcNVXcGDuhxsxCKCcvAzNTxzDrhj70M52oidTxgBkG9ruX1kVf4Ry7QdRj9grUXy56SJ0/wGCDGe7IGy1gKs4oTemsKVaizRdpwnw2S2AOUz5Q3VQ8zV2tBV4qgjx6I22CsGLy7K+j5vO07LMOc+e2hs8l1Jg/uT1KzkLca88HKOeBjp1VLDiOXep0MsJs/PGH8zUp5g+Pi4vs78dlEbdlC4GtgLGpLfqI8+afNH9QMhXsgQK8T0GBbJHMkmNq+XlKR2xDVpgNCzSYnFboeS9vIvrwuIDBXpkBSCCYjZ0YO4VHXfnGs8LNwAgIbTmoJOeCbc7gduzfzCKhPS/3d1fy+u4WttxCEPLKWbA3UoLUh78v0jmafn9pt9xmsC9NXg4PhdMzU7jVNZKgbqMtuL0dvXOy1iUD1ZNtnWXgKvCwZ0omn0409PswvP+hDSWjXru2dqk+RtQAxz25vrvVJVHKTUm++2368/TqIvcb5znhWUVTycRYWDNJTKR84+o6WiMtDOsdoHB5rLVKUrLxmg14F4VD6lfjgtSUOHAcnkX0Np0R0KUHZ5WB3HoNa+eBEq28RtSd6PX/fZCGcRQ+yKypyFitQOKxbmTFJzyxok7sGS9ilk5TwAznxxt1IsfloNYQXbeiwA++6nsVf4nsla+WJ/5L7FWYME7FmqrA36jpj5/Ga/YTvJXFCy/YNtFsFfUfZrjl9nRT+2Wf4bAXCcGgvBnemSw0xMn54kwqdx5Pyd2Dkt5qvLa1K9TF017vNu2Ht11KJRFsknVYkd1E2iSOSiH18y9RMhDw
+sidebar_class_name: "put api-method"
+info_path: api/core/termix-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Turn auto tmux on or off for a host"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/plugin-api/ssh-terminal/hosts/{hostId}/auto-tmux"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Sets the host's autoTmux terminal setting. Used by the "enable Auto-Tmux" action shown when a persisted session expires. Needs edit access to the host.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"hostId","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"enabled":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Saved."},"400":{"description":"Invalid host id or value."},"403":{"description":"No edit access to the host."}}}
+>
+  
+</StatusCodes>
+
+
+      
