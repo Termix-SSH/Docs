@@ -1,0 +1,69 @@
+# Made up hosts for the docs screenshots. See take.mjs for how to use them.
+# Nothing here is reachable from outside this machine.
+name: termix-docs-shots
+
+x-sshd: &sshd
+  image: lscr.io/linuxserver/openssh-server:latest
+  restart: "no"
+  environment: &env
+    PUID: "1000"
+    PGID: "1000"
+    TZ: Etc/UTC
+    USER_NAME: alex
+    USER_PASSWORD: docs-shots
+    PASSWORD_ACCESS: "true"
+
+services:
+  web-01:
+    <<: *sshd
+    hostname: web-01
+    networks: { shots: { ipv4_address: 172.29.77.11 } }
+  web-02:
+    <<: *sshd
+    hostname: web-02
+    networks: { shots: { ipv4_address: 172.29.77.12 } }
+  db-01:
+    <<: *sshd
+    hostname: db-01
+    networks: { shots: { ipv4_address: 172.29.77.13 } }
+  docker-01:
+    <<: *sshd
+    hostname: docker-01
+    environment:
+      <<: *env
+      DOCKER_HOST_ADDR: tcp://engine:2375
+    volumes:
+      - ./docker-cli.sh:/custom-cont-init.d/10-docker-cli.sh:ro
+    networks: { shots: { ipv4_address: 172.29.77.14 } }
+  # The Docker engine docker-01 talks to, so the screenshots show only the
+  # containers made below and not the ones on this machine.
+  engine:
+    image: docker:dind
+    privileged: true
+    restart: "no"
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    command: ["--host=tcp://0.0.0.0:2375"]
+    networks: { shots: { ipv4_address: 172.29.77.20 } }
+  seed:
+    image: docker:cli
+    restart: "no"
+    depends_on: [engine]
+    environment:
+      DOCKER_HOST: tcp://engine:2375
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until docker info >/dev/null 2>&1; do sleep 1; done
+        docker run -d --name web --restart unless-stopped -p 8080:80 nginx:alpine
+        docker run -d --name cache --restart unless-stopped redis:alpine
+        docker run -d --name db --restart unless-stopped -e POSTGRES_PASSWORD=docs postgres:17-alpine
+        docker create --name old-worker alpine:3 sleep 1d
+        true
+    networks: [shots]
+
+networks:
+  shots:
+    ipam:
+      config:
+        - subnet: 172.29.77.0/24
