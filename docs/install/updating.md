@@ -16,12 +16,15 @@ For a server without internet, copy `termix-old-plugins.tar` from the release to
 
 ## Going back
 
-Stop Termix first. Restore into a separate data folder with the original keys. If you later update again, start from the folder used by 26.12 so you keep the changes you made there. Going back restores the data as it was before the upgrade. Later changes are lost.
+Stop Termix and start the 26.12.1 image again (`ghcr.io/termix-ssh/termix:26.12.1`, or its `-full` or `-minimal` tag), or install the 26.12.1 desktop app. Keep the same data volume and keys. There is nothing else to do.
 
-- SQLite: before migration Termix tries to copy the database and its matching metadata into the data directory. Look for `db-<version>-backup.sqlite.encrypted` and, for a two-file database, its `.meta` file. Check the startup log to confirm the copy succeeded. Termix removes old copies after 30 days. Move `db.sqlite.pages` out of the directory. Restore the copy as `db.sqlite.encrypted`. If there is a matching metadata file, restore it as `db.sqlite.encrypted.meta`. For an unencrypted database, use the original filename shown in the log.
-- Postgres or MySQL: restore your pre-update dump.
+- SQLite (the default): the update leaves `db.sqlite.encrypted` as it was, so 26.12 starts with your data from right before the update. What you changed after the update is not there. Termix also keeps a copy named like `db-26.12-backup.sqlite.encrypted` in the data folder for 30 days, when the disk has room for it.
+- SQLite with `DB_FILE_ENCRYPTION=false`: 26.12 runs on the updated `db.sqlite` and keeps what you changed after the update. The copy from before the update is named like `db-26.12-backup.sqlite`.
+- Postgres or MySQL: 26.12 runs on the updated database and keeps what you changed after the update. Take a dump before you update anyway, so you can restore it if anything looks wrong.
 
-Start the 26.12 desktop version or pin the image to `ghcr.io/termix-ssh/termix:26.12`. Keep the original keys and data volume. See [backup and restore](/install/backup).
+If you update to 27.1 again later, what you did on 26.12 comes with you. With the default SQLite, Termix converts the 26.12 database again and keeps the older 27.1 one next to it for 30 days, named like `db-27.1.0-backup.sqlite.pages`.
+
+26.12 gets security fixes for 3 more months. See [backup and restore](/install/backup).
 
 ## Docker
 
