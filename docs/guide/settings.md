@@ -26,6 +26,6 @@ Phones use a fixed layout with a full screen host list, host tools at the top an
 
 Open Look to pick a theme, accent color and density. See [Appearance](/guide/looks).
 
-## Shortcuts
+## Shortcuts {#keybindings}
 
 Open Shortcuts to see the current key combinations and change the available bindings for your account.
