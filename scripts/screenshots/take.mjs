@@ -149,7 +149,9 @@ function helpers(page) {
         .getByText(name, { exact: true })
         .first()
         .click();
-      const accept = page.getByRole("button", { name: "Accept & Continue" });
+      const accept = page.getByRole("button", {
+        name: /^Accept (&|and) continue$/i,
+      });
       await accept.waitFor({ timeout: 4000 }).catch(() => {});
       if (await accept.count()) await accept.click();
       await box.fill("");
@@ -239,7 +241,9 @@ const SHOTS = [
       await h.page.keyboard.press("Control+Shift+Backslash");
       await settle(h.page, 800);
       await h.page.getByRole("button", { name: "db-01: Terminal" }).click();
-      const accept = h.page.getByRole("button", { name: "Accept & Continue" });
+      const accept = h.page.getByRole("button", {
+        name: /^Accept (&|and) continue$/i,
+      });
       await accept.waitFor({ timeout: 4000 }).catch(() => {});
       if (await accept.count()) await accept.click();
       await settle(h.page, 2500);
@@ -257,7 +261,7 @@ const SHOTS = [
     id: "stats",
     run: async (h) => {
       await h.openHost("web-01");
-      await h.tool("Host Metrics");
+      await h.tool("Host metrics");
       await settle(h.page, 4000);
     },
   },
