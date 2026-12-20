@@ -5,16 +5,10 @@ description: The tab where you edit hosts, credentials and host defaults.
 
 # Manage
 
-Manage is where you edit everything about a connection. Open it from the rail or the command palette.
+Open the Pages menu from the Termix logo.
 
-The left side lists one of three things. Switch at the top:
+- [Hosts](/guide/hosts) lists connections and opens the host editor. Use Add host to make a new connection, or a row menu to edit one.
+- [Credentials](/guide/credentials) lists shared logins and keys. Use Add credential or pick an existing credential to edit it.
+- [Host defaults](/guide/host-defaults) lets you set starting values for your hosts, a folder or the whole server.
 
-- Hosts, in their folders. See [hosts](/guide/hosts).
-- Credentials, the passwords and keys hosts can share. See [credentials](/guide/credentials).
-- Defaults, the settings hosts start with. See [host defaults](/guide/host-defaults).
-
-Pick an item and its editor opens on the right. The editor has a list of sections on the side and one form you scroll through. Search settings finds a field by name. Changes are saved when you press Save.
-
-Turn on Advanced in the header to see every setting. With it off, the editor shows the ones most people need.
-
-A section with a problem, like a missing password, is marked so you can find it.
+The host and credential editors open inside their page. Fill in the section cards and press Save at the top. In the host editor, use Test to check the connection and Advanced settings to find per-tool options.

@@ -4,7 +4,7 @@ title: Login and SSO
 
 # Login and SSO
 
-Sign in with your local account or a provider set up by the admin. Under account security you can enroll an authenticator or passkey. Admins can require two-step login for local accounts. The `requireSecondFactor` rule accepts Off, New device or Always. SSO and LDAP logins are exempt unless second factors are also required after external login. For local recovery use `npm run recover` on the server.
+Sign in with your local account or choose a provider below the sign-in form. Notices such as an expired session appear as toasts. Under account security you can enroll an authenticator or passkey. Admins can require two-step login for local accounts. The `requireSecondFactor` rule accepts Off, New device or Always. SSO and LDAP logins are exempt unless second factors are also required after external login. For local recovery use `npm run recover` on the server.
 
 ## Authenticator codes and passkeys
 

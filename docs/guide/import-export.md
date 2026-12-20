@@ -5,11 +5,11 @@ description: Move hosts in and out of Termix.
 
 # Import and export
 
-Open Import / Export in the Hosts panel.
+Open Hosts and use Import and export. The forms open inside the Hosts page.
 
 ## Export
 
-Export... opens a window where you pick:
+Choose Export, then pick what to include.
 
 - Scope: all hosts or only the ones you selected.
 - Include: connection, credentials, notes, tags and pin, proxy, jump hosts, feature flags and advanced settings.

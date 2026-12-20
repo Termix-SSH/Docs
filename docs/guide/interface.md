@@ -4,4 +4,12 @@ title: The interface
 
 # The interface
 
-New accounts have Dashboard, Snippets, Credentials, Connections, Quick connect and Plugins pinned in the sidebar. Desktop also pins Local terminal. An upgrade keeps your earlier pins. Find a host in the sidebar or use Find anything. Click the host to open its terminal. The tool row opens Files, Docker and the other tools for that host. Use [split screen](/guide/split-screen) to keep two tools open together. Running jobs appear in the bottom bar. In Settings, Layout you can show the tab bar. After an update, open What’s new from your account menu.
+Click the Termix logo to open Pages. Dashboard, Hosts and Credentials are pinned at first. Use the pin button beside a page to keep it in the sidebar. Drag pinned pages to reorder them. Drag the divider below the pins to give them more room. An upgrade keeps your earlier pins.
+
+Use Find anything to search for a host, page, setting or action. Select a host in the sidebar to open it, then use its tool row to switch between Overview, Terminal, Files and its other enabled tools. Use [split screen](/guide/split-screen) to keep tools visible together.
+
+The bottom bar shows connections, transfers, tunnels and jobs. When the tab bar is off, use the host tool row and Open sessions in the sidebar to get back to running sessions.
+
+In Settings, Layout, set Open to to a page or choose Restore open tabs. The same page lets you move the tab bar, sidebar and host tools. See [layout settings](/guide/settings#interface).
+
+After an update, open What's new from the account menu.

@@ -15,7 +15,7 @@ Backups keeps encrypted copies of folders, databases and Docker data from your h
 ## Set up
 
 1. Make sure Termix logs in to the host as root, or as a user with passwordless sudo.
-2. Open Backups in the rail, go to Repositories and press Add repository.
+2. Open Backups from the Pages menu, go to Repositories and press Add repository.
 3. Save it, pick a host under Check and press Check and set up.
 4. Open the host menu and choose Connect, then Backups. If restic is missing, press Install restic.
 5. Press Add job, pick what to back up and when, then press Run now to try it.

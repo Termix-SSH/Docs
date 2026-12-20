@@ -12,7 +12,7 @@ plugin_latest: true
 ---
 Object Storage lets you browse and manage the buckets you keep at S3-compatible services from one place in Termix. Add a login for each service, then work with files, change bucket settings and watch how much each bucket holds.
 
-Open Buckets from the rail or the command palette.
+Open Buckets from the Pages menu or the command palette.
 
 ## Supported services
 

@@ -6,6 +6,8 @@ title: Remote desktop
 
 Enable RDP, VNC or Telnet in the host editor. Save the connection, then pick the protocol from the host. Use RDP for a Windows desktop or VNC for a machine running a VNC server.
 
+The toolbar groups keyboard and display controls and has a disconnect button. In full screen, move the pointer to the top to bring the toolbar back.
+
 ## RDP
 
 - Security modes: Any (the server picks), NLA, TLS, NLA extended and Hyper-V console (VMConnect, with the VM id as the preconnection blob). Legacy RDP security is not supported and uses TLS instead.

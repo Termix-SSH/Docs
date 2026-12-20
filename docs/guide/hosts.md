@@ -9,22 +9,15 @@ A host is a machine you connect to. It holds the address, how to sign in, and th
 
 ## Add a host
 
-Open [Manage](/guide/manage), pick Hosts and press +. Or use Add Host in the Hosts panel.
+Click the Termix logo, open Hosts and press Add host. The same form opens when you edit a host.
 
-The editor is grouped into sections:
+Fill in Connection and Authentication. You can paste an SSH command such as `ssh user@example.com -p 2222` into IP or hostname to fill in the address, user and port. Choose the tools the host needs under Enabled tools. General holds the folder, tags and other options. Open a group under Advanced settings for options such as jumps, proxies and per-tool settings.
 
-| Section         | What is in it                                                                    |
-| --------------- | -------------------------------------------------------------------------------- |
-| General         | Name, address, folder or parent host, tags, notes, pin.                          |
-| SSH             | Port, username, how to sign in, jump hosts, proxy, port knocking and more.       |
-| Plugin sections | One for each plugin with host settings, like Terminal, Docker or Remote Desktop. |
-| Sharing         | Who else can use the host. See [sharing](/guide/sharing).                        |
-
-Each plugin section has its own on switch, so you only turn on what the host needs.
+Use Test to check the connection before saving. Save keeps the host in your list. Save and connect also opens it.
 
 ## How to sign in
 
-Pick one method under Authentication Method. Termix uses only that one.
+Pick one method under Auth method. Termix uses only that one.
 
 | Method            | Use it for                                                                        |
 | ----------------- | --------------------------------------------------------------------------------- |
@@ -51,8 +44,8 @@ The agent must be available to the Termix process making the SSH connection. In 
 ### PuTTY Pageant on Windows
 
 1. Start Pageant on the Windows computer running the Termix desktop app and load the key you want to use.
-2. Edit the host and open its SSH section.
-3. Set Authentication Method to SSH Agent.
+2. Edit the host and find Authentication.
+3. Set Auth method to SSH Agent.
 4. Enter `pageant` in Agent Socket Path. Use this exact lowercase value, not a path to `pageant.exe`.
 5. If the app is linked to a server, set Connection Origin to start from your computer.
 6. Save and connect.
@@ -111,7 +104,7 @@ See [desktop sync](/configure/desktop-sync).
 
 ## Connect
 
-Click a host in the sidebar. Clicking an SSH host opens its terminal. The host's buttons and menu have every action, like the file manager or Docker. Change which actions show as buttons in Settings, Host list, under Connect bar.
+Click a host in the sidebar. Clicking an SSH host opens its terminal. Use the tool row to switch to Files, Docker and other enabled tools. In Settings, Layout, First tool, choose which tool opens when you select a host.
 
 ## Host keys {#host-keys}
 
@@ -121,4 +114,14 @@ Plugins, schedules and the API connect with nobody there to ask. They refuse a h
 
 ![Host list](/img/guide/hosts.png)
 
-Use All hosts to search, choose columns or group rows by folder. Select several rows to move or tag them together. Open Overview to see saved data. Show live cards connects to the host to fetch fresh metrics.
+Use Hosts to search, choose columns or group rows by folder. Tick a folder's checkbox to select its rows, or select rows one at a time to move or tag them together.
+
+## Overview
+
+Open Overview in the host tool row. It shows status, details, tools and live CPU, memory, disk and network cards. You can also see recent activity, notes and containers.
+
+Press Edit to add, remove, drag or resize cards. Use Undo and Redo while editing. Changes apply to the shared layout for all hosts by default. Turn on Only this host to give the current host its own layout. Use Reset to return to the default and Done to leave edit mode.
+
+## Quick connect
+
+Open Quick connect from the Pages menu to connect without saving a host. Pick SSH, RDP, VNC, Telnet, SFTP, FTP, WebDAV or SMB. Fill in Connection and Authentication for that protocol. For SSH you can open a terminal or open Files.

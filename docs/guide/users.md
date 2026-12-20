@@ -5,7 +5,7 @@ description: Make, invite, turn off and manage user accounts.
 
 # Users
 
-Admins manage accounts in Settings, Users. A [role](/guide/roles) with `admin.users.view` or `admin.users.manage` also opens this page, without being an admin.
+Admins manage accounts in Settings, Users and roles. A [role](/guide/roles) with `admin.users.view` or `admin.users.manage` also opens this page, without being an admin.
 
 ## Add a user
 

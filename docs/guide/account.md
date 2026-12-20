@@ -5,7 +5,7 @@ description: Password, second factors and your data.
 
 # Your account
 
-Open Settings from the bottom of the rail. The pages under Your account are about you.
+Open Account from your account menu, or choose Account in Settings.
 
 ## Account
 

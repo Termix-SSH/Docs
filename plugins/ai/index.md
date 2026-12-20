@@ -284,7 +284,7 @@ Changes run without asking you first. Only use it for requests you would trust a
 
 ### Open it
 
-- Press Ctrl+J on any page, or use Floating panel in the AI tab. Change the key under Settings, Keybindings, Toggle the AI assistant.
+- Press Ctrl+J on any page, or use Floating panel in the AI tab. Change the key under Settings, Shortcuts, Toggle the AI assistant.
 - Drag the panel's header to move it and its edges to resize it. The dock button pins it to the right as a full-height drawer that moves the page over, and the expand button opens the AI tab.
 - The assistant works on the server. Closing the panel, switching pages, reloading or closing the browser does not stop it, and neither does a dropped connection. Come back to see how it went, or to watch it carry on. One message at a time per conversation.
 

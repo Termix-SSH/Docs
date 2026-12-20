@@ -9,7 +9,7 @@ A credential is a username with a password, an SSH key, or both. Save it once an
 
 ## Add one
 
-Open [Manage](/guide/manage), pick Credentials and press +. Or use Add Credential in the Credentials panel.
+Open Credentials from the sidebar or the Pages menu and press Add credential.
 
 - Password, Key, or both. Termix can make a key pair for you.
 - Key Password if the key has a passphrase.
@@ -19,7 +19,7 @@ You can also turn a host's own login into a credential with Create Credential in
 
 ## Use it
 
-In a host's SSH section, pick Stored Credential and choose it. To use the host's username instead of the credential's, turn on Override Credential Username.
+In a host's Authentication section, pick Stored credential under Auth method and choose it. To use the host's username instead of the credential's, turn on Override Credential Username.
 
 A folder can have a credential too. Hosts in the folder that use Stored Credential without picking one get the folder's.
 

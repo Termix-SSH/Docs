@@ -176,7 +176,7 @@ Linux, Windows, macOS
 - A log of problems, self tests and scrubs for every host
 - Alerts when a drive fails or has SMART warnings, runs hot or wears out, a pool or array degrades, or a thin pool fills up
 - Start and stop SMART self tests and scrubs, with a check before a scrub starts
-- Drives, pools and arrays show in the All hosts table, and health and temperature show as status tiles
+- Drives, pools and arrays show in the Hosts table, and health and temperature show as status tiles
 - Events for Automations and Operations when storage degrades, recovers, a drive fails or an array degrades
 - A storage card in Host Metrics and a dashboard card with every watched host, worst first
 

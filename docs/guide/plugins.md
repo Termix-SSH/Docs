@@ -4,19 +4,25 @@ title: Plugins
 
 # Plugins
 
-Open Settings, Plugins as an admin or use the Plugins pin in the sidebar. Browse a registry, choose a plugin and press Install. Review its capabilities before you accept. Disable stops it and keeps its data. Uninstall can also remove its data.
+Open Plugins from the Pages menu. In Browse, choose a plugin and press Install. Review its capabilities before you accept. In Installed, disable a plugin to stop it and keep its data, or uninstall it and choose whether to remove its data.
 
 ## Registries
 
-Under Registries, turn on the community registry to see plugins from other maintainers. A plugin updates from the registry it came from. An update that asks for more capabilities waits for approval.
+The first time an admin opens Plugins, Termix asks whether to turn on Community. You can change your answer under Registries. Community is the only built-in registry with a switch. Custom registries and plugin developer mode are under Advanced.
+
+Plugins update from the registry they came from. An update that asks for more capabilities waits for approval.
 
 ## No longer maintained
 
-A community plugin built for plugin API 1 shows as needing an update. Its maintainer must update it to run.
-
-These are the last versions of the old official plugins. You can still install them. They receive no new features. A plugin with a serious security problem can be pulled. See the [old plugin catalog](/plugins).
+Turn on No longer maintained in Browse to see the last versions of the old official plugins. You can still install them. They receive no new features. A plugin with a serious security problem can be pulled. See the [old plugin catalog](/plugins).
 
 When a community maintainer takes one over, its page shows New maintainer. Review the changes and press Switch to keep using it with the same data. Switch back returns to the old copy unless the new one has applied a newer database migration.
+
+A community plugin built for plugin API 1 shows as needing an update. Its maintainer must update it to run.
+
+## After an upgrade
+
+Installed shows which plugins came back and which were left off. Open the After the update notice to turn a plugin back on, retry a restore or choose an offline bundle. See [Updating](/install/updating#from-2612-to-271).
 
 ## Safe mode
 
@@ -24,4 +30,4 @@ Set `TERMIX_SAFE_MODE=1` and restart to keep installed plugins off while you rep
 
 ## Install from a file
 
-An admin can use Install from file for a downloaded package. Pick the `.tmxplug` and its matching `.tmxplug.sig` together for a signed old plugin. For an unsigned development build, first turn on plugin developer mode in Settings.
+An admin can use Install from file for a downloaded package. Pick the `.tmxplug` and its matching `.tmxplug.sig` together for a signed old plugin. For an unsigned development build, first turn on plugin developer mode under Registries, Advanced.

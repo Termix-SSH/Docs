@@ -5,16 +5,27 @@ description: Where every setting lives.
 
 # Settings
 
-Open Settings and search for the option by name. Personal settings are under You. Server settings include Login, Connections, Updates, Data and Usage stats. Installed plugins can add settings in Plugins. Search opens the matching row, including settings under Advanced.
+Open Settings with the gear in the sidebar. On a phone, use the account menu. Pick a place from the list or use Search settings to go straight to a matching row, including rows under Advanced.
+
+Settings are grouped in section cards. Related fields are together, with labels beside the controls on wider screens and above them on phones. Server settings include Login, Connections, Updates, Data and Usage stats. Running plugins can add settings.
 
 ## Interface
 
-Under Layout, choose which parts of the sidebar and tab bar to show. Tab title width is under Layout, Tabs, Advanced.
+Open Layout. The preview changes as you choose where the parts go.
+
+- Sidebar position: Left or Right.
+- Tab bar: Off, Top or Bottom.
+- Host tools: Top row or Left list.
+- Bottom bar: Always, When busy or Off. With Off, running jobs appear at the foot of the sidebar.
+- Open to: pick the page shown after sign in or choose Restore open tabs.
+- First tool: pick what opens when you select a host, or use Host default.
+
+Phones use a fixed layout with a full screen host list, host tools at the top and jobs at the bottom.
 
 ## Appearance
 
-Open Look to choose a light or dark theme and set the density. See [Appearance](/guide/looks).
+Open Look to pick a theme, accent color and density. See [Appearance](/guide/looks).
 
-## Keybindings
+## Shortcuts
 
-Open the shortcut settings to see the current bindings and change them for your account.
+Open Shortcuts to see the current key combinations and change the available bindings for your account.

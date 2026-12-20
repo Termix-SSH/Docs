@@ -8,7 +8,7 @@ description: Declare what your plugin can do once, and every part of Termix can 
 An action is something your plugin can do, like restarting a container or allowing a port. Declare it in the manifest and register a handler, and it shows up in:
 
 - Operations Center: run it, roll it out across hundreds of hosts, see it in history, hold it for approval and watch hosts for drift.
-- The host page and All hosts tables.
+- The host page and Hosts tables.
 - Automations, as a Run an action step.
 - The assistant and MCP, if you allow them.
 - The CLI (`termix ops`), the phone app, the command palette and the API (`/operations`).
@@ -117,7 +117,7 @@ Inputs your declaration doesn't list are refused before your handler runs. `secr
 
 ### Resources and signals
 
-A resource is a kind of thing on a host, like a container. Its `list` action is a read action that returns `{ rows: [...] }` as `data`. Core uses it for the All hosts table, the counts on the host page and the target picker for resource actions.
+A resource is a kind of thing on a host, like a container. Its `list` action is a read action that returns `{ rows: [...] }` as `data`. Core uses it for the Hosts table, the counts on the host page and the target picker for resource actions.
 
 A signal is a status tile. Its `read` action returns `{ value, status, label }` as `data`, with status `ok`, `warn`, `fail` or `unknown`. `fix` names the action offered when it isn't ok. Signals run on every host, so keep the read cheap.
 

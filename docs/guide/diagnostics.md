@@ -14,7 +14,6 @@ Open the report page in any of these ways:
 - Press Ctrl+Alt+Shift+D (Cmd+Alt+Shift+D on a Mac). This works even when buttons stop working.
 - Click Report a bug in Settings, the dashboard menu or the command palette.
 - On a plugin's page in Plugins, click Make a diagnostics report. That plugin comes first in the report and the issue goes to its repo.
-- On the login page, click Trouble signing in.
 - If the loading screen takes a long time, click the link under it.
 - Add `?diagnostics` to your Termix address, like `https://termix.example.com/?diagnostics`. This opens only the report page and starts no plugins, so it works when a plugin breaks the whole page.
 

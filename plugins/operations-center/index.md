@@ -12,7 +12,7 @@ plugin_latest: true
 ---
 Operations Center is where you run and watch the actions other plugins offer. Plugins such as Docker, Services, Wake-on-LAN, Kubernetes and Host Metrics declare what they can do, and every one of those actions shows up here with no setup.
 
-Open it from the Operations button in the rail, or search for an action in the command palette.
+Open it from the Pages menu, or search for an action in the command palette.
 
 Operations opens on an overview: what needs attention, what waits for approval, the latest runs and rollouts in progress. Arrange tiles moves, resizes and adds tiles, including any plugin's status. The menu on the left shows counts next to Approvals, History (failed runs in the last day), Rollouts and Drift.
 
@@ -97,7 +97,7 @@ Operations Center has an MCP server, so AI tools you already use, like Claude Co
 
 It is off until an admin turns on Connect AI tools in the plugin's settings. Until then the MCP address answers 404 and Connect AI is hidden.
 
-Open Connect AI from the rail.
+Open Connect AI from the Pages menu.
 
 1. Pick what the tool may do: look only, or look and make changes.
 2. Pick the hosts it may work on, or leave it at every host you can reach.

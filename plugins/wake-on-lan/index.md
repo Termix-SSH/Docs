@@ -14,7 +14,7 @@ Wake-on-LAN is a power dashboard for your machines. The Power tab lists every ma
 
 ## Add a machine
 
-Open Power from the rail. There are three ways to add a machine.
+Open Power from the Pages menu. There are three ways to add a machine.
 
 - Host editor: Turn on Power for a host and fill in its MAC address.
 - Add: Pick an existing host, or make a new one with SSH off. New ones go in a `Power` folder.

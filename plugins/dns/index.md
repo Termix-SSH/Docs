@@ -12,7 +12,7 @@ plugin_latest: true
 ---
 DNS lets you manage the DNS records and domains you keep at different providers from one place in Termix. Add a login for each provider, then edit records, watch expiry dates and check that your zones are healthy.
 
-Open DNS from the rail or the command palette.
+Open DNS from the Pages menu or the command palette.
 
 ## Supported providers
 

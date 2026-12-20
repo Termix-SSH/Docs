@@ -29,7 +29,7 @@ Unlinking ends the desktop's session on the server. You can keep the synced data
 
 Each server you link is its own account in the desktop app, with its own copy of the data, its own session and its own sync state. Data from two accounts never mixes.
 
-- Use the account switcher in the app rail to switch between this device and your servers.
+- Use the switcher in the account menu to switch between this device and your servers.
 - Choose Add a server to make a new empty account, then link it to a server like the first one.
 - Removing an account unlinks it and deletes its copy of the data on this device.
 

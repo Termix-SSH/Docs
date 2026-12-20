@@ -204,7 +204,7 @@ Linux, Windows, macOS
 - A power event log for every UPS
 - Alerts when power is lost, the battery is low or needs replacing, the UPS is overloaded, a self test fails or the UPS stops answering
 - Start a battery self test, mute the beeper and send other NUT commands, with a check before anything that can cut power
-- UPS devices show in the All hosts table, and power status, charge and runtime show as status tiles
+- UPS devices show in the Hosts table, and power status, charge and runtime show as status tiles
 - A dashboard card with every UPS on your hosts, worst first
 
 #### Changed

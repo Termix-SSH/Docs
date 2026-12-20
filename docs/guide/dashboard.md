@@ -4,14 +4,14 @@ title: Dashboard
 
 # Dashboard
 
-Open Dashboard from the sidebar. Service links and widgets share the same grid.
+Open Dashboard from the sidebar or the Pages menu. A new dashboard shows Fleet, Hosts, Alerts, Recent activity and Your links. Fleet shows server version, uptime, database and active terminals. The Hosts card starts with All hosts. Change the list from its header menu. Each Hosts card remembers its own choice.
 
 ## Edit it
 
 1. Press Edit.
 2. Add a card and pick its type. Drag it where you want and drag its corner to resize.
-3. Click a widget's settings to configure it.
-4. Use Undo or Redo while editing. Press Done to lock the grid.
+3. Use the settings button on a card to configure it.
+4. Use Undo or Redo while editing. Press Done to leave edit mode. On a phone, use Up and Down to reorder cards.
 
 Use a Folder widget as a background card to group widgets together.
 
@@ -30,7 +30,7 @@ Use a Folder widget as a background card to group widgets together.
 | Weather                                          | The weather for a place.                                           |
 | RSS Feed                                         | Items from an RSS or Atom feed.                                    |
 | Notes, Markdown Notes, Text Banner               | Text and headings.                                                 |
-| Image, iFrame Embed                              | An image or any web page.                                          |
+| Image                                            | An image.                                                          |
 | Custom API                                       | Data from any JSON API.                                            |
 | Recent Activity, System Overview, Termix Uptime  | What is happening in Termix.                                       |
 
@@ -38,8 +38,8 @@ You can also add Docker Manager, File Manager, Tunnel Manager, Metrics Chart and
 
 ## Private addresses
 
-Ping Status and Custom API run from the Termix server. To keep them from poking around your internal network, private and loopback addresses are blocked unless an admin allows them. In Settings, Homepage, list exact hostnames or IPs under Allowed private hosts, without schemes, ports or paths.
+Ping Status and Custom API run from the Termix server. To keep them from poking around your internal network, private and loopback addresses are blocked unless an admin allows them. In Settings, Security, list exact hostnames or IPs under Allowed private hosts, without schemes, ports or paths.
 
-If those hosts use a certificate from your own CA, paste it under Private certificate authority. Certificates are still checked.
+If those hosts use a certificate from your own CA, paste it under Private certificate authority (PEM). Certificates are still checked.
 
 ![Dashboard](/img/guide/dashboard.png)

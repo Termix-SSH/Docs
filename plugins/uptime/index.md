@@ -14,7 +14,7 @@ Uptime watches websites, ports, hosts and services and tells you when something 
 
 ## Add a monitor
 
-Open Uptime from the rail and press Add monitor. Pick a type, fill in what to check, and press Test to try it before you save.
+Open Uptime from the Pages menu and press Add monitor. Pick a type, fill in what to check, and press Test to try it before you save.
 
 | Type             | What it checks                                                                                                 |
 | ---------------- | -------------------------------------------------------------------------------------------------------------- |

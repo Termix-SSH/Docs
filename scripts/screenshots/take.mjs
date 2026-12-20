@@ -176,8 +176,7 @@ function helpers(page) {
     },
     async morePage(name) {
       await page
-        .locator("aside")
-        .getByText("More pages", { exact: true })
+        .getByRole("button", { name: "Pages", exact: true })
         .first()
         .click();
       await settle(page, 200);
@@ -208,7 +207,7 @@ const SHOTS = [
     run: async (h) => {
       await h.page
         .locator("aside")
-        .getByText("All hosts", { exact: true })
+        .getByText("Hosts", { exact: true })
         .first()
         .click();
       await settle(h.page, 1200);
@@ -225,7 +224,10 @@ const SHOTS = [
     id: "terminal-side-list",
     run: async (h) => {
       await h.openHost("web-01");
-      await h.page.getByRole("button", { name: "Snippets" }).first().click();
+      await h.page
+        .getByRole("button", { name: "Side list", exact: true })
+        .click();
+      await h.page.getByText("Snippets", { exact: true }).last().click();
       await settle(h.page, 1200);
     },
   },

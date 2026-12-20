@@ -21,8 +21,8 @@ There are no admin locks. A user or a host can always set its own value.
 
 ## Edit them
 
-- Server: admins, in Settings, Host defaults, or in Manage, Defaults.
-- My defaults: in Manage, Defaults.
+- Server: admins, in Settings, Connections, then Edit server defaults.
+- My defaults: choose My host defaults in the sidebar host list menu.
 - A folder: Folder defaults in the folder's menu.
 
 Change a field to set it at that level. Clear it to leave it unset. When you save, Termix tells you how many hosts will change.

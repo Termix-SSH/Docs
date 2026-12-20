@@ -14,9 +14,13 @@ The dot beside a host shows whether its port responds. Termix checks through jum
 
 Choose Live, 1h, 6h, 24h or 7d to set the time range for all charts. Press Edit to arrange cards and Done to finish. The page is made of cards on a 12 column grid. Drag them to move them, resize them, and turn cards on or off. The layout is saved per host.
 
-Choose Customise to move cards and resize them by their left, right or bottom edge or the bottom right corner. A dashed outline shows where a card will land, and only the cards in its way move down. Widths are whole columns and heights snap to nearby cards. You can also move and resize with the arrow keys, change each card's presentation settings, and undo or redo changes with Ctrl+Z and Ctrl+Y.
+In Edit mode, move cards and resize them by their left, right or bottom edge or the bottom right corner. A dashed outline shows where a card will land, and only the cards in its way move down. Widths are whole columns and heights snap to nearby cards. You can also move and resize with the arrow keys, change each card's presentation settings, and undo or redo changes with Ctrl+Z and Ctrl+Y.
 
-In the dashboard's edit mode, Dashboard Templates saves your current layout as one of up to 50 private templates and copies it once to up to 100 hosts you can access. It replaces only your own layouts on those hosts; later template changes or deletion do not affect them. On hosts you own, applying a template also updates the enabled widgets used by the mobile view; shared-host settings and sampling intervals stay unchanged.
+In the dashboard's edit mode, Layout templates saves your current layout as one of up to 50 private templates and copies it once to up to 100 hosts you can access. It replaces only your own layouts on those hosts; later template changes or deletion do not affect them. On hosts you own, applying a template also updates the enabled widgets used by the mobile view; shared-host settings and sampling intervals stay unchanged.
+
+## Processes and ports
+
+Search the Processes card. Switch between List and Tree, or sort by a column. Use a process row menu to copy its name or PID, or send it a signal after confirming. The Ports card has search and a protocol filter.
 
 ## History
 

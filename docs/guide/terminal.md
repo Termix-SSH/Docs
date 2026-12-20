@@ -4,7 +4,7 @@ title: Terminal
 
 # Terminal
 
-Click a host to open its shell. Check the fingerprint when you connect for the first time. Open Snippets, Macros or History from the terminal side buttons or tab menu. Each list acts on that terminal. With Session Sharing installed, choose Share under More tools. With Session Recording installed, recording starts from the host editor switch or an admin rule. Wake-on-LAN adds Wake to the host menu. The terminal menu also holds image upload and tmux detach.
+Click a host to open its shell. Check the fingerprint when you connect for the first time. Press Side list in the host tool row or Ctrl+Shift+L. Pick Snippets, Macros or History. Each list acts on that terminal. With Session Sharing installed, choose Share from the terminal menu. With Session Recording installed, recording starts from the host editor switch or an admin rule. Wake-on-LAN adds Wake to the host menu. The terminal menu also holds image upload and tmux detach.
 
 ## Sessions that survive
 

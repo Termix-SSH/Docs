@@ -4,7 +4,7 @@ title: Docker
 
 # Docker
 
-Open Docker on a host to see its containers. Use split screen to keep logs beside your terminal.
+Open Docker on a host to see its containers. Container and stack details open inside Docker. Image pulls appear in Jobs. Use split screen to keep logs beside your terminal.
 
 ## Set up a host
 
@@ -14,7 +14,7 @@ Open Docker on a host to see its containers. Use split screen to keep logs besid
    sudo usermod -aG docker $USER
    ```
 
-2. Open the host in Manage and turn on Enable Docker in the Docker section.
+2. Edit the host and turn on Enable Docker in the Docker section.
 3. If the host uses Podman, set Container Runtime to Podman.
 4. If `docker` is not on the SSH user's PATH, set CLI path to the full path of the program. On QNAP with Container Station that is `/share/CACHEDEV1_DATA/.qpkg/container-station/bin/docker`. It has to be an absolute path with no shell characters. Leave it empty to use `docker` or `podman`.
 5. Set Run Docker:

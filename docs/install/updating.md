@@ -10,9 +10,9 @@ Keep your data volume and keys. For Postgres or MySQL, take a dump with `pg_dump
 
 Pull the new image and recreate the container, or install the new desktop version. The old full and minimal image tags point to the same image. Full desktop installs update to the same installer as other installs.
 
-Hosts, credentials, permissions, enrollments and settings stay in place. The terminal, files and other built-in tools are ready on first start. Termix restores signed copies of the old plugins you used. Plugins without data can stay off. Open Plugins, After the update as an admin to see what came back, retry a failed download or turn a plugin back on.
+Hosts, credentials, permissions, enrollments and settings stay in place. The terminal, files and other built-in tools are ready on first start. Termix restores signed copies of the old plugins you used. Plugins without data can stay off. As an admin, open Plugins, Installed, then expand After the update to see what came back, retry a failed download or turn a plugin back on.
 
-For a server without internet, copy `termix-old-plugins.tar` from the release to the data directory before startup, or select the file under After the update. Leave it packed. If you use OPKSSH offline, also provision its [verified helper binary](/plugins/opkssh) before starting the new image. Termix checks each package signature.
+For a server without internet, copy `termix-old-plugins.tar` from the release to the data directory before startup, or select the file in the After the update notice in Installed. Leave it packed. If you use OPKSSH offline, also provision its [verified helper binary](/plugins/opkssh) before starting the new image. Termix checks each package signature.
 
 ## Going back
 
@@ -76,7 +76,7 @@ An update that asks for new [capabilities](/develop/reference/capabilities) neve
 
 ## Turn off update checks
 
-In Settings, Appearance, turn on Disable Update Checks to stop the update notices.
+In Settings, About and diagnostics, enable Turn off update checks to stop the update notices.
 
 ## Coming from 2.8 or older
 
