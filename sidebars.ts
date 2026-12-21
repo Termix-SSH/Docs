@@ -4,7 +4,6 @@ const sidebars: SidebarsConfig = {
   docs: [
     "intro",
     "roadmap",
-    "releases",
     {
       type: "category",
       label: "Install",

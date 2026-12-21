@@ -137,6 +137,12 @@ body {
   scroll-behavior: auto !important;
 }
 
+/* Collapsible sections only settle their height when a transition ends. */
+.menu__list,
+details > div {
+  transition: height 1ms linear !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--tmx-focus);
   outline-offset: 1px;

@@ -15,7 +15,7 @@ const SponsorList: Sponsor[] = sponsorsData.sponsors;
 export default function Sponsors(): ReactNode {
   return (
     <section className={styles.sponsors}>
-      <div className="container">
+      <div className={styles.inner}>
         <Heading as="h2" className={styles.sponsorsTitle}>
           Sponsors
         </Heading>

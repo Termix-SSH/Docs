@@ -397,7 +397,7 @@ async function syncReleases() {
 
 // --- plugins ------------------------------------------------------------
 
-function writeEnv(core, plugins) {
+function writeEnv(core) {
   const vars = (core.env?.vars ?? []).filter(
     (v) => !v.internal && v.group !== "internal",
   );
@@ -408,9 +408,6 @@ function writeEnv(core, plugins) {
       ),
     ),
     core: vars,
-    plugins: plugins
-      .filter((p) => p.env?.length)
-      .map(({ id, name, env }) => ({ id, name, vars: env })),
   };
   if (core.env)
     write(path.join(OUT.data, "env.json"), JSON.stringify(out, null, 2));
@@ -449,8 +446,7 @@ async function main() {
   console.log("core");
   const core = await syncCore();
   await syncReleases();
-  const plugins = readJsonFile(path.join(OUT.data, "plugins.json"));
-  writeEnv(core, plugins);
+  writeEnv(core);
 
   console.log("community");
   const community = await syncCommunity();

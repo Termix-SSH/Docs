@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "@docusaurus/Link";
 import env from "@site/src/data/env.json";
 
 interface EnvVar {
@@ -45,26 +44,4 @@ export function CoreEnv({ group }: { group: string }): React.ReactNode {
     (v) => (v as EnvVar & { group: string }).group === group,
   );
   return vars.length ? <Rows vars={vars} /> : null;
-}
-
-/** Every plugin's env vars, from each plugin's manifest. */
-export function PluginEnv(): React.ReactNode {
-  return (
-    <>
-      {env.plugins.map((p) => (
-        <section key={p.id}>
-          <h3 id={`plugin-${p.id}`}>
-            <Link to={`/plugins/${p.id}`}>{p.name}</Link>
-          </h3>
-          <Rows vars={p.vars as EnvVar[]} />
-        </section>
-      ))}
-    </>
-  );
-}
-
-/** Just the vars for one plugin. */
-export function PluginEnvFor({ id }: { id: string }): React.ReactNode {
-  const plugin = env.plugins.find((p) => p.id === id);
-  return plugin ? <Rows vars={plugin.vars as EnvVar[]} /> : null;
 }

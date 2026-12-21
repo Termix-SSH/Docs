@@ -98,6 +98,8 @@ Authelia, Authentik and similar tools can sign people in to Termix for you. See 
 
 ## Login proxies
 
+You only need this if you use plugins. Everything built into Termix works behind a login proxy as is.
+
 If a login proxy like Authelia, Authentik, Cloudflare Access or basic auth sits in front of Termix, let these three paths through without its login:
 
 - `/plugin-assets/`
