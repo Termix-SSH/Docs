@@ -4,7 +4,7 @@ import Layout from "@theme/Layout";
 import ThemedImage from "@theme/ThemedImage";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import Sponsors from "../components/sponsors";
-import { Compose } from "../components/install/Compose";
+import { Compose, DockerRun } from "../components/install/Compose";
 
 import styles from "./index.module.css";
 
@@ -52,9 +52,13 @@ export default function Home(): ReactNode {
           <h2>Install</h2>
           <Compose />
           <p>
-            Run <code>docker compose up -d</code>, open{" "}
-            <code>http://your-server:8080</code> and make the admin account.
-            Other ways are on the <Link to="/install">install page</Link>.
+            Run <code>docker compose up -d</code>. Or without Compose:
+          </p>
+          <DockerRun />
+          <p>
+            Then open <code>http://your-server:8080</code> and make the admin
+            account. Other ways are on the{" "}
+            <Link to="/install">install page</Link>.
           </p>
         </section>
       </main>

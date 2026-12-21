@@ -45,6 +45,13 @@
   object-fit: contain;
 }
 
+/* Logos with black text vanish on the dark theme, so show them in white. */
+[data-theme="dark"] .sponsorLogo[alt="Blacksmith"],
+[data-theme="dark"] .sponsorLogo[alt="AWS"],
+[data-theme="dark"] .sponsorLogo[alt="Ginernet"] {
+  filter: brightness(0) invert(1);
+}
+
 .sponsorsFootnote {
   font-size: 0.8rem;
   line-height: 1.65;

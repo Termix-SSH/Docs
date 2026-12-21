@@ -6,9 +6,6 @@ module.exports = Object.fromEntries(
     [
       { type: "link", label: "Old plugins", href: "/plugins" },
       `${plugin.id}/index`,
-      ...(plugin.apiPath
-        ? [{ type: "link", label: "API reference", href: plugin.apiPath }]
-        : []),
     ],
   ]),
 );

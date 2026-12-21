@@ -36,7 +36,6 @@ export default function PluginHeader({
         <span>v{version}</span>
         <span>{plugin.category}</span>
         <Link href={plugin.repository}>Source</Link>
-        {plugin.apiPath && isLatest && <Link to={plugin.apiPath}>API</Link>}
         <Link to={`${base}#changelog`}>Changelog</Link>
       </div>
       {overview && plugin.videoId && /^[A-Za-z0-9_-]{11}$/.test(plugin.videoId) && (

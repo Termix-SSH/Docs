@@ -1,10 +1,9 @@
 import React, { useMemo, useState } from "react";
 import Link from "@docusaurus/Link";
-import { byRisk, CAPABILITIES, COMMUNITY_PLUGINS, PLUGINS } from "./data";
+import { byRisk, CAPABILITIES, COMMUNITY_PLUGINS } from "./data";
 import { useLiveRegistry } from "./live";
 import styles from "./plugins.module.css";
 
-type Source = "official" | "community";
 type Sort = "name" | "downloads";
 
 interface Entry {
@@ -16,7 +15,6 @@ interface Entry {
   latest: string;
   prerelease: boolean;
   capabilities: string[];
-  source: Source;
   docs: string;
   repository: string;
 }
@@ -33,38 +31,19 @@ function isSevere(capability: string): boolean {
   return risk === "critical" || risk === "high";
 }
 
-/** Every old and community plugin as a list, one row each. */
+/** Every community plugin as a list, one row each. */
 export default function PluginCatalog(): React.ReactNode {
   const live = useLiveRegistry();
   const [query, setQuery] = useState("");
-  const [source, setSource] = useState<Source | null>(null);
   const [category, setCategory] = useState<string | null>(null);
   const [sort, setSort] = useState<Sort>("name");
 
   const entries = useMemo<Entry[]>(() => {
-    const official: Entry[] = PLUGINS.map((p) => ({
-      id: p.id,
-      name: p.name,
-      description: p.description,
-      category: p.category,
-      author: p.author,
-      latest: p.latest,
-      prerelease: false,
+    return (live.community ?? COMMUNITY_PLUGINS).map((p) => ({
+      ...p,
       capabilities: byRisk(p.capabilities),
-      source: "official",
-      docs: `/plugins/${p.id}`,
-      repository: p.repository,
     }));
-    const community: Entry[] = (live.community ?? COMMUNITY_PLUGINS)
-      .map((p) => ({
-        ...p,
-        capabilities: byRisk(p.capabilities),
-        source: "community",
-      }));
-    return [...official, ...community];
   }, [live.community]);
-
-  const communityCount = entries.filter((p) => p.source === "community").length;
 
   const categories = useMemo(
     () => [...new Set(entries.map((p) => p.category))].sort(),
@@ -77,7 +56,6 @@ export default function PluginCatalog(): React.ReactNode {
     return entries
       .filter(
         (p) =>
-          (!source || p.source === source) &&
           (!category || p.category === category) &&
           (!q ||
             p.name.toLowerCase().includes(q) ||
@@ -90,14 +68,14 @@ export default function PluginCatalog(): React.ReactNode {
           ? downloads(b) - downloads(a) || a.name.localeCompare(b.name)
           : a.name.localeCompare(b.name),
       );
-  }, [entries, query, source, category, sort, live.downloads]);
+  }, [entries, query, category, sort, live.downloads]);
 
   return (
     <div className={styles.catalog}>
-      <h1>Old plugins</h1>
+      <h1>Plugins</h1>
       <p className={styles.intro}>
-        Old plugins are no longer maintained. Community plugins have their own maintainers.
-        Install them from the Plugins tab in Termix.
+        Plugins made by the community. Install them from the Plugins tab in
+        Termix.
       </p>
 
       <div className={styles.toolbar}>
@@ -110,24 +88,6 @@ export default function PluginCatalog(): React.ReactNode {
           />
         </label>
         <div className={styles.toolbarEnd}>
-          <div className={styles.segmented} role="group" aria-label="Source">
-            {(
-              [
-                [null, "All"],
-                ["official", "Old plugins"],
-                ["community", `Community (${communityCount})`],
-              ] as [Source | null, string][]
-            ).map(([value, label]) => (
-              <button
-                key={label}
-                type="button"
-                className={source === value ? styles.active : undefined}
-                onClick={() => setSource(value)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
           <select
             className={styles.select}
             value={sort}
@@ -157,7 +117,7 @@ export default function PluginCatalog(): React.ReactNode {
         <div className={styles.list}>
           {rows.map((p) => (
             <PluginRow
-              key={`${p.source}:${p.id}`}
+              key={p.id}
               plugin={p}
               downloads={live.downloads.get(p.id) ?? 0}
             />
@@ -165,7 +125,7 @@ export default function PluginCatalog(): React.ReactNode {
         </div>
       ) : (
         <p className={styles.empty}>
-          {source === "community" && communityCount === 0
+          {entries.length === 0
             ? "No community plugins yet."
             : "Nothing matches that."}
         </p>
@@ -188,7 +148,6 @@ function PluginRow({
   downloads: number;
 }): React.ReactNode {
   const severe = plugin.capabilities.filter(isSevere);
-  const official = plugin.source === "official";
   const facts = [
     plugin.author,
     plugin.latest && `v${plugin.latest}`,
@@ -206,11 +165,11 @@ function PluginRow({
         <Link
           to={plugin.docs}
           className={styles.rowName}
-          {...(official ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           {plugin.name}
         </Link>
-        {!official && <span className={styles.badge}>Community</span>}
         {plugin.prerelease && <span className={styles.badge}>Beta</span>}
         <Link href={plugin.repository} className={styles.rowSource}>
           Source

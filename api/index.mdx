@@ -4,8 +4,6 @@ slug: /
 hide_table_of_contents: true
 ---
 
-import ApiIndex from "@site/src/components/ApiIndex";
-
 # API
 
 Everything the Termix app does goes through this HTTP API, so scripts can do it too.
@@ -25,11 +23,9 @@ A key acts as the user who made it, with their permissions.
 | Path | What is there |
 | --- | --- |
 | `/host`, `/users`, `/rbac`, `/plugins`, ... | Core routes. |
-| `/plugin-api/<id>/...` | Built-in feature and installed plugin routes. |
+| `/plugin-api/<id>/...` | Built-in feature and community plugin routes. |
 | `/plugin-ws/<id>/...` | A plugin's WebSockets. |
 
-## The APIs
+## Reference
 
-Built-in feature routes are grouped by name in the Termix API. Community plugins document their own routes. These pages are made from the code of each release.
-
-<ApiIndex />
+The [Termix API reference](/api/core/termix-api) covers hosts, credentials, users, roles, sharing, sync, settings and every built-in feature. It is made from the code of each release. Community plugins document their own routes.

@@ -1,16 +1,8 @@
-import fs from "node:fs";
 import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 import type * as OpenApiPlugin from "docusaurus-plugin-openapi-docs";
 import { redirects } from "./redirects";
-
-// Written by scripts/sync-content.mjs.
-const apiSpecs: { id: string; name: string }[] = fs.existsSync(
-  "./src/data/api-specs.json",
-)
-  ? JSON.parse(fs.readFileSync("./src/data/api-specs.json", "utf8"))
-  : [];
 
 const openApiConfig: Record<string, OpenApiPlugin.Options> = {
   core: {
@@ -19,13 +11,6 @@ const openApiConfig: Record<string, OpenApiPlugin.Options> = {
     sidebarOptions: { groupPathsBy: "tag" },
   },
 };
-for (const spec of apiSpecs) {
-  openApiConfig[spec.id] = {
-    specPath: `static/openapi/plugins/${spec.id}.json`,
-    outputDir: `api/${spec.id}`,
-    sidebarOptions: { groupPathsBy: "tag" },
-  };
-}
 
 const config: Config = {
   title: "Termix",
