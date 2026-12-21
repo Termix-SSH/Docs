@@ -29,8 +29,7 @@ for (const spec of apiSpecs) {
 
 const config: Config = {
   title: "Termix",
-  tagline:
-    "Connect to and look after your own servers from web, desktop and phone.",
+  tagline: "Connect to and manage your servers from web, desktop and phone.",
   favicon: "img/favicon.ico",
 
   url: "https://docs.termix.site",

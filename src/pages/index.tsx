@@ -8,8 +8,7 @@ import { DockerRun } from "../components/install/Compose";
 
 import styles from "./index.module.css";
 
-const GOAL =
-  "Connect to and look after your own servers from web, desktop and phone.";
+const GOAL = "Connect to and manage your servers from web, desktop and phone.";
 
 const FEATURES: { text: string; to: string }[] = [
   {
