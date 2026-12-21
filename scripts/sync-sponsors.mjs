@@ -10,7 +10,7 @@
 //   ci     each repo is cloned into one dir, addressed by "repo" name (--root <dir> --by-repo)
 //
 // Usage:
-//   node scripts/sync-sponsors.mjs [--check] [--root <dir>] [--by-repo]
+//   node scripts/sync-sponsors.mjs [--check] [--root <dir>] [--by-repo] [--print]
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -55,6 +55,19 @@ const block = [
   "",
   END,
 ].join("\n");
+
+if (argv.includes("--print")) {
+  const section = `## Sponsors
+
+For a paid sponsor spot, email [mail@termix.site](mailto:mail@termix.site).
+
+${block}
+
+<br />
+`;
+  process.stdout.write(section);
+  process.exit(0);
+}
 
 // Wraps markers around the sponsor logos a readme already has, so we can adopt
 // a readme that has never been synced without hand editing it first.
@@ -145,40 +158,6 @@ for (const entry of repos) {
       console.log(`updated: ${label}`);
     }
   }
-}
-
-// Standalone section, kept for pasting anywhere that is not synced automatically.
-// In CI it is written into the Docs clone so it rides along with that repo's commit,
-// rather than racing a second push against the same branch.
-const docsEntry = repos.find((r) => r.repo === "Termix-SSH/Docs");
-const sectionDir = BY_REPO
-  ? join(ROOT, docsEntry.repo.replace("/", "__"))
-  : docsRoot;
-const sectionPath = join(sectionDir, "sponsors-section.md");
-const section = `## Sponsors
-
-For a paid sponsor spot, email [mail@termix.site](mailto:mail@termix.site).
-
-${block}
-
-<br />
-`;
-
-if (CHECK) {
-  if (
-    !existsSync(sectionPath) ||
-    readFileSync(sectionPath, "utf8") !== section
-  ) {
-    console.error("out of date: sponsors-section.md");
-    changed++;
-  }
-} else if (
-  !existsSync(sectionPath) ||
-  readFileSync(sectionPath, "utf8") !== section
-) {
-  writeFileSync(sectionPath, section);
-  changedRepos.add("Termix-SSH/Docs");
-  console.log("updated: sponsors-section.md");
 }
 
 // Let the workflow know which repos actually need a commit.
