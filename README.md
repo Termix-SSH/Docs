@@ -25,7 +25,7 @@ Want to try Termix first? Check out the [demo](https://demo.termix.site/).
 
 <br />
 
-## What's in here
+## Contents
 
 - `docs/`: install, configure and the guides for every feature
 - `develop/`: how to build a plugin
