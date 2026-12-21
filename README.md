@@ -21,7 +21,7 @@
 
 This is the source for [docs.termix.site](https://docs.termix.site/), the docs for [Termix](https://github.com/Termix-SSH/Termix). It has the install guides, how to set things up, how each feature works, how to build plugins and the API reference.
 
-Want to try Termix first? Check out the [demo](https://demo.termix.site/). Any username and password works.
+Want to try Termix first? Check out the [demo](https://demo.termix.site/).
 
 <br />
 
