@@ -72,5 +72,4 @@ Each plugin's reference page lists what it provides and uses. Some useful ones:
 | `tunnels.access`    | [Tunnels](/guide/tunnels)                                                | Open a port forward.             |
 | `docker.containers` | [Docker](/guide/docker)                                                  | List containers and act on them. |
 | `sessions.live`     | [SSH Terminal](/guide/terminal), [Remote Desktop](/guide/remote-desktop) | Live sessions.                   |
-| `recordings.writer` | [Session Recording](/plugins/session-recording)                          | Write a recording.               |
-| `wake-on-lan.send`  | [Wake-on-LAN](/plugins/wake-on-lan)                                      | Wake a host.                     |
+| `wake-on-lan.send`  | [Built in](/guide/hosts#wake-on-lan)                                     | Wake a host.                     |

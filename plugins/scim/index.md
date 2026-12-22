@@ -12,7 +12,7 @@ plugin_latest: true
 ---
 SCIM Provisioning lets your identity provider manage Termix accounts. When someone is assigned to Termix in Entra ID, Okta or another SCIM provider, they get a Termix account. Their name and email stay in step, their account is turned off when they are unassigned, and the groups they are in can give them Termix roles.
 
-SCIM only manages accounts. People still sign in with [Single sign-on](/guide/login) or [LDAP](/plugins/ldap), so set one of those up too.
+SCIM only manages accounts. People still sign in with [Single sign-on](/guide/login) or [LDAP](/guide/login#ldap), so set one of those up too.
 
 ## Add a connection
 

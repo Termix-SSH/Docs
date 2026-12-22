@@ -4,7 +4,7 @@ title: Login and SSO
 
 # Login and SSO
 
-Sign in with your local account or choose a provider below the sign-in form. Notices such as an expired session appear as toasts. Under account security you can enroll an authenticator or passkey. Admins can require two-step login for local accounts. The `requireSecondFactor` rule accepts Off, New device or Always. SSO and LDAP logins are exempt unless second factors are also required after external login. For local recovery use `npm run recover` on the server.
+Sign in with your local account or choose a provider below the sign-in form. Notices such as an expired session appear as toasts. Under account security you can enroll an authenticator or passkey. Admins can require two-step login, see [login rules](#login-rules). For local recovery use `npm run recover` on the server.
 
 ## Authenticator codes and passkeys
 
@@ -68,6 +68,49 @@ Once saved, the form also shows a Metadata URL. Identity providers that can read
 Allowed Users, Admin Group and group to role mappings work the same as for OIDC, with the groups from the Groups attribute.
 
 Sign in has to start from Termix. Logins started from the identity provider's portal are refused. Signing out of Termix does not sign people out of the SAML provider.
+
+## LDAP and Active Directory {#ldap}
+
+LDAP and Active Directory are provider types in the same list as single sign-on. People sign in with their directory username and password. Nobody needs a separate Termix password.
+
+Open Settings, Login, press Add provider and pick LDAP or Active Directory. Each enabled directory gets its own button on the sign in page. Test connection says whether the connection, TLS, the bind or the search failed.
+
+| Field                                  | What it is                                                                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Display name                           | Shown on the sign in button.                                                                                             |
+| LDAP server, Port                      | Usually `389`, or `636` for LDAPS.                                                                                       |
+| Encryption                             | LDAPS or StartTLS. None sends passwords in plain text, so use it only on a network you trust.                            |
+| Bind DN, Bind password                 | The account Termix uses to look people up. Read access is enough. Type the password again if you change server settings. |
+| User search base                       | Where to look for people, like `ou=users,dc=example,dc=com`.                                                             |
+| User search filter                     | How to find a person, like `(uid={{username}})`, or `(sAMAccountName={{username}})` for Active Directory.                |
+| Username attribute                     | Its value becomes the Termix username, like `uid` or `sAMAccountName`.                                                   |
+| Group search base, Group filter        | Where and how to find groups. Only needed for an admin group or group roles.                                             |
+| Admin group                            | Members are Termix admins, checked at every sign in. Use the group's `cn` or full DN.                                    |
+| Allowed users                          | One username per line. Empty lets in everyone the search finds.                                                          |
+| Default roles, Group roles             | Roles given on sign in, and `group:role` lines for roles that follow a group.                                            |
+| CA certificate, Skip certificate check | For a private CA. Certificates are checked unless you skip the check, which is only for test directories.                |
+
+If Auto-create external accounts is off, only people who already have an account can sign in this way. An admin can link an LDAP account to a local one in Settings, Users. Use `$external.username` as a host's username to fill in the name someone signed in with.
+
+If the filter matches more than one entry, the sign in is refused. An unknown name and a wrong password give the same answer. Directories and linked accounts from 26.12 keep working.
+
+## Login rules {#login-rules}
+
+Admins set these in Settings, Login. All are off until you turn them on. Rare ones are under Advanced.
+
+| Rule                                      | What it does                                                                                                               |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Sign out after idle minutes               | Ends a session after that long without activity. The server ends it too, so a copied token stops working. 0 is off.        |
+| Allow remember me                         | Off hides remember me and ignores devices remembered before.                                                               |
+| End remembered sessions too               | Applies the session timeout to remember me sessions. Otherwise they last 30 days.                                          |
+| Alert on a new device                     | Alerts people when their account signs in from a device not seen before. Each person can turn it off.                      |
+| Require two-step login                    | Off, On a new device or At every login. People without a second factor set one up right after they sign in.                |
+| Ask for a second factor before connecting | Off, Hosts marked for it (a switch in the host form) or Every host. Applies to terminal, remote desktop, files and Docker. |
+| Minutes before asking again               | How long one entry of the second factor lasts for every host.                                                              |
+
+How long a session lasts is the one session timeout setting. SSO and LDAP logins only need a second factor when Ask for a second factor after external logins is on. A passkey sign in with a PIN or fingerprint counts. The rules reach the web, desktop and mobile apps, but not a desktop app linked to a server for sync.
+
+Rules saved in the Login Security plugin keep applying. If it had its own session length, the shorter one is used.
 
 ## Setting it with environment variables
 

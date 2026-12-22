@@ -131,4 +131,4 @@ Read it back on the backend with `ctx.credentials.resolveHostProtocol(hostId, pr
 
 ## Secret references
 
-`ctx.credentials.registerSecretResolver(scheme, resolve)` lets users write `scheme://...` in a password field and have your plugin fetch the real secret when a host connects. [Secret Sources](/plugins/secret-sources) does this for 1Password with `op://`. List the scheme in `contributes.auth.secretSchemes`.
+`ctx.credentials.registerSecretResolver(scheme, resolve)` lets users write `scheme://...` in a password field and have your plugin fetch the real secret when a host connects. The built in [secret manager](/guide/secret-manager) does this for 1Password with `op://`. List the scheme in `contributes.auth.secretSchemes`.

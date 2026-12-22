@@ -12,7 +12,37 @@ Pull the new image and recreate the container, or install the new desktop versio
 
 Hosts, credentials, permissions, enrollments and settings stay in place. The terminal, files and other built-in tools are ready on first start. Termix restores signed copies of the old plugins you used. Plugins without data can stay off. As an admin, open Plugins, Installed, then expand After the update to see what came back, retry a failed download or turn a plugin back on.
 
-For a server without internet, copy `termix-old-plugins.tar` from the release to the data directory before startup, or select the file in the After the update notice in Installed. Leave it packed. If you use OPKSSH offline, also provision its [verified helper binary](/plugins/opkssh) before starting the new image. Termix checks each package signature.
+For a server without internet, copy `termix-old-plugins.tar` from the release to the data directory before startup, or select the file in the After the update notice in Installed. Leave it packed. If you use OPKSSH offline, also provision its [helper program](/guide/opkssh#the-opkssh-program) before starting the new image. Termix checks each package signature.
+
+### Built in features
+
+The plugins below are built into Termix now. There is nothing to install, and your saved settings, hosts and data carry over.
+
+| Before                             | Now                                                                                           |
+| ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| OPKSSH                             | [OPKSSH](/guide/opkssh)                                                                       |
+| SSH Certificate Signer, Step CA    | [SSH certificates](/guide/ssh-certificates). Hosts move over on their own                     |
+| Secret Sources                     | [Secret manager](/guide/secret-manager)                                                       |
+| Tailscale, Warpgate                | [Tailscale SSH](/guide/tailscale-ssh), [Warpgate](/guide/warpgate)                            |
+| LDAP, Login Security               | [Login and SSO](/guide/login)                                                                 |
+| Audit Tools                        | [Audit log](/guide/audit-log)                                                                 |
+| Session Recording, Session Sharing | [Session recording](/guide/session-recording), [sharing](/guide/sharing#share-a-live-session) |
+| ACME Certificates                  | [Automatic certificate](/configure/https#automatic-certificate)                               |
+| Wake-on-LAN                        | [Wake-on-LAN](/guide/hosts#wake-on-lan)                                                       |
+| Proxmox, Cloud Providers           | [Host sources](/guide/host-sources)                                                           |
+| Web Endpoint                       | [Web pages on hosts](/guide/web-pages)                                                        |
+| Serial                             | [Serial console](/guide/terminal#serial)                                                      |
+
+RustDesk and Moonlight are part of [remote desktop](/guide/remote-desktop). The interface font choice is in [Look](/guide/looks).
+
+Some things the old plugins did are not built in:
+
+- Meeting rooms in session sharing. Share a session with several people instead.
+- Session recording command rules and live watching. Saved rules no longer run.
+- Wake-on-LAN power schedules, shutdown, network scans and custom commands. Saved schedules stop running.
+- Proxmox stats, node cards, snapshots, alerts and creating guests.
+- The cloud and Proxmox dashboard cards, and the Tailnet card.
+- The web page side panel, dashboard card, down alerts and wildcard address mode.
 
 ## Going back
 

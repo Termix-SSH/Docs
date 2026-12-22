@@ -14,7 +14,7 @@ There are four ways:
 - Press Create and give a username and password.
 - Send an [invite link](#invites).
 - Let people sign up themselves with Allow User Registration in Settings, General.
-- Sign-in methods like [Single sign-on](/guide/login) and [LDAP](/plugins/ldap) make accounts on first sign in. They can [wait for approval](#approval).
+- Sign-in methods like [Single sign-on](/guide/login) and [LDAP](/guide/login#ldap) make accounts on first sign in. They can [wait for approval](#approval).
 
 ## Invite links {#invites}
 

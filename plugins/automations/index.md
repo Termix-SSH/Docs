@@ -52,7 +52,7 @@ Automations works on its own for schedules, webhooks, commands and alerts. Other
 | Container event, control a container | [Docker](/guide/docker)             |
 | An alert comes in                    | [Alerts](/guide/alerts) 1.4.0       |
 | Control a tunnel                     | [Tunnels](/guide/tunnels)           |
-| Wake a host                          | [Wake-on-LAN](/plugins/wake-on-lan)   |
+| Wake a host                          | [Wake-on-LAN](/guide/hosts#wake-on-lan)   |
 | A fleet as the target                | [Fleets](/plugins/fleets)             |
 | Run a snippet                        | [Snippets](/guide/snippets)         |
 | Ask AI                               | [AI Assistant](/plugins/ai)           |
@@ -343,7 +343,7 @@ What the plugin's code is allowed to do. Termix shows this list before you insta
 
 Needs: [snippets](/guide/snippets) ^1.0.0.
 
-Works better with: [fleets](/plugins/fleets) ^1.0.0, [tunnels](/guide/tunnels) ^1.0.0, [docker](/guide/docker) ^1.0.0, [host-metrics](/guide/stats) ^1.0.0, [wake-on-lan](/plugins/wake-on-lan) ^1.0.0.
+Works better with: [fleets](/plugins/fleets) ^1.0.0, [tunnels](/guide/tunnels) ^1.0.0, [docker](/guide/docker) ^1.0.0, [host-metrics](/guide/stats) ^1.0.0, [wake-on-lan](/guide/hosts#wake-on-lan) ^1.0.0.
 
 ### Services
 

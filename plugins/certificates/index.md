@@ -10,7 +10,7 @@ plugin_id: "certificates"
 plugin_version: "1.1.0"
 plugin_latest: true
 ---
-Certificates manages the TLS certificates on a Linux host over SSH. Each host gets its own tab for its certbot and acme.sh certificates. For the HTTPS certificate of Termix itself, use [ACME SSL](/plugins/acme-ssl).
+Certificates manages the TLS certificates on a Linux host over SSH. Each host gets its own tab for its certbot and acme.sh certificates. For the HTTPS certificate of Termix itself, use [ACME SSL](/configure/https#automatic-certificate).
 
 ## Set up a host
 

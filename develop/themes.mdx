@@ -17,3 +17,33 @@ Use Import to load a JSON theme file. Export downloads a copy you can send to so
 Use dark or light for the base. The author field is optional. Tokens you leave out inherit the base value. Unknown tokens and invalid values are dropped. Numeric values are limited to the ranges below. Files can be up to 32 KB. For example, the link token sets the color of links. Each token maps to a CSS variable with the prefix `--tmx-`.
 
 <Tokens />
+
+## Submit a theme to everyone {#submit}
+
+Community themes live in the [Termix Registry](https://github.com/Termix-SSH/Termix-Registry) and show in Settings, Look for every Termix server.
+
+1. Make your theme and use Export in the theme editor.
+2. Fork the registry and add the file as `themes/<id>.json`. The id is lowercase letters, digits and dashes. Set `author` to your name or GitHub username.
+
+   ```json
+   {
+     "$schema": "../theme-submission-schema.json",
+     "format": 1,
+     "name": "My theme",
+     "author": "you",
+     "base": "dark",
+     "tokens": { "content": "#17211c", "accent": "#5fbf8a" }
+   }
+   ```
+
+3. Run `npm ci` and `npm run themes`. It checks every theme and updates `themes/index.json`.
+4. Commit both files and open a pull request.
+
+A theme is checked for these:
+
+- 32 KB at most
+- Only token names Termix has, each with a value of its kind and inside its limits
+- All text at least 4.5 to 1 against what it sits on. Colors that carry text or sit under it can't be see through
+- `field` differs from `content` and `frame`
+
+It shows in Termix once it is merged.

@@ -34,7 +34,7 @@ Termix must be running. The tool hands the request over through a folder in the 
 1. Run `termix-recover reset-second-factor <username>`.
 2. The admin signs in with their password and sets up a new second factor.
 
-If Login Security requires a second factor, they are asked to set one up right after signing in.
+If a [login rule](/guide/login#login-rules) requires two-step login, they are asked to set one up right after signing in.
 
 ## An admin forgot their password
 
@@ -45,7 +45,7 @@ Another admin can reset it in Settings, Users. If there is no other admin and pa
 1. Run `termix-recover revoke-sessions --all` to sign everyone out, including the attacker.
 2. Run `termix-recover reset-second-factor <username>` for the taken account, then reset its password.
 3. In Settings, API keys, revoke every key you don't recognize. In Settings, Users, remove admins you didn't add.
-4. Read the [audit log](/guide/audit-log) from the time it started. Run the audit log check from [Audit Tools](/plugins/audit-tools) and compare a head you saved before, so you know the log itself wasn't changed.
+4. Read the [audit log](/guide/audit-log) from the time it started. Run Check log in [the audit log](/guide/audit-log) and compare a hash you saved before, so you know the log itself wasn't changed.
 5. Check the Plugins tab for plugins, access or registries you didn't add.
 6. Rotate the JWT secret and, if the server itself may have been reached, the encryption keys. See [rotate keys](/security/data-and-keys#rotate-keys).
 
@@ -53,4 +53,4 @@ Another admin can reset it in Settings, Users. If there is no other admin and pa
 
 - Keep more than one admin, and turn on the [admin wait](/security/your-server#admin-wait). A new admin, turning off password login or a plugin with dangerous access then waits, and the other admins can cancel it.
 - Set up an [alert channel](/guide/alerts) for every admin, so the security alerts reach you outside Termix.
-- Download the audit log head now and then with [Audit Tools](/plugins/audit-tools) and keep it somewhere else.
+- [Download the newest audit log hash](/guide/audit-log) now and then and keep it somewhere else.

@@ -4,7 +4,7 @@ title: Remote desktop
 
 # Remote desktop
 
-Enable RDP, VNC or Telnet in the host editor. Save the connection, then pick the protocol from the host. Use RDP for a Windows desktop or VNC for a machine running a VNC server.
+Enable RDP, VNC, RustDesk, Moonlight or Telnet in the host editor. Save the connection, then pick the protocol from the host. Use RDP for a Windows desktop or VNC for a machine running a VNC server.
 
 The toolbar groups keyboard and display controls and has a disconnect button. In full screen, move the pointer to the top to bring the toolbar back.
 
@@ -25,21 +25,38 @@ VNC supports password logins, VeNCrypt (TLS and X509, with or without a username
 
 Telnet logs in for you when the host has a username and password, by watching for the login and password prompts. The prompts, a success pattern and a failure pattern can be changed per host. Select text to copy it, and paste with Ctrl+Shift+V, Shift+Insert or a middle click.
 
-## Recording
+## RustDesk
 
-With [Session Recording](/plugins/session-recording) on, turn on recording for a host and every RDP, VNC and Telnet session is saved as a video you can play back in Termix. Recordings are kept in `/app/data/plugin-data/remote-desktop/session_recordings/guacamole` unless `GUACD_RECORDING_BACKEND_PATH` says otherwise, and Session Recording takes its own copy when a session ends.
+RustDesk opens a machine by its ID, through the public server or your own, or by direct IP. Turn on RustDesk for the host and enter its ID. Leave the password empty to have someone accept the session on the device. A 2FA code is asked for each session and never saved.
 
-To record only part of a session, use Record in the toolbar. It starts a recording right away, beginning with what is
-on the screen, and Stop recording saves it. Only the person who opened the session can use it, and it needs Session
-Recording and the built-in engine (not an external guacd).
+- Own server: set ID server, relay server and key on the host, or for everyone in Settings, Connections, Remote desktop, under Advanced. The key is the one in your server's `id_ed25519.pub`.
+- Direct IP: turn on Direct IP access in the host, and direct IP access in RustDesk on the device. RustDesk never encrypts these sessions, so Termix refuses them until Allow unencrypted sessions is on. Only use this over a network you trust, like a VPN.
+- Browsers only play RustDesk video over https or on localhost.
+- There is no file transfer or drive for RustDesk.
 
-When an admin makes recording required in Session Recording, every session is recorded with the whole screen and keys, the Record button can't stop it, and VNC sessions use the built-in engine even with an external guacd, since guacd can't record VNC. A host with its own guacd keeps it.
+Quick Connect takes a RustDesk ID or an address. An address means direct IP.
 
-With the `remote-desktop.monitor` permission (admins at first), Session Recording's auditors can watch everyone's sessions read only and end them.
+## Moonlight
 
-## Wake on LAN
+Moonlight streams a PC running [Sunshine](https://github.com/LizardByte/Sunshine) through your own [Moonlight Web](https://github.com/MrCreativ3001/moonlight-web-stream) server.
 
-With [Wake-on-LAN](/plugins/wake-on-lan) on, a sleeping host can be woken from its connect screen.
+1. Run a Moonlight Web server.
+2. An admin opens Settings, Connections, Remote desktop, under Advanced, and enters its address and an admin username and password there. For a self-signed certificate, turn on Ignore Moonlight Web certificate.
+3. On a host, turn on Moonlight under More protocols. Pick the PC, or press Add this host to Moonlight Web.
+4. Press Pair and type the PIN in Sunshine's web UI. Newer Sunshine also asks which device. Pressing Pair again shows the same PIN while it is still waiting.
+5. Pick the app and save.
+
+Bitrate, frame rate, transport and Sunshine port are under Advanced. Everyone who can open remote desktop sessions can stream any PC paired on that server. Adding and pairing PCs needs the Set up Moonlight PCs permission.
+
+The page comes through Termix, but WebRTC video goes straight between your browser and Moonlight Web, so its UDP ports must be reachable. If they are not, set Transport to WebSockets to send everything through Termix. Moonlight is not in Quick Connect and streams can't be recorded.
+
+## Recording {#recording}
+
+RDP, VNC, Apple Remote Desktop, Telnet and RustDesk sessions can be recorded. See [session recording](/guide/session-recording). With an external guacd, set up the recording path below.
+
+## Wake on LAN {#wake-on-lan}
+
+A sleeping host can be woken before connecting. See [Wake-on-LAN](/guide/hosts#wake-on-lan).
 
 ## External guacd (optional)
 

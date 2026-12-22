@@ -15,7 +15,7 @@ Termix keeps its local files in `/app/data` in Docker, `db/data` when you run fr
 | `.env`                | The keys Termix made on first boot. Without them the database can't be opened. |
 | `plugins/`            | Installed plugins and their files.                                             |
 | `ssl/`                | The HTTPS certificate, if you use one.                                         |
-| `session_recordings/` | Recordings, if you use [Session Recording](/plugins/session-recording).        |
+| `plugin-data/`        | Feature and plugin files, like [session recordings](/guide/session-recording). |
 | `db-*-backup.sqlite*` | The SQLite copy made before an upgrade and its metadata, if present.           |
 
 ## Back up

@@ -4,7 +4,20 @@ title: Terminal
 
 # Terminal
 
-Click a host to open its shell. Check the fingerprint when you connect for the first time. Press Side list in the host tool row or Ctrl+Shift+L. Pick Snippets, Macros or History. Each list acts on that terminal. With Session Sharing installed, choose Share from the terminal menu. With Session Recording installed, recording starts from the host editor switch or an admin rule. Wake-on-LAN adds Wake to the host menu. The terminal menu also holds image upload and tmux detach.
+Click a host to open its shell. Check the fingerprint when you connect for the first time. Press Side list in the host tool row or Ctrl+Shift+L. Pick Snippets, Macros or History. Each list acts on that terminal. Share and Record are in the session's tools. See [sharing a session](/guide/sharing#share-a-live-session) and [session recording](/guide/session-recording). The terminal menu also holds image upload and tmux detach.
+
+## Serial console {#serial}
+
+Use a serial cable or USB adapter to reach a router, switch or board plugged into your computer. Open Quick Connect, pick Serial, choose the port and speed, and connect. Data bits, stop bits, parity and flow control are under Advanced. Most network gear uses 9600 baud, 8 data bits, no parity and 1 stop bit. Garbled text usually means the wrong speed.
+
+The session opens in the normal terminal. The menu in the bottom bar, labeled like 9600 8N1, has send break, local echo and what Enter sends. When the cable is unplugged, the page shows why and offers Reconnect.
+
+| Where       | What you need                                                                                                                 |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Browser     | Chrome, Edge or Firefox 151 and newer, over https or on localhost. 5 and 6 data bits and software flow control are not there. |
+| Desktop app | Any port on your computer. On Linux your user must be in the `dialout` group.                                                 |
+
+The server never opens its own ports. Serial is not on phones, and serial ports are not saved as hosts.
 
 ## Sessions that survive
 

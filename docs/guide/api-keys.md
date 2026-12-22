@@ -38,4 +38,4 @@ See the [API reference](/api) for every route. Each plugin's routes are listed u
 
 Press Revoke next to a key. It stops working at once.
 
-With the [Login Security](/plugins/login-security) plugin, everyone can see the keys made for them in Sessions and keys, with when each was last used, and revoke one or all of them.
+Admins can see and revoke API keys in Settings, Security.

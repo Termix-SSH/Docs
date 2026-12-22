@@ -64,4 +64,4 @@ Someone with these permissions who is not an admin still can't touch an admin's 
 
 ## From SSO or LDAP
 
-The [Single sign-on](/guide/login) and [LDAP](/plugins/ldap) plugins can map groups from your identity provider to Termix roles, so roles follow the directory. A group mapped to `admin` makes the user an admin, and removing them from it removes admin at their next sign in.
+[Single sign-on](/guide/login) and [LDAP](/guide/login#ldap) can map groups from your identity provider to Termix roles, so roles follow the directory. A group mapped to `admin` makes the user an admin, and removing them from it removes admin at their next sign in.

@@ -12,7 +12,7 @@ plugin_latest: true
 ---
 Privileged Access keeps your most important hosts closed until someone approves. Mark a host as privileged and every SSH and remote desktop session to it needs approved access: a user asks with a reason and the hours they need, an approver says yes or no, and the access ends on its own.
 
-It works with [Session Recording](/plugins/session-recording), which can make recording required on privileged hosts, and with [Audit Tools](/plugins/audit-tools), which sends every request and decision to your SIEM or ticket system.
+It works with [Session Recording](/guide/session-recording), which can make recording required on privileged hosts, and with [Audit Tools](/guide/audit-log), which sends every request and decision to your SIEM or ticket system.
 
 ## Mark a host as privileged
 

@@ -11,7 +11,7 @@ description: What to turn on in your own Termix, and how sessions, alerts and th
 - Turn off Allow User Registration unless you want strangers to make accounts. Use [invite links](/guide/users#invites) instead.
 - Give people the least they need. Use a [role](/guide/roles) like Helpdesk or Auditor instead of making them an admin, and [turn off accounts](/guide/users#disable) of people who leave.
 - Check [access review](/guide/access-review) now and then for shares nobody needs any more.
-- Turn on a second factor with the [TOTP](/guide/login) or [Passkeys](/guide/login) settings.
+- Turn on a second factor with the [TOTP](/guide/login) or [Passkeys](/guide/login) settings, or require it with [login rules](/guide/login#login-rules).
 - Back up the data folder and keep the backup private. It holds the keys.
 - Only install plugins you trust. Read what a plugin can do before you install it.
 - Keep the server keys out of the data folder if you can. See [Data and keys](/security/data-and-keys#keys).
@@ -22,7 +22,7 @@ Every sign in makes a session. Admins see all of them in Settings, Sessions and 
 
 The database only keeps a hash of each session token, so a stolen copy of it holds no working sign ins. Ending a session also closes its open terminals and other live connections within a few seconds.
 
-With the [Login Security](/plugins/login-security) plugin, every user sees their own sessions and API keys in Sessions and keys, with when each was last used, and can end them. Admins can sign everyone out at once there and revoke every API key. It can also alert people when their account signs in from a device it has not seen before.
+Idle sign out, two-step login and alerts for new devices are [login rules](/guide/login#login-rules) in Settings, Login.
 
 API keys act as the user who owns them. A new key is read only and lasts 90 days unless you pick more. See [API keys](/guide/api-keys).
 
@@ -47,7 +47,7 @@ On a server with two or more admins, dangerous changes can wait before they appl
 - turning off password login or a sign in plugin
 - turning on, or giving access to, a plugin that can read saved logins or server secrets, run programs, act as other users or change sign in
 
-It is off by default and does nothing with one admin. Turn it on in Admin wait from the [Login Security](/plugins/login-security) plugin, or set `TERMIX_ADMIN_HOLD_MINUTES` on the server. With the variable set, nobody can change it from inside Termix. Turning it off or making it shorter waits too.
+It is off by default and does nothing with one admin. Turn it on in Settings, Security, in the Server block under Advanced, or set `TERMIX_ADMIN_HOLD_MINUTES` on the server. With the variable set, nobody can change it from inside Termix. Turning it off or making it shorter waits too. While a change waits, it is listed in Settings, Security, where other admins can cancel it.
 
 ## Audit log
 

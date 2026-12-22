@@ -41,6 +41,23 @@ When many hosts are shared with you in one folder, set your login once with the 
 
 Share Folder shares every host in it. The share also stays on the folder: a host you add to it later, or move into it, gets the same access. Stop inheriting removes that rule for future hosts.
 
+## Share a live session {#share-a-live-session}
+
+Share is in the tools of a terminal, RDP, VNC, Apple Remote Desktop, Telnet or RustDesk session. It shows the session to someone else while it is running.
+
+1. Pick who: anyone with the link, or a Termix user.
+2. Pick View only or Control. View only is the default. With Control they can type and click like you.
+3. Pick how long, from 15 minutes to 7 days. One hour is the default.
+4. For a link, you can set a password. Create the link and copy it. It is only shown once.
+
+The bottom bar says how many people are watching. End cuts everyone off at once. A share also ends when its time runs out. Sessions shared with you are listed on the Hosts page, and a user you share with needs no access to the host. Guests get no clipboard, files or drives. Serial, the local terminal, Quick Connect, Moonlight and VM consoles can't be shared.
+
+Admins turn sharing on and set a Public URL for guest links in Settings, Data, Session sharing. Each host also has a switch. Shares and joins are written to the audit log.
+
+RustDesk guests need https or localhost for the video. A guest on a phone with control of a remote desktop can tap but has no on screen keyboard.
+
+Share links from 26.12 keep working. Sharing stays off if the Session Sharing plugin was off or not installed. Meeting rooms are not part of it.
+
 ## Credentials
 
 Credentials have their own sharing. See [credentials](/guide/credentials#share).

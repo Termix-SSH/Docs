@@ -19,15 +19,19 @@ Use Test to check the connection before saving. Save keeps the host in your list
 
 Pick one method under Auth method. Termix uses only that one.
 
-| Method            | Use it for                                                                        |
-| ----------------- | --------------------------------------------------------------------------------- |
-| Password          | A password typed in here.                                                         |
-| Key               | An SSH private key pasted or uploaded here. Termix can make a key pair for you.   |
-| Stored Credential | A [credential](/guide/credentials) many hosts share.                              |
-| SSH Agent         | Keys from an agent available to the computer or server making the SSH connection. |
-| None              | The server needs no sign in, or it asks interactively.                            |
+| Method            | Use it for                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| Password          | A password typed in here.                                                                  |
+| Key               | An SSH private key pasted or uploaded here. Termix can make a key pair for you.            |
+| Stored Credential | A [credential](/guide/credentials) many hosts share.                                       |
+| SSH Agent         | Keys from an agent available to the computer or server making the SSH connection.          |
+| None              | The server needs no sign in, or it asks interactively.                                     |
+| OPKSSH            | A short-lived certificate from your identity provider. See [OPKSSH](/guide/opkssh).        |
+| SSH certificate   | Signed by Vault, OpenBao or step-ca. See [SSH certificates](/guide/ssh-certificates).      |
+| Secret manager    | A password or key from your password manager. See [secret manager](/guide/secret-manager). |
+| Tailscale         | Nothing saved. See [Tailscale SSH](/guide/tailscale-ssh).                                  |
 
-Plugins add more, like short-lived certificates from [Vault](/plugins/vault), [Step CA](/plugins/step-ca) or [OPKSSH](/plugins/opkssh).
+Plugins can add more. Hosts behind a [Warpgate](/guide/warpgate) bastion sign in with their usual login.
 
 Other useful switches:
 
@@ -64,6 +68,21 @@ Start the agent and load the key before connecting. An explicit path takes prior
 A Termix backend running in WSL uses Linux socket paths. It cannot use the Windows-only `pageant` identifier or a Windows named pipe directly. The Windows desktop app connecting locally uses the Windows agent instead; opening the server's web UI from Windows does not change where the backend runs.
 
 If Termix reports that `SSH_AUTH_SOCK` is not set, supply the correct agent value or start Termix with that variable available. If it reports a missing socket, check the path in the environment where the connection starts. Agent authentication and SSH Agent Forwarding are separate settings; forwarding is only needed when the remote host must use your agent for another connection.
+
+## Wake-on-LAN {#wake-on-lan}
+
+Termix can turn on a host that is off. In the host form, open Advanced settings, Network:
+
+| Field                  | What it is                                                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| MAC address            | Needed to wake the host. It is filled in when you open a terminal to it, except for containers and many VMs. |
+| Broadcast address      | Where the wake packet is sent.                                                                               |
+| Wake through           | Another SSH host on the same network, for when Termix can't reach it. It needs `python3` or `perl`.          |
+| Wake before connecting | Terminal and remote desktop wake the host and wait for it.                                                   |
+
+Docker installs usually need Wake through, because the container can't broadcast on your network. Turn on Wake-on-LAN in the machine's BIOS and network card too.
+
+Wake is in the host menu under More, on the Overview of an offline host and on the screen when a connection fails. A job in the bottom bar says when the host is up, and gives up after 5 minutes. You need connect access to the host, and to the other host when you wake through one, and the `wake-on-lan.send` permission. Saved UDP ports and SecureON passwords from 26.12 keep working.
 
 ## Folders and sub-hosts
 

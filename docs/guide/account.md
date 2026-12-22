@@ -18,7 +18,7 @@ Your username, role, how you sign in and the Termix version. Delete Account remo
 
 ## Sign in methods
 
-Other sign-in options include [Single sign-on](/guide/login) (OpenID Connect, GitHub, Google), [LDAP](/plugins/ldap) and [Termix Identity](/plugins/termix-identity). Admins turn these on. An admin can also link an SSO or LDAP account to a local one, so both work.
+Other sign-in options include [Single sign-on](/guide/login) (OpenID Connect, GitHub, Google), [LDAP](/guide/login#ldap) and [Termix Identity](/plugins/termix-identity). Admins turn these on. An admin can also link an SSO or LDAP account to a local one, so both work.
 
 If you sign in with SSO or LDAP, use `$external.username` as a host's username to fill in the name you signed in with.
 

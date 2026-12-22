@@ -7,6 +7,10 @@ description: Move hosts in and out of Termix.
 
 Open Hosts and use Import and export. The forms open inside the Hosts page.
 
+## Sources
+
+Sources import machines from Proxmox, cloud accounts, Tailscale or Headscale and keep them in sync. Open Sources on the Import and export page. See [host sources](/guide/host-sources).
+
 ## Export
 
 Choose Export, then pick what to include.
