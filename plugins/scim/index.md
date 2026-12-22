@@ -95,10 +95,6 @@ What the plugin's code is allowed to do. Termix shows this list before you insta
 | `db:own` | Low | Store its own data. Kept in its own tables, separate from other plugins. |
 | `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/scim/scim-provisioning-api).
-
 ### Platforms
 
 Linux, Windows, macOS

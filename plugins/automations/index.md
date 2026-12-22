@@ -364,10 +364,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | `wake-on-lan.send` | ^1.0.0 | yes |
 | `ai.tasks` | ^1.0.0 | yes |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/automations/automations-api).
-
 ### Platforms
 
 Linux, Windows, macOS

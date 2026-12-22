@@ -130,10 +130,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `object-storage.files` | 1.0.0 | `object-storage.view` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/object-storage/object-storage-api).
-
 ### Platforms
 
 Linux, Windows, macOS

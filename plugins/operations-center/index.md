@@ -178,8 +178,6 @@ What the plugin's code is allowed to do. Termix shows this list before you insta
 
 ### API
 
-The plugin's HTTP routes are in the [API reference](/api/operations-center/operations-center-api).
-
 
 ## Changelog {#changelog}
 

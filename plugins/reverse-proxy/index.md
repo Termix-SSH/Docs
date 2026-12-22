@@ -170,10 +170,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `reverse-proxy.endpoints` | 1.0.0 | `reverse-proxy.access` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/reverse-proxy/reverse-proxy-api).
-
 ### Platforms
 
 Linux, Windows, macOS

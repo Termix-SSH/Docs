@@ -136,10 +136,6 @@ What the plugin's code is allowed to do. Termix shows this list before you insta
 | `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
 | `kv:own` | Low | Remember small settings. Kept separate from other plugins. |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/git/git-api).
-
 ### Platforms
 
 Linux, Windows, macOS

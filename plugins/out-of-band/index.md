@@ -168,10 +168,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `out-of-band.power` | 1.0.0 | `out-of-band.power` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/out-of-band/out-of-band-api).
-
 ### Platforms
 
 Linux, Windows, macOS

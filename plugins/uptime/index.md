@@ -235,10 +235,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `uptime.access` | 1.0.0 | `uptime.view` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/uptime/uptime-api).
-
 ### Platforms
 
 Linux, Windows, macOS

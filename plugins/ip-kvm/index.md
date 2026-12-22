@@ -143,10 +143,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `ip-kvm.power` | 1.0.0 | `ip-kvm.power` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/ip-kvm/ip-kvm-api).
-
 ### Platforms
 
 Linux, Windows, macOS

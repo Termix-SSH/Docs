@@ -169,10 +169,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | `kubernetes.workloads` | 1.0.0 | `kubernetes.use` |
 | `kubernetes.events` | 1.0.0 | `kubernetes.use` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/kubernetes/kubernetes-api).
-
 ### Platforms
 
 Linux, Windows, macOS

@@ -147,10 +147,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `sessions.live` | ^1.0.0 | no |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/session-sharing/session-sharing-api).
-
 ### Platforms
 
 Linux, Windows, macOS

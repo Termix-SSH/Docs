@@ -220,10 +220,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `out-of-band.power` | ^1.0.0 | yes |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/wake-on-lan/wake-on-lan-api).
-
 ### Platforms
 
 Linux, Windows, macOS

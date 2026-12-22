@@ -201,10 +201,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `fleets.access` | 1.0.0 | `fleets.view` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/fleets/fleets-api).
-
 ### Platforms
 
 Linux, Windows, macOS

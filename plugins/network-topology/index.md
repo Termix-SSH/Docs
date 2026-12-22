@@ -78,10 +78,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `network-topology.graph` | 1.0.0 | `network-topology.use` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/network-topology/network-topology-api).
-
 ### Platforms
 
 Linux, Windows, macOS

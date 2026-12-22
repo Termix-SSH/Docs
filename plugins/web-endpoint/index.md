@@ -138,10 +138,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | `tunnels.access` | ^1.0.0 | no |
 | `reverse-proxy.endpoints` | ^1.0.0 | yes |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/web-endpoint/web-endpoint-api).
-
 ### Platforms
 
 Linux, Windows, macOS

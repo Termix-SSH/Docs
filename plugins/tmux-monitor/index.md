@@ -110,10 +110,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `tmux.sessions` | 2.0.0 | `tmux-monitor.use` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/tmux-monitor/tmux-monitor-api).
-
 ### Platforms
 
 Linux, Windows, macOS

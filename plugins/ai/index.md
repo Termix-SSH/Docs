@@ -612,10 +612,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | `automations.access` | ^1.0.0 | yes |
 | `homepage.items` | ^1.0.0 | yes |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/ai/ai-assistant-api).
-
 ### Platforms
 
 Linux, Windows, macOS

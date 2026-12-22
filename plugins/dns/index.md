@@ -165,10 +165,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `dns.records` | 1.0.0 | `dns.manage` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/dns/dns-api).
-
 ### Platforms
 
 Linux, Windows, macOS

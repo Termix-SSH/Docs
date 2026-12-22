@@ -115,10 +115,6 @@ What the plugin's code is allowed to do. Termix shows this list before you insta
 | `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
 | `hosts:read` | Low | See your host list. Names and addresses for hosts you can already see. |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/cloud-providers/cloud-providers-api).
-
 ### Platforms
 
 Linux, Windows, macOS

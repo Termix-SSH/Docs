@@ -131,10 +131,6 @@ What the plugin's code is allowed to do. Termix shows this list before you insta
 | `secrets:own` | Low | Store its own secrets. Encrypted by Termix. The plugin never holds the key. |
 | `ui:surface` | Low | Add its own screens. Tabs, panels and settings you can hide later. |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/network-devices/network-devices-api).
-
 ### Platforms
 
 Linux, Windows, macOS

@@ -164,10 +164,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `ups-manager.access` | 1.0.0 | `ups-manager.use` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/ups-manager/ups-manager-api).
-
 ### Platforms
 
 Linux, Windows, macOS

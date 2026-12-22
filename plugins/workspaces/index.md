@@ -88,10 +88,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `workspaces.saved` | 1.0.0 | `workspaces.use` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/workspaces/workspaces-api).
-
 ### Platforms
 
 Linux, Windows, macOS

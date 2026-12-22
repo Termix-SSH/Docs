@@ -208,10 +208,6 @@ Services are how plugins call each other. Plugin authors can use these.
 | --- | --- | --- |
 | `security-center.access` | 1.0.0 | `security-center.use` |
 
-### API
-
-The plugin's HTTP routes are in the [API reference](/api/security-center/security-center-api).
-
 ### Platforms
 
 Linux, Windows, macOS
