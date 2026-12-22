@@ -17,6 +17,24 @@ A new install asks how you want to start:
 
 The app then asks once whether to share anonymous usage statistics. It stays off until you answer. See [usage statistics](/privacy#mobile-app).
 
+## Finding your way
+
+On a phone there are five tabs at the bottom: Home, Hosts, Sessions, Tools and Settings. Search, notifications and the account switcher are in the strip on top.
+
+On a tablet and an open iPhone Duo there is a sidebar on the left instead. It has Find anything, your pinned pages and every host, with its open sessions under it. Pin a tool from its menu on the Tools page. Hiding the sidebar leaves a narrow column of icons. A status bar at the bottom shows the host in front and the connections, tunnels and file transfers that keep running. Tap one to go there or stop it.
+
+Find anything searches your hosts, snippets, actions, settings and pages.
+
+## Look
+
+The app looks like Termix on the web and desktop. Under Settings, Look you pick:
+
+- System, Dark, Light or one of 13 more themes
+- An accent color of your own, or the one that comes with the theme
+- Language, text size and density
+
+When you link a server, the app uses the theme and accent color you picked there. Picking one on the phone wins. Same as, followed by the server's name, goes back to the server's look. The phone has no theme editor, so make your own themes in the web app.
+
 ## This device
 
 This device is the account the app always has. Its hosts, logins and snippets are kept in an encrypted database on the phone, and nothing is sent anywhere.
@@ -42,7 +60,7 @@ Host export and import, with or without passwords and keys, is under Settings, B
 
 ## Accounts
 
-Link as many servers as you like. Each one is its own account, with its own encrypted copy on the phone when the server has the Sync plugin. Switch between them at the top of Home and Hosts, or in Settings, Accounts. Open tabs keep running when you switch.
+Link as many servers as you like. Each one is its own account, with its own encrypted copy on the phone when the server has the Sync plugin. Switch between them with the account button on top of a phone or in the tablet sidebar, or in Settings, Accounts and sync. Open tabs keep running when you switch.
 
 ## Where a host connects from
 
@@ -58,7 +76,7 @@ The choice is a host setting, so it syncs with the host. If a connection fails, 
 
 ## Server features
 
-A linked server adds what the phone can't do alone, like session sharing, server side history, alerts, and plugins with no phone version. See [plugins on the phone](plugins.md).
+A linked server adds what the phone can't do alone, like server side history, alerts, actions with approvals, and the plugins installed on it. See [plugins on the phone](plugins.md).
 
 Features that need a server say so and offer to connect the host through it.
 
@@ -66,11 +84,11 @@ To share a server host with other people or roles, open its menu and tap Share w
 
 ## Language
 
-The app follows the phone's language. To pick another one, go to Settings, Appearance, Language. See [translations](../translations.md) to fix a translation or add a language.
+The app follows the phone's language. To pick another one, go to Settings, Look, Language. See [translations](../translations.md) to fix a translation or add a language.
 
 ## Background sessions
 
-On Android, open sessions keep running in the background with a notification that lists them. Settings, Notifications, Background sessions has the battery and notification settings Android needs.
+On Android, open sessions keep running in the background with a notification that lists them. Settings, Terminal, Background sessions has the battery and notification settings Android needs.
 
 iOS stops network connections soon after you leave the app. Tabs reconnect when you come back, and tmux or screen sessions pick up where they were.
 

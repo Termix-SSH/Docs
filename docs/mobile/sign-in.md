@@ -13,7 +13,7 @@ The app works behind proxies that ask you to sign in first, like Authelia, Authe
 
 The app keeps the proxy's cookie for that server, also after a restart. When the proxy session runs out, the app opens the proxy sign in again the next time you come back to it. The server and your Termix session stay as they are. If the proxy remembers you through its own SSO, that sign in is one tap.
 
-To change it later, open Settings, Sync, then Proxy. There you can also clear the proxy sign in.
+To change it later, open Settings, Accounts and sync, Sync and proxy, then Proxy. There you can also clear the proxy sign in.
 
 ### Cloudflare Access
 
@@ -34,7 +34,7 @@ The key goes into the iOS Keychain or the Android Keystore and never leaves the 
 
 ## Certificate pin
 
-Use a pin when your server has a self-signed certificate, or when you want the app to refuse any other certificate. Open Proxy and client certificate (on the address step or in Settings, Sync and proxy) and go to Certificate pin.
+Use a pin when your server has a self-signed certificate, or when you want the app to refuse any other certificate. Open Proxy and client certificate (on the address step or in Settings, Accounts and sync, Sync and proxy) and go to Certificate pin.
 
 - Read the key from the server shows the key the server sends. Check it against your server, then pin it.
 - Or paste a pin. It is the base64 SHA-256 of the server's public key, the same value as `pin-sha256`. To get it on the server:
@@ -55,7 +55,7 @@ When the phone opens an RDP host itself, it shows the computer's certificate fin
 
 ## Passkeys and security keys
 
-When the server has the [Passkeys](/guide/login) plugin on, the sign in screen shows Sign in with a passkey or security key. It opens your server's own sign in page in the phone's browser, where Face ID, a fingerprint, or a YubiKey over NFC or USB all work. The app picks up once you are in. This needs Termix 26.10.6 or newer.
+When the server has [passkeys](/guide/login) on, the sign in screen shows Sign in with a passkey or security key. It opens your server's own sign in page in the phone's browser, where Face ID, a fingerprint, or a YubiKey over NFC or USB all work. The app picks up once you are in. This needs Termix 26.11.3 or newer.
 
 The app can't use passkeys in its own screens. A passkey belongs to your server's address, and iOS and Android only allow that inside an app when the address is built into the app, which a self-hosted server can't have.
 
@@ -65,7 +65,7 @@ A security key asked for after the password works the same way through the brows
 
 The address, username, password and one time code fields work with Apple Passwords, Bitwarden, 1Password and other password managers.
 
-After you sign in with a password, the app asks once whether to keep it behind Face ID, Touch ID or your fingerprint. If the server signs you out later, tap Sign in with Face ID instead of typing the password. The password stays on the phone, locked to your biometrics. Adding a new fingerprint removes it. Turn it off under Settings, Sync.
+After you sign in with a password, the app asks once whether to keep it behind Face ID, Touch ID or your fingerprint. If the server signs you out later, tap Sign in with Face ID instead of typing the password. The password stays on the phone, locked to your biometrics. Adding a new fingerprint removes it. Turn it off under Settings, Accounts and sync, Sync and proxy.
 
 App Lock (Settings, Security) is separate: it locks the whole app. While it is on, the key to the data kept on this phone is locked by your PIN and biometrics, so the data opens only after you unlock. After five wrong PINs the app waits 30 seconds, also if you close it. If you add a new fingerprint or face, unlock with the PIN once and biometrics work again. A linked server's copy can still sync in the background while the app is locked, since it only holds what is on that server.
 
