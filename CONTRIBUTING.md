@@ -30,3 +30,13 @@ Build the SDK in the adjacent Termix checkout. Run `npm run sync:local` here, th
 ## Writing
 
 Short sentences, plain words, no em dashes. Name buttons and fields the way the app does, no bold. Tell people what to do.
+
+## Tests and license
+
+Every pull request and every push to the main or dev branch runs the type check, format check, a build that fails on broken
+links and `npm run check-links`. Run the same commands before you open a pull request. New site code is covered by these
+checks, so add to them when they would miss a mistake.
+
+By contributing you agree that your work is licensed under Apache 2.0 and that you have the right to give it, as
+[GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license)
+say.
