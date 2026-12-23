@@ -9,15 +9,19 @@ description: What Termix protects, what it does not, and where to find the rest 
 
 Termix holds the logins to your servers. A hole in Termix can be a hole in every machine it manages, so this is the part we are most careful with.
 
-| Page                                        | What is in it                                                       |
-| ------------------------------------------- | ------------------------------------------------------------------- |
-| [Secure your server](/security/your-server) | What to turn on, sessions, alerts and the audit log                 |
-| [Data and keys](/security/data-and-keys)    | How secrets are stored, the server keys and how to rotate them      |
-| [Plugin sandbox](/security/plugin-sandbox)  | How plugins are fenced in, and where the fence ends                 |
-| [Verify your download](/security/verify)    | Check that a file or image is the one Termix built                  |
-| [Signing keys](/security/signing-keys)      | The keys Termix trusts, and what happens when one leaks             |
-| [Recovery](/security/recovery)              | Getting back in, and what to do after a takeover                    |
-| [Advisories](/security/advisories)          | Report a problem, every past advisory and the people who found them |
+| Page                                           | What is in it                                                       |
+| ---------------------------------------------- | ------------------------------------------------------------------- |
+| [Secure your server](/security/your-server)    | What to turn on, sessions, alerts and the audit log                 |
+| [Data and keys](/security/data-and-keys)       | How secrets are stored, the server keys and how to rotate them      |
+| [Plugin sandbox](/security/plugin-sandbox)     | How plugins are fenced in, and where the fence ends                 |
+| [Verify your download](/security/verify)       | Check that a file or image is the one Termix built                  |
+| [Signing keys](/security/signing-keys)         | The keys Termix trusts, and what happens when one leaks             |
+| [Threat model](/security/threat-model)         | Actors, interfaces, main risks and what stops them                  |
+| [Dependencies](/security/dependencies)         | How libraries are picked and tracked, and what blocks a release     |
+| [Project secrets](/security/project-secrets)   | How the project keeps its own keys and tokens                       |
+| [OpenSSF Baseline](/security/openssf-baseline) | Where the project stands on each Baseline control                   |
+| [Recovery](/security/recovery)                 | Getting back in, and what to do after a takeover                    |
+| [Advisories](/security/advisories)             | Report a problem, every past advisory and the people who found them |
 
 ## What Termix protects against
 
@@ -53,8 +57,9 @@ Most past advisories were one of a few kinds. Each kind now has a fix that cover
 ## How it is checked
 
 - [OpenSSF Best Practices](https://www.bestpractices.dev/projects/16663): Termix holds the silver badge. Every answer and its evidence is public there.
+- [OpenSSF OSPS Baseline](/security/openssf-baseline): our own answer for every control, with what is still open.
 - [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/Termix-SSH/Termix): a weekly automatic check of how the repos are run.
-- CodeQL scans every push, zizmor checks every workflow, and Dependabot and osv-scanner watch the dependencies.
+- CodeQL scans the main branch and every pull request to it, zizmor checks every workflow, and Dependabot and osv-scanner watch the dependencies.
 - Test coverage stays above 80%.
 - Hostile plugin tests. Plugins built to attack the sandbox run on the Docker image and in the packaged desktop app, for every change to the sandbox and before every release. They try to read the database and keys, start programs, open sockets, reach private addresses, act as another user, break out of their frame and install tampered files. One attack that gets through fails the build.
 - Release gate. Every core and official plugin release must pass the scans, the permission checks, a test for every fixed advisory and the lab's test run on the exact commit it ships.

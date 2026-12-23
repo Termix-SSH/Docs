@@ -22,6 +22,22 @@ The desktop app checks updates for you. From 26.11.2 on it installs an update on
 - [GitHub CLI](https://cli.github.com/) 2.49 or newer, for `gh attestation verify`. Sign in once with `gh auth login`.
 - [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) 2.5 or newer, for the checksum file and Docker images.
 
+## Who should have built it
+
+A good check names who made the file, not only that it is unchanged. Termix releases are built and signed only by GitHub Actions workflows in the Termix-SSH organization, started by a maintainer. The signing identity is the workflow, issued by `https://token.actions.githubusercontent.com`:
+
+| What                                | Workflow that signs it, in `.github/workflows/`     |
+| ----------------------------------- | --------------------------------------------------- |
+| Desktop files and portable archives | `Termix-SSH/Termix`, `electron.yml`                 |
+| Flatpak bundles                     | `Termix-SSH/Termix`, `flatpak.yml`                  |
+| `SHA256SUMS`                        | `Termix-SSH/Termix`, `release.yml`                  |
+| Docker images                       | `Termix-SSH/Termix`, `docker.yml`                   |
+| Plugin SDK release files            | `Termix-SSH/Termix`, `publish-sdk.yml`              |
+| Mobile files                        | `Termix-SSH/Mobile`, `app.yml`                      |
+| Plugins made by the Termix team     | `Termix-SSH/Termix-Registry`, its release workflows |
+
+`gh attestation verify` prints the signer workflow and the source commit. To require one, add `--signer-workflow`, like `--signer-workflow Termix-SSH/Mobile/.github/workflows/app.yml`. Releases are started by a maintainer, betas also by a weekly schedule. Who has that right is in [governance](https://github.com/Termix-SSH/.github/blob/main/GOVERNANCE.md).
+
 ## Desktop app, portable archives and Flatpak bundles
 
 Download the file from the [releases page](https://github.com/Termix-SSH/Termix/releases), then:
@@ -88,7 +104,7 @@ docker buildx imagetools inspect ghcr.io/termix-ssh/termix:latest --format '{{ j
 
 To pin an install, use the digest that `cosign verify` checked, like `ghcr.io/termix-ssh/termix@sha256:...`.
 
-The server's dependency list is also in the image at `/app/sbom.cdx.json` and on each release as `termix_sbom.cdx.json`.
+The server's dependency list is also in the image at `/app/sbom.cdx.json`. Each release has `termix_sbom.cdx.json`, and from 27.1.0 it also lists the libraries the web app and desktop app are built from. Mobile releases have one from 2.2.0.
 
 ### Rebuild the image yourself
 
@@ -140,6 +156,7 @@ The Android and iOS files on the [mobile releases page](https://github.com/Termi
 
 ```bash
 gh attestation verify termix_android.apk --repo Termix-SSH/Mobile
+gh attestation verify termix_ios.ipa --repo Termix-SSH/Mobile
 ```
 
 Builds from Google Play and the App Store are signed by the stores.
