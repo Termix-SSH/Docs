@@ -17,7 +17,6 @@ Recorded:
 Not recorded:
 
 - Moonlight streams
-- VNC and Apple Remote Desktop through a host's own guacd
 - The native Windows RDP window
 
 Remote desktops are saved as video. Keys people type are only kept when you choose it, because they can include passwords. Clipboard text is not part of a desktop recording.
@@ -42,8 +41,6 @@ Open Settings, Data, Session recording. The last five are under Advanced.
 | Folder                           | Where new recordings go. It is checked when saved.                                                                |
 | Encrypt recordings               | On by default.                                                                                                    |
 | Alert when a recording is opened | Tells auditors when someone watches or downloads one.                                                             |
-
-When recording is required, VNC uses the built-in engine even with an external guacd, because guacd can't record VNC. A host with its own guacd keeps it.
 
 Serial sessions in a browser are recorded by the page itself, so requiring recording there depends on the browser. A recording that is cut short, for example by a full disk, says why.
 

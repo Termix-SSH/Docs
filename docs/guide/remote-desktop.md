@@ -11,11 +11,11 @@ The toolbar groups keyboard and display controls and has a disconnect button. In
 ## RDP
 
 - Security modes: Any (the server picks), NLA, TLS, NLA extended and Hyper-V console (VMConnect, with the VM id as the preconnection blob). Legacy RDP security is not supported and uses TLS instead.
-- RD Gateway needs an [external guacd](#external-guacd-optional). Hosts with gateway settings use it automatically once one is set up.
+- RD Gateway works over HTTPS, with the gateway's own login or the host's. A gateway certificate no authority signed is shown to you once and remembered for that host.
 - Ignore certificate errors accepts a self-signed certificate. With it off, the certificate must be trusted by the Termix server.
 - Resize method: Display update resizes the remote screen as the window changes. Reconnect opens a fresh connection at the new size, for servers without display updates.
 - Keyboard layout should match the layout set on the remote machine. Characters it can't type are sent as Unicode.
-- The graphics pipeline works without H.264. A server that only allows H.264 (AVC420 or AVC444), like some KDE versions, needs an [external guacd](#external-guacd-optional) built with H.264.
+- Graphics picks Auto, H.264 or Compatible. Auto uses H.264 when the server has it and your browser can play it.
 
 ## VNC
 
@@ -52,35 +52,16 @@ The page comes through Termix, but WebRTC video goes straight between your brows
 
 ## Recording {#recording}
 
-RDP, VNC, Apple Remote Desktop, Telnet and RustDesk sessions can be recorded. See [session recording](/guide/session-recording). With an external guacd, set up the recording path below.
+RDP, VNC, Apple Remote Desktop, Telnet and RustDesk sessions can be recorded. See [session recording](/guide/session-recording).
 
 ## Wake on LAN {#wake-on-lan}
 
 A sleeping host can be woken before connecting. See [Wake-on-LAN](/guide/hosts#wake-on-lan).
 
-## External guacd (optional)
+## If you ran your own guacd {#external-guacd-optional}
 
-Termix can still send sessions to an [Apache guacd](https://guacamole.apache.org/) you run yourself. Turn on Use an external guacd in Settings, Remote Desktop, or set `REMOTE_DESKTOP_ENGINE=guacd`. A host can also use its own guacd under guacd Proxy in the host editor; only admins can set it.
+Since Termix 27.1 an external guacd is not used any more. Termix runs every session itself, and hosts that used guacd open with no edit.
 
-```yaml
-termix:
-  environment:
-    REMOTE_DESKTOP_ENGINE: "guacd"
-    GUACD_HOST: "guacd"
-    GUACD_TUNNEL_HOST: "termix"
-    GUACD_RECORDING_PATH: "/termix-data/plugin-data/remote-desktop/session_recordings/guacamole"
-
-guacd:
-  image: guacamole/guacd:1.6.0
-  volumes:
-    - termix-data:/termix-data
-```
-
-These only apply to an external guacd:
-
-- `GUACD_HOST`, `GUACD_PORT` or `GUACD_URL`: where guacd listens. Don't publish its port.
-- `GUACD_TUNNEL_HOST`: the address guacd uses to reach Termix for jump hosts (the Termix container's name in Compose). In Kubernetes it defaults to the pod IP.
-- `GUACD_RECORDING_PATH`: where guacd writes recordings, inside the guacd container. It must be the same folder Termix reads.
-- `GUACD_DRIVE_PATH`: where guacd keeps RDP drive files.
-
-If guacd connects from a different address than `GUACD_HOST` resolves to, put its extra addresses or subnets in `GUACD_TUNNEL_PEERS`, separated by commas. See [environment variables](/configure/environment-variables).
+- Remove the guacd container and the `GUACD_` settings, `REMOTE_DESKTOP_ENGINE` and `GUACAMOLE_ENCRYPTION_KEY`. The Termix log names the ones still set.
+- If guacd sat in a network Termix can't reach, give those hosts a [jump host](/guide/hosts) there.
+- Files people saved to the drive folder of guacd stay where they are. To keep using them, mount that folder into the Termix container and set `RDP_DRIVE_PATH` to it.
