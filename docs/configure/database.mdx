@@ -61,7 +61,7 @@ Any other value stops Termix at startup, so a typo can't quietly turn TLS off. W
 
 Even on PostgreSQL or MySQL, keep the `/app/data` volume. It holds the keys that decrypt your passwords and SSH keys, plus plugins, certificates and recordings.
 
-## Move the database {#move-the-database}
+## Move the database {#move-an-existing-install}
 
 `termix-recover move-database` moves a server to another database, between any of SQLite, PostgreSQL and MySQL. The server keeps its users, hosts, credentials and settings. The old database is only read.
 

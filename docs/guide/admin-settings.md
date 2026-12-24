@@ -43,4 +43,4 @@ Replace "Termix" on the sign in page and browser tab with your own name, a tagli
 
 ### Database {#database}
 
-Shows which database the server uses and the command to move to another one. See [moving the database](/configure/database#move-the-database).
+Shows which database the server uses and the command to move to another one. See [moving the database](/configure/database#move-an-existing-install).
