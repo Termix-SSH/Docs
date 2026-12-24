@@ -13,6 +13,8 @@ The settings below are in Settings, This device. They stay on this computer.
 
 Turn on App lock and set a PIN of at least 4 characters. You can also unlock with Touch ID or Windows Hello.
 
+![App lock screen](/img/guide/app-lock.png)
+
 Termix locks after the time without input that you pick, when the computer sleeps, or when you pick Lock now. Your sessions keep running while it is locked. On Linux, Termix is not told when only the screen locks.
 
 The lock covers a screen nobody is watching. It does not protect the files on your computer.

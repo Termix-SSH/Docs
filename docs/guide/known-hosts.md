@@ -9,6 +9,8 @@ Termix saves the key of every SSH server you trust. Known hosts shows all of the
 
 For each key you see the host, address and port, key type, SHA-256 fingerprint, when it was first trusted, when it last changed and who trusted it. Filter to Changed keys to see only keys that changed.
 
+![Known hosts](/img/guide/known-hosts.png)
+
 ## Forget a key
 
 Press Forget key. The next connection asks you to check the key again. You need edit access to the host.

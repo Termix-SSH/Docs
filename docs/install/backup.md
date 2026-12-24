@@ -38,6 +38,8 @@ Only admins can do this.
 4. Press Back up now and confirm with your password or second factor.
 5. The backup runs as a job in the bottom bar. Download the file from Backups on this server.
 
+![Full backup in Settings, Data](/img/guide/backup.png)
+
 The file is called `termix-<version>-<date>-<id>.tmxbackup`. It is saved in `/app/data/backups/server` in Docker, or `db/data/backups/server` when you run from source. Download it too, so a broken disk does not take it along.
 
 Whoever has the file and its passphrase can open every saved password in it. Nobody can reset the passphrase. Every backup is written to the audit log, and one you start by hand also sends an alert to admins.

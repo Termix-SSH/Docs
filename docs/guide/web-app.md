@@ -11,6 +11,8 @@ Termix works in a phone browser. There is also a [mobile app](/mobile).
 
 Open Termix in your browser and use Install app or Add to Home Screen. It then opens like any app. Long press its icon for Hosts, Quick Connect and Last host.
 
+![Host list on a phone](/img/guide/phone.png)
+
 If the server can't be reached, you see a page that says so. It tries again by itself. Retry tries now, and Open without this page goes to Termix as usual.
 
 ## Alerts on this device {#alerts}
