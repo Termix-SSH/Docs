@@ -10,6 +10,7 @@ const KIND_LABEL: Record<string, string> = {
   dmg: "Disk image (.dmg)",
   appimage: "AppImage",
   deb: "Debian package (.deb)",
+  rpm: "RPM package (.rpm)",
   flatpak: "Flatpak",
 };
 
