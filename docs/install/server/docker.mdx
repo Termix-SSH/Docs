@@ -119,10 +119,10 @@ For the strictest setup, run it as a fixed user on a read-only root filesystem a
       - /tmp
 ```
 
-The data volume must already belong to that user. For a named volume, run this once:
+The data volume must already belong to that user. Run this once, before you add those lines:
 
 ```bash
-docker run --rm -v termix-data:/data alpine chown -R 1000:1000 /data
+docker compose run --rm termix chown -R 1000:1000 /app/data
 ```
 
 Notes:
@@ -150,7 +150,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Back up `/app/data` first. See [updating](/install/updating).
+[Back up](/install/backup) first. See [updating](/install/updating).
 
 ## Next
 
