@@ -252,6 +252,13 @@ async function syncCore() {
       files: [path.join(dir, "src/backend/**/!(*.test).ts")],
       tags,
     });
+    // Core releases with authz.json also list the 401 and 403 answers.
+    const access = path.join(dir, "scripts/lib/openapi-access.mjs");
+    const authz = readJsonFile(path.join(dir, "authz.json"));
+    if (fs.existsSync(access) && authz) {
+      const { addAccess } = await import(pathToFileURL(access).href);
+      addAccess(spec, authz);
+    }
     writeSpec(path.join(OUT.openapi, "core.json"), spec);
   }
 
@@ -458,7 +465,7 @@ async function main() {
     JSON.stringify(community, null, 2),
   );
 
-  console.log(`done: ${plugins.length} plugins, ${community.length} community`);
+  console.log(`done: ${community.length} community plugins`);
 }
 
 await main();
