@@ -10,13 +10,15 @@ How the terminal looks and feels is set per host, in the host's Terminal section
 
 Pick a built-in theme, or make your own from Saved themes and pick each color. A background image can sit behind the text, with its own opacity.
 
+You can also bring a color scheme from iTerm2, Windows Terminal or Alacritty. Import it in Settings, Terminal and check the preview before saving.
+
 ## Font
 
 Termix ships a few monospace fonts, like Caskaydia Cove Nerd Font Mono, JetBrains Mono and Fira Code. To use another, pick Custom and type its exact name, like `MesloLGS NF`.
 
 A custom font has to be installed on the computer you use Termix from, not the server. If the name doesn't match, the terminal falls back to a plain monospace font. This is how you get a Nerd Font for prompts like Powerlevel10k.
 
-Also: font size, line height, letter spacing and minimum contrast.
+Also: font size, line height, letter spacing, minimum contrast and ligatures. Ligatures draw arrows and comparisons as one symbol, with fonts that have them. They are off by default.
 
 ## Cursor and scrollback
 
@@ -29,6 +31,14 @@ The terminal draws with WebGL, so it keeps up with heavy output like build logs.
 ## Syntax highlighting
 
 Colors IPs, paths, errors, URLs and more in the output. Pick which kinds under Highlight Categories, or turn it off.
+
+## Your own highlights {#highlights}
+
+Color words or patterns of your own, such as `ERROR` in red. Each highlight is plain text or a regex, with or without matching case, in a theme color. Regexes with lookarounds or back references are not supported. A host can add its own highlights or use only those. Watch rules can have a color too. Copied text does not change.
+
+## Keyboard protocol
+
+Turn on Enhanced keyboard protocol for a host when a program there needs to tell keys apart that a terminal normally sends the same way, like Ctrl+Enter. It uses the Kitty keyboard protocol and is off by default.
 
 ## Local echo
 

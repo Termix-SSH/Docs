@@ -5,7 +5,7 @@ description: Server-wide settings for admins.
 
 # Admin settings
 
-Open Settings and search for the setting by name. Under Server, Users and roles holds accounts, sessions, roles and access reviews. Login holds SSO providers and login rules. Connections holds server defaults for terminals, Docker stacks, metrics and remote desktop. Use Alerts and email for delivery, Usage stats for the report preview and Data for database export and import.
+Open Settings and search for the setting by name. Under Server, Users and roles holds accounts, sessions, roles and access reviews. Login holds SSO providers and login rules. Connections holds server defaults for terminals, Docker stacks, metrics and remote desktop. Security has sessions, API keys, allowed addresses, the audit log and certificates. Use Alerts and email for delivery, Usage stats for the report preview and Data for backups, the trash and the database.
 
 ## General
 
@@ -35,9 +35,12 @@ Some of these can be set with [environment variables](/configure/environment-var
 
 Replace "Termix" on the sign in page and browser tab with your own name, a tagline and a logo (PNG, JPEG or WEBP, up to 750 KB).
 
-## Database {#database}
+## Data
 
-- Export Database downloads a portable `.sqlite` copy of all hosts, credentials and settings.
-- Import Database loads one, on any database type. Use it to move between SQLite, PostgreSQL and MySQL. See [database](/configure/database#move-an-existing-install).
+- A line warns when the disk that holds the data is running low. Below 10% or 1 GB free, admins also get an alert.
+- Full backup makes a copy of the whole server, now or on a schedule. See [backup](/install/backup).
+- Keep deleted items for sets how long the [trash](/guide/hosts#trash) holds deleted hosts, credentials and folders. The default is 30 days.
 
-The export has every secret in it, decrypted.
+### Database {#database}
+
+Shows which database the server uses and the command to move to another one. See [moving the database](/configure/database#move-the-database).

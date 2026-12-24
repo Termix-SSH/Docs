@@ -38,7 +38,7 @@ If a [login rule](/guide/login#login-rules) requires two-step login, they are as
 
 ## An admin forgot their password
 
-Another admin can reset it in Settings, Users. If there is no other admin and password reset is allowed, use Forgot password on the sign in page. The reset code is written to the server log.
+Another admin can reset it in Settings, Users. If there is no other admin and password reset is allowed, use Forgot password on the sign in page. The reset code is emailed to you when the server can send email, and written to the server log otherwise.
 
 ## An admin account was taken over
 

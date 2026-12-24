@@ -30,8 +30,19 @@ A channel is somewhere outside Termix an alert can go. Add them under Channels:
 | Pushover | An application token and your user or group key.                                                       |
 | Matrix   | The homeserver URL, a room ID like `!abc:matrix.org`, and the access token of an account in the room.  |
 | Email    | One or more addresses. An admin has to set up SMTP first.                                              |
+| Browser  | Made for you when you turn on [alerts on a device](/guide/web-app#alerts).                             |
 
-Send a test checks a channel works.
+Send a test checks a channel works. A webhook or server on a private address needs Allow a private network address on the channel, and an admin has to allow that address.
+
+### Quiet hours and summaries {#quiet-hours}
+
+Each channel can have quiet hours. Only critical alerts come through then, and the rest arrive as one summary after. A channel can also send one daily or weekly summary in place of one message per alert. Critical alerts still go right away unless you turn that off, and an empty summary is not sent unless you ask for it.
+
+## Maintenance {#maintenance}
+
+To stop alerts while you work on something, open a host's menu, More, Mute alerts, or the same on a folder. Alerts, Maintenance lists what is muted. Mute for 1 hour, 4 hours, until a time, or every week. You need edit access to the host.
+
+Muted alerts are not sent or popped up, but they stay in History. Time in maintenance does not count against [online history](/guide/stats#online-history). If the trouble is still there when the mute ends, you hear about it then.
 
 ## Delivery rules
 
@@ -42,6 +53,12 @@ A rule picks which alerts go to which channels. Under Delivery rules, set:
 - Send to: one or more of your channels.
 
 Without rules, alerts only show in the inbox.
+
+A rule can repeat an alert every so many minutes, up to a number of times, until it is read or the trouble ends. If nobody reads it, it can then go to a second channel. Reading it on the web, the phone or from the link in the message stops the repeats. The link works for 7 days. If the message has no link, set the Termix address in the Alerts settings.
+
+## Alerts from hosts
+
+Termix raises a critical alert when a host's SSH key changes, once for each change. It can also alert you when many logins to a host fail. Turn on Failed logins in the host's Host Metrics settings and set how many within how many minutes. The SSH user needs to read the login log (the `adm` group), or the host needs a saved sudo password.
 
 ### Alert on SSH logins
 

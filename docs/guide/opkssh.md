@@ -38,7 +38,7 @@ Leave `redirect_uris` out. In OPKSSH it only lists localhost ports for its own l
 1. Open the host and set Auth method to OPKSSH.
 2. Connect. Sign in in the dialog that opens. The connection then carries on.
 
-Finish within five minutes, or the sign in times out and you can try again. The certificate is kept for 24 hours, so you sign in about once a day. Files, Docker and other tools use the same certificate. Open a terminal first if they ask you to.
+Finish within five minutes, or the sign in times out and you can try again. The certificate is kept for 24 hours, so you sign in about once a day. Files, Docker and other tools use the same certificate. Open a terminal first if they ask you to. To sign in again sooner, pick Forget OPKSSH sign-in from the host's menu.
 
 ## The opkssh program
 

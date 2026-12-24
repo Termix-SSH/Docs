@@ -14,6 +14,22 @@ Open Snippets from the sidebar and add one with a name and the command. Put snip
 
 A snippet can also be a Note: text that is pasted into the terminal without running, like a config block.
 
+## History {#history}
+
+History keeps the last 50 versions of a snippet. Compare one with the current text and restore it. Only people who can edit the snippet can restore.
+
+## Schedules {#schedules}
+
+A snippet can run on its own. Open its menu, pick Schedule, then Add schedule.
+
+1. Pick how often: every few minutes (5 or more), hourly, daily, weekly or a cron line.
+2. Pick where: chosen hosts, a folder or a tag. A folder or tag is looked up each time, and only hosts you can edit are used.
+3. Fill in every input, and set a time limit. The default is 10 minutes and the most is 720.
+
+Results are in Runs, under the Scheduled filter. Termix alerts you when a scheduled run fails, and again when it works. A run missed while Termix was off is skipped, and a run that would need approval fails with a reason. You can have 25 schedules. An API key limited to some hosts can't make one.
+
+A schedule of your own snippet follows its current text. A schedule of a snippet someone shared with you keeps the text it had when you made it. When the owner changes it you see Newer version available, and you choose when to use it.
+
 ## Variables
 
 Snippets can fill in parts of the command when they run:

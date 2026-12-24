@@ -40,6 +40,7 @@ For SAML, see [SAML fields](#saml-fields).
 | Group Claim                  | The claim with the user's groups, if it isn't `groups`, `roles` or `group`.                             |
 | Allowed Users                | One email per line. Empty allows everyone the provider accepts.                                         |
 | Admin Group                  | Members of this group are Termix admins. Checked on every sign in.                                      |
+| Group roles                  | One `group:role` per line. The role is added at sign in and removed at the next sign in without the group. `OIDC_ROLE_MAP` wins over this. |
 | Custom CA Certificate        | A PEM certificate, if your provider uses a private CA.                                                  |
 
 ## SAML fields
@@ -65,7 +66,7 @@ Once saved, the form also shows a Metadata URL. Identity providers that can read
 | User Identifier Attribute         | The attribute that identifies a user. Empty uses the NameID, or the email when the NameID is transient.   |
 | Email, Username, Groups Attribute | Empty tries the usual names, like `email`, `mail`, `uid`, `groups`, `memberOf` and the ADFS claim URIs.   |
 
-Allowed Users, Admin Group and group to role mappings work the same as for OIDC, with the groups from the Groups attribute.
+Allowed Users, Admin Group and Group roles work the same as for OIDC, with the groups from the Groups attribute.
 
 Sign in has to start from Termix. Logins started from the identity provider's portal are refused. Signing out of Termix does not sign people out of the SAML provider.
 

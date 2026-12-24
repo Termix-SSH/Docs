@@ -5,7 +5,7 @@ description: See who did what, and send it to a SIEM.
 
 # Audit log
 
-The audit log records sign ins, changes to hosts, credentials, users and roles, plugin installs, and what plugins do with sensitive access. Admins read it in Settings, Audit log, and so does any [role](/guide/roles) with `admin.audit.view`, like the ready made Auditor role.
+The audit log records sign ins, changes to hosts, credentials, users and roles, plugin installs, what plugins do with sensitive access, every time a saved secret is shown or exported, and sign ins or API keys refused because of their address. Admins read it in Settings, Audit log, and so does any [role](/guide/roles) with `admin.audit.view`, like the ready made Auditor role.
 
 ## Search it
 
@@ -17,7 +17,7 @@ Behind a reverse proxy, set `TRUSTED_PROXIES` so the IPs are real. See [reverse 
 
 Each entry stores a hash of the one before it, so a changed, added or removed entry breaks the chain. Termix checks it every hour and alerts every admin when it breaks. Removing the oldest entries to stay within the limits below keeps the chain valid.
 
-Press Check log to run the check now, and Download newest hash to keep a copy somewhere else. Someone who can change the database could rewrite the whole chain, and a saved hash catches that. To compare one later, send the file to the API:
+Press Check log to run the check now, and Download newest hash to keep a copy somewhere else. Someone who can change the database could rewrite the whole chain, and a saved hash catches that. To compare one later, press Compare saved hash and pick the file. From a script, send it to the API:
 
 ```bash
 curl -X POST https://termix.example.com/plugin-api/audit-tools/chain/check-head \

@@ -7,14 +7,18 @@ description: Password, second factors and your data.
 
 Open Account from your account menu, or choose Account in Settings.
 
-## Account
+## Profile
 
-Your username, role, how you sign in and the Termix version. Delete Account removes your account and everything in it, for good.
+Your display name and email. Password reset codes go to this email when the server can send email. Changing the email asks for your password.
 
 ## Security {#security}
 
-- Change Password.
+- Change your password. New ones need at least 8 characters, see [passwords](/security/your-server#passwords).
 - Add a second factor: an authenticator app with [TOTP](/guide/login), or a passkey or security key with [Passkeys](/guide/login).
+- Make [API keys](/guide/api-keys) under Access.
+- Under Access, Advanced: your open sessions and your sign in history, with the last 50 sign ins and the last 50 failed tries.
+
+Delete account removes your account and everything in it, for good.
 
 ## Sign in methods
 
@@ -24,15 +28,15 @@ If you sign in with SSO or LDAP, use `$external.username` as a host's username t
 
 ## Your data {#your-data}
 
-In Data and sync:
+Under Your data:
 
-- Export My Data downloads your hosts, credentials and settings as a `.sqlite` file.
-- Import My Data loads one back, on this server or another.
+- Export downloads your hosts, credentials and settings, only what you own.
+- Import loads such a file, on this server or another.
 
-The export has your secrets in it, decrypted. Keep it safe.
+The passwords in the file can be read by anyone who has it. Keep it safe. To copy a whole server, use a [full backup](/install/backup).
 
 In the desktop app this page also has [desktop sync](/configure/desktop-sync).
 
 ## Forgot your password
 
-If Allow Password Reset is on, use Forgot password on the sign in page. Termix prints a reset code in the server logs, so you need access to them, or an admin who has. An admin can also reset your password in Settings, Users.
+If Allow Password Reset is on, use Forgot password on the sign in page. The code is emailed to you when the server can send email and your account has an address. Otherwise it is written to the server log, so you need the logs or an admin who has them. An admin can also reset your password in Settings, Users and roles.

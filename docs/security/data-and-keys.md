@@ -9,23 +9,24 @@ description: How Termix stores secrets, the four server keys, and how to rotate 
 
 - Secrets. Passwords, SSH keys and other secrets are encrypted with AES-256-GCM before they reach the database. Each user has their own data key, and each field gets its own key made from that data key, the record and the field name. A stored secret only opens for the record it belongs to.
 - The database file. With SQLite, the whole file is also encrypted on disk with `DATABASE_KEY`. Termix decrypts it into memory at start and writes it back encrypted. Turn this off with `DB_FILE_ENCRYPTION=false` only if the disk is already encrypted.
-- Account passwords are hashed with bcrypt.
+- Account passwords are hashed with Argon2id. Passwords from older versions move to it at the next sign in.
 - Session tokens and API keys are stored as hashes.
 
 Every user's data key is wrapped with `ENCRYPTION_KEY`, a key the server holds. That is why an admin can reset a user's password without losing their data, and why hosts can be shared. It also means anyone with the server's data folder and its keys can decrypt everything. Guard both.
 
 ## Keys {#keys}
 
-Termix makes four keys on first start and saves them in `DATA_DIR/.env`:
+Termix makes three keys on first start and saves them in `DATA_DIR/.env`:
 
 | Key                   | What it protects                  |
 | --------------------- | --------------------------------- |
 | `JWT_SECRET`          | Sign in sessions.                 |
 | `DATABASE_KEY`        | The SQLite file.                  |
 | `ENCRYPTION_KEY`      | Every user's data key.            |
-| `INTERNAL_AUTH_TOKEN` | Calls the server makes to itself. |
 
-To keep them out of the data folder, give them as environment variables or files (`JWT_SECRET_FILE` and so on, for Docker or Kubernetes secrets). Set `TERMIX_REQUIRE_EXTERNAL_SECRETS=true` and Termix refuses to start unless all four come from outside.
+An older install also has `INTERNAL_AUTH_TOKEN` in that file. 27.1 does not use it. Leave it there if you might go back to 26.12.
+
+To keep them out of the data folder, give them as environment variables or files (`JWT_SECRET_FILE` and so on, for Docker or Kubernetes secrets). Set `TERMIX_REQUIRE_EXTERNAL_SECRETS=true` and Termix refuses to start unless all three come from outside.
 
 Never just replace a key on an install that has data. Termix can't open data made with the old one. Rotate it instead.
 
@@ -39,17 +40,17 @@ Never just replace a key on an install that has data. Termix can't open data mad
 
 ## Rotate keys {#rotate-keys}
 
-These need Termix 26.11.2 or later. Back up the data folder first.
+These need Termix 26.11.2 or later. [Back up](/install/backup) first.
 
 ### JWT secret
 
-An admin can call `POST /encryption/regenerate-jwt`. Termix makes a new secret in `DATA_DIR/.env` and signs everyone out.
+In Settings, Security, under Advanced, press New sign-in key. Termix makes a new secret in `DATA_DIR/.env` and signs everyone out, you too. Use it when someone may have copied the server's data.
 
 If `JWT_SECRET` comes from an environment variable or a file, change it there and restart. Everyone signs in again.
 
 ### Encryption key
 
-If the key is in `DATA_DIR/.env`, an admin can call `POST /encryption/rotate-key`. Termix makes a new key, keeps the old one as `ENCRYPTION_KEY_PREVIOUS`, re-wraps every user's data key and re-seals every stored secret. Nobody is signed out.
+If the key is in `DATA_DIR/.env`, press New encryption key in Settings, Security, under Advanced. Termix makes a new key, keeps the old one as `ENCRYPTION_KEY_PREVIOUS`, re-wraps every user's data key and re-seals every stored secret. Nobody is signed out.
 
 If `ENCRYPTION_KEY` comes from an environment variable or a file:
 

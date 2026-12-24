@@ -69,7 +69,7 @@ Turn on Copy to S3 to also put every backup in an S3 compatible bucket. No plugi
 
 Termix saves a bucket only once it answers.
 
-Each user can also back up their own hosts to S3 from the Hosts page, under More, Back up to S3. That is not a server backup.
+Each user can also [back up their own hosts to S3](/guide/import-export#s3) from the Hosts page. That is not a server backup.
 
 ## Restore
 

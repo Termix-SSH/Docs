@@ -16,6 +16,8 @@ There are four ways:
 - Let people sign up themselves with Allow User Registration in Settings, General.
 - Sign-in methods like [Single sign-on](/guide/login) and [LDAP](/guide/login#ldap) make accounts on first sign in. They can [wait for approval](#approval).
 
+New passwords need at least 8 characters, and common or leaked ones are refused. See [passwords](/security/your-server#passwords).
+
 ## Invite links {#invites}
 
 Under Invite links on the Users page, press New invite. Pick:
@@ -46,6 +48,8 @@ Click a user to open them. The tabs are:
 | Access      | Everything shared with this user or by them. See [access review](/guide/access-review).                                                                                 |
 | Sessions    | See where they are signed in. Sign one or all out.                                                                                                                      |
 | Danger      | Delete the user and all their data.                                                                                                                                     |
+
+The user page also shows their sign in history: the last 50 sign ins and the last 50 failed tries. Addresses need a [trusted proxy](/configure/reverse-proxy) set up if Termix is behind one.
 
 Data Export downloads the user's hosts, credentials and file manager data as JSON, with secrets decrypted. Admins only.
 

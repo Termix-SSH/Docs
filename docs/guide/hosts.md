@@ -15,6 +15,14 @@ Fill in Connection and Authentication. You can paste an SSH command such as `ssh
 
 Use Test to check the connection before saving. Save keeps the host in your list. Save and connect also opens it.
 
+Coming from another app? See [Move to Termix](/move). To look for machines on your network, open Hosts, More, Find on network. See [finding hosts on your network](#find-on-network).
+
+To change something on many hosts, see [edit many hosts at once](#bulk-edit).
+
+## Custom fields {#custom-fields}
+
+Under General you can add up to 30 fields of your own, such as rack or owner. Search finds them, and you can add them as columns on the Hosts page and show them on the Overview. A value that is a link can be clicked. In [snippets](/guide/snippets), `{{host.field.name}}` is filled in with the value of the host it runs on. People who can only connect to a shared host don't see its fields.
+
 ## How to sign in
 
 Pick one method under Auth method. Termix uses only that one.
@@ -46,6 +54,8 @@ Other useful switches:
 The agent must be available to the Termix process making the SSH connection. In the desktop app, use a local Connection Origin to use an agent on your computer. If connections start from the server, the agent must be available there instead. A browser session uses the server's agent, not the browser computer's agent. See [where connections start](/configure/desktop-sync#where-connections-start).
 
 ### PuTTY Pageant on Windows
+
+Pageant needs PuTTY 0.77 or newer.
 
 1. Start Pageant on the Windows computer running the Termix desktop app and load the key you want to use.
 2. Edit the host and find Authentication.
@@ -93,9 +103,31 @@ Put a host in a folder, or under another host as a sub-host. A host is in one or
 - Folders can have their own [host defaults](/guide/host-defaults).
 - Drag hosts between folders. Select multiple moves, connects or changes many at once.
 
-## Tags and pins
+## Tags, colors and pins
 
-Tags filter and group the host list. Admins can set suggested tags in Settings, Host defaults, under Predefined host tags. Pin to Top keeps a host at the top.
+Tags filter and group the host list. Admins can set suggested tags in Settings, Host defaults, under Predefined host tags. Pin to Top keeps a host at the top. A host or folder can have its own color, which its tabs show.
+
+## Smart folders {#smart-folders}
+
+A smart folder shows every host that matches your rules, and keeps up with changes by itself. Pick New smart folder in the sidebar menu, or filter the Hosts page and press Save as smart folder.
+
+Rules can use tags, status, operating system, protocol, sign in method, tools, text, custom fields and when you last opened a host. Choose whether all rules or any rule has to match. Smart folders are yours alone, and they sync to your other devices. Deleting one leaves its hosts alone.
+
+## Edit many hosts at once {#bulk-edit}
+
+On the Hosts page, select the hosts, then pick Edit settings. Every field starts at Keep as is, so only what you change is saved. You can change sign in, jump hosts, terminal settings and more. Hosts you can't edit are skipped and listed with the reason.
+
+## Trash {#trash}
+
+Deleted hosts, credentials and folders stay in the trash for 30 days. Press Undo right after deleting, or open Hosts, More, Trash. Credentials have their own trash on the Credentials page.
+
+Restoring a host brings back its shares, saved logins, tunnels and tool settings. Open tabs and history do not come back. Deleting a folder moves the folder with its hosts.
+
+Admins set the number of days in Settings, Data. 0 turns the trash off and empties it. Deleting a user empties their trash. The trash is part of a [full backup](/install/backup).
+
+## Two people editing at once
+
+If someone else saved the host while you had the form open, Termix merges the changes. When you both changed the same field, you pick Keep mine or Take theirs.
 
 ## Jump hosts and proxies
 
@@ -108,7 +140,9 @@ Some servers keep SSH closed until they see a knock on other ports. Add a Port K
 
 ## Status checks
 
-The dot next to a host shows if it is reachable. Termix checks it every so often. Open sessions skip the check.
+The dot next to a host shows if it is reachable. Termix checks it every so often. Open sessions skip the check. [Host metrics](/guide/stats#online-history) can show how often a host was online, and the Hosts page can show it in the Online 30 days column.
+
+To stop alerts while you work on a host, open its menu, More, Mute alerts. See [maintenance](/guide/alerts#maintenance).
 
 Checks over SSH can trip aggressive Fail2Ban rules. Turn Enable Status Checks off for those hosts. Admins set the default interval in Settings, General.
 
@@ -127,7 +161,7 @@ Click a host in the sidebar. Clicking an SSH host opens its terminal. Use the to
 
 ## Host keys {#host-keys}
 
-The first time you open a terminal to a host, Termix shows its key and asks if you trust it. The key is saved on the host, and a later change is asked about again. Jump hosts are asked about the same way.
+The first time you open a terminal to a host, Termix shows its key and asks if you trust it. The key is saved on the host, and a later change is asked about again. Jump hosts are asked about the same way. See and remove saved keys on the [Known hosts](/guide/known-hosts) page.
 
 Plugins, schedules and the API connect with nobody there to ask. They refuse a host whose key was never trusted, and say to open a terminal to it once. An admin can turn on Trust new host keys without a prompt in [admin settings](/guide/admin-settings) to save the first key in that case instead. Each key saved that way is written to the audit log.
 
@@ -139,7 +173,23 @@ Use Hosts to search, choose columns or group rows by folder. Tick a folder's che
 
 Open Overview in the host tool row. It shows status, details, tools and live CPU, memory, disk and network cards. You can also see recent activity, notes and containers.
 
+The Open connections card lists your live sessions to the host with the server version, the algorithms in use and the path through any jump hosts. Weak algorithms are called out.
+
 Press Edit to add, remove, drag or resize cards. Use Undo and Redo while editing. Changes apply to the shared layout for all hosts by default. Turn on Only this host to give the current host its own layout. Use Reset to return to the default and Done to leave edit mode.
+
+## Share a host as a QR code
+
+In the host menu pick Share host to get a QR code or a link. It holds the name, address, port, protocol, user and tags. It never holds a password or key. The [mobile app](/mobile) can scan it.
+
+## Find hosts on your network {#find-on-network}
+
+Open Hosts, More, Find on network. Enter a range like `192.168.1.0/24`, a range of addresses or one address, up to a /20. Termix looks for SSH, RDP and VNC ports, and you can add more, up to 16. You can scan from the server or through one of your SSH hosts. The scan runs as a job you can stop, and you pick which results to add.
+
+- You need the permission Scan networks for hosts. Only admins have it until it is given to someone.
+- Only private addresses can be scanned, unless an admin turns on Scan public addresses in Settings, Security, Advanced.
+- Scanning through a host needs its key trusted and TCP forwarding allowed on it.
+- In Docker, the suggested networks are the ones the container sees.
+- Every scan is written to the audit log.
 
 ## Quick connect
 

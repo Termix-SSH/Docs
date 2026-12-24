@@ -9,7 +9,7 @@ An API key lets a script use Termix as you. The [API](/api) lists every call.
 
 ## Make one
 
-In Settings, API keys, press New Key. Give it a name, pick what it may do and, if you want, an expiry date. Copy the key right away. It is only shown once.
+In Settings, Account, under Access, press New key. Give it a name, pick what it may do and, if you want, an expiry date. Copy the key right away. It is only shown once. Only from limits the key to the addresses you list, one address or range per line.
 
 | Access             | What the key can do                                                 |
 | ------------------ | ------------------------------------------------------------------- |
@@ -20,7 +20,7 @@ In Settings, API keys, press New Key. Give it a name, pick what it may do and, i
 
 A key made without picking is read only and works for 90 days. Pick full access and never expires on purpose when a script needs it. Keys made before Termix 26.11.2 keep the access they had.
 
-Admins can also make keys for other users in Settings, API keys under This server, and revoke any key.
+Admins can also make keys for other users and revoke any key in Settings, Security.
 
 ## Use it
 
@@ -37,5 +37,3 @@ See the [API reference](/api) for every route. Each plugin's routes are listed u
 ## Revoke
 
 Press Revoke next to a key. It stops working at once.
-
-Admins can see and revoke API keys in Settings, Security.

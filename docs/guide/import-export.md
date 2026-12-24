@@ -5,26 +5,33 @@ description: Move hosts in and out of Termix.
 
 # Import and export
 
-Open Hosts and use Import and export. The forms open inside the Hosts page.
+Everything here is under Hosts, More. The forms open inside the Hosts page. To move from another app, see [move to Termix](/move).
 
 ## Sources
 
-Sources import machines from Proxmox, cloud accounts, Tailscale or Headscale and keep them in sync. Open Sources on the Import and export page. See [host sources](/guide/host-sources).
+Sources import machines from Proxmox, cloud accounts, Tailscale or Headscale and keep them in sync. Pick Sources in the menu. See [host sources](/guide/host-sources).
 
 ## Export
 
-Choose Export, then pick what to include.
+Pick Export, then what to include.
 
 - Scope: all hosts or only the ones you selected.
-- Include: connection, credentials, notes, tags and pin, proxy, jump hosts, feature flags and advanced settings.
+- Format: Termix JSON, or an SSH config file.
+- Include: connection, credentials, notes, tags and pin, proxy, jump hosts, plugin settings and advanced config.
 
-You get a JSON file. If you include credentials, it has passwords and keys in it, decrypted. Keep it safe.
+If you include credentials, the file has passwords and keys in it, decrypted. Keep it safe.
+
+The SSH config format writes SSH hosts and their jump hosts, never passwords. With Include private key files you get a zip with the config and the keys you may see, and it is written to the audit log.
 
 ## Import
 
-Import a JSON file in the same format. Import (skip existing) leaves hosts you already have alone. Import (overwrite) replaces them. Download Sample gives you an example file.
+- Import a Termix file reads a JSON export. It skips hosts you already have, or turn on Replace hosts you already have. A host with the same address, port and username counts as the same. Up to 100 hosts at once. Download sample gives you an example file.
+- Import from SSH config or another app reads SSH config files and exports from other apps. See [move to Termix](/move).
+- Import from Proxmox adds the guests of a Proxmox host.
 
-Import from SSH config reads hosts from an OpenSSH `~/.ssh/config` file.
+## Back up hosts to S3 {#s3}
+
+Back up to S3 puts your own hosts, with their passwords and keys, into an S3 bucket, locked with a passphrase. It runs when you press Back up now, every day or every Sunday. Without the passphrase a backup can't be opened, so keep it somewhere safe. To back up the whole server, use a [full backup](/install/backup).
 
 ## The JSON format
 
@@ -83,4 +90,4 @@ An export has many more fields, for jump hosts, proxies and every plugin's setti
 
 ## Whole account
 
-To move everything, not just hosts, use the exports in Settings. See [backup and restore](/install/backup#export-from-the-app).
+To move your own data, not just hosts, use Export under Your data in your [account](/guide/account#your-data). To copy the whole server, use a [full backup](/install/backup).

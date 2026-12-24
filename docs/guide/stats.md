@@ -10,6 +10,14 @@ Open Host Metrics from a host. Status shows whether the host responds. The metri
 
 The dot beside a host shows whether its port responds. Termix checks through jump hosts without logging in. An open session also counts as online. Change the interval in Host Status settings or override it for a host.
 
+### Online history {#online-history}
+
+With status checks on, Termix records when a host goes down and comes back. The Online history card on the host's Overview (you can add it to Host metrics too) shows the share of time online over 7, 30 or 90 days, a bar per day and a list of outages. Time when Termix was off, checks were paused or the host was in [maintenance](/guide/alerts#maintenance) is not counted. History is kept for 90 days, and an admin can change that in Host Status settings. The host list has an Online 30 days column.
+
+## Supported systems
+
+Metrics work on Linux, Windows with OpenSSH, macOS and FreeBSD. On Windows, an administrator account sees everything. A normal user doesn't see temperature or page file use, and reading logins needs rights to the event log. TCP, HTTP and disk health checks need Linux, macOS or FreeBSD, so Windows has script checks only. The disk breakdown and top memory cards are not on Windows. Temperature is often missing on Windows, and macOS needs extra tools for it.
+
 ## Layout
 
 Choose Live, 1h, 6h, 24h or 7d to set the time range for all charts. Press Edit to arrange cards and Done to finish. The page is made of cards on a 12 column grid. Drag them to move them, resize them, and turn cards on or off. The layout is saved per host.
@@ -22,15 +30,21 @@ In the dashboard's edit mode, Layout templates saves your current layout as one 
 
 Search the Processes card. Switch between List and Tree, or sort by a column. Use a process row menu to copy its name or PID, or send it a signal after confirming. The Ports card has search and a protocol filter.
 
+## Updates and restarts
+
+Termix shows how many updates are waiting, how many are security updates and whether the machine needs a restart. It reads this from apt, dnf or yum, apk, pacman and zypper, at most every 6 hours, and never refreshes the package lists itself. Filter the host list with Only hosts with updates waiting in its View menu.
+
 ## History
 
 The clock button on a card opens its history chart: the last 1 hour, 6 hours, 24 hours, 7 days, 30 days, or a range you pick.
+
+To compare hosts, open a chart menu and pick Compare with other hosts, or select hosts on the Hosts page. You can compare up to 8, over 1 hour to 7 days. Export CSV in the chart menu downloads the numbers, with network in bytes per second. View access to a host is enough for both.
 
 Samples are taken while someone is looking at a host, every 30 seconds by default. Admins set Metrics interval and History retention, 7 days by default, in Settings, Host Metrics. A host can set its own interval.
 
 ## Health checks
 
-Health checks test a URL or a TCP port from the host, and show when one fails. [Automations](/plugins/automations) can act on a check changing.
+Health checks test a URL, a TCP port or the health of the disks from the host, and show when one fails. [Automations](/plugins/automations) can act on a check changing.
 
 Checks run in the background on their own schedule, every 5 minutes by default. Set Check every (minutes) when you edit the checks, down to 1 minute. They also run when you open the card or press Run. Scheduled checks run as the user who saved them, and are skipped while metrics are off for the host, while that user can no longer reach it, or when the host's login needs a code typed in.
 

@@ -6,20 +6,60 @@ title: Remote desktop
 
 Enable RDP, VNC, RustDesk, Moonlight or Telnet in the host editor. Save the connection, then pick the protocol from the host. Use RDP for a Windows desktop or VNC for a machine running a VNC server.
 
-The toolbar groups keyboard and display controls and has a disconnect button. In full screen, move the pointer to the top to bring the toolbar back.
+The toolbar groups keyboard and display controls and has a disconnect button. In full screen, move the pointer to the top to bring the toolbar back. Screenshot saves the picture at full size as a PNG, or copies it. Copying needs https or localhost. A host with download or copy turned off hides them.
 
 ## RDP
 
-- Security modes: Any (the server picks), NLA, TLS, NLA extended and Hyper-V console (VMConnect, with the VM id as the preconnection blob). Legacy RDP security is not supported and uses TLS instead.
-- RD Gateway works over HTTPS, with the gateway's own login or the host's. A gateway certificate no authority signed is shown to you once and remembered for that host.
+- Security modes: Any (the server picks), NLA, TLS and Hyper-V console (VMConnect). For Hyper-V, fill in the virtual machine ID that `Get-VM -Name MyVM | Select Id` shows. The host address is the Hyper-V server, usually on port 2179.
 - Ignore certificate errors accepts a self-signed certificate. With it off, the certificate must be trusted by the Termix server.
 - Resize method: Display update resizes the remote screen as the window changes. Reconnect opens a fresh connection at the new size, for servers without display updates.
 - Keyboard layout should match the layout set on the remote machine. Characters it can't type are sent as Unicode.
-- Graphics picks Auto, H.264 or Compatible. Auto uses H.264 when the server has it and your browser can play it.
+- Printing adds a printer to the session. What you print there downloads as a file, a PDF with Microsoft Print To PDF. It is off when downloads are off.
+- A session that uses too much memory is closed with a message.
+
+### Graphics and H.264 {#h264}
+
+Under Advanced, Display, Graphics picks Auto, H.264 or Compatible. Auto uses H.264 when the server has it and your browser can play it.
+
+- H.264 needs Chrome, Edge, Safari or Firefox with WebGL2 and WebCodecs, on https or localhost. Phones draw without it.
+- Force lossless turns H.264 off.
+- Windows only uses H.264 for video unless you set the group policy Prioritize H.264/AVC 444 graphics mode for Remote Desktop Connections.
+- A recorded or shared session draws without H.264 for everyone.
+- If the picture stays black, pick Compatible.
+
+### RD Gateway {#rd-gateway}
+
+To reach a PC behind a Remote Desktop Gateway, open the host's RDP settings, RD Gateway, and enter the gateway's hostname and port, usually 443.
+
+- Leave the gateway username empty to sign in with the host's login.
+- The gateway looks up the host's address, and a jump host can sit in front of the gateway.
+- The gateway certificate is always checked. One that no authority signed is shown once, and remembered for that host. Ignore certificate does not cover the gateway.
+- Termix signs in with NTLM, Kerberos (with a KDC address set) or Basic, over WebSocket or HTTP. RPC over HTTP, smart cards and cookie sign in are not supported.
+
+Quick Connect has it under Advanced. Imports from `.rdp` files, mRemoteNG, Royal TS and Remmina bring gateways along.
+
+### Several monitors {#monitors}
+
+Press Monitors in the toolbar to use up to four. Each extra monitor opens in its own window, so allow pop-ups. Chrome and Edge can place the windows for you when you allow window management. In other browsers, drag each window to its screen. Closing a window removes that monitor. Phones don't have it.
+
+### Clipboard, pictures and files {#clipboard}
+
+Text, pictures and files can be copied both ways.
+
+- Pictures up to 32 MB, over https.
+- Up to 500 files. Files copied in the session show under Copied files to download, as a zip of up to 1 GB when there are several. The desktop app can put up to 180 MB of them on your clipboard.
+- Paste or drop files from your computer into the session. In Firefox and Safari, click in the session before you paste.
+- The host's copy, paste, upload and download limits apply. On a shared session only the owner gets files, pictures and monitors.
+
+VNC copies text only.
+
+### Open in Windows Remote Desktop
+
+The Windows desktop app can open a host in Windows Remote Desktop, and you type the password there. A host with a gateway, RemoteApp, initial program or load balance info needs a `.rdp` file, so Windows may ask about an unknown publisher.
 
 ## VNC
 
-VNC supports password logins, VeNCrypt (TLS and X509, with or without a username), UltraVNC MS-Logon II and Apple Remote Desktop logins for macOS Screen Sharing (fill in your macOS username and password). The cursor setting picks whether the server draws the mouse pointer or your browser does, and color depth 8 or 16 uses less bandwidth on slow links.
+Setting both width and height asks the server for that screen size. VNC supports password logins, VeNCrypt (TLS and X509, with or without a username), UltraVNC MS-Logon II and Apple Remote Desktop logins for macOS Screen Sharing (fill in your macOS username and password). The cursor setting picks whether the server draws the mouse pointer or your browser does, and color depth 8 or 16 uses less bandwidth on slow links.
 
 ## Telnet
 
