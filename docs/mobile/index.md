@@ -51,7 +51,11 @@ With no server the phone can:
 
 Host keys are checked and saved on the phone, and the app warns you when one changes.
 
-Some logins need a server: OPKSSH, SSH certificates (Vault, OpenBao and step-ca), SSH agent and secret manager references. A host that uses one goes through the server and says so once. Without a server it says what is missing. Files and commands behind Warpgate need a server too, and so do FTP, WebDAV and SMB files.
+When an SSH key has a passphrase that is not saved, the app asks for it, also when you start a tunnel or open files. It remembers the passphrase until you close the app and never saves it.
+
+With Auto-Tmux on, the app joins the tmux session of the host. It asks first when there are several, when the only one is open somewhere else, or when the host is set to ask for a single one too.
+
+Some logins need a server: OPKSSH, SSH certificates (Vault, OpenBao and step-ca), SSH agent and secret manager references. A host that uses one goes through the server and says so once. Without a server it says what is missing. Hosts behind a Cloudflare Tunnel go through the server too. Files and commands behind Warpgate need a server too, and so do FTP, WebDAV and SMB files.
 
 ## Backups
 
