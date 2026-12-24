@@ -14,6 +14,8 @@ Termix is a self-hosted server manager. You run it on your own machine and open 
 2. Do the [first run](/install/first-run). You make the admin account.
 3. [Add a host](/guide/hosts) and connect to it.
 
+Coming from another app? See [move to Termix](/move).
+
 After that:
 
 - Browse the [plugins](/plugins) to see what each one does.

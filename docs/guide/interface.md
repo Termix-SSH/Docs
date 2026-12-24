@@ -6,7 +6,7 @@ title: The interface
 
 Click the Termix logo to open Pages. Dashboard, Hosts and Credentials are pinned at first. Use the pin button beside a page to keep it in the sidebar. Drag pinned pages to reorder them. Drag the divider below the pins to give them more room. An upgrade keeps your earlier pins.
 
-Use Find anything to search for a host, page, setting or action. Select a host in the sidebar to open it, then use its tool row to switch between Overview, Terminal, Files and its other enabled tools. Use [split screen](/guide/split-screen) to keep tools visible together.
+Use Find anything to search for a host, page, setting, action or docs page. Select a host in the sidebar to open it, then use its tool row to switch between Overview, Terminal, Files and its other enabled tools. Use [split screen](/guide/split-screen) to keep tools visible together.
 
 The bottom bar shows connections, transfers, tunnels and jobs. When the tab bar is off, use the host tool row and Open sessions in the sidebar to get back to running sessions.
 

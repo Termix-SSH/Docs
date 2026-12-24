@@ -45,6 +45,24 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: "category",
+      label: "Move to Termix",
+      link: { type: "doc", id: "move/index" },
+      items: [
+        "move/termius",
+        "move/mobaxterm",
+        "move/putty",
+        "move/mremoteng",
+        "move/securecrt",
+        "move/royal-ts",
+        "move/remmina",
+        "move/tabby",
+        "move/asbru",
+        "move/ssh-config",
+      ],
+    },
+    "troubleshooting",
+    {
+      type: "category",
       label: "Configure",
       items: [
         "configure/environment-variables",
@@ -54,6 +72,7 @@ const sidebars: SidebarsConfig = {
         "configure/desktop-sync",
         "configure/trusted-proxy-login",
         "configure/hosts-config-file",
+        "configure/metrics",
         "configure/betas",
       ],
     },
@@ -62,6 +81,8 @@ const sidebars: SidebarsConfig = {
       label: "Guide",
       items: [
         "guide/interface",
+        "guide/desktop-app",
+        "guide/web-app",
         "guide/terminal",
         "guide/files",
         "guide/remote-desktop",
@@ -83,6 +104,7 @@ const sidebars: SidebarsConfig = {
         "guide/host-sources",
         "guide/web-pages",
         "guide/credentials",
+        "guide/known-hosts",
         {
           type: "category",
           label: "Host sign in",

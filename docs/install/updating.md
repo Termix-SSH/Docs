@@ -107,7 +107,7 @@ Homebrew still works, but since the app updates itself, `brew upgrade` skips Ter
 
 Update through the app store you installed from.
 
-The apps and the server should be on the same version. When they are not, the app shows an update screen.
+A 27.1 server works with the desktop app 26.10.0 or newer and the phone app 1.6.0 or newer. New features need the newer apps.
 
 ## Plugins
 

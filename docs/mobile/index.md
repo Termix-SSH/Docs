@@ -46,11 +46,12 @@ With no server the phone can:
 - Run local, remote and dynamic tunnels
 - Show Docker containers, host metrics and systemd or OpenRC services
 - Open RDP and VNC hosts
+- Sign in to Warpgate terminals, with the sign in page in the browser
 - Run snippets on one host or many, wake hosts with Wake-on-LAN and check if hosts are online
 
 Host keys are checked and saved on the phone, and the app warns you when one changes.
 
-Some logins need a server: OPKSSH, Vault, Step CA and `op://` references. A host that uses one says which product it needs.
+Some logins need a server: OPKSSH, SSH certificates (Vault, OpenBao and step-ca), SSH agent and secret manager references. A host that uses one goes through the server and says so once. Without a server it says what is missing. Files and commands behind Warpgate need a server too, and so do FTP, WebDAV and SMB files.
 
 ## Backups
 
@@ -76,17 +77,38 @@ The choice is a host setting, so it syncs with the host. If a connection fails, 
 
 ## Server features
 
-A linked server adds what the phone can't do alone, like server side history, alerts, actions with approvals, and the plugins installed on it. See [plugins on the phone](plugins.md).
+A linked server adds what the phone can't do alone, like server side history, alerts, actions with approvals, session recordings, and the plugins installed on it. See [plugins on the phone](plugins.md).
 
 Features that need a server say so and offer to connect the host through it.
 
+[Session recordings](/guide/session-recording) are under Tools, Recordings, or in a host's menu. Filter them and play them with seek, speed and skip idle. Nothing is saved on the phone. When a server wants to use a key you forwarded to it, the phone asks first.
+
+The Web app row in Accounts and sync opens the linked server in the browser, for users, alert rules, plugins and server settings.
+
 To share a server host with other people or roles, open its menu and tap Share with people. Pick the level (connect, view, edit or manage) and when the access ends. The same screen shows who has access, and you can change or remove it there.
+
+## Add a host from a code
+
+Scan a host code in the Hosts menu reads the [QR code](/guide/hosts#share-a-host-as-a-qr-code) from the web app or another phone. It fills in the form and saves nothing on its own. The F-Droid build has no scanner, so paste the link there.
+
+`ssh://`, `rdp://` and `vnc://` links from other apps open in Termix too. A saved host that matches asks before it connects, anything else fills in a new host. Passwords in a link are ignored.
+
+## Outside the app
+
+- iPhone: a Live Activity on the lock screen and Dynamic Island shows open sessions and file transfers. It stops updating soon after you leave the app.
+- iPhone: Shortcuts and Siri can connect to a host, or run a snippet and use what it printed. It asks before it runs, unless you allow that snippet.
+- A Control Center button (iOS 18 and later) or an Android quick settings tile opens a host you choose.
+- iPhone search finds your hosts by name, address or tag.
+
+Settings, Look, Outside the app controls the Live Activity and search. With App Lock on, host names stay hidden unless you allow them.
 
 ## Language
 
 The app follows the phone's language. To pick another one, go to Settings, Look, Language. See [translations](../translations.md) to fix a translation or add a language.
 
 ## Background sessions
+
+Settings, Terminal, Keep the screen on stops the phone sleeping while a session is open. It is off at first.
 
 On Android, open sessions keep running in the background with a notification that lists them. Settings, Terminal, Background sessions has the battery and notification settings Android needs.
 

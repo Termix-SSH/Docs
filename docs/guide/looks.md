@@ -10,6 +10,12 @@ Choose a theme in Settings, Look or in the Theme menu under your account. For a 
 
 Pick Interface font in Settings, Look: System default, a common font, or Custom with the name of a font installed on your device. It changes the interface only, not the terminal, and wins over the theme's font. It follows your account to other devices, and a font picked in 26.12 comes back.
 
+## Language, dates and times
+
+Pick the language in Settings, Look. Arabic and Hebrew turn the interface right to left. Terminals, code, paths and addresses stay left to right.
+
+Under Advanced, pick the Time format, Date order and Time zone. Automatic follows the language. These follow your account to other devices, and alerts use them too.
+
 ## Community themes
 
 Community themes are shared through the [Termix Registry](https://github.com/Termix-SSH/Termix-Registry). In Settings, Look, search the community themes, then press Apply, or Use as my own theme to change it. Import from URL loads a theme file from a public address, up to 32 KB. An admin can point Termix at another list with `TERMIX_THEMES_REGISTRY_URL`.
