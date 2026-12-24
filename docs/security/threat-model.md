@@ -28,6 +28,7 @@ This page is a security assessment of Termix: who acts in it, where it can be re
 - Connect: Termix opens the connection from the server (or from the desktop or phone app) and passes the screen or terminal to the browser.
 - Run: commands, snippets, file transfers, tunnels, containers and stats on a host, as the user of the saved login.
 - Sync: desktop and phone apps copy hosts and settings to and from the server.
+- Alert: Termix sends alerts to channels, including browser push through the browser's push service, encrypted.
 - Extend: an admin installs a plugin and grants it capabilities.
 - Update: servers and apps check for new versions, signing keys and revoked plugins.
 
@@ -41,6 +42,7 @@ This page is a security assessment of Termix: who acts in it, where it can be re
 | Plugin routes and sockets under `/plugin-api/` and `/plugin-ws/` | The apps and plugins               | [HTTP and WebSockets](/develop/http-and-websockets)                                                          |
 | Sync                                                             | Desktop and phone apps             | [Sync](/guide/sync)                                                                                          |
 | Share links, status pages and `/health`                          | Anyone with the address            | [Sharing](/guide/sharing)                                                                                    |
+| `/metrics`, off until an admin turns it on                       | Monitoring with a token or address | [Metrics](/configure/metrics)                                                                                |
 | Desktop app links, `termix://`                                   | The operating system               | [Apps](/install)                                                                                             |
 | Plugin SDK                                                       | Plugin authors                     | [Develop](/develop)                                                                                          |
 | Environment variables and the hosts config file                  | The admin                          | [Environment variables](/configure/environment-variables), [hosts config file](/configure/hosts-config-file) |

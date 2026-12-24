@@ -9,9 +9,9 @@ The F-Droid build of the Android app is the same app with no Google code in it. 
 
 ## Install
 
-Open [Termix on F-Droid](https://f-droid.org/packages/com.karmaa.termix/) on your phone, or search for Termix in the F-Droid app. It also works in other F-Droid clients like Droid-ify and Neo Store.
-
 Termix is still waiting to be added to F-Droid. Until it shows up there, use [Google Play or the APK](android.md), or build it yourself below.
+
+Once it is listed, search for Termix in the F-Droid app. It also works in other F-Droid clients like Droid-ify and Neo Store.
 
 F-Droid builds each new version on its own servers after we tag it, so updates show up there a few days after Google Play and GitHub.
 
