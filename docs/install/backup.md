@@ -28,7 +28,7 @@ It does not hold:
 
 A restored server keeps its own database address, `DATABASE_KEY` and `JWT_SECRET`. So keep your compose file and env file somewhere too.
 
-## Back up now
+## Back up now {#back-up}
 
 Only admins can do this.
 

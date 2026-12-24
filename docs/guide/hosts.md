@@ -103,7 +103,7 @@ Put a host in a folder, or under another host as a sub-host. A host is in one or
 - Folders can have their own [host defaults](/guide/host-defaults).
 - Drag hosts between folders. Select multiple moves, connects or changes many at once.
 
-## Tags, colors and pins
+## Tags, colors and pins {#tags-and-pins}
 
 Tags filter and group the host list. Admins can set suggested tags in Settings, Host defaults, under Predefined host tags. Pin to Top keeps a host at the top. A host or folder can have its own color, which its tabs show.
 

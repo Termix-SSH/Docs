@@ -12,7 +12,7 @@ title: Updating
 | 2.9.x          | Start 26.12.2 once.                  |
 | 2.8 or older   | Start 2.9.1 once, then 26.12.2 once. |
 
-Termix 27.1 refuses to start on an older database and changes nothing. See [coming from 2.8 or older](#old-versions).
+Termix 27.1 refuses to start on an older database and changes nothing. See [coming from 2.8 or older](#coming-from-28-or-older).
 
 ## From 26.12 to 27.1
 
@@ -123,7 +123,7 @@ An update that asks for new [capabilities](/develop/reference/capabilities) neve
 
 In Settings, About and diagnostics, enable Turn off update checks to stop the update notices.
 
-## Coming from 2.8 or older {#old-versions}
+## Coming from 2.8 or older {#coming-from-28-or-older}
 
 2.9 can only be reached through its own image. Point your compose file at `ghcr.io/lukegus/termix:2.9.1`, from before the image moved to `ghcr.io/termix-ssh/termix`. Start it once and sign in. Then start `ghcr.io/termix-ssh/termix:26.12.2` once, then switch to `ghcr.io/termix-ssh/termix:latest`.
 

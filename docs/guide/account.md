@@ -7,7 +7,7 @@ description: Password, second factors and your data.
 
 Open Account from your account menu, or choose Account in Settings.
 
-## Profile
+## Profile {#account}
 
 Your display name and email. Password reset codes go to this email when the server can send email. Changing the email asks for your password.
 
