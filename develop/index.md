@@ -15,7 +15,7 @@ A plugin is:
 - A backend, run inside the Termix server. It gets a `ctx` object with everything it may use: its own tables, settings, HTTP routes, SSH connections to hosts and more.
 - A frontend, run in the browser. It gets an `app` object to add tabs, panels, buttons and settings to the UI.
 
-Both halves only talk to Termix through the plugin SDK, [`@termix-ssh/plugin-sdk`](https://www.npmjs.com/package/@termix-ssh/plugin-sdk). They never import Termix's own code.
+Both halves only talk to Termix through the plugin SDK, [`@termix-ssh/plugin-sdk`](https://www.npmjs.com/package/@termix-ssh/plugin-sdk). They never import Termix's own code. The package ships `PLUGIN-API.md`, which lists every call, event, slot, service and token. Build your plugin before you run `termix-plugin validate`.
 
 ## Start here
 

@@ -39,9 +39,13 @@ npm run dev
 `npm run dev` builds the SDK and starts the server and web app.
 
 ```bash
+npm run type-check
 npm run lint
 npm run test
+npm run knip
 ```
+
+`knip` finds unused code, and CI fails on it. An `eslint-disable` comment needs a reason after `--`. Use logical Tailwind classes like `ms-2` and `text-start` in place of `ml-2` and `text-left`, so right to left languages work. Lint rejects the others.
 
 ## A plugin
 

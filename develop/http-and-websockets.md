@@ -48,6 +48,8 @@ ctx.http.router({
 
 A public route has no actor. Check its own token yourself and rate limit it.
 
+From Termix 27.1, an HTML page your route answers gets an origin of its own, with no Termix login, cookies or storage. Put what it needs in the page, or give it public routes with a token in the path.
+
 `ctx.http.baseUrl(req)` gives the public address Termix is reached at, for callback URLs.
 
 ### Cookies
