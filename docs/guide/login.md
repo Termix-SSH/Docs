@@ -27,21 +27,21 @@ For SAML, see [SAML fields](#saml-fields).
 
 ## OIDC fields
 
-| Field                        | What it is                                                                                              |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Display Name                 | The button label.                                                                                       |
-| Client ID, Client Secret     | From the client you made in your identity provider.                                                     |
-| Issuer URL                   | The provider's issuer, like `https://auth.example.com/realms/main`.                                     |
-| Authorization URL, Token URL | The provider's endpoints. Most providers list them at `<issuer>/.well-known/openid-configuration`.      |
-| Override Userinfo URL        | Only if the provider's userinfo endpoint is somewhere unusual.                                          |
-| User Identifier Path         | The claim that identifies a user. `sub` by default.                                                     |
-| Username Path                | The claim used as their Termix username. `preferred_username` by default, then `name` if it is missing. |
-| Scopes                       | `openid email profile` by default. Add `groups` if your provider needs it for groups.                   |
-| Group Claim                  | The claim with the user's groups, if it isn't `groups`, `roles` or `group`.                             |
-| Allowed Users                | One email per line. Empty allows everyone the provider accepts.                                         |
-| Admin Group                  | Members of this group are Termix admins. Checked on every sign in.                                      |
+| Field                        | What it is                                                                                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Display Name                 | The button label.                                                                                                                          |
+| Client ID, Client Secret     | From the client you made in your identity provider.                                                                                        |
+| Issuer URL                   | The provider's issuer, like `https://auth.example.com/realms/main`.                                                                        |
+| Authorization URL, Token URL | The provider's endpoints. Most providers list them at `<issuer>/.well-known/openid-configuration`.                                         |
+| Override Userinfo URL        | Only if the provider's userinfo endpoint is somewhere unusual.                                                                             |
+| User Identifier Path         | The claim that identifies a user. `sub` by default.                                                                                        |
+| Username Path                | The claim used as their Termix username. `preferred_username` by default, then `name` if it is missing.                                    |
+| Scopes                       | `openid email profile` by default. Add `groups` if your provider needs it for groups.                                                      |
+| Group Claim                  | The claim with the user's groups, if it isn't `groups`, `roles` or `group`.                                                                |
+| Allowed Users                | One email per line. Empty allows everyone the provider accepts.                                                                            |
+| Admin Group                  | Members of this group are Termix admins. Checked on every sign in.                                                                         |
 | Group roles                  | One `group:role` per line. The role is added at sign in and removed at the next sign in without the group. `OIDC_ROLE_MAP` wins over this. |
-| Custom CA Certificate        | A PEM certificate, if your provider uses a private CA.                                                  |
+| Custom CA Certificate        | A PEM certificate, if your provider uses a private CA.                                                                                     |
 
 ## SAML fields
 

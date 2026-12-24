@@ -22,16 +22,16 @@ One import takes up to 20 MB and 2000 hosts.
 
 ## What comes over
 
-| What | Comes over |
-| --- | --- |
-| Name, address, port, username | Yes |
-| Groups | Yes, as folders. Use `/` for folders inside folders |
-| Tags | Yes |
-| Passwords | Yes, if the file has them |
-| Protocol | SSH, Telnet, RDP and VNC. Mosh and SFTP come in as SSH. Others are left out |
-| Notes | Yes |
-| Keys | No. A key column is copied into the host's notes |
-| Jump hosts, port forwards, snippets | No |
+| What                                | Comes over                                                                  |
+| ----------------------------------- | --------------------------------------------------------------------------- |
+| Name, address, port, username       | Yes                                                                         |
+| Groups                              | Yes, as folders. Use `/` for folders inside folders                         |
+| Tags                                | Yes                                                                         |
+| Passwords                           | Yes, if the file has them                                                   |
+| Protocol                            | SSH, Telnet, RDP and VNC. Mosh and SFTP come in as SSH. Others are left out |
+| Notes                               | Yes                                                                         |
+| Keys                                | No. A key column is copied into the host's notes                            |
+| Jump hosts, port forwards, snippets | No                                                                          |
 
 This works for any CSV with those columns, not only Termius.
 

@@ -22,14 +22,14 @@ One import takes up to 20 MB and 2000 hosts.
 
 ## What comes over
 
-| What | Comes over |
-| --- | --- |
-| Name, address, port, username | Yes |
-| Folders and descriptions | Yes |
-| SSH, SFTP, Mosh, Telnet, RDP and VNC | Yes. SFTP and Mosh come in as SSH |
-| RDP domain | Yes, from the connection options |
-| Passwords | No |
-| Keys | Yes, if you pick the key files too |
-| Jump servers and ssh ProxyJump or ProxyCommand options | Yes, as jump hosts |
-| Agent forwarding and ServerAliveInterval | Yes |
-| SOCKS proxy settings, expect scripts, local commands | No |
+| What                                                   | Comes over                         |
+| ------------------------------------------------------ | ---------------------------------- |
+| Name, address, port, username                          | Yes                                |
+| Folders and descriptions                               | Yes                                |
+| SSH, SFTP, Mosh, Telnet, RDP and VNC                   | Yes. SFTP and Mosh come in as SSH  |
+| RDP domain                                             | Yes, from the connection options   |
+| Passwords                                              | No                                 |
+| Keys                                                   | Yes, if you pick the key files too |
+| Jump servers and ssh ProxyJump or ProxyCommand options | Yes, as jump hosts                 |
+| Agent forwarding and ServerAliveInterval               | Yes                                |
+| SOCKS proxy settings, expect scripts, local commands   | No                                 |

@@ -22,14 +22,14 @@ One import takes up to 20 MB and 2000 hosts.
 
 ## What comes over
 
-| What | Comes over |
-| --- | --- |
-| Name, address, port, username | Yes. A profile with no username gets root |
-| Groups and group defaults | Yes, as folders |
-| SSH and Telnet profiles | Yes |
-| Local shells, serial and other profiles | No |
-| Saved passwords and vault keys | Yes, with your vault passphrase |
-| Key files | Yes, if you pick them too |
-| Jump hosts and SSH proxy commands | Yes, as jump hosts |
-| Agent sign in, agent forwarding, keepalive | Yes |
-| Port forwards, colors, fonts | No |
+| What                                       | Comes over                                |
+| ------------------------------------------ | ----------------------------------------- |
+| Name, address, port, username              | Yes. A profile with no username gets root |
+| Groups and group defaults                  | Yes, as folders                           |
+| SSH and Telnet profiles                    | Yes                                       |
+| Local shells, serial and other profiles    | No                                        |
+| Saved passwords and vault keys             | Yes, with your vault passphrase           |
+| Key files                                  | Yes, if you pick them too                 |
+| Jump hosts and SSH proxy commands          | Yes, as jump hosts                        |
+| Agent sign in, agent forwarding, keepalive | Yes                                       |
+| Port forwards, colors, fonts               | No                                        |

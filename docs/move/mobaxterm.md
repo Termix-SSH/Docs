@@ -22,14 +22,14 @@ One import takes up to 20 MB and 2000 hosts.
 
 ## What comes over
 
-| What | Comes over |
-| --- | --- |
-| Name, address, port, username | Yes. VNC sessions have no username |
-| Folders | Yes |
-| SSH, Telnet, RDP and VNC sessions | Yes |
-| Serial, SFTP, FTP, Mosh, Rlogin, shell, WSL and other sessions | No |
-| Passwords | No |
-| Keys | No. The key file path is written in the host's notes |
-| Jump hosts, tunnels, terminal settings, macros | No |
+| What                                                           | Comes over                                           |
+| -------------------------------------------------------------- | ---------------------------------------------------- |
+| Name, address, port, username                                  | Yes. VNC sessions have no username                   |
+| Folders                                                        | Yes                                                  |
+| SSH, Telnet, RDP and VNC sessions                              | Yes                                                  |
+| Serial, SFTP, FTP, Mosh, Rlogin, shell, WSL and other sessions | No                                                   |
+| Passwords                                                      | No                                                   |
+| Keys                                                           | No. The key file path is written in the host's notes |
+| Jump hosts, tunnels, terminal settings, macros                 | No                                                   |
 
 After the import, add your passwords and keys in [Credentials](/guide/credentials). Use Edit settings on several selected hosts to give them the same one.

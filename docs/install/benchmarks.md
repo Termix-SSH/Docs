@@ -38,13 +38,13 @@ The data folder grows by about 1.25 KB per host.
 
 Measured on a CI runner with 4 cores and SQLite. Times are the middle of 5 runs, from click to the screen being drawn, without GPU drawing in the terminal.
 
-|                            |         27.1.0 |
-| -------------------------- | -------------: |
-| Code loaded on first visit | 492 KB (gzip)  |
-| Dashboard with 100 hosts   |         571 ms |
-| First start                |         885 ms |
-| Restart                    |         708 ms |
-| Hosts page with all hosts  |         330 ms |
+|                            |        27.1.0 |
+| -------------------------- | ------------: |
+| Code loaded on first visit | 492 KB (gzip) |
+| Dashboard with 100 hosts   |        571 ms |
+| First start                |        885 ms |
+| Restart                    |        708 ms |
+| Hosts page with all hosts  |        330 ms |
 
 On a slowed down phone, measured on a local machine, middle of 3 runs:
 
@@ -60,24 +60,24 @@ With 100 hosts polled every 60 seconds and nobody signed in, CPU went from 1.21%
 
 With 5,000 hosts, on the same CI runner:
 
-|                                                    |    Time |
-| -------------------------------------------------- | ------: |
-| Click a host to a terminal prompt                  |  374 ms |
-| Key press to screen, 5 terminals with one printing |   25 ms |
-| Same, slowest 5 in 100                             |   37 ms |
-| Open a folder of 10,000 files                      |  202 ms |
-| Hosts page                                         |   65 ms |
-| Search on the Hosts page                           |   10 ms |
-| Sidebar folder of 1,000 hosts                      |   26 ms |
-| 90 days of online history                          |  147 ms |
+|                                                    |   Time |
+| -------------------------------------------------- | -----: |
+| Click a host to a terminal prompt                  | 374 ms |
+| Key press to screen, 5 terminals with one printing |  25 ms |
+| Same, slowest 5 in 100                             |  37 ms |
+| Open a folder of 10,000 files                      | 202 ms |
+| Hosts page                                         |  65 ms |
+| Search on the Hosts page                           |  10 ms |
+| Sidebar folder of 1,000 hosts                      |  26 ms |
+| 90 days of online history                          | 147 ms |
 
 Updating from 26.12.2 with 5,000 hosts, 50 users, 500,000 metric rows and 200,000 history and audit rows:
 
-| Database   | Time   | Peak memory |
-| ---------- | -----: | ----------: |
-| SQLite     |  5.1 s |      921 MB |
-| PostgreSQL |  2.8 s |      128 MB |
-| MySQL      |  5.7 s |      171 MB |
+| Database   |  Time | Peak memory |
+| ---------- | ----: | ----------: |
+| SQLite     | 5.1 s |      921 MB |
+| PostgreSQL | 2.8 s |      128 MB |
+| MySQL      | 5.7 s |      171 MB |
 
 The next start takes 1.5 to 2.1 seconds. With SQLite and data this size, give the first 27.1 start at least 1 GB of memory.
 

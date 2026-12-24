@@ -22,15 +22,15 @@ One import takes up to 20 MB and 2000 hosts.
 
 ## What comes over
 
-| What | Comes over |
-| --- | --- |
-| Name, address, port, username | Yes |
-| Folders | Yes |
-| Description | Yes, as notes |
-| SSH1, SSH2, Telnet and RDP sessions | Yes. Telnet over SSL becomes plain Telnet |
-| Serial, Rlogin and other sessions | No |
-| Passwords | No |
-| Keys | No. A session's own key file path is written in the host's notes |
-| Jump hosts, port forwards, scripts, colors | No |
+| What                                       | Comes over                                                       |
+| ------------------------------------------ | ---------------------------------------------------------------- |
+| Name, address, port, username              | Yes                                                              |
+| Folders                                    | Yes                                                              |
+| Description                                | Yes, as notes                                                    |
+| SSH1, SSH2, Telnet and RDP sessions        | Yes. Telnet over SSL becomes plain Telnet                        |
+| Serial, Rlogin and other sessions          | No                                                               |
+| Passwords                                  | No                                                               |
+| Keys                                       | No. A session's own key file path is written in the host's notes |
+| Jump hosts, port forwards, scripts, colors | No                                                               |
 
 Add passwords and keys in [Credentials](/guide/credentials) after the import.

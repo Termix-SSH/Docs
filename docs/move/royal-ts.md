@@ -22,14 +22,14 @@ One import takes up to 20 MB and 2000 hosts.
 
 ## What comes over
 
-| What | Comes over |
-| --- | --- |
-| Name, address, port, username | Yes, including logins taken from a parent folder or a credential |
-| Folders | Yes. The trash folder is skipped |
-| Terminal (SSH and Telnet), RDP, VNC and file transfer (SFTP and SCP) | Yes |
-| FTP, web and other connections | No |
-| Passwords | No. Royal encrypts them |
-| Keys | Yes, if you pick the key files too |
-| Secure Gateway and VNC over SSH | Yes, as jump hosts |
-| RD Gateway and RDP domain | Yes |
-| Description | Yes, as notes |
+| What                                                                 | Comes over                                                       |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Name, address, port, username                                        | Yes, including logins taken from a parent folder or a credential |
+| Folders                                                              | Yes. The trash folder is skipped                                 |
+| Terminal (SSH and Telnet), RDP, VNC and file transfer (SFTP and SCP) | Yes                                                              |
+| FTP, web and other connections                                       | No                                                               |
+| Passwords                                                            | No. Royal encrypts them                                          |
+| Keys                                                                 | Yes, if you pick the key files too                               |
+| Secure Gateway and VNC over SSH                                      | Yes, as jump hosts                                               |
+| RD Gateway and RDP domain                                            | Yes                                                              |
+| Description                                                          | Yes, as notes                                                    |

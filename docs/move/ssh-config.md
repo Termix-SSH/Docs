@@ -22,16 +22,16 @@ One import takes up to 20 MB and 2000 hosts.
 
 ## What comes over
 
-| What | Comes over |
-| --- | --- |
-| Host entries with a HostName | Yes. Entries without one are listed and skipped |
-| Settings from `Host *` and other pattern blocks | Yes |
-| Address, port, user | Yes |
-| IdentityFile keys | Yes, if you pick the folder or the key files |
-| Include files | Yes, if you pick them |
+| What                                                                        | Comes over                                       |
+| --------------------------------------------------------------------------- | ------------------------------------------------ |
+| Host entries with a HostName                                                | Yes. Entries without one are listed and skipped  |
+| Settings from `Host *` and other pattern blocks                             | Yes                                              |
+| Address, port, user                                                         | Yes                                              |
+| IdentityFile keys                                                           | Yes, if you pick the folder or the key files     |
+| Include files                                                               | Yes, if you pick them                            |
 | ProxyJump, and ProxyCommand that uses `ssh -W` or `nc` through another host | Yes, as jump hosts. Missing jump hosts are added |
-| Other ProxyCommand and Match blocks | No. They are listed. `Match all` is applied |
-| ForwardAgent, ServerAliveInterval, ServerAliveCountMax | Yes |
-| Port forwards and other options | No |
+| Other ProxyCommand and Match blocks                                         | No. They are listed. `Match all` is applied      |
+| ForwardAgent, ServerAliveInterval, ServerAliveCountMax                      | Yes                                              |
+| Port forwards and other options                                             | No                                               |
 
 You can also go the other way: Hosts, More, Export with the SSH config format. See [import and export](/guide/import-export).

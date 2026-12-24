@@ -22,15 +22,15 @@ One import takes up to 20 MB and 2000 hosts.
 
 ## What comes over
 
-| What | Comes over |
-| --- | --- |
-| Name, address, port, username | Yes |
-| Folders | Yes |
-| Passwords | Yes. They are decrypted during the import |
-| RDP domain | Yes |
-| RD Gateway | Yes, with its own login or the host's |
-| Description | Yes, as notes |
-| SSH1, SSH2, Telnet, RDP and VNC connections | Yes |
-| Rlogin, raw, HTTP and other connections | No |
-| Keys | No. mRemoteNG uses PuTTY sessions for keys |
-| Jump hosts, other RDP settings | No |
+| What                                        | Comes over                                 |
+| ------------------------------------------- | ------------------------------------------ |
+| Name, address, port, username               | Yes                                        |
+| Folders                                     | Yes                                        |
+| Passwords                                   | Yes. They are decrypted during the import  |
+| RDP domain                                  | Yes                                        |
+| RD Gateway                                  | Yes, with its own login or the host's      |
+| Description                                 | Yes, as notes                              |
+| SSH1, SSH2, Telnet, RDP and VNC connections | Yes                                        |
+| Rlogin, raw, HTTP and other connections     | No                                         |
+| Keys                                        | No. mRemoteNG uses PuTTY sessions for keys |
+| Jump hosts, other RDP settings              | No                                         |

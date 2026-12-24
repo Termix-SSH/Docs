@@ -18,11 +18,11 @@ Every user's data key is wrapped with `ENCRYPTION_KEY`, a key the server holds. 
 
 Termix makes three keys on first start and saves them in `DATA_DIR/.env`:
 
-| Key                   | What it protects                  |
-| --------------------- | --------------------------------- |
-| `JWT_SECRET`          | Sign in sessions.                 |
-| `DATABASE_KEY`        | The SQLite file.                  |
-| `ENCRYPTION_KEY`      | Every user's data key.            |
+| Key              | What it protects       |
+| ---------------- | ---------------------- |
+| `JWT_SECRET`     | Sign in sessions.      |
+| `DATABASE_KEY`   | The SQLite file.       |
+| `ENCRYPTION_KEY` | Every user's data key. |
 
 An older install also has `INTERNAL_AUTH_TOKEN` in that file. 27.1 does not use it. Leave it there if you might go back to 26.12.
 
