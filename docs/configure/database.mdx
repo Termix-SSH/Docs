@@ -10,7 +10,9 @@ import { CoreEnv } from "@site/src/components/EnvTable";
 
 Termix uses SQLite by default. There is nothing to set up, and it is the right pick for one Termix server.
 
-Use PostgreSQL or MySQL when you want the data on a database server you already run and back up, or when you run more than one Termix server against the same data.
+Use PostgreSQL or MySQL when you want the data on a database server you already run and back up.
+
+Termix runs as one instance only. A second server on the same database waits up to two minutes for the first to stop, then exits. Don't run replicas or two servers behind a load balancer.
 
 Plugins keep their tables in the same database, so this one setting covers everything.
 
@@ -27,19 +29,18 @@ Plugins keep their tables in the same database, so this one setting covers every
 If you use a database server you already have:
 
 ```sql
-CREATE DATABASE termix;
 CREATE USER termix WITH PASSWORD 'change-me';
-GRANT ALL PRIVILEGES ON DATABASE termix TO termix;
+CREATE DATABASE termix OWNER termix;
 ```
 
 ## MySQL and MariaDB
 
 <Compose variant="mysql" />
 
-`DATABASE_URL` takes `mysql://` or `mariadb://`.
+`DATABASE_URL` takes `mysql://` or `mariadb://`. MySQL needs 8.0.13 or newer, MariaDB 10.5.2 or newer.
 
 ```sql
-CREATE DATABASE termix;
+CREATE DATABASE termix CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
 CREATE USER 'termix'@'%' IDENTIFIED BY 'change-me';
 GRANT ALL PRIVILEGES ON termix.* TO 'termix'@'%';
 ```
@@ -54,19 +55,32 @@ GRANT ALL PRIVILEGES ON termix.* TO 'termix'@'%';
 | `no-verify` | Encrypt, but don't check the certificate. For a self-signed one on a private network. |
 | `disable` | No TLS. Same as not setting it. |
 
-Any other value stops Termix at startup, so a typo can't quietly turn TLS off.
+Any other value stops Termix at startup, so a typo can't quietly turn TLS off. When the database is on another machine, use `require`, or `no-verify` for a self signed certificate.
 
 ## Keep the data volume
 
 Even on PostgreSQL or MySQL, keep the `/app/data` volume. It holds the keys that decrypt your passwords and SSH keys, plus plugins, certificates and recordings.
 
-## Move an existing install
+## Move the database {#move-the-database}
 
-1. On the old install, open Settings, Database and press Export Database. You get a portable `.sqlite` file.
-2. Start a new install on the new database.
-3. Make the admin account, open Settings, Database and import the file.
+`termix-recover move-database` moves a server to another database, between any of SQLite, PostgreSQL and MySQL. The server keeps its users, hosts, credentials and settings. The old database is only read.
 
-The export has your secrets in it, decrypted. Delete it when you are done.
+1. Start the server once on the version you want, so the database is up to date.
+2. Stop it: `docker compose stop termix`.
+3. Make an empty database with a user that owns it, using the SQL above. PostgreSQL 12 or newer with UTF8.
+4. Run the move. It asks for the database password.
+
+   ```bash
+   docker compose run --rm termix termix-recover move-database postgres://termix@db-host:5432/termix
+   ```
+
+5. Set the `DATABASE_DIALECT`, `DATABASE_URL` and `DATABASE_SSL` values it prints, keep the same data folder and start the server.
+
+Every table is compared after the copy. To go back to SQLite, use `sqlite` as the target. If the old `db.sqlite` files are still in the data folder, move them aside first. A target that already has tables is refused.
+
+Other options: `--url-file` reads the URL from a file, `--ssl require` or `--ssl no-verify` sets TLS, and `--skip-removed-plugins` goes on when tables of removed plugins are in the way. It does not work on the desktop app.
+
+Settings, Data, Database shows the database in use and the command.
 
 ## Encryption
 

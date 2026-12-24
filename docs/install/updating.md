@@ -4,6 +4,16 @@ title: Updating
 
 # Updating
 
+## Which versions can update
+
+| From           | Do this first                        |
+| -------------- | ------------------------------------ |
+| 26.10 or newer | Nothing. Update straight away.       |
+| 2.9.x          | Start 26.12.2 once.                  |
+| 2.8 or older   | Start 2.9.1 once, then 26.12.2 once. |
+
+Termix 27.1 refuses to start on an older database and changes nothing. See [coming from 2.8 or older](#old-versions).
+
 ## From 26.12 to 27.1
 
 Keep your data volume and keys. For Postgres or MySQL, take a dump with `pg_dump` or `mysqldump` before starting 27.1. Termix cannot copy an external database.
@@ -46,7 +56,7 @@ Some things the old plugins did are not built in:
 
 ## Going back
 
-Stop Termix and start the 26.12.1 image again (`ghcr.io/termix-ssh/termix:26.12.1`, or its `-full` or `-minimal` tag), or install the 26.12.1 desktop app. Keep the same data volume and keys. There is nothing else to do.
+Stop Termix and start the 26.12.2 image again (`ghcr.io/termix-ssh/termix:26.12.2`, or its `-full` or `-minimal` tag), or install the 26.12.2 desktop app. Keep the same data volume and keys. There is nothing else to do.
 
 - SQLite (the default): the update leaves `db.sqlite.encrypted` as it was, so 26.12 starts with your data from right before the update. What you changed after the update is not there. Termix also keeps a copy named like `db-26.12-backup.sqlite.encrypted` in the data folder for 30 days, when the disk has room for it.
 - SQLite with `DB_FILE_ENCRYPTION=false`: 26.12 runs on the updated `db.sqlite` and keeps what you changed after the update. The copy from before the update is named like `db-26.12-backup.sqlite`.
@@ -65,6 +75,10 @@ docker compose up -d
 
 If you pinned a version tag, change the tag first.
 
+### Rebuilt images {#rebuilds}
+
+When Debian, Node or nginx get security fixes, the image is built and published again under the same version. The version tag, the release line tag (like `27.1`) and `latest` move to the new image, so pulling picks it up. Each build also gets its own tag, like `27.1.0-r1`. An install pinned by digest stays as it is.
+
 ## Desktop app
 
 From 26.10.1 the desktop app can update itself. Pick how in Settings, Updates, under Desktop app. The app also asks once, the first time you open it on 26.10.1.
@@ -81,8 +95,9 @@ Not every install can replace itself:
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Windows installer (`.exe`), 64-bit                                                | Itself                                                        |
 | macOS disk image (`.dmg`) or Homebrew                                             | Itself                                                        |
-| Linux AppImage or `.deb`                                                          | Itself. The `.deb` asks for your password to install          |
+| Linux AppImage, `.deb` or `.rpm`                                                  | Itself. The `.deb` and `.rpm` ask for your password           |
 | Windows `.msi`, Chocolatey, portable `.zip`, 32-bit Windows, Linux `.tar.gz`, AUR | Tells you a new version is out and links to the download      |
+| Fedora Silverblue and other ostree systems with the `.rpm`                        | Tells you a new version is out and links to the download      |
 | Linux Flatpak                                                                     | `flatpak update`. The app also tells you a new version is out |
 | Mac App Store                                                                     | The App Store                                                 |
 
@@ -108,11 +123,9 @@ An update that asks for new [capabilities](/develop/reference/capabilities) neve
 
 In Settings, About and diagnostics, enable Turn off update checks to stop the update notices.
 
-## Coming from 2.8 or older
+## Coming from 2.8 or older {#old-versions}
 
-26.10 can only open a database that 2.9 has opened at least once. If you are on 2.8 or older, update to 2.9 first, start it once and sign in, then update to 26.10.
-
-The 2.9 Docker image is `ghcr.io/lukegus/termix:2.9.1`, from before the image moved to `ghcr.io/termix-ssh/termix`. Point your compose file at it, start it once, sign in, then switch back to `ghcr.io/termix-ssh/termix:latest`.
+2.9 can only be reached through its own image. Point your compose file at `ghcr.io/lukegus/termix:2.9.1`, from before the image moved to `ghcr.io/termix-ssh/termix`. Start it once and sign in. Then start `ghcr.io/termix-ssh/termix:26.12.2` once, then switch to `ghcr.io/termix-ssh/termix:latest`.
 
 2.9 moved most features into plugins. When it started for the first time, it copied each feature's data into its plugin. Some of that data, like TOTP secrets and RDP passwords, is encrypted with a key that only opens when that user signs in. Ask your users to sign in to 2.9 once so nothing is left behind.
 

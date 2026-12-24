@@ -27,16 +27,18 @@ On first start Termix makes a self-signed certificate for `SSL_DOMAIN`. Browsers
 
 ## Automatic certificate {#automatic-certificate}
 
-Termix can get a certificate from Let's Encrypt or any ACME server and renew it for you. Open Settings, Security, HTTPS certificate, pick Automatic, enter your domain and press Get certificate. An email is optional.
+Termix can get a certificate from Let's Encrypt or any ACME server and renew it for you. Open Settings, Security, HTTPS certificate, pick Automatic, enter a domain or IP address and press Get certificate. An email is optional.
 
-| Prove the domain | What it needs                                                                                                  |
-| ---------------- | -------------------------------------------------------------------------------------------------------------- |
-| Port 80          | Port 80 of the domain reaches Termix from the internet.                                                        |
-| Cloudflare DNS   | Nothing has to be reachable. An API token with Zone:DNS:Edit for your domain. Needed for wildcard names.       |
+| Prove it is yours | What it needs                                                                                             |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| Port 80           | Port 80 of the domain or address reaches Termix from the internet.                                        |
+| Cloudflare DNS    | Nothing has to be reachable. An API token with Zone:DNS:Edit for your domain. Needed for wildcard names. |
+
+A public IPv4 or IPv6 address can have a certificate too, through port 80 only. Those last about six days and Termix renews them every few days. Let's Encrypt can't check a private address. For one, use your own ACME server with Custom ACME directory under Advanced.
 
 Behind a reverse proxy that does HTTPS you don't need any of this. In Docker, publish the HTTPS port (`SSL_PORT`, 8443 by default) in your compose file, and map port 80 to `8080` for the Port 80 check.
 
-A new certificate is used right away, with no restart. Renewal starts 30 days before the end, or earlier for short lived certificates, and a failed request keeps the certificate you have and says why. Admins get an alert when an automatic renewal fails or a certificate has 7 days left. Use Let's Encrypt (staging) to test without hitting its limits.
+A new certificate is used right away, with no restart. Termix renews when the certificate authority says to, or after two thirds of its life. Shorter certificate lifetimes from Let's Encrypt need no change on your side. A failed request keeps the certificate you have and says why. Admins get an alert when renewal keeps failing, at once when only an admin can fix it, and again near the end. The settings show what the certificate covers, when it ends, the next renewal and the last error. Use Let's Encrypt (staging) to test without hitting its limits.
 
 Certificates set up in 26.12 keep renewing. The DNS plugin way is gone, so those keep their certificate and ask for another way.
 

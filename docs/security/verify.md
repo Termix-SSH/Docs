@@ -89,11 +89,11 @@ Check the signature of the tag you pull:
 
 ```bash
 cosign verify ghcr.io/termix-ssh/termix:latest \
-  --certificate-identity-regexp '^https://github\.com/Termix-SSH/Termix/\.github/workflows/docker\.yml@refs/' \
+  --certificate-identity-regexp '^https://github\.com/Termix-SSH/Termix/\.github/workflows/(docker|image-rebuild)\.yml@refs/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-Docker Hub works the same way. Use `docker.io/bugattiguy527/termix:latest` or `docker.io/termixssh/termix:latest` in place of the image name. Other tags work too, for example `26.11.2-full`.
+The image is signed by the release workflow, or by the rebuild workflow when it was [rebuilt for security fixes](/install/updating#rebuilds). Docker Hub works the same way. Use `docker.io/bugattiguy527/termix:latest` or `docker.io/termixssh/termix:latest` in place of the image name. Other tags work too, for example `26.11.2-full`.
 
 Each image also holds its build provenance and SBOM. Print them with:
 
@@ -113,12 +113,12 @@ From 26.11.2 on, the Docker image is reproducible: building the same commit agai
 To rebuild a release, you need Docker with buildx and `jq`:
 
 ```bash
-git clone --branch v26.11.2 https://github.com/Termix-SSH/Termix
+git clone --branch v27.1.0 https://github.com/Termix-SSH/Termix
 cd Termix
 export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
 docker buildx build --platform linux/amd64 --no-cache \
   --provenance=false --sbom=false \
-  --build-arg SOURCE_DATE_EPOCH --build-arg PLUGIN_PROFILE=standard \
+  --build-arg SOURCE_DATE_EPOCH \
   --output "type=oci,dest=termix.tar,rewrite-timestamp=true" \
   -f docker/Dockerfile .
 ```
@@ -130,11 +130,11 @@ manifest=$(tar -xOf termix.tar index.json | jq -r '.manifests[0].digest' | cut -
 config=$(tar -xOf termix.tar "blobs/sha256/$manifest" | jq -r '.config.digest' | cut -d: -f2)
 tar -xOf termix.tar "blobs/sha256/$config" | jq -c '.rootfs.diff_ids'
 
-docker buildx imagetools inspect ghcr.io/termix-ssh/termix:26.11.2 \
+docker buildx imagetools inspect ghcr.io/termix-ssh/termix:27.1.0 \
   --format '{{ json (index .Image "linux/amd64") }}' | jq -c '.rootfs.diff_ids'
 ```
 
-The two lines match when the image holds exactly what the source builds. Packages from Debian come from the Debian snapshot at the commit's time, so a rebuild months later still gets the same versions, and the bundled plugins are fetched by their pinned checksum. For `-minimal` and `-full` images, set `PLUGIN_PROFILE` to `minimal` or `full`.
+The two lines match when the image holds exactly what the source builds. Packages from Debian come from the Debian snapshot at the commit's time, so a rebuild months later still gets the same versions, and the bundled plugins are fetched by their pinned checksum. A rebuilt image, with a tag like `27.1.0-r2`, is checked with the `reproduce-docker.yml` workflow: run it with the image name as its `image` input.
 
 ## Plugins
 
