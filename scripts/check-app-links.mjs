@@ -5,9 +5,14 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://docs.termix.site";
-const app = Object.values(
-  JSON.parse(fs.readFileSync(path.join(root, "src/data/app-links.json"))),
-);
+const read = (file) =>
+  JSON.parse(fs.readFileSync(path.join(root, "src/data", file)));
+const app = Object.values(read("app-links.json"));
+// Every page and heading the app's docs search lists.
+const search = read("app-search.json").flatMap(([, page, headings]) => [
+  page,
+  ...headings.map(([, anchor]) => `${page}#${anchor}`),
+]);
 
 function checkLocal(url) {
   const visited = new Set();
@@ -37,7 +42,9 @@ async function live(url) {
   return response.text();
 }
 for (const link of app) checkLocal(new URL("/" + link, origin));
+for (const link of search) checkLocal(new URL("/" + link, origin));
 console.log(app.length + " app links checked in build");
+console.log(search.length + " app search links checked in build");
 if (process.argv.includes("--published")) {
   const xml = await live(origin + "/sitemap.xml");
   const urls = Array.from(

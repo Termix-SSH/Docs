@@ -230,6 +230,7 @@ async function syncCore() {
     path.join(dir, "src/backend/utils/openapi-tags.json"),
   );
   const links = readJsonFile(path.join(dir, "src/ui/lib/docs-pages.json"));
+  const search = readJsonFile(path.join(dir, "src/ui/lib/docs-index.json"));
   const schema = readJsonFile(
     path.join(dir, "packages/plugin-sdk/schema/manifest.schema.json"),
   );
@@ -259,6 +260,8 @@ async function syncCore() {
       path.join(OUT.data, "app-links.json"),
       JSON.stringify(links, null, 2),
     );
+  // The pages the app's own docs search lists. Empty for older releases.
+  write(path.join(OUT.data, "app-search.json"), JSON.stringify(search ?? []));
   if (capabilities.length)
     write(
       path.join(OUT.data, "capabilities.json"),
