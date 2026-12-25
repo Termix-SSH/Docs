@@ -5,7 +5,7 @@ sidebar_position: 90
 slug: "/ip-kvm/reference"
 custom_edit_url: null
 plugin_id: "ip-kvm"
-plugin_version: "1.1.0"
+plugin_version: "1.2.0"
 plugin_latest: true
 ---
 ## Settings
@@ -28,6 +28,7 @@ Give these to roles in **Settings**, **Roles**.
 | `ip-kvm.power` | admin | Turn machines on and off and reset them through their KVM, or wake them with Wake-on-LAN. |
 | `ip-kvm.console` | admin | See the screen of a machine and use its keyboard and mouse. |
 | `ip-kvm.media` | admin | Mount and eject ISO images on a machine. |
+| `ip-kvm.gpio` | admin | Switch the ports of a multiport KVM switch and use other GPIO buttons and relays on a PiKVM. |
 | `ip-kvm.manage` | admin | Add, change and remove KVMs. |
 
 ## Actions

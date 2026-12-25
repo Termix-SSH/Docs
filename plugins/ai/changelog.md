@@ -6,9 +6,19 @@ slug: "/ai/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "ai"
-plugin_version: "1.4.6"
+plugin_version: "1.4.7"
 plugin_latest: true
 ---
+## 1.4.7
+
+### Added
+
+- Pick the provider right in the AI panel beside a terminal. Your choice is remembered
+
+### Fixed
+
+- OpenAI compatible servers work when the address leaves out /v1. Before, the models showed up but every message failed with a 404
+
 ## 1.4.6
 
 ### Fixed

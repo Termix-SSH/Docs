@@ -1,0 +1,70 @@
+---
+id: turn-a-gpio-output-on-or-off
+title: "Turn a GPIO output on or off"
+description: "Turn a GPIO output on or off"
+sidebar_label: "Turn a GPIO output on or off"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVW1v2zYQ/iuH+7QBtJX1o76lwzY4QVej8RoMgTHQ0lliLJEqebLjCfrvw5GK7dQthuqL6eO9PPf2cEDWVcD8CRfL2f3nD7hW2GmvW2LyIh/QWMyx01yjQqtbwhxNiQo9femNpxJz9j0pDEVNrcZ8QD52UcsyVeRxHNdJmwK/d+VRVL42LpxlsixXuusaU2g2zmbPwVmRXfl2m2cqGBV23nXk2VCQ26LW1lJzoRjYG1vhqDCwZrq42TjXkLY4xk8Qhs7ZkBy9u7mRn5JC4U0nWDDHh4PhoqYSRf3t1ar3FjT8sVx8BNdz1zM4C86D225RYUtcu1Lq6EJELeXMMeuavjJ2pjuTmW6227dZSXtTUMgGU45Z1RmXhRgVFQby+9em9L7BHIckGvFrOH+73sOKfGteIOmgwr32Rm+alOAkjTludd8w5lgzdyHPMo6Gc3rRbdfQvHCtFGktCIreGz5GCBvSnvxtL5k8rUc1YOHcztClRHfmno4nyYWLB+lognLp6NQdwYLTUMVuRSVU0+F351stmO8eV1fZP1AIxllgtyMLgSyDscA1gQRx3vwbpwtq0iV50AHeR6egbRnVouFchuYypRO2lBWqtBpJ5bwczwf+LqK7xxUkfQjEoBmCqezM2Dk81mSh8yRwFRgG1jsKIimoJFsQuD3572YR0V6W+4crebtcwI6OEFh7NraCg+EauH355yqdk+qPl3ZHRwWH2hR1ChTOYeawYNAFBzGbdMEd7GRdaGtdVJB7bY/OElATaB73Uaji05lkfkvD+4YUXsngxAXCPaO0cetiwQyLxUSFcLtcyNaQDynrX+bv5jffaC0leM6ydw20uqiNJcnAu76qYWnuP39Q8Ke2TryK7h2xHKddj60TYmh1JLtpjv6HUt6gODWb6YWzrtHGitPIEsPENk94ZhuZ3cg30VFEgQrzyOtCOlKiRDtrhbVwVv6Ew7DRgf7yzTiK+EtPXphgfWaWyAulCXIuMd/qJtAV0hPV40+fplfgZ0D17QxeN84eI4E1vfxDhTs6pndoXI8K07TF6Oni1xRjthLzs+HV0yKMdOLm5ccH4ZLN9ES1rhQbrw/y2OlDCuxiHpG3omzARtuq11Vc/ehTvv8AASiFGw==
+sidebar_class_name: "post api-method"
+info_path: api/ip-kvm/ip-kvm-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Turn a GPIO output on or off"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/plugin-api/ip-kvm/devices/{id}/gpio/switch"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Turn a GPIO output on or off
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"in":"path","name":"id","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"channel":{"type":"string"},"state":{"type":"boolean"}}}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  responses={{"200":{"description":"Switched"}}}
+>
+  
+</StatusCodes>
+
+
+      

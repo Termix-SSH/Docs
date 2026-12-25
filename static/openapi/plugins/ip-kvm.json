@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "IP-KVM API",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "See and control machines through PiKVM, NanoKVM and JetKVM devices."
   },
   "servers": [
@@ -517,6 +517,108 @@
         "responses": {
           "200": {
             "description": "Downloaded"
+          }
+        }
+      }
+    },
+    "/plugin-api/ip-kvm/devices/{id}/gpio": {
+      "get": {
+        "summary": "Read the GPIO menu of a KVM, like the ports of a KVM switch",
+        "tags": [
+          "IP-KVM"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The menu layout and the state of every channel"
+          }
+        }
+      }
+    },
+    "/plugin-api/ip-kvm/devices/{id}/gpio/switch": {
+      "post": {
+        "summary": "Turn a GPIO output on or off",
+        "tags": [
+          "IP-KVM"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Switched"
+          }
+        }
+      }
+    },
+    "/plugin-api/ip-kvm/devices/{id}/gpio/pulse": {
+      "post": {
+        "summary": "Press a GPIO output for its set time, like a KVM switch port button",
+        "tags": [
+          "IP-KVM"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pressed"
           }
         }
       }

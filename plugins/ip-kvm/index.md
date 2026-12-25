@@ -7,7 +7,7 @@ description: "See and control machines through PiKVM, NanoKVM and JetKVM devices
 hide_title: true
 custom_edit_url: "https://github.com/Termix-SSH/Plugin-IP-KVM/edit/main/docs/index.md"
 plugin_id: "ip-kvm"
-plugin_version: "1.1.0"
+plugin_version: "1.2.0"
 plugin_latest: true
 ---
 IP-KVM lets you see and control the machines behind your IP-KVM devices from Termix. You get the screen, keyboard and mouse in the browser, power control, virtual media and shortcuts, even when the machine's operating system is down.
@@ -60,6 +60,14 @@ Termix does not alert you about a power change it made itself. It does alert you
 
 The Virtual media tab lists the images on the KVM and mounts one as a CD drive or a USB drive. PiKVM can also download an image from a web address. The KVM downloads it, so the address must be reachable from the KVM. Pair it with the boot menu of the machine to install an operating system.
 
+## GPIO and KVM switches
+
+A PiKVM (or GL.iNet Comet) can drive GPIO channels: the buttons and LEDs of a multiport KVM switch, relays, or anything else set up in the `gpio` section of kvmd's `/etc/kvmd/override.yaml` (see PiKVM's [GPIO](https://docs.pikvm.org/gpio/) and [multiport](https://docs.pikvm.org/multiport/) docs). Termix reads the same menu the PiKVM web UI shows and draws it the same way, so a 4 port switch shows Input 1 to Input 4 with the active input lit, an 8 port switch shows 8 rows, and so on.
+
+The GPIO tab shows the menu and keeps it current every 2 seconds while you look at it. When you have the screen open, the menu is also in the toolbar, named after the title set on the KVM (like KVM Switcher). Click presses a button for the time set on the KVM. A switch turns a channel on or off. Channels the KVM marks with confirm ask first, and those marked hide close the toolbar menu after use. Channels the KVM reports offline are grayed out.
+
+A KVM with no GPIO table says so in the GPIO tab, and the toolbar menu stays hidden. You need the GPIO permission, and to use a channel, edit access to the linked host.
+
 ## For other plugins
 
 The `ip-kvm.power` service lets other plugins read and set the power of the machine behind a KVM linked to a host. It is not offered for JetKVM, which has no power control on the server side.
@@ -72,6 +80,7 @@ The `ip-kvm.power` service lets other plugins read and set the power of the mach
 | power      | admin         | Power changes and Wake-on-LAN     |
 | console    | admin         | Screen, keyboard, mouse and paste |
 | media      | admin         | Virtual media                     |
+| gpio       | admin         | GPIO menu and KVM switch ports    |
 | manage     | admin         | Add, change and remove KVMs       |
 
 A KVM linked to a host also needs the right access to that host: connect to see it and edit to use the screen or change anything.

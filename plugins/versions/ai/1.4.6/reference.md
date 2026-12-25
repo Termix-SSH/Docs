@@ -2,10 +2,10 @@
 title: "Reference"
 sidebar_label: "Reference"
 sidebar_position: 90
-slug: "/ai/v/1.4.2/reference"
+slug: "/ai/v/1.4.6/reference"
 custom_edit_url: null
 plugin_id: "ai"
-plugin_version: "1.4.2"
+plugin_version: "1.4.6"
 plugin_latest: false
 ---
 ## Settings

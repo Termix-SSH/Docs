@@ -6,9 +6,21 @@ slug: "/ip-kvm/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "ip-kvm"
-plugin_version: "1.1.0"
+plugin_version: "1.2.0"
 plugin_latest: true
 ---
+## 1.2.0
+
+### Added
+
+- GPIO tab and a GPIO menu in the screen toolbar for PiKVM and GL.iNet Comet, laid out like the GPIO menu in PiKVM's own web UI. Switch the ports of a multiport KVM switch (4, 8 or more ports) with the active port lit, press buttons, flip relays and watch LEDs. The menu is named after the title set on the KVM, like KVM Switcher
+- GPIO permission, given to admins, to see and use the GPIO menu
+
+### Fixed
+
+- NanoKVM logs in again on firmware with user accounts, which failed with "The KVM refused the login"
+- Typing and clicking on a PiKVM screen reach the machine again. The connection that carries keys and the mouse opened before the video started, and Termix missed that it had, so key presses waited forever while Paste text still worked
+
 ## 1.1.0
 
 ### Changed

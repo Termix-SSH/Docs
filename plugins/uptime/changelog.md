@@ -6,9 +6,15 @@ slug: "/uptime/changelog"
 custom_edit_url: null
 toc_max_heading_level: 2
 plugin_id: "uptime"
-plugin_version: "1.0.2"
+plugin_version: "1.0.3"
 plugin_latest: true
 ---
+## 1.0.3
+
+### Fixed
+
+- Every new outage sends its down alert, also when the alert of an earlier outage is still unread
+
 ## 1.0.2
 
 ### Fixed
