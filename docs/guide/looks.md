@@ -6,11 +6,11 @@ title: Appearance
 
 Choose a theme in Settings, Look or in the Theme menu under your account. The terminal takes the theme's colors too, unless you picked a color scheme for it. Density controls how much fits on screen.
 
-| Kind | Themes |
-| --- | --- |
-| Dark | Dark, Midnight (close to black), Black (for OLED screens), Ayu Dark, Catppuccin, Dracula, Everforest, GitHub dark, Gruvbox, Kanagawa, Monokai, Night Owl, Nord, One Dark, Rosé Pine, Solarized, Synthwave '84, Tokyo Night, Original dark |
-| Light | Light, Catppuccin Latte, GitHub light, Gruvbox light, One Light, Rosé Pine Dawn, Solarized light, Original light |
-| High contrast and colorblind | High contrast dark and light, Colorblind dark and light |
+| Kind                         | Themes                                                                                                                                                                                                                                    |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dark                         | Dark, Midnight (close to black), Black (for OLED screens), Ayu Dark, Catppuccin, Dracula, Everforest, GitHub dark, Gruvbox, Kanagawa, Monokai, Night Owl, Nord, One Dark, Rosé Pine, Solarized, Synthwave '84, Tokyo Night, Original dark |
+| Light                        | Light, Catppuccin Latte, GitHub light, Gruvbox light, One Light, Rosé Pine Dawn, Solarized light, Original light                                                                                                                          |
+| High contrast and colorblind | High contrast dark and light, Colorblind dark and light                                                                                                                                                                                   |
 
 Same as the computer switches between Dark and Light with your system.
 
