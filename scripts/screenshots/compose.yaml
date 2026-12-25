@@ -17,14 +17,20 @@ services:
   web-01:
     <<: *sshd
     hostname: web-01
+    volumes:
+      - ./host-setup.sh:/custom-cont-init.d/20-host-setup.sh:ro
     networks: { shots: { ipv4_address: 172.29.77.11 } }
   web-02:
     <<: *sshd
     hostname: web-02
+    volumes:
+      - ./host-setup.sh:/custom-cont-init.d/20-host-setup.sh:ro
     networks: { shots: { ipv4_address: 172.29.77.12 } }
   db-01:
     <<: *sshd
     hostname: db-01
+    volumes:
+      - ./host-setup.sh:/custom-cont-init.d/20-host-setup.sh:ro
     networks: { shots: { ipv4_address: 172.29.77.13 } }
   docker-01:
     <<: *sshd
@@ -34,7 +40,20 @@ services:
       DOCKER_HOST_ADDR: tcp://engine:2375
     volumes:
       - ./docker-cli.sh:/custom-cont-init.d/10-docker-cli.sh:ro
+      - ./host-setup.sh:/custom-cont-init.d/20-host-setup.sh:ro
     networks: { shots: { ipv4_address: 172.29.77.14 } }
+  nas:
+    <<: *sshd
+    hostname: nas
+    volumes:
+      - ./host-setup.sh:/custom-cont-init.d/20-host-setup.sh:ro
+    networks: { shots: { ipv4_address: 172.29.77.15 } }
+  backup:
+    <<: *sshd
+    hostname: backup
+    volumes:
+      - ./host-setup.sh:/custom-cont-init.d/20-host-setup.sh:ro
+    networks: { shots: { ipv4_address: 172.29.77.16 } }
   # The Docker engine docker-01 talks to, so the screenshots show only the
   # containers made below and not the ones on this machine.
   engine:
