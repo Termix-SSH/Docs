@@ -134,7 +134,7 @@ docker buildx imagetools inspect ghcr.io/termix-ssh/termix:27.1.0 \
   --format '{{ json (index .Image "linux/amd64") }}' | jq -c '.rootfs.diff_ids'
 ```
 
-The two lines match when the image holds exactly what the source builds. Packages from Debian come from the Debian snapshot at the commit's time, so a rebuild months later still gets the same versions, and the bundled plugins are fetched by their pinned checksum. A rebuilt image, with a tag like `27.1.0-r2`, is checked with the `reproduce-docker.yml` workflow: run it with the image name as its `image` input.
+The two lines match when the image holds exactly what the source builds. Packages from Debian come from its snapshot archive, picked by the commit's time, so a rebuild months later still gets the same versions, and the bundled plugins are fetched by their pinned checksum. A rebuilt image, with a tag like `27.1.0-r2`, is checked with the `reproduce-docker.yml` workflow: run it with the image name as its `image` input.
 
 ## Plugins
 
