@@ -100,8 +100,8 @@ const SNIPPETS = [
 ];
 
 const CREDENTIALS = [
-  { name: "Web servers", folder: "Web", tags: ["nginx"] },
-  { name: "Databases", folder: "Databases", tags: ["postgres"] },
+  { name: "Web servers", folder: "Web", tags: [] },
+  { name: "Databases", folder: "Databases", tags: [] },
   { name: "Storage boxes", folder: "Storage", tags: [] },
 ];
 
@@ -468,6 +468,15 @@ async function hostsPage(a) {
     .first()
     .click();
   await a.wait(65_000);
+  // CPU needs a second sample, a slow host shows a dash until then.
+  await a.page.waitForFunction(
+    () =>
+      ![...document.querySelectorAll("table td")].some(
+        (td) => td.textContent.trim() === "-",
+      ),
+    null,
+    { timeout: 120_000 },
+  );
 }
 
 async function terminal(a) {
@@ -616,6 +625,13 @@ async function steady(context) {
     ...body,
     formatted: "12d 4h 30m",
   }));
+  // Before a release the themes are only in the Registry's dev branch, so the
+  // server can't reach them. Show the ones in the checkout instead.
+  const themes = path.join(ROOT, "Registry/themes/index.json");
+  if (fs.existsSync(themes))
+    await context.route("**/user-preferences/look/community", (route) =>
+      route.fulfill({ json: JSON.parse(fs.readFileSync(themes, "utf8")) }),
+    );
 }
 
 async function newContext(browser, size, options = {}) {
