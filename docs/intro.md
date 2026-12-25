@@ -24,6 +24,6 @@ After that:
 
 ## Help
 
-- Bugs and ideas go in [GitHub issues](https://github.com/Termix-SSH/Termix/issues/new/choose). A bug in a plugin goes in that plugin's repo. Each plugin page links to it.
+- Bugs and feature requests go in [GitHub issues](https://github.com/Termix-SSH/Termix/issues/new/choose). A bug in a plugin goes in that plugin's repo. Each plugin page links to it.
 - Questions are welcome in the [Discord](https://discord.gg/jVQGdvHDrf).
 - You can try Termix first at [demo.termix.site](https://demo.termix.site/). Any username and password works.

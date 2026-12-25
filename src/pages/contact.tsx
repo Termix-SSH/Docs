@@ -13,7 +13,7 @@ export default function Contact(): ReactNode {
           business, sponsorship and anything else.
         </p>
         <p>
-          For bugs and ideas, open an{" "}
+          For bugs and feature requests, open an{" "}
           <Link href="https://github.com/Termix-SSH/Termix/issues/new/choose">
             issue on GitHub
           </Link>
