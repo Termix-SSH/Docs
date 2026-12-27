@@ -6,7 +6,7 @@ title: Snippets
 
 Open the snippets list beside a terminal. Click a command to send it to that terminal without leaving the session. Running a snippet over a new connection needs edit access on a shared host.
 
-## Make one
+## Make a snippet {#make-one}
 
 Add or edit commands right in the terminal side list. To send one to several terminals, select those terminals first. A run on several hosts appears as a job in the bottom bar. Open it to see Runs.
 

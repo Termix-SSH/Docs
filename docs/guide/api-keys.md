@@ -7,7 +7,7 @@ description: Use the Termix API from scripts.
 
 An API key lets a script use Termix as you. The [API](/api) lists every call.
 
-## Make one
+## Make an API key {#make-one}
 
 In Settings, Account, under Access, press New key. Give it a name, pick what it may do and, if you want, an expiry date. Copy the key right away. It is only shown once. Only from limits the key to the addresses you list, one address or range per line.
 
