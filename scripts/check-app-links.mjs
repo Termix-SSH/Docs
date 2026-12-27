@@ -83,6 +83,16 @@ let translated = 0;
 for (const { file, locale } of languages) {
   if (!fs.existsSync(path.join(root, "i18n/translated", file + ".json")))
     continue;
+  // Chinese has no stemmer, and its build stops when it is set up wrong.
+  const lang = locale.split("-")[0];
+  const stemmer =
+    { ja: "stemmer-jp", zh: "stemmer" }[lang] ?? "stemmer-" + lang;
+  const index = fs.readFileSync(
+    path.join(build, locale, "search-index.json"),
+    "utf8",
+  );
+  if (!index.includes(`"${stemmer}"]`))
+    throw Error("Search does not use the language of /" + locale);
   for (const page of pages) {
     const english = path.join(build, page, "index.html");
     const other = path.join(build, locale, page, "index.html");
