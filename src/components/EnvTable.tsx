@@ -1,5 +1,9 @@
 import React from "react";
+import Translate, { translate } from "@docusaurus/Translate";
 import env from "@site/src/data/env.json";
+
+// scripts/i18n.mjs adds the descriptions, so Docusaurus must not look for them.
+const lookup = translate;
 
 interface EnvVar {
   name: string;
@@ -16,9 +20,15 @@ function Rows({ vars }: { vars: EnvVar[] }): React.ReactNode {
     <table className="env-table">
       <thead>
         <tr>
-          <th>Variable</th>
-          <th>Default</th>
-          <th>What it does</th>
+          <th>
+            <Translate id="env.variable">{"Variable"}</Translate>
+          </th>
+          <th>
+            <Translate id="env.default">{"Default"}</Translate>
+          </th>
+          <th>
+            <Translate id="env.description">{"What it does"}</Translate>
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -26,11 +36,21 @@ function Rows({ vars }: { vars: EnvVar[] }): React.ReactNode {
           <tr key={v.name} id={`env-${v.name.toLowerCase()}`}>
             <td>
               <code>{v.name}</code>
-              {v.required && <> (required)</>}
-              {v.docker && <> (Docker only)</>}
+              {v.required && (
+                <>
+                  {" "}
+                  <Translate id="env.required">{"(required)"}</Translate>
+                </>
+              )}
+              {v.docker && (
+                <>
+                  {" "}
+                  <Translate id="env.docker">{"(Docker only)"}</Translate>
+                </>
+              )}
             </td>
             <td>{v.default ? <code>{v.default}</code> : null}</td>
-            <td>{v.description}</td>
+            <td>{lookup({ id: `env.${v.name}`, message: v.description })}</td>
           </tr>
         ))}
       </tbody>

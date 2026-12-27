@@ -2,7 +2,21 @@ import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 import type * as OpenApiPlugin from "docusaurus-plugin-openapi-docs";
+import { existsSync } from "node:fs";
+import languages from "./i18n/languages.json";
 import { redirects } from "./redirects";
+
+// A language shows up once it has translations. Develop, API and plugin pages
+// are only built in English, so the other languages link to those.
+const translated = languages.filter((l) =>
+  existsSync(`${__dirname}/i18n/translated/${l.file}.json`),
+);
+const locale = process.env.DOCUSAURUS_CURRENT_LOCALE ?? "en";
+const english = locale === "en";
+const englishPage = (path: string) =>
+  english
+    ? { to: path }
+    : { href: `https://docs.termix.site${path}`, target: "_self" };
 
 const openApiConfig: Record<string, OpenApiPlugin.Options> = {
   core: {
@@ -32,48 +46,56 @@ const config: Config = {
 
   i18n: {
     defaultLocale: "en",
-    locales: ["en"],
+    locales: ["en", ...translated.map((l) => l.locale)],
+    localeConfigs: {
+      en: { label: "English" },
+      ...Object.fromEntries(
+        translated.map((l) => [l.locale, { label: l.label }]),
+      ),
+    },
   },
 
-  plugins: [
-    [
-      "@docusaurus/plugin-content-docs",
-      {
-        id: "develop",
-        path: "develop",
-        routeBasePath: "develop",
-        sidebarPath: "./sidebars-develop.ts",
-      },
-    ],
-    [
-      "@docusaurus/plugin-content-docs",
-      {
-        id: "plugins",
-        path: "plugins",
-        routeBasePath: "plugins",
-        sidebarPath: "./sidebars-plugins.js",
-      },
-    ],
-    [
-      "@docusaurus/plugin-content-docs",
-      {
-        id: "api",
-        path: "api",
-        routeBasePath: "api",
-        sidebarPath: "./sidebars-api.ts",
-        docItemComponent: "@theme/ApiItem",
-      },
-    ],
-    [
-      "docusaurus-plugin-openapi-docs",
-      {
-        id: "openapi",
-        docsPluginId: "api",
-        config: openApiConfig,
-      },
-    ],
-    ["@docusaurus/plugin-client-redirects", { redirects }],
-  ],
+  plugins: english
+    ? [
+        [
+          "@docusaurus/plugin-content-docs",
+          {
+            id: "develop",
+            path: "develop",
+            routeBasePath: "develop",
+            sidebarPath: "./sidebars-develop.ts",
+          },
+        ],
+        [
+          "@docusaurus/plugin-content-docs",
+          {
+            id: "plugins",
+            path: "plugins",
+            routeBasePath: "plugins",
+            sidebarPath: "./sidebars-plugins.js",
+          },
+        ],
+        [
+          "@docusaurus/plugin-content-docs",
+          {
+            id: "api",
+            path: "api",
+            routeBasePath: "api",
+            sidebarPath: "./sidebars-api.ts",
+            docItemComponent: "@theme/ApiItem",
+          },
+        ],
+        [
+          "docusaurus-plugin-openapi-docs",
+          {
+            id: "openapi",
+            docsPluginId: "api",
+            config: openApiConfig,
+          },
+        ],
+        ["@docusaurus/plugin-client-redirects", { redirects }],
+      ]
+    : [],
 
   presets: [
     [
@@ -99,7 +121,8 @@ const config: Config = {
       {
         hashed: true,
         indexBlog: false,
-        docsRouteBasePath: ["/", "develop", "plugins"],
+        language: english ? ["en"] : ["en", locale.split("-")[0]],
+        docsRouteBasePath: english ? ["/", "develop", "plugins"] : ["/"],
         docsPluginIdForPreferredVersion: undefined,
         highlightSearchTermsOnTargetPage: true,
         explicitSearchResultPath: true,
@@ -132,24 +155,31 @@ const config: Config = {
           position: "left",
           label: "Docs",
         },
-        { to: "/plugins", position: "left", label: "Plugins" },
-        {
-          type: "docSidebar",
-          sidebarId: "develop",
-          docsPluginId: "develop",
-          position: "left",
-          label: "Develop",
-        },
-        {
-          type: "docSidebar",
-          sidebarId: "api",
-          docsPluginId: "api",
-          position: "left",
-          label: "API",
-        },
+        { ...englishPage("/plugins"), position: "left", label: "Plugins" },
+        english
+          ? {
+              type: "docSidebar",
+              sidebarId: "develop",
+              docsPluginId: "develop",
+              position: "left",
+              label: "Develop",
+            }
+          : { ...englishPage("/develop"), position: "left", label: "Develop" },
+        english
+          ? {
+              type: "docSidebar",
+              sidebarId: "api",
+              docsPluginId: "api",
+              position: "left",
+              label: "API",
+            }
+          : { ...englishPage("/api"), position: "left", label: "API" },
         { to: "/contact", position: "left", label: "Contact" },
         { to: "/donate", position: "left", label: "Donate" },
         { type: "search", position: "right" },
+        ...(translated.length
+          ? [{ type: "localeDropdown", position: "right" as const }]
+          : []),
         {
           href: "https://github.com/Termix-SSH/Termix",
           position: "right",
@@ -165,9 +195,9 @@ const config: Config = {
           title: "Docs",
           items: [
             { label: "Install", to: "/install" },
-            { label: "Plugins", to: "/plugins" },
-            { label: "Build a plugin", to: "/develop" },
-            { label: "API", to: "/api" },
+            { label: "Plugins", ...englishPage("/plugins") },
+            { label: "Build a plugin", ...englishPage("/develop") },
+            { label: "API", ...englishPage("/api") },
           ],
         },
         {

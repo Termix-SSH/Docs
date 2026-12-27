@@ -33,6 +33,7 @@ jobs:
       # No install scripts. postman-code-generators would run npm install for
       # each code generator, and none of them need it for the docs.
       - run: npm ci --ignore-scripts
+      - run: npm test
       - run: npm run typecheck
       - run: npm run format:check
       - name: Build

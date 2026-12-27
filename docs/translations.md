@@ -1,14 +1,16 @@
 # Translations
 
-Termix, its plugins and the mobile app are written in English. Every other language is translated by AI on each release, so new text shows up in every language right away. The model runs on a self-hosted server, see [Self-Hosted AI on AWS](./self-hosted-ai.md).
+Termix, its plugins, the mobile app and these docs are written in English. Every other language is translated by AI on each release, so new text shows up in every language right away. The model runs on a self-hosted server, see [Self-Hosted AI on AWS](./self-hosted-ai.md).
 
 ## Adding or changing text
 
 Only update the English `en.json` file (`src/ui/locales/en.json` in Termix, `locales/en.json` in a plugin, `src/i18n/locales/en.json` in the mobile app). New strings, and strings whose English changed, are translated into every other language at the next release. The mobile app also translates them as soon as `en.json` changes on its dev branch, and again before every build.
 
+The docs are translated into fewer languages. Edit the English page in `docs/` and the changed paragraphs are translated right after the push. The Develop, API and plugin pages are English only.
+
 ## Fixing a translation
 
-If a translation is wrong, open a pull request that fixes it in that language's file (`src/ui/locales/translated/<language>.json` in Termix, `locales/translated/<language>.json` in a plugin, `src/i18n/locales/translated/<language>.json` in the mobile app). Your fix is kept until the English text for that string changes.
+If a translation is wrong, open a pull request that fixes it in that language's file (`src/ui/locales/translated/<language>.json` in Termix, `locales/translated/<language>.json` in a plugin, `src/i18n/locales/translated/<language>.json` in the mobile app, `i18n/translated/<language>.json` in [Docs](https://github.com/Termix-SSH/Docs)). Your fix is kept until the English text for that string changes.
 
 ## Missing a language?
 

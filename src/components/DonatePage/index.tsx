@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
+import Translate, { translate } from "@docusaurus/Translate";
 import styles from "./styles.module.css";
 
 const COINS = [
@@ -8,7 +9,7 @@ const COINS = [
     ticker: "BASE",
     img: "qr-base.png",
     address: "0x67e0C779119D9BcC2187564A66B80a58767d05d1",
-    note: "Lowest fees",
+    lowestFees: true,
   },
   {
     name: "Ethereum",
@@ -68,7 +69,10 @@ export default function DonatePage(): ReactNode {
         <div key={coin.ticker} className={styles.coin}>
           <img
             src={`/img/${coin.img}`}
-            alt={`${coin.name} address QR code`}
+            alt={translate(
+              { id: "donate.qr", message: "{coin} address QR code" },
+              { coin: coin.name },
+            )}
             className={styles.qr}
             width={120}
             height={120}
@@ -76,7 +80,11 @@ export default function DonatePage(): ReactNode {
           <div className={styles.info}>
             <span className={styles.name}>
               {coin.name} <span className={styles.ticker}>{coin.ticker}</span>
-              {coin.note && <span className={styles.note}>{coin.note}</span>}
+              {coin.lowestFees && (
+                <span className={styles.note}>
+                  <Translate id="donate.lowestFees">{"Lowest fees"}</Translate>
+                </span>
+              )}
             </span>
             <code className={styles.address}>{coin.address}</code>
             <button
@@ -84,7 +92,11 @@ export default function DonatePage(): ReactNode {
               className={styles.copy}
               onClick={() => copy(coin.ticker, coin.address)}
             >
-              {copied === coin.ticker ? "Copied" : "Copy address"}
+              {copied === coin.ticker ? (
+                <Translate id="donate.copied">{"Copied"}</Translate>
+              ) : (
+                <Translate id="donate.copy">{"Copy address"}</Translate>
+              )}
             </button>
           </div>
         </div>

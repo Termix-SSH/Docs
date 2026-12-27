@@ -1,0 +1,103 @@
+name: Translate
+
+# Translates new and changed text with the Termix LLM server and commits it.
+
+on:
+  push:
+    branches: [main, "dev-*"]
+    paths:
+      - docs/**
+      - src/**
+      - sidebars.ts
+      - docusaurus.config.ts
+      - i18n/languages.json
+      - scripts/i18n*.mjs
+      - .github/workflows/translate.yml
+  workflow_dispatch:
+    inputs:
+      retranslate:
+        description: "Translate everything again, not only new or changed text"
+        type: boolean
+        default: false
+
+# The push goes through the App token, the job token only reads.
+permissions: {}
+
+concurrency:
+  group: translate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/dev-') }}
+    runs-on: ubuntu-24.04
+    environment: ci
+    timeout-minutes: 355
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The newest commit, so a queued run sees the translations before it.
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+      - run: npm run i18n:extract
+
+      # A full run takes about two hours. If it is cut off, what is done is
+      # committed and the next run goes on from there.
+      - name: Translate
+        id: translate
+        continue-on-error: true
+        timeout-minutes: 330
+        uses: Termix-SSH/Termix-Registry/translate@main
+        with:
+          source: i18n/en.json
+          out: i18n/translated
+          languages: i18n/languages.json
+          style: docs
+          retranslate: ${{ inputs.retranslate || false }}
+          api-key: ${{ secrets.TERMIX_LLM_API_KEY }}
+
+      - name: Check that the pages can be made
+        run: npm run i18n:render
+
+      # Made after translating: a full run can outlast the one hour app token.
+      - name: App token
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          owner: Termix-SSH
+          repositories: Docs
+          permission-contents: write
+
+      - name: Commit translations
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          git add i18n/translated
+          if git diff --cached --quiet; then
+            echo "No translation changes."
+            exit 0
+          fi
+          gh auth setup-git
+          git config user.name "LukeGus"
+          git config user.email "bugattiguy527@gmail.com"
+          git commit -q -m "chore: update translations"
+          # Another push may have landed while this ran.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin HEAD:"${GITHUB_REF_NAME}"
+
+      - name: Fail when it did not finish
+        if: ${{ steps.translate.outcome == 'failure' }}
+        run: |
+          echo "::error::Translating did not finish. Run this again to go on."
+          exit 1

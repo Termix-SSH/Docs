@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "@docusaurus/Link";
+import Translate from "@docusaurus/Translate";
 import Heading from "@theme/Heading";
 import sponsorsData from "../../../static/sponsors.json";
 import styles from "./styles.module.css";
@@ -17,11 +18,19 @@ export default function Sponsors(): ReactNode {
     <section className={styles.sponsors}>
       <div className={styles.inner}>
         <Heading as="h2" className={styles.sponsorsTitle}>
-          Sponsors
+          <Translate id="sponsors.title">{"Sponsors"}</Translate>
         </Heading>
         <p className={styles.sponsorsSubtitle}>
-          Interested in a paid placement to support development? Email{" "}
-          <a href="mailto:mail@termix.site">mail@termix.site</a>.
+          <Translate
+            id="sponsors.placement"
+            values={{
+              email: <a href="mailto:mail@termix.site">mail@termix.site</a>,
+            }}
+          >
+            {
+              "Interested in a paid placement to support development? Email {email}."
+            }
+          </Translate>{" "}
         </p>
         <div className={styles.sponsorsGrid}>
           {SponsorList.map((sponsor) => (
@@ -41,17 +50,31 @@ export default function Sponsors(): ReactNode {
           ))}
         </div>
         <p className={styles.sponsorsFootnote}>
-          Want to run Termix on a cloud VPS instead of your own hardware? Our
-          sponsor{" "}
-          <a
-            href="https://ginernet.com/"
-            target="_blank"
-            rel="noopener noreferrer sponsored"
+          <Translate
+            id="sponsors.vps"
+            values={{
+              sponsor: (
+                <a
+                  href="https://ginernet.com/"
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                >
+                  GINERNET
+                </a>
+              ),
+              guide: (
+                <Link to="/install/ginernet">
+                  <Translate id="sponsors.guide">
+                    {"deployment guide"}
+                  </Translate>
+                </Link>
+              ),
+            }}
           >
-            GINERNET
-          </a>{" "}
-          is one option, with a step-by-step{" "}
-          <Link to="/install/ginernet">deployment guide</Link> in the docs.
+            {
+              "Want to run Termix on a cloud VPS instead of your own hardware? Our sponsor {sponsor} is one option, with a step-by-step {guide} in the docs."
+            }
+          </Translate>{" "}
         </p>
       </div>
     </section>

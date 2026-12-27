@@ -45,6 +45,68 @@ for (const link of app) checkLocal(new URL("/" + link, origin));
 for (const link of search) checkLocal(new URL("/" + link, origin));
 console.log(app.length + " app links checked in build");
 console.log(search.length + " app search links checked in build");
+
+// Translated pages must exist, keep the English heading IDs and have no dead
+// links. Docusaurus does not check the ones to the English only sections.
+const build = path.join(root, "build");
+const known = new Map();
+function exists(href) {
+  const { pathname } = new URL(href, origin);
+  if (!known.has(pathname)) {
+    const file = path.join(build, decodeURIComponent(pathname));
+    known.set(
+      pathname,
+      fs.existsSync(path.join(file, "index.html")) ||
+        (fs.existsSync(file) && fs.statSync(file).isFile()),
+    );
+  }
+  return known.get(pathname);
+}
+const languages = JSON.parse(
+  fs.readFileSync(path.join(root, "i18n/languages.json"), "utf8"),
+);
+const headingIds = (file) =>
+  Array.from(
+    fs.readFileSync(file, "utf8").matchAll(/<h[2-6][^>]* id="?([^\s">]+)/g),
+    (m) => m[1],
+  ).join(" ");
+const pages = fs
+  .readdirSync(path.join(root, "docs"), { recursive: true })
+  .filter((file) => /\.mdx?$/.test(file))
+  .map((file) => {
+    const text = fs.readFileSync(path.join(root, "docs", file), "utf8");
+    const slug = /^slug: *"?([^"\n]+)/m.exec(text.split("\n---\n")[0])?.[1];
+    if (slug?.startsWith("/")) return slug;
+    return "/" + file.replace(/(\/?index)?\.mdx?$/, "");
+  });
+let translated = 0;
+for (const { file, locale } of languages) {
+  if (!fs.existsSync(path.join(root, "i18n/translated", file + ".json")))
+    continue;
+  for (const page of pages) {
+    const english = path.join(build, page, "index.html");
+    const other = path.join(build, locale, page, "index.html");
+    if (headingIds(english) !== headingIds(other))
+      throw Error("Heading IDs differ at /" + locale + page);
+    for (const [, href] of fs
+      .readFileSync(other, "utf8")
+      .matchAll(
+        /<a [^>]*?href="?(\/[^"\s>]*|https:\/\/docs\.termix\.site[^"\s>]*)/g,
+      ))
+      if (!exists(href))
+        throw Error("Dead link " + href + " at /" + locale + page);
+    translated++;
+  }
+}
+console.log(translated + " translated pages checked in build");
+
+// Cloudflare Pages takes 20,000 files.
+const files = fs
+  .readdirSync(build, { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile()).length;
+if (files > 18000) throw Error(files + " files is too close to 20,000");
+console.log(files + " files in build");
+
 if (process.argv.includes("--published")) {
   const xml = await live(origin + "/sitemap.xml");
   const urls = Array.from(

@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "@docusaurus/Link";
 
+import Translate from "@docusaurus/Translate";
+
 import styles from "./styles.module.css";
 
 const CORE_REPO = "https://github.com/Termix-SSH/Termix";
@@ -14,12 +16,25 @@ export default function SupportFooter({
   const repo = repository ?? CORE_REPO;
   return (
     <aside className={styles.support}>
-      <p className={styles.title}>Need help?</p>
+      <p className={styles.title}>
+        <Translate id="support.title">{"Need help?"}</Translate>
+      </p>
       <p className={styles.body}>
-        Found a bug or want something added? Open an{" "}
-        <Link to={`${repo}/issues/new/choose`}>issue on GitHub</Link>. Questions
-        are welcome in the{" "}
-        <Link to="https://discord.gg/jVQGdvHDrf">Discord</Link>.
+        <Translate
+          id="support.body"
+          values={{
+            issue: (
+              <Link to={`${repo}/issues/new/choose`}>
+                <Translate id="support.issue">{"issue on GitHub"}</Translate>
+              </Link>
+            ),
+            discord: <Link to="https://discord.gg/jVQGdvHDrf">Discord</Link>,
+          }}
+        >
+          {
+            "Found a bug or want something added? Open an {issue}. Questions are welcome in the {discord}."
+          }
+        </Translate>
       </p>
     </aside>
   );

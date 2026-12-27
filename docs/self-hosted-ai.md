@@ -10,7 +10,7 @@ Termix has 36 plugins, a core app, a mobile app, a CLI and docs, all in separate
 
 Everything talks to one OpenAI compatible API at `llm.termix.site`.
 
-- Translations: every release of core and every plugin translates new or changed English strings into 41 languages. See [Translations](./translations.md).
+- Translations: every release of core and every plugin translates new or changed English strings into 41 languages. These docs are translated too. See [Translations](./translations.md).
 - Issue triage: the [Triage Bot](https://github.com/Termix-SSH/Triage-Bot) labels new issues, finds duplicates, moves issues opened in the wrong repo and adds them to the project board.
 - PR review: every PR in the org gets a short review against that repo's rules and a `Termix AI review` check.
 - Community plugin review: each community plugin submission gets a security review of the full source and the built bundle before I look at it.

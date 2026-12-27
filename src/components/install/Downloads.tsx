@@ -1,26 +1,30 @@
 import React from "react";
+import Translate, { translate } from "@docusaurus/Translate";
 import releases from "@site/src/data/releases.json";
 
 type Platform = "windows" | "macos" | "linux";
 
-const KIND_LABEL: Record<string, string> = {
-  nsis: "Installer (.exe)",
-  msi: "Installer (.msi)",
-  portable: "Portable",
-  dmg: "Disk image (.dmg)",
+const kindLabels = (): Record<string, string> => ({
+  nsis: translate({ id: "downloads.exe", message: "Installer (.exe)" }),
+  msi: translate({ id: "downloads.msi", message: "Installer (.msi)" }),
+  portable: translate({ id: "downloads.portable", message: "Portable" }),
+  dmg: translate({ id: "downloads.dmg", message: "Disk image (.dmg)" }),
   appimage: "AppImage",
-  deb: "Debian package (.deb)",
-  rpm: "RPM package (.rpm)",
+  deb: translate({ id: "downloads.deb", message: "Debian package (.deb)" }),
+  rpm: translate({ id: "downloads.rpm", message: "RPM package (.rpm)" }),
   flatpak: "Flatpak",
-};
+});
 
-const ARCH_LABEL: Record<string, string> = {
+const archLabels = (): Record<string, string> => ({
   x64: "x64",
-  ia32: "x86 (32-bit)",
+  ia32: translate({ id: "downloads.x86", message: "x86 (32-bit)" }),
   arm64: "ARM64",
   armv7l: "ARMv7",
-  universal: "Universal (Intel and Apple Silicon)",
-};
+  universal: translate({
+    id: "downloads.universal",
+    message: "Universal (Intel and Apple Silicon)",
+  }),
+});
 
 function size(bytes: number): string {
   return `${Math.round(bytes / 1024 / 1024)} MB`;
@@ -32,6 +36,8 @@ export default function Downloads({
 }: {
   platform: Platform;
 }): React.ReactNode {
+  const KIND_LABEL = kindLabels();
+  const ARCH_LABEL = archLabels();
   const rows = releases.assets
     .map((asset) => {
       const m = /^termix_([a-z]+)_([a-z0-9]+)_(full_)?([a-z]+)\./.exec(
@@ -54,11 +60,20 @@ export default function Downloads({
   if (rows.length === 0) {
     return (
       <p>
-        See the{" "}
-        <a href="https://github.com/Termix-SSH/Termix/releases/latest">
-          latest release
-        </a>
-        .
+        <Translate
+          id="downloads.latest"
+          values={{
+            release: (
+              <a href="https://github.com/Termix-SSH/Termix/releases/latest">
+                <Translate id="downloads.latestLink">
+                  {"latest release"}
+                </Translate>
+              </a>
+            ),
+          }}
+        >
+          {"See the {release}."}
+        </Translate>{" "}
       </p>
     );
   }
@@ -68,10 +83,18 @@ export default function Downloads({
       <table>
         <thead>
           <tr>
-            <th>Type</th>
-            <th>CPU</th>
-            <th>File</th>
-            <th>Size</th>
+            <th>
+              <Translate id="downloads.type">{"Type"}</Translate>
+            </th>
+            <th>
+              <Translate id="downloads.cpu">{"CPU"}</Translate>
+            </th>
+            <th>
+              <Translate id="downloads.file">{"File"}</Translate>
+            </th>
+            <th>
+              <Translate id="downloads.size">{"Size"}</Translate>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -88,15 +111,23 @@ export default function Downloads({
         </tbody>
       </table>
       <p>
-        These are from{" "}
-        <a href={releases.url}>
-          {releases.tag.replace(/-tag$/, "").replace(/^release-/, "v")}
-        </a>
-        . Older versions are on the{" "}
-        <a href="https://github.com/Termix-SSH/Termix/releases">
-          releases page
-        </a>
-        .
+        <Translate
+          id="downloads.from"
+          values={{
+            version: (
+              <a href={releases.url}>
+                {releases.tag.replace(/-tag$/, "").replace(/^release-/, "v")}
+              </a>
+            ),
+            page: (
+              <a href="https://github.com/Termix-SSH/Termix/releases">
+                <Translate id="downloads.page">{"releases page"}</Translate>
+              </a>
+            ),
+          }}
+        >
+          {"These are from {version}. Older versions are on the {page}."}
+        </Translate>{" "}
       </p>
     </>
   );
