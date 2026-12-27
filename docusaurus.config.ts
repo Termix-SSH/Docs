@@ -50,7 +50,11 @@ const config: Config = {
     localeConfigs: {
       en: { label: "English" },
       ...Object.fromEntries(
-        translated.map((l) => [l.locale, { label: l.label }]),
+        // Docusaurus drops the prefix when a language is built alone.
+        translated.map((l) => [
+          l.locale,
+          { label: l.label, baseUrl: `/${l.locale}/` },
+        ]),
       ),
     },
   },

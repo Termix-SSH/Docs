@@ -98,11 +98,16 @@ for (const { file, locale } of languages) {
     const other = path.join(build, locale, page, "index.html");
     if (headingIds(english) !== headingIds(other))
       throw Error("Heading IDs differ at /" + locale + page);
-    for (const [, href] of fs
-      .readFileSync(other, "utf8")
-      .matchAll(
-        /<a [^>]*?href="?(\/[^"\s>]*|https:\/\/docs\.termix\.site[^"\s>]*)/g,
-      ))
+    const html = fs.readFileSync(other, "utf8");
+    if (!html.includes(`/${locale}/assets/js/main.`))
+      throw Error("Scripts do not load from /" + locale);
+    for (const [, file] of html.matchAll(
+      /(?:src|href)="?(\/[^"\s>]*\/assets\/[^"\s>]+|\/assets\/[^"\s>]+)/g,
+    ))
+      if (!exists(file)) throw Error("Missing file " + file + " at " + other);
+    for (const [, href] of html.matchAll(
+      /<a [^>]*?href="?(\/[^"\s>]*|https:\/\/docs\.termix\.site[^"\s>]*)/g,
+    ))
       if (!exists(href))
         throw Error("Dead link " + href + " at /" + locale + page);
     translated++;

@@ -28,7 +28,7 @@ function run(args, env = {}) {
   });
 }
 
-const build = (locale, outDir, env) =>
+const build = (locale, env) =>
   run(
     [
       "node_modules/@docusaurus/core/bin/docusaurus.mjs",
@@ -36,14 +36,15 @@ const build = (locale, outDir, env) =>
       "--locale",
       locale,
       "--out-dir",
-      outDir,
+      "build",
     ],
     env,
   );
 
 await run(["scripts/i18n.mjs", "render"]);
-// English empties the build folder, so it goes first.
-await build("en", "build");
+// English empties the build folder, so it goes first. The others go in
+// build/<locale>.
+await build("en");
 
 const queue = JSON.parse(
   fs.readFileSync(path.join(root, "i18n/languages.json"), "utf8"),
@@ -56,7 +57,7 @@ const queue = JSON.parse(
 async function worker() {
   while (queue.length) {
     const locale = queue.shift();
-    await build(locale, `build/${locale}`, {
+    await build(locale, {
       DOCUSAURUS_GENERATED_FILES_DIR_NAME: `.docusaurus/${locale}`,
       // Two of these must fit on Cloudflare's 8 GB builder.
       NODE_OPTIONS: "--max-old-space-size=1536",
