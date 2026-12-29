@@ -14,6 +14,8 @@ Use [split screen](/guide/split-screen) to keep a terminal beside Files.
 
 YAML and JSON files show mistakes as you type. Saving a broken one asks first, and autosave waits until it is fixed. Templated YAML and files over 2 MB are not checked. Binary and very large files can be opened as hex, which shows them read only with offsets and search.
 
+The grid view shows small thumbnails for PNG, JPEG, GIF, WebP and BMP pictures up to 5 MB. Your browser makes them, so each picture you see is read from the host. Turn Show thumbnails off in Settings, Files to stop that.
+
 ## Search {#search}
 
 Search finds names in the current folder. Pick Subfolders or Inside files, then press Enter. It runs on the host, can be stopped, and opens a match at its line. `/proc`, `/sys`, other filesystems and binary files are skipped. Folders that need sudo are searched when you use sudo.
