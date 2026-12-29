@@ -117,6 +117,23 @@ Put a host in a folder, or under another host as a sub-host. A host is in one or
 
 Tags filter and group the host list. Admins can set suggested tags in Settings, Host defaults, under Predefined host tags. Pin to Top keeps a host at the top. A host or folder can have its own color, which its tabs show.
 
+## Be careful {#careful}
+
+Turn on Be careful for a host you don't want to break, like a production server. It is in the host form, next to the notes and tags. To mark every host in a folder, turn it on in Folder defaults in the folder's menu.
+
+A marked host shows a warning icon with the word Careful next to its name: in the sidebar, on its tab, in the connection bar and above split panes. These actions ask first and name the host:
+
+- Typing to many terminals when the host is one of them.
+- Running a snippet or a quick action on it. For many hosts you get one question that lists the marked ones.
+- Deleting files for good, and deleting a folder.
+- Stopping, restarting, updating or removing containers and stacks, and pruning.
+- Ending a process.
+- Installing updates, restarting and shutting down, also for a Proxmox guest linked to the host.
+
+Connecting, typing in one terminal and moving a file to the trash don't ask. A snippet schedule asks once when you save it, then runs by itself.
+
+People you share the host with see the mark too, and need edit access to remove it. Be careful helps against mistakes. It does not limit what anyone can do, and scripts and the API are not asked anything.
+
 ## Smart folders {#smart-folders}
 
 A smart folder shows every host that matches your rules, and keeps up with changes by itself. Pick New smart folder in the sidebar menu, or filter the Hosts page and press Save as smart folder.
