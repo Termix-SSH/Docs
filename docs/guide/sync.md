@@ -15,7 +15,7 @@ Link the desktop app to your Termix server to sync your data. The sync.deviceSyn
 
 After the first pass the app syncs on its own: when you change something, when the server changes something, and every few minutes.
 
-What syncs: hosts, folders, credentials, snippets, sharing, host defaults and the data of plugins that sync. In the Sync settings you can switch off a kind of data so it stays on this device.
+What syncs: hosts, host templates, folders, credentials, snippets, sharing, host defaults and the data of plugins that sync. In the Sync settings you can switch off a kind of data so it stays on this device.
 
 ### Conflicts
 

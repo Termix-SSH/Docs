@@ -19,6 +19,16 @@ Coming from another app? See [Move to Termix](/move). To look for machines on yo
 
 To change something on many hosts, see [edit many hosts at once](#bulk-edit).
 
+## Start from a template {#templates}
+
+To add hosts that are set up alike, pick Save as template in the menu of a host that is set up the way you want. Add host then shows Start from. Pick the template there, fill in the name and address, and save.
+
+A template keeps the login method, folder, tags, jump hosts, tools and every other setting. It never holds a password or a key, so you enter those for each new host. A linked credential stays linked. If that credential, a jump host or the parent host is gone or no longer shared with you, the form says so and leaves it out.
+
+A template fills the form once. Changing or deleting it does nothing to hosts you already made. To change a setting on many hosts at once later, use [host defaults](/guide/host-defaults). Settings that follow a default on the first host follow the defaults of the folder the new host goes in.
+
+Rename or delete a template under Start from, after picking it. Templates are yours alone, you can have up to 100, and they sync to your other devices. In the API, send `templateId` when you create a host.
+
 ## Custom fields {#custom-fields}
 
 Under General you can add up to 30 fields of your own, such as rack or owner. Search finds them, and you can add them as columns on the Hosts page and show them on the Overview. A value that is a link can be clicked. In [snippets](/guide/snippets), `{{host.field.name}}` is filled in with the value of the host it runs on. People who can only connect to a shared host don't see its fields.

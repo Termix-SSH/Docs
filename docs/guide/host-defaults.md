@@ -7,6 +7,8 @@ description: Set a value once and have every host follow it.
 
 Host defaults let you set something once, like a terminal font or a status check interval, and have hosts follow it. Change the default later and every host that follows it changes too.
 
+To copy one host's setup into a new host just once, use a [host template](/guide/hosts#templates).
+
 ## Levels
 
 A host takes each setting from the first level that sets it:
