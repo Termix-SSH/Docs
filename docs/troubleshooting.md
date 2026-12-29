@@ -7,6 +7,28 @@ description: What to check when something does not work.
 
 If your problem is not here, press Ctrl+Alt+Shift+D to make a [diagnostics report](/guide/diagnostics). It lists problems Termix found by itself.
 
+## A host does not connect {#check-connection}
+
+Press Check connection on the screen of the failed connection. You also find it in the host's menu under More. It checks from where Termix connects, the server or your computer, and ends with the likely cause and what to try.
+
+| It shows                            | What it means                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------------- |
+| The name is not known               | The name is misspelled, or the name server where Termix runs does not know it |
+| The port is refused                 | The machine is up, but nothing listens on that port                           |
+| The port does not answer, ping does | Mostly a firewall                                                             |
+| Nothing answers                     | The machine is off, has a new address, or a firewall drops everything         |
+| Open, but another service answers   | The port number is wrong                                                      |
+| Open, and the right service answers | The network is fine. Check the username, password or key                      |
+
+Many hosts never answer a ping, so no answer to a ping alone is not an error.
+
+- With jump hosts, it checks the first one. Press Check from the jump hosts to go on from there. That signs in to the jump hosts.
+- With a proxy, it checks the proxy. The rest goes through the proxy and is not checked.
+- With port knocking, a closed SSH port is normal. The check does not knock.
+- Show the path lists the stops on the way to the host.
+
+The check never signs in to the host itself. Copy result copies it as text without your username, but it does have the host's name and address. If you may use a shared host but not see its address, addresses are left out.
+
 ## Terminals do not connect behind a proxy
 
 Terminals, remote desktop and live updates use WebSockets. If Termix works on `http://your-server:8080` but not through your domain, the proxy is the cause.

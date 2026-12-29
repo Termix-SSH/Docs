@@ -173,6 +173,10 @@ To stop alerts while you work on a host, open its menu, More, Mute alerts. See [
 
 Checks over SSH can trip aggressive Fail2Ban rules. Turn Enable Status Checks off for those hosts. Admins set the default interval in Settings, General.
 
+## Check connection {#check-connection}
+
+When a host does not connect, open its menu, More, Check connection. It says in plain words what is wrong. See [a host does not connect](/troubleshooting#check-connection).
+
 ## Desktop only
 
 In the linked desktop app:
