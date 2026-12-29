@@ -34,6 +34,24 @@ Search the Processes card. Switch between List and Tree, or sort by a column. Us
 
 Termix shows how many updates are waiting, how many are security updates and whether the machine needs a restart. It reads this from apt, dnf or yum, apk, pacman and zypper, at most every 6 hours, and never refreshes the package lists itself. Filter the host list with Only hosts with updates waiting in its View menu.
 
+### Install updates {#install-updates}
+
+Pick Install updates from the host's menu, under More, from the menu on Host metrics, or for the hosts you selected on the Hosts page. Termix refreshes the package lists and shows what will change before anything is installed. It warns when the list has a new kernel, and when Termix itself runs on that host.
+
+It works with apt, dnf, yum, zypper, pacman, apk, FreeBSD pkg and Windows Update, where the first search can take several minutes. Only security updates is there for apt, dnf, yum, zypper and Windows. Termix keeps your changed config files, never removes packages you no longer need and never moves a host to a new release of its system. Systems that update as a whole image, like Fedora Silverblue, are not supported.
+
+A job in the bottom bar follows the update. The update runs on the host itself, so it goes on when the connection drops or Termix restarts, and the job picks it up again. Open the job to see the result and the output of each host. With many hosts, Termix updates a few at a time and goes on when one fails.
+
+### Restart and shut down {#restart}
+
+Restart host and Shut down host are in the same menus and always ask first. The restart job waits until the host answers again and shows how long it took. If the host is not back in time, the job fails and you get an alert.
+
+Termix counts the time as planned, so [Alerts](/guide/alerts) sends nothing about the host being offline. After Shut down it stays quiet until the host is on again. Termix can only turn it on again with Wake-on-LAN, if that is set up.
+
+### Who can do this
+
+You need to own the host or have edit access to it, and it needs SSH. The login must be root, an administrator, or allowed to use sudo. If sudo needs a password Termix doesn't know, it asks and forgets it when the run ends. The audit log records each update, restart and shut down with the host and the result.
+
 ## History
 
 The clock button on a card opens its history chart: the last 1 hour, 6 hours, 24 hours, 7 days, 30 days, or a range you pick.
