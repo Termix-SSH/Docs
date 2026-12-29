@@ -24,6 +24,10 @@ Also: font size, line height, letter spacing, minimum contrast and ligatures. Li
 
 Cursor style (block, underline or bar), blinking, and how many lines of scrollback to keep.
 
+## Show times {#show-times}
+
+Turn on Show times to see when output arrived, as a dim column at the left in your 12 or 24 hour format. A new time shows when output starts in a new second. The times are only drawn, so copy, search, saved output and recordings do not have them. Full screen programs like vim and tmux hide them, and output replayed after a reconnect has none. It is off by default.
+
 ## Rendering
 
 The terminal draws with WebGL, so it keeps up with heavy output like build logs. If text looks wrong on your machine, turn off GPU rendering in your user settings for SSH Terminal. It also falls back on its own when the browser can't use WebGL, and while a background image is set.

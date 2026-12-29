@@ -18,6 +18,10 @@ With it on:
 - Files and Duplicate tab open in the folder the shell is in.
 - A watch rule can tell you when a command ends, for commands that run at least 30 seconds unless you change it.
 
+## Command box {#command-box}
+
+Write a command of one or more lines in a box under the terminal, then send it. Open it from Tools, from the terminal menu (Shift+right click if right click copies and pastes for you) or with a shortcut you pick. Ctrl+Enter sends, Escape closes and arrow up brings back what you sent before. Turn off Press Enter to put the text on the line without running it. In a broadcast group it goes to the whole group, as typing does. Text sent at a password prompt is not remembered. Local shells in the desktop app do not have the box.
+
 ## Messages from programs {#program-messages}
 
 A program on the host can send you a notification, for example at the end of a long build:
