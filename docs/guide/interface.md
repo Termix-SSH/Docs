@@ -10,6 +10,6 @@ Use Find anything to search for a host, page, setting, action or docs page. Sele
 
 The bottom bar shows connections, transfers, tunnels and jobs. When the tab bar is off, use the host tool row and Open sessions in the sidebar to get back to running sessions.
 
-Under Settings, Layout, the Open to setting lets you pick a page or choose Restore open tabs. The same page lets you move the tab bar, sidebar and host tools. See [layout settings](/guide/settings#interface).
+Under Settings, Layout, the Open to setting lets you pick a page, a [workspace](/guide/workspaces) or Restore open tabs. The same page lets you move the tab bar, sidebar and host tools. See [layout settings](/guide/settings#interface).
 
 After an update, open What's new from the account menu.

@@ -96,6 +96,7 @@ const sidebars: SidebarsConfig = {
         "guide/login",
         "guide/usage-stats",
         "guide/split-screen",
+        "guide/workspaces",
         "guide/shortcuts",
 
         "guide/dashboard",

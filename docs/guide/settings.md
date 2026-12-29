@@ -17,7 +17,7 @@ Open Layout. The preview changes as you choose where the parts go.
 - Tab bar: Off, Top or Bottom.
 - Host tools: Top row or Left list.
 - Bottom bar: Always, When busy or Off. With Off, running jobs appear at the foot of the sidebar.
-- Open to: pick the page shown after sign in or choose Restore open tabs.
+- Open to: pick the page shown after sign in, a [workspace](/guide/workspaces) or Restore open tabs.
 - First tool: pick what opens when you select a host, or use Host default.
 
 Phones use a fixed layout with a full screen host list, host tools at the top and jobs at the bottom.

@@ -77,7 +77,7 @@ const moved: Record<string, string> = {
   "/features/dashboard/overview": "/guide/dashboard",
   "/features/dashboard/network-graph": "/plugins/network-topology",
   "/features/api/api-keys": "/guide/api-keys",
-  "/features/workspaces": "/plugins/workspaces",
+  "/features/workspaces": "/guide/workspaces",
 
   "/api/termix-api": "/api",
 };
