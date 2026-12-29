@@ -52,6 +52,12 @@ Export saves a recording as text, text with timestamps, an asciicast file, a Web
 
 You see your own recordings. People with the audit permission see all of them. Only admins delete them, and a hold blocks deleting. Every view, download, check and delete is written to the [audit log](/guide/audit-log).
 
+## Notes
+
+Add a note while watching a finished terminal or desktop recording with Add note or the N key. It marks that moment on the time bar and in the list beside the player, and a click jumps there. Shift with the left or right arrow goes to the previous or next note. Older plain text logs have no times, so they take no notes.
+
+Everyone who can watch a recording can read its notes and add one. You change and delete your own, and whoever can delete the recording can delete any note. On a recording on hold, notes can be added but not changed or deleted. Notes never change the recording file or its checksum, are not part of exports, and are deleted with the recording. Searching the recordings list also finds them.
+
 ## Where they are kept
 
 Recordings are kept in `plugin-data/session-recording` in the Termix data folder (`/app/data` in Docker) unless you set another folder. They stay when the host is deleted.
