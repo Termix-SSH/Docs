@@ -28,6 +28,21 @@ Opening needs connect access to the host and the `web-endpoint.use` permission. 
 
 The page runs apart from Termix and can't read your Termix login.
 
+## Certificate warnings {#certificate-warnings}
+
+Termix tells the owner of a host before the certificate of one of its https pages runs out. You get an alert when less than 14 days are left, or less than a quarter of the certificate's life if that is shorter, so short certificates that renew on their own stay quiet. Another one follows at 3 days, for certificates that last longer than 14 days, and one when it is over. A new certificate closes the alert. These alerts follow your quiet hours, maintenance windows and channels like any other.
+
+The Web pages card on the host's Overview shows when each certificate ends.
+
+How Termix learns the date depends on how the page connects:
+
+- If the server may connect to it without SSH, it checks once a day. It only does the TLS handshake and sends no request. This needs Let Termix reach hosts directly, except in the desktop app.
+- Otherwise the date is the one seen when someone last opened the page. Termix never opens an SSH connection for this check.
+
+A From this browser page is never opened through Termix, so it is only checked when the server may reach it. A page that does not answer raises no alert and keeps the last date.
+
+The same warnings cover SSH certificates saved in your [credentials](/guide/credentials). Admins can turn all of them off with Warn before certificates run out in Settings, Connections, Host status.
+
 ## What does not work in a browser
 
 Use the desktop app for these. It loads the page as a normal browser would, so it works with more sites.

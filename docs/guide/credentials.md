@@ -42,6 +42,8 @@ The Attention column marks credentials that need work, and Needs attention lists
 
 Set a Reminder to be told when to change a secret: every 90, 180 or 365 days, or on a date. You get one alert when it is due, then one a month. Secret changed shows when it last changed.
 
+A saved SSH certificate needs no reminder. Termix warns you before it ends, as it does for [web page certificates](/guide/web-pages#certificate-warnings).
+
 Test against a host signs in to one of your SSH hosts with the credential, without changing anything.
 
 ## Change a login on your hosts {#rotation}
