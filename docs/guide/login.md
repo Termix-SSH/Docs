@@ -113,6 +113,10 @@ How long a session lasts is the one session timeout setting. SSO and LDAP logins
 
 Rules saved in the Login Security plugin keep applying. If it had its own session length, the shorter one is used.
 
+## Sign in page message {#sign-in-message}
+
+An admin can show a short plain text message under the sign in form, like "Authorized use only", with Sign in page message in Settings, Login, under Advanced.
+
 ## Setting it with environment variables
 
 You can set one OIDC provider with [environment variables](/configure/environment-variables) instead of the form, for config managed deployments. It is used when no providers are set up in the app. With `OIDC_ENV_OVERRIDE=true` it is the only one, even when others exist.
