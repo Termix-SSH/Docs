@@ -26,25 +26,29 @@ Running my own model means no per-token bills, no rate limits during a big relea
 | Instance    | `g6e.xlarge`                                                                                      |
 | GPU         | 1x NVIDIA L40S, 48 GB                                                                             |
 | CPU and RAM | 4 vCPU, 32 GB                                                                                     |
-| Disk        | 500 GB EBS (the model cache is about 30 GB)                                                       |
+| Disk        | 500 GB EBS (the model cache is about 60 GB)                                                       |
 | OS          | Ubuntu 24.04, AWS Deep Learning Base AMI (NVIDIA driver and Docker GPU support already installed) |
 
-The `g6e.xlarge` is the smallest instance with an L40S. 48 GB of VRAM is enough for a 27B model in FP8 with plenty of room left for context. It costs about $1.86 an hour on demand, so roughly $16k to $17k a year if it never turns off.
+The `g6e.xlarge` is the smallest instance with an L40S. 48 GB of VRAM is enough for a 35B mixture of experts model in FP8 with room left for context. It costs about $1.86 an hour on demand, so roughly $16k to $17k a year if it never turns off.
 
 ## The model
 
-[Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B-FP8) in FP8, served with [vLLM](https://docs.vllm.ai). It is good at code, follows JSON output instructions well, and handles all the languages Termix ships. I tried running a second, smaller model next to it, but on one GPU a longer context for one good model was worth more.
+[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) in FP8, served with [vLLM](https://docs.vllm.ai). It is good at code, follows JSON output instructions well, and handles all the languages Termix ships. Only 3B of its 35B parameters run for each token, so it is fast. I tried running a second, smaller model next to an older one, but on one GPU a longer context for one good model was worth more.
+
+I picked it by testing it on real fixes from my own repos. It solved 25 of 30 tasks, and Qwen3.6-27B, which I ran before, solved 20 in twice the time.
+
+It keeps a 20 GB lookup table in normal RAM instead of on the GPU, so the server needs about 32 GB of RAM.
 
 The settings that matter:
 
-- `--max-model-len 131072`: 128k context, so the bot can read a whole PR diff or plugin source in one request.
-- `--kv-cache-dtype fp8`: halves the memory the context cache uses. This is what makes 128k fit.
-- `--gpu-memory-utilization 0.92`: give vLLM almost all of the GPU.
+- `--max-model-len 262144`: 256k context, so the bot can read a whole PR diff or plugin source in one request.
+- `--kv-cache-dtype nvfp4`: stores the context cache in 4 bits, which the model is trained for. This is what makes 256k fit.
+- `--gpu-memory-utilization 0.95`: give vLLM almost all of the GPU.
 - `--scheduling-policy priority`: requests carry a `priority` field. Issue triage goes first, then conflict fixes, then reviews, and translations last. A release translating thousands of strings never makes a new issue wait.
-- `--speculative-config` with `qwen3_next_mtp`: the model guesses 2 tokens ahead. About 83% of guesses are accepted, which makes output noticeably faster.
-- `--reasoning-parser qwen3` and `--tool-call-parser qwen3_coder`: split thinking out of the answer and support tool calls.
+- `--speculative-config` with `mtp`: the model guesses 3 tokens ahead, which makes output noticeably faster.
+- `--reasoning-parser qwen4` and `--tool-call-parser qwen4`: split thinking out of the answer and support tool calls.
 
-A single request generates about 43 tokens per second, and it serves up to 32 requests at once.
+A single request generates about 160 tokens per second, and it serves up to 16 requests at once.
 
 ## How it is set up
 
@@ -65,9 +69,12 @@ Trimmed to the parts that matter:
 ```yaml
 services:
   vllm:
-    image: vllm/vllm-openai:v0.31.0
+    image: vllm/vllm-openai:v0.36.0
     restart: unless-stopped
     ipc: host
+    mem_limit: 27g
+    ulimits:
+      memlock: -1
     deploy:
       resources:
         reservations:
@@ -79,30 +86,36 @@ services:
       - "127.0.0.1:8000:8000"
     volumes:
       - /var/lib/llm/huggingface:/root/.cache/huggingface
+      - /var/lib/llm/vllm-cache:/root/.cache/vllm
     environment:
       VLLM_API_KEY: ${VLLM_API_KEY:?}
       HF_TOKEN: ${HF_TOKEN:-}
     command:
-      - Qwen/Qwen3.6-27B-FP8
+      - Qwen/Qwen4-35B-A3B-FP8
       - --served-model-name
-      - qwen3.6-27b
+      - qwen4-35b-a3b
+      - --trust-remote-code
       - --max-model-len
-      - "131072"
+      - "262144"
       - --gpu-memory-utilization
-      - "0.92"
+      - "0.95"
       - --max-num-seqs
-      - "32"
+      - "16"
+      - --enable-prefix-caching
       - --kv-cache-dtype
+      - nvfp4
+      - --attention-config.indexer_kv_dtype
       - fp8
       - --scheduling-policy
       - priority
+      - --language-model-only
       - --reasoning-parser
-      - qwen3
+      - qwen4
       - --enable-auto-tool-choice
       - --tool-call-parser
-      - qwen3_coder
+      - qwen4
       - --speculative-config
-      - '{"method":"qwen3_next_mtp","num_speculative_tokens":2}'
+      - '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:v0.12.0
@@ -134,7 +147,7 @@ volumes:
   caddy-data:
 ```
 
-Secrets go in a `.env` next to it, readable by root only. Make each key with `openssl rand -hex 32`. The model cache sits on the EBS volume, so a stop and start doesn't download 30 GB again. The first boot still takes about 5 minutes while vLLM loads the model and warms up.
+Secrets go in a `.env` next to it, readable by root only. Make each key with `openssl rand -hex 32`. The model cache sits on the EBS volume, so a stop and start doesn't download 60 GB again. A boot still takes about 12 minutes while vLLM loads the model and warms up.
 
 ### Caddy and API keys
 
@@ -199,7 +212,7 @@ curl https://llm.termix.site/v1/chat/completions \
   -H "Authorization: Bearer $TERMIX_LLM_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "qwen3.6-27b",
+    "model": "qwen4-35b-a3b",
     "priority": 10,
     "messages": [{"role": "user", "content": "Translate to German: Save changes"}]
   }'
@@ -229,4 +242,4 @@ To rotate a key, change it in `.env`, run `docker compose up -d` and update the 
 4. Copy the compose file and Caddyfile above, fill in `.env` and run `sudo docker compose up -d`.
 5. Wait for `curl https://your-domain/health` to return 200.
 
-If you don't need 128k context or 32 parallel requests, a smaller model on a cheaper `g6.xlarge` (L4, 24 GB) is a good start.
+If you don't need 256k context or 16 parallel requests, a smaller model on a cheaper `g6.xlarge` (L4, 24 GB) is a good start.
