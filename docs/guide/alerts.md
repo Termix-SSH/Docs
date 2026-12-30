@@ -34,6 +34,8 @@ A channel is somewhere outside Termix an alert can go. Add them under Channels:
 
 Send a test checks a channel works. A webhook or server on a private address needs Allow a private network address on the channel, and an admin has to allow that address.
 
+If a channel is busy or cannot be reached, Termix tries again after 1, 5 and 30 minutes. A wrong token or address is not retried. Long alerts are cut to what the service takes.
+
 ### Quiet hours and summaries {#quiet-hours}
 
 Each channel can have quiet hours. Only critical alerts come through then, and the rest arrive as one summary after. A channel can also send one daily or weekly summary in place of one message per alert. Critical alerts still go right away unless you turn that off, and an empty summary is not sent unless you ask for it.
@@ -54,11 +56,22 @@ A rule picks which alerts go to which channels. Under Delivery rules, set:
 
 Without rules, alerts only show in the inbox.
 
+When the trouble ends, the message saying so goes to the channels that heard about the problem.
+
 A rule can repeat an alert every so many minutes, up to a number of times, until it is read or the trouble ends. If nobody reads it, it can then go to a second channel. Reading it on the web, the phone or from the link in the message stops the repeats. The link works for 7 days. If the message has no link, set the Termix address in the Alerts settings.
 
 ## Alerts from hosts
 
 Termix raises a critical alert when a host's SSH key changes, once for each change. It can also alert you when many logins to a host fail. Turn on Failed logins in the host's Host Metrics settings and set how many within how many minutes. The SSH user needs to read the login log (the `adm` group), or the host needs a saved sudo password.
+
+### Hosts going offline {#hosts-offline}
+
+With status checks on, a host's owner gets an alert when it goes offline and another when it is back. An admin can turn this off under Alert when a host goes offline in Host Status settings.
+
+- When 5 or more hosts drop together, or all of your checked hosts, you get one alert for them. The network Termix runs on is the likely cause.
+- A host that goes offline 4 times in an hour gets one alert saying it keeps going up and down. The next one comes once it has stayed the same for 15 minutes.
+- After a restart, or after the computer Termix runs on slept, an offline host gets 90 seconds before you hear about it.
+- A restart does not repeat alerts, and a change that happened while Termix was off is still told.
 
 ### Alert on SSH logins
 
