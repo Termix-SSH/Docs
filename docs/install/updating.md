@@ -62,6 +62,8 @@ Stop Termix and start the 26.12.2 image again (`ghcr.io/termix-ssh/termix:26.12.
 - SQLite with `DB_FILE_ENCRYPTION=false`: put the copy from before the update, named like `db-26.12-backup.sqlite`, back as `db.sqlite`.
 - Postgres or MySQL: restore the dump you took before the update.
 
+The packages of plugins that are built into 27.1 now stay in the data folder for 30 days too, so 26.12 still has them.
+
 Without that copy or dump 26.12 does start on the updated database, but it can't check the password of anyone who signed in after the update. 27.1 stores passwords in a stronger way that 26.12 does not know.
 
 If you update to 27.1 again later, what you did on 26.12 comes with you. With the default SQLite, Termix converts the 26.12 database again and keeps the older 27.1 one next to it for 30 days, named like `db-27.1.0-backup.sqlite.pages`.
