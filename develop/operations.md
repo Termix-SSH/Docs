@@ -21,7 +21,7 @@ Actions go in `contributes.operations` in the manifest. They need the `operation
 
 ```json
 {
-  "engine": { "termix": ">=26.11.1-0", "api": "^1.13" },
+  "engine": { "termix": ">=26.11.2", "api": "^2.0.0" },
   "capabilities": ["operations:provide"],
   "contributes": {
     "permissions": [

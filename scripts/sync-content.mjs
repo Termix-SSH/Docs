@@ -317,11 +317,7 @@ function writeManifestReference(schema) {
       description: "Every field manifest.json can have.",
     }) +
       [
-        "This page is made from `manifest.schema.json` in the plugin SDK. Point your editor at it to get the same checks while you type:",
-        "",
-        "```json",
-        '{ "$schema": "./node_modules/@termix-ssh/plugin-sdk/schema/manifest.schema.json" }',
-        "```",
+        "This page is made from `manifest.schema.json` in the plugin SDK. To get the same checks while you type, see [Editor help](/develop/manifest#editor-help).",
         "",
         "## Top level",
         "",

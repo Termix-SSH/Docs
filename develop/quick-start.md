@@ -8,7 +8,7 @@ description: Make a plugin from the template and run it on your Termix server.
 You need:
 
 - Node.js 24
-- A Termix server, 26.10 or newer, where you are an admin. A local one from Docker is fine.
+- A Termix server, 26.11.2 or newer, where you are an admin. A local one from Docker is fine.
 
 ## 1. Make your repo
 
@@ -31,17 +31,18 @@ In `manifest.json`, change:
 | `description`                  | One short sentence.                                                                           |
 | `author`, `repository`, `docs` | You, your repo and your docs link.                                                            |
 
-Then rename `hello-world` to your id in `locales/en.json`, in the permission names, and in the table index name in `src/backend/tables.ts`. Delete the `migrations/` folder and make it again for your id:
+Then search the repo for `hello-world`, `hello_world` and `Hello World` and rename every one to match, `authz.json` and the operation ids too. Delete the `migrations/` folder and make it again for your id:
 
 ```bash
 npm run migrations
+npm run format
 ```
 
 ## 3. Turn on developer mode
 
-In Termix, open Settings, General and turn on Plugin developer mode. This lets admins install plugins that are not from the registry.
+In Termix, open Settings, Plugins and turn on Plugin developer mode under Advanced. Before 27.1.0 it is in Settings, General. This lets admins install plugins that are not from the registry.
 
-Then make an API key in Settings, API keys.
+Then make an API key with Full access in Settings, API keys.
 
 ## 4. Run it
 
@@ -62,6 +63,7 @@ Open `src/frontend/index.tsx` and change the tab. Save. The plugin rebuilds and 
 ```bash
 npm test
 npm run typecheck
+npm run build
 npm run validate
 ```
 

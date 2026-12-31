@@ -47,7 +47,7 @@ Capabilities are not user permissions. A capability says what the plugin's code 
 | `credentials:use` | Connect to your servers | It cannot see your passwords or keys. |
 | `credentials:write` | Save new credentials | It can add passwords and keys to your saved credentials. |
 | `network:outbound` | Reach the internet | It can send requests to outside services. |
-| `network:serve` | Accept connections | It opens a port on the Termix server. |
+| `network:serve` | Answer web requests | It gets its own pages and API under the address of this Termix server. It opens no port of its own. |
 | `network:broadcast` | Send network broadcasts | It can send packets to devices on the local network, such as a Wake-on-LAN signal. |
 | `network:probe` | Check if ports answer | Can open a plain connection to any address from the server, to see if it is reachable, and look up host names. |
 | `hosts:status-provide` | Provide host status | Becomes the source of the online and offline dots for every host. |

@@ -19,10 +19,10 @@ Official plugins are mapped by the app itself, so they leave `contributes.mobile
 "contributes": {
   "mobile": { "mode": "webview", "views": ["hello"], "sizes": ["phone", "tablet"] }
 },
-"engine": { "termix": ">=26.10.6", "api": "^1.13" }
+"engine": { "termix": ">=26.11.2", "api": "^2.0.0" }
 ```
 
-Termix 26.10.5 and older refuse a manifest with `mobile`, so the engine ranges above are required. The fields are in the [manifest guide](/develop/manifest#mobile-app).
+The fields are in the [manifest guide](/develop/manifest#mobile-app).
 
 ## Web view plugins
 

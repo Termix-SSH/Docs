@@ -22,7 +22,7 @@ Unknown fields are refused, at every level. A typo fails validation instead of b
   "category": "Productivity",
   "icon": "Hand",
   "features": ["A tab from the sidebar", "Notes per user"],
-  "engine": { "termix": ">=26.10.0", "api": "^1.2" },
+  "engine": { "termix": ">=26.11.2", "api": "^2.0.0" },
   "capabilities": ["db:own", "network:serve", "ui:surface"],
   "env": [],
   "contributes": {
@@ -104,7 +104,7 @@ Every field is listed in the [manifest reference](/develop/reference/manifest), 
 - `feature`: for `native`, the app feature that stands in for the plugin.
 - `note`: a locale key or plain text the app shows next to the plugin.
 
-It needs Termix 26.10.6. Older versions refuse a manifest that has it, so set `"engine": { "termix": ">=26.10.6", "api": "^1.13" }`. How the app runs your plugin and checks its version is in [Mobile app](/develop/mobile).
+How the app runs your plugin and checks its version is in [Mobile app](/develop/mobile).
 
 ## Environment variables
 
@@ -128,10 +128,17 @@ Prefer [settings](/develop/settings) over environment variables. Settings can be
 
 ## Editor help
 
-Point your editor at the schema for checks while you type:
+Your editor can check the manifest while you type. In VS Code, put this in `.vscode/settings.json`:
 
 ```json
 {
-  "$schema": "./node_modules/@termix-ssh/plugin-sdk/schema/manifest.schema.json"
+  "json.schemas": [
+    {
+      "fileMatch": ["/manifest.json"],
+      "url": "./node_modules/@termix-ssh/plugin-sdk/schema/manifest.schema.json"
+    }
+  ]
 }
 ```
+
+Don't add a `$schema` line to `manifest.json` itself. Termix refuses fields it does not know.
