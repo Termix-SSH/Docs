@@ -8,21 +8,23 @@ Server reports are on by default. Turn off Share anonymous usage statistics duri
 
 ## What is sent
 
-Admins choose in Settings, Usage stats:
+One switch in Settings, Usage stats decides. When it is on, a report goes out once a day with:
 
-| Setting                    | Sends                                                                                                                            |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Include platform info      | Operating system, CPU architecture, Node.js version, database type, and how Termix is installed (Docker, desktop app or server). |
-| Include feature usage      | How many times each kind of tab was opened and how many SSH logins happened since the last report.                               |
-| Include installed features | Which plugins are on and their versions.                                                                                         |
+- The Termix version, and how many hosts and users there are.
+- Operating system, CPU architecture, Node.js version, database type, and how Termix is installed (Docker, desktop app or server).
+- How many times each kind of tab was opened and how many SSH logins happened since the last report.
+- Which plugins are on and their versions.
+- A random instance ID, so one install's reports can be counted together.
 
-Each report also carries the Termix version, host and user counts, and a random instance ID, so one install's reports can be counted together. Reset instance ID makes a new one.
+It never has usernames, host names or logins. PostHog is told not to look up where the address is and not to make a profile.
 
-Each user can leave their own tab counts out with Include my feature usage in their settings.
+If you left a part out in an older version, it stays left out.
+
+Each user can leave their own tab counts out with Include my feature usage in Settings, Account.
 
 ## See it first
 
-Preview report shows exactly what the next report contains. Send now sends one straight away.
+Preview report shows exactly what the next report contains.
 
 ## Where it goes
 

@@ -28,6 +28,8 @@ An older install also has `INTERNAL_AUTH_TOKEN` in that file. 27.1 does not use 
 
 To keep them out of the data folder, give them as environment variables or files (`JWT_SECRET_FILE` and so on, for Docker or Kubernetes secrets). Set `TERMIX_REQUIRE_EXTERNAL_SECRETS=true` and Termix refuses to start unless all three come from outside.
 
+A key that is already in `DATA_DIR/.env` goes on being used, whatever the environment says. To move an existing install, give Termix the same keys from outside, then remove those lines from the file and restart.
+
 Never just replace a key on an install that has data. Termix can't open data made with the old one. Rotate it instead.
 
 ### How each key is used
