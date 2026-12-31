@@ -62,8 +62,9 @@ are not synced to the desktop app. When a snippet runs, Termix fills in your own
 secret of whoever runs it. Every use is written to the audit log with the names, never the values.
 
 A run on hosts fills the secret on the server and hides the value in the output it shows you. A run in a terminal
-types the value into the terminal, so the shell and its history can see it there. If a secret is missing, the
-snippet does not run.
+types the value into the terminal, so the shell and its history can see it there, and a session recording keeps it
+if the terminal shows it. Termix leaves the line out of its own command history. If a secret is missing, the snippet
+does not run.
 
 ## On connect
 
