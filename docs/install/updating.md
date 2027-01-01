@@ -61,7 +61,7 @@ If the power goes or the container is stopped halfway, start it again. The next 
 3. Read the alert that names the wake and shutdown schedules, recording rules and plugin alerts that no longer run.
 4. Update the apps. A 27.1 server works with the desktop app 26.10.0 or newer and the phone app 1.6.0 or newer.
 
-### What happens to plugins {#plugins}
+### What happens to plugins {#old-plugins}
 
 - Features that are [built in now](#built-in-features) need nothing. Their data and settings carry over.
 - Other official plugins that were on and hold data come back by themselves, signed and with the same permissions. Without internet they come from `termix-old-plugins.tar`, or you can pick that file under After the update.
