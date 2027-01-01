@@ -1,11 +1,11 @@
 ---
-title: Manage
-description: The tab where you edit hosts, credentials and host defaults.
+title: Hosts and credentials pages
+description: Where you edit hosts, credentials and host defaults.
 ---
 
-# Manage
+# Hosts and credentials pages
 
-Open the Pages menu from the Termix logo.
+Hosts and Credentials are pages in the sidebar. Every page is in the menu on the Termix logo.
 
 - [Hosts](/guide/hosts) lists connections and opens the host editor. Use Add host to make a new connection, or a row menu to edit one.
 - [Credentials](/guide/credentials) lists shared logins and keys. Use Add credential or pick an existing credential to edit it.
