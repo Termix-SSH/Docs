@@ -22,6 +22,10 @@ Anyone who can reach Termix without going through the proxy can send those heade
 
 If any role in the header is not in your role map, the login is refused. That way a new group in your identity provider can't grant access by accident.
 
+Termix doesn't make accounts here. Add each person under Settings, Users and roles first, with the username the proxy sends.
+
+A role mapped to `admin` makes someone an admin for as long as the proxy sends it. The last admin always stays one.
+
 ## Set it up
 
 ```yaml
@@ -43,6 +47,6 @@ If logins get refused, the trusted list is almost always why. Set `LOG_LEVEL=deb
 
 ## With other logins
 
-It works next to passwords and other sign in plugins. Keep password login on for one admin so you can still get in if the proxy breaks.
+The proxy decides who signs in, so passwords, single sign-on and second factors in Termix are off while this is on. Turn off every sign in provider first. An account with a second factor, or one that came from an identity provider, can't sign in through the proxy.
 
-You can't add a new second factor while this is on. The proxy decides who signs in.
+If the proxy breaks, take out `TRUSTED_PROXY_AUTH_ENABLED` and restart to sign in with a password again.
