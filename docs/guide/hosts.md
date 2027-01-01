@@ -188,7 +188,7 @@ See [desktop sync](/configure/desktop-sync).
 
 ## Connect
 
-Click a host in the sidebar. Clicking an SSH host opens its terminal. Use the tool row to switch to Files, Docker and other enabled tools. In Settings, Layout, First tool, choose which tool opens when you select a host.
+Click a host in the sidebar. Clicking an SSH host opens its terminal. Use the tool row to switch to Files, Docker and other enabled tools.
 
 ## Host keys {#host-keys}
 
