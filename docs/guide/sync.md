@@ -33,7 +33,7 @@ Each server you link is its own account in the desktop app, with its own copy of
 - Choose Add a server to make a new empty account, then link it to a server like the first one.
 - Removing an account unlinks it and deletes its copy of the data on this device.
 
-Every linked server keeps syncing in the background, not only the one you are looking at. The app talks to the active account's server for things like proxy headers and remote connections.
+Every linked server keeps syncing in the background, not only the one you are looking at. The app talks to the active account's server for things like proxy headers and remote connections. That server also decides which plugins run.
 
 ### In the browser
 
