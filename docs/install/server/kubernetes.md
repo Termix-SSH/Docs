@@ -97,7 +97,7 @@ Open `http://localhost:8080` and do the [first run](/install/first-run).
 
 ## Expose it
 
-Nothing is reachable from outside the cluster yet. Add an Ingress in front of the Service, and make sure it passes WebSockets through. With ingress-nginx:
+Nothing is reachable from outside the cluster yet. Add an Ingress in front of the Service. This one is for Traefik, which k3s ships with:
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -105,12 +105,8 @@ kind: Ingress
 metadata:
   name: termix
   namespace: termix
-  annotations:
-    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
-    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
-    nginx.ingress.kubernetes.io/proxy-body-size: "0"
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
     - host: termix.example.com
       http:
@@ -123,6 +119,10 @@ spec:
                 port:
                   number: 8080
 ```
+
+With another controller, change `ingressClassName` and make sure it passes WebSockets, keeps idle connections open and allows big uploads. The community ingress-nginx controller is retired, so don't start a new cluster on it.
+
+Traefik gives up on a request that takes longer than 60 seconds to send. If uploads fail on a slow line, raise `respondingTimeouts.readTimeout` on its entry point.
 
 Set `TRUSTED_PROXIES` to your ingress controller's pod range so logs and the audit log show real client IPs. See [reverse proxy](/configure/reverse-proxy).
 

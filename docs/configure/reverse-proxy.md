@@ -65,6 +65,13 @@ services:
       - traefik.http.services.termix.loadbalancer.server.port=8080
 ```
 
+Traefik gives up on a request that takes longer than 60 seconds to send. If uploads fail on a slow line, raise that limit on the entry point in Traefik's own settings:
+
+```yaml
+command:
+  - --entrypoints.websecure.transport.respondingTimeouts.readTimeout=1h
+```
+
 ## Real client IPs
 
 Behind a proxy, Termix sees the proxy's IP for every request. That makes rate limits and the audit log less useful. Tell Termix which proxies to trust, and it takes the client IP from `X-Forwarded-For`:
