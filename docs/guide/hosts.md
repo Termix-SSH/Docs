@@ -5,7 +5,7 @@ description: Add, organize and connect to hosts.
 
 # Hosts
 
-A host is a machine you connect to. It holds the address, how to sign in, and the settings for every plugin that can use it.
+A host is a machine you connect to. It holds the address, how to sign in, and the settings for every tool that can use it.
 
 ## Add a host
 

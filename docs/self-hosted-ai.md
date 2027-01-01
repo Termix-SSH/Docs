@@ -4,13 +4,13 @@
 AWS covers the cost of this server as a sponsor of Termix. This page was written as part of that sponsorship.
 :::
 
-Termix has 36 plugins, a core app, a mobile app, a CLI and docs, all in separate repos, and I maintain them alone. A lot of the work around that is repetitive, so I run my own LLM on an EC2 GPU instance and let it handle the boring parts. This page covers what it does and how it is set up, so you can copy it if you want something similar.
+Termix has a core app, a mobile app, these docs and a few bots, all in separate repos, and I maintain them alone. A lot of the work around that is repetitive, so I run my own LLM on an EC2 GPU instance and let it handle the boring parts. This page covers what it does and how it is set up, so you can copy it if you want something similar.
 
 ## What it does
 
 Everything talks to one OpenAI compatible API at `llm.termix.site`.
 
-- Translations: every release of core and every plugin translates new or changed English strings into 41 languages. These docs are translated too. See [Translations](./translations.md).
+- Translations: every release translates new or changed English strings into 41 languages. These docs are translated too. See [Translations](./translations.md).
 - Issue triage: the [Triage Bot](https://github.com/Termix-SSH/Triage-Bot) labels new issues, finds duplicates, moves issues opened in the wrong repo and adds them to the project board.
 - PR review: every PR in the org gets a short review against that repo's rules and a `Termix AI review` check.
 - Community plugin review: each community plugin submission gets a security review of the full source and the built bundle before I look at it.

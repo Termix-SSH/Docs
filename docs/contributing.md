@@ -7,12 +7,12 @@ description: How to help with Termix, its plugins and these docs.
 
 Termix is spread over a few repos. Pick the one your change belongs in:
 
-| Repo                                                             | What is in it                                                               |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [Termix](https://github.com/Termix-SSH/Termix)                   | The core, the desktop app and the plugin SDK.                               |
-| [Docs](https://github.com/Termix-SSH/Docs)                       | This site.                                                                  |
-| [Mobile](https://github.com/Termix-SSH/Mobile)                   | The iOS and Android app.                                                    |
-| [Termix-Registry](https://github.com/Termix-SSH/Termix-Registry) | The official and community plugin indexes and the shared release workflows. |
+| Repo                                                             | What is in it                                                                         |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [Termix](https://github.com/Termix-SSH/Termix)                   | The core, the desktop app and the plugin SDK.                                         |
+| [Docs](https://github.com/Termix-SSH/Docs)                       | This site.                                                                            |
+| [Mobile](https://github.com/Termix-SSH/Mobile)                   | The iOS and Android app.                                                              |
+| [Termix-Registry](https://github.com/Termix-SSH/Termix-Registry) | The community plugin index, the list of old plugins and the shared release workflows. |
 
 Each repo has a `CONTRIBUTING.md` with how to build and test it.
 

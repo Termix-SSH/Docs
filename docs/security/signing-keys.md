@@ -41,7 +41,7 @@ Termix versions older than 26.11.2 only know the old key. They keep getting plug
 
 ## How releases are signed
 
-- Every official plugin is signed with an online key, and Termix checks the signature, the key's certificate and the revocation list before it installs or updates it.
+- Every official and community plugin is signed with an online key, and Termix checks the signature, the key's certificate and the revocation list before it installs or updates it.
 - Termix also checks each registry plugin against the build record its release workflow signed, and stops the install when they don't match.
 - Each core release has a signed `SHA256SUMS` file and a build record for every file. Docker images are signed with cosign and carry a build record and an SBOM.
 - The desktop app installs an update only after both the Sigstore signature and the release key signature check out.
@@ -51,7 +51,7 @@ To check a download yourself, see [Verify your download](verify.md).
 
 ## Reproducible plugin builds
 
-Every official plugin release is built twice: once by the release workflow, and again from its git tag on a separate, clean machine with no keys. The registry lists a release only when both builds give the same file, byte for byte. Records are in [`official/reproduced`](https://github.com/Termix-SSH/Termix-Registry/tree/main/official/reproduced).
+The old official plugins get no new releases. Their releases were built twice: once by the release workflow, and again from the git tag on a separate, clean machine with no keys. The registry lists a release only when both builds give the same file, byte for byte. Records are in [`official/reproduced`](https://github.com/Termix-SSH/Termix-Registry/tree/main/official/reproduced).
 
 ## Check a certificate by hand
 
