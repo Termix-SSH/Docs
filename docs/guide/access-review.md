@@ -5,7 +5,7 @@ description: See every share on the server in one list and export it.
 
 # Access review
 
-Settings, Access review lists every host, folder and credential share on the server. Use it to check who can reach what, for a yearly review or when someone leaves. Admins see it, and so does any [role](/guide/roles) with `admin.users.view`.
+Settings, Users and roles, under Access review, lists every host, folder and credential share on the server. Use it to check who can reach what, for a yearly review or when someone leaves. Admins see it, and so does any [role](/guide/roles) with `admin.users.view`.
 
 Each row shows:
 
@@ -17,7 +17,7 @@ Each row shows:
 
 ## Filter
 
-Pick a kind, a user or a role. Filtering by a user shows what is shared with them and what they own and shared. A user's own page in Settings, Users has the same list on its Access tab.
+Pick a kind, a user or a role. Filtering by a user shows what is shared with them and what they own and shared. A user's own page in Settings, Users and roles has the same list on its Access tab.
 
 ## Export
 

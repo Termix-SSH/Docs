@@ -5,7 +5,7 @@ description: See who did what, and send it to a SIEM.
 
 # Audit log
 
-The audit log records sign ins, changes to hosts, credentials, users and roles, plugin installs, what plugins do with sensitive access, every time a saved secret is shown or exported, and sign ins or API keys refused because of their address. Admins read it in Settings, Audit log, and so does any [role](/guide/roles) with `admin.audit.view`, like the ready made Auditor role.
+The audit log records sign ins, changes to hosts, credentials, users and roles, plugin installs, what plugins do with sensitive access, every time a saved secret is shown or exported, and sign ins or API keys refused because of their address. Admins read it in Settings, Security, under Audit log, and so does any [role](/guide/roles) with `admin.audit.view`, like the ready made Auditor role.
 
 ## Search it
 

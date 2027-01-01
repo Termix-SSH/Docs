@@ -32,7 +32,7 @@ New and upgraded servers also get these. They are normal roles: edit, rename or 
 
 ## Make a role
 
-In Settings, Roles, press New Role. Give it a name, a display name and a description. Then add users to it from their page in Settings, Users.
+In Settings, Users and roles, under Roles, press Add role. Give it a name, a display name and a description. Then add users to it from their page in the same place.
 
 ## Permissions
 
@@ -51,7 +51,7 @@ A plugin's permissions show up when it is installed. Each plugin picks which bui
 
 | Permission              | Lets someone                                                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `admin.users.view`      | Open Settings, Users and the [access review](/guide/access-review), and see account details.                                   |
+| `admin.users.view`      | Open Settings, Users and roles, and the [access review](/guide/access-review), and see account details.                        |
 | `admin.users.manage`    | Make accounts, reset passwords and second factors, turn accounts off and on, approve them, make invite links and delete users. |
 | `admin.sessions.manage` | See everyone's sessions and sign people out.                                                                                   |
 | `admin.audit.view`      | Read the [audit log](/guide/audit-log).                                                                                        |

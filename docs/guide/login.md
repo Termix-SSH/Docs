@@ -8,7 +8,7 @@ Sign in with your local account or choose a provider below the sign-in form. Not
 
 ## Authenticator codes and passkeys
 
-In Settings, Security, choose Enable under TOTP Authenticator. Scan the QR code and enter the six-digit code from your app. Save the backup codes. Each backup code works once if you lose the authenticator.
+In Settings, Account, press Enable under Two-step login. Scan the QR code and enter the six-digit code from your app. Save the backup codes. Each backup code works once if you lose the authenticator.
 
 Choose Add Passkey to enroll a device or security key. Name it and follow the browser prompt. Pick Sign in with passkey at login. SSO-only accounts still use their identity provider.
 
@@ -91,7 +91,7 @@ Open Settings, Login, press Add provider and pick LDAP or Active Directory. Each
 | Default roles, Group roles             | Roles given on sign in, and `group:role` lines for roles that follow a group.                                            |
 | CA certificate, Skip certificate check | For a private CA. Certificates are checked unless you skip the check, which is only for test directories.                |
 
-If Auto-create external accounts is off, only people who already have an account can sign in this way. An admin can link an LDAP account to a local one in Settings, Users. Use `$external.username` as a host's username to fill in the name someone signed in with.
+If Auto-create external accounts is off, only people who already have an account can sign in this way. An admin can link an LDAP account to a local one in Settings, Users and roles. Use `$external.username` as a host's username to fill in the name someone signed in with.
 
 If the filter matches more than one entry, the sign in is refused. An unknown name and a wrong password give the same answer. Directories and linked accounts from 26.12 keep working.
 

@@ -30,7 +30,7 @@ Turn on Show times to see when output arrived, as a dim column at the left in yo
 
 ## Rendering
 
-The terminal draws with WebGL, so it keeps up with heavy output like build logs. If text looks wrong on your machine, turn off GPU rendering in your user settings for SSH Terminal. It also falls back on its own when the browser can't use WebGL, and while a background image is set.
+The terminal draws with WebGL, so it keeps up with heavy output like build logs. If text looks wrong on your machine, turn off GPU rendering in Settings, Terminal, under Advanced. It also falls back on its own when the browser can't use WebGL, and while a background image is set.
 
 ## Syntax highlighting
 

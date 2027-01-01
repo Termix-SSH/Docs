@@ -38,13 +38,13 @@ If a [login rule](/guide/login#login-rules) requires two-step login, they are as
 
 ## An admin forgot their password
 
-Another admin can reset it in Settings, Users. If there is no other admin and password reset is allowed, use Forgot password on the sign in page. The reset code is emailed to you when the server can send email, and written to the server log otherwise.
+Another admin can reset it in Settings, Users and roles. If there is no other admin and password reset is allowed, use Forgot password on the sign in page. The reset code is emailed to you when the server can send email, and written to the server log otherwise.
 
 ## An admin account was taken over
 
 1. Run `termix-recover revoke-sessions --all` to sign everyone out, including the attacker.
 2. Run `termix-recover reset-second-factor <username>` for the taken account, then reset its password.
-3. In Settings, API keys, revoke every key you don't recognize. In Settings, Users, remove admins you didn't add.
+3. In Settings, Security, under API keys, revoke every key you don't recognize. In Settings, Users and roles, remove admins you didn't add.
 4. Read the [audit log](/guide/audit-log) from the time it started. Run Check log in [the audit log](/guide/audit-log) and compare a hash you saved before, so you know the log itself wasn't changed.
 5. Check the Plugins tab for plugins, access or registries you didn't add.
 6. Rotate the JWT secret and, if the server itself may have been reached, the encryption keys. See [rotate keys](/security/data-and-keys#rotate-keys).

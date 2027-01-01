@@ -18,7 +18,7 @@ Termix accounts live on a Termix server that you or your organization runs. We d
 
 The account is deleted right away. This cannot be undone.
 
-If you signed in with single sign-on (SSO), or you are the only admin on the server, the app cannot delete the account. Ask the person who runs your Termix server to delete it in Settings, Users.
+If you signed in with single sign-on (SSO), or you are the only admin on the server, the app cannot delete the account. Ask the person who runs your Termix server to delete it in Settings, Users and roles.
 
 ## What is deleted
 

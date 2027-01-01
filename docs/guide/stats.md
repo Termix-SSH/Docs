@@ -58,7 +58,7 @@ The clock button on a card opens its history chart: the last 1 hour, 6 hours, 24
 
 To compare hosts, open a chart menu and pick Compare with other hosts, or select hosts on the Hosts page. You can compare up to 8, over 1 hour to 7 days. Export CSV in the chart menu downloads the numbers, with network in bytes per second. View access to a host is enough for both.
 
-Samples are taken while someone is looking at a host, every 30 seconds by default. Admins set Metrics interval and History retention, 7 days by default, in Settings, Host Metrics. A host can set its own interval.
+Samples are taken while someone is looking at a host, every 30 seconds by default. Admins set Metrics interval and History retention, 7 days by default, in Settings, Connections, under Host metrics. A host can set its own interval.
 
 ## Health checks
 

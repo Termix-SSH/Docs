@@ -115,7 +115,7 @@ Put a host in a folder, or under another host as a sub-host. A host is in one or
 
 ## Tags, colors and pins {#tags-and-pins}
 
-Tags filter and group the host list. Admins can set suggested tags in Settings, Host defaults, under Predefined host tags. Pin to Top keeps a host at the top. A host or folder can have its own color, which its tabs show.
+Tags filter and group the host list. Admins can set suggested tags in Settings, Connections, under Predefined host tags. Pin to Top keeps a host at the top. A host or folder can have its own color, which its tabs show.
 
 ## Be careful {#careful}
 
@@ -171,7 +171,7 @@ The dot next to a host shows if it is reachable. Termix checks it every so often
 
 To stop alerts while you work on a host, open its menu, More, Mute alerts. See [maintenance](/guide/alerts#maintenance).
 
-Checks over SSH can trip aggressive Fail2Ban rules. Turn Enable Status Checks off for those hosts. Admins set the default interval in Settings, General.
+Checks over SSH can trip aggressive Fail2Ban rules. Turn Enable Status Checks off for those hosts. Admins set the default interval in Settings, Connections, under Host status.
 
 ## Check connection {#check-connection}
 

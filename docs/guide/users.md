@@ -13,7 +13,7 @@ There are four ways:
 
 - Press Create and give a username and password.
 - Send an [invite link](#invites).
-- Let people sign up themselves with Allow User Registration in Settings, General.
+- Let people sign up themselves with Allow user registration in Settings, Login.
 - Sign-in methods like [Single sign-on](/guide/login) and [LDAP](/guide/login#ldap) make accounts on first sign in. They can [wait for approval](#approval).
 
 New passwords need at least 8 characters, and common or leaked ones are refused. See [passwords](/security/your-server#passwords).
@@ -32,7 +32,7 @@ Copy the link right away. It is shown once. Whoever opens it picks a username an
 
 ## Approve new SSO accounts {#approval}
 
-Turn on Approve new SSO accounts in Settings, General, Accounts and access. Someone who signs in through SSO or LDAP for the first time then gets an account that waits. Every admin gets an alert. Filter the user list by Waiting for approval, open the user and press Approve.
+Turn on Approve new SSO accounts in Settings, Login, under Advanced. Someone who signs in through SSO or LDAP for the first time then gets an account that waits. Every admin gets an alert. Filter the user list by Waiting for approval, open the user and press Approve.
 
 The first account on a server never waits.
 
@@ -67,7 +67,7 @@ Each account can have a display name and an email. Users set their own in Settin
 
 ## Sessions {#sessions}
 
-Every sign in is a session. Sign out one of them, or all at once with Revoke All Sessions, to force the user to sign in again. Their open terminals and other live connections close too. Settings, Sessions lists everyone's sessions in one place.
+Every sign in is a session. Sign out one of them, or all at once with Revoke All Sessions, to force the user to sign in again. Their open terminals and other live connections close too. Settings, Security lists everyone's sessions under Sessions.
 
 ## Admins
 

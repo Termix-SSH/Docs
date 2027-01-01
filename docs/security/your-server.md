@@ -18,7 +18,7 @@ description: What to turn on in your own Termix, and how sessions, alerts and th
 
 ## Sessions
 
-Every sign in makes a session. Admins see all of them in Settings, Sessions and can sign any of them out. How long a session lasts is set in Settings, General.
+Every sign in makes a session. Admins see all of them in Settings, Security, under Sessions, and can sign any of them out. How long a session lasts is Session timeout in Settings, Login, under Advanced.
 
 The database only keeps a hash of each session token, so a stolen copy of it holds no working sign ins. Ending a session also closes its open terminals and other live connections within a few seconds.
 
@@ -82,7 +82,7 @@ These need Termix 26.11.2 or later.
 
 ## Saved logins
 
-Admins can turn off Allow saving passwords and keys in Settings, General. Nobody can then save a password or private key on a host or credential, and Termix asks for them when connecting. Hosts can still be shared. Logins already saved stay until someone removes them.
+Admins can turn off Allow saving passwords and keys in Settings, Security, under Advanced. Nobody can then save a password or private key on a host or credential, and Termix asks for them when connecting. Hosts can still be shared. Logins already saved stay until someone removes them.
 
 ## Host keys
 

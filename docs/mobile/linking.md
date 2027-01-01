@@ -10,7 +10,7 @@ The Termix app (2.0.0 and newer) works without a server. Link one when you want 
 ## Link
 
 1. On the welcome screen pick Link a Termix server, or later open Settings, Accounts and sync and press Link a server.
-2. Enter the server's address, like `termix.example.com` or `192.168.1.20:30001`. The app adds `https://` when you leave it out and checks the address before it saves anything. If Termix runs under a path, include it.
+2. Enter the server's address, like `termix.example.com` or `192.168.1.20:8080`. The app adds `https://` when you leave it out and checks the address before it saves anything. If Termix runs under a path, include it.
 3. Sign in with any login the server offers: password, LDAP, SSO, passkeys or security keys. A second factor is asked for after.
 4. The first time, the app asks what to do with the hosts already on This device.
 

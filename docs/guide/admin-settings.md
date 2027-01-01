@@ -7,20 +7,27 @@ description: Server-wide settings for admins.
 
 Open Settings and search for the setting by name. Under Server, Users and roles holds accounts, sessions, roles and access reviews. Login holds SSO providers and login rules. Connections holds server defaults for terminals, Docker stacks, metrics and remote desktop. Security has sessions, API keys, allowed addresses, the audit log and certificates. Use Alerts and email for delivery, Usage stats for the report preview and Data for backups, the trash and the database.
 
-## General
+## Login
 
-| Setting                                       | What it does                                                                                                                                                           |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Allow User Registration                       | Let people make their own account on the sign in page.                                                                                                                 |
-| Allow Password Login                          | Sign in with a username and password. Termix keeps it on if no other way in is set up, so nobody gets locked out.                                                      |
-| Auto-create external accounts                 | Make an account the first time someone signs in with SSO or LDAP, even with registration off.                                                                          |
-| Ask for a second factor after external logins | Also ask for TOTP or a passkey after SSO and LDAP sign ins.                                                                                                            |
-| Allow Password Reset                          | Allow the reset code flow on the sign in page.                                                                                                                         |
-| Session Timeout                               | How long a sign in lasts, from 1 to 720 hours.                                                                                                                         |
-| Status Check                                  | How often hosts are checked, unless a host sets its own interval.                                                                                                      |
-| Log Level                                     | How much the server logs.                                                                                                                                              |
-| Plugin developer mode                         | Lets admins install plugins from a `.tmxplug` file. See [managing plugins](/guide/plugins#install-from-a-file).                                                        |
-| Trust new host keys without a prompt          | When a plugin, schedule or the API connects to a host whose key was never checked, save that key and connect. Off by default. See [host keys](/guide/hosts#host-keys). |
+| Setting                                       | What it does                                                                                                      |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Allow user registration                       | Let people make their own account on the sign in page.                                                            |
+| Allow password login                          | Sign in with a username and password. Termix keeps it on if no other way in is set up, so nobody gets locked out. |
+| Auto-create external accounts                 | Make an account the first time someone signs in with SSO or LDAP, even with registration off.                     |
+| Ask for a second factor after external logins | Also ask for TOTP or a passkey after SSO and LDAP sign ins.                                                       |
+| Allow password reset                          | Allow the reset code flow on the sign in page.                                                                    |
+| Session timeout                               | How long a sign in lasts, from 1 to 720 hours.                                                                    |
+
+More in [login rules](/guide/login#login-rules).
+
+## Other places
+
+| Setting                                        | What it does                                                                                                                                                             |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Connections, Host status                       | How often hosts are checked, unless a host sets its own interval.                                                                                                        |
+| Security, Trust new host keys without a prompt | When a schedule, a plugin or the API connects to a host whose key was never checked, save that key and connect. Off by default. See [host keys](/guide/hosts#host-keys). |
+| Plugins, Plugin developer mode                 | Lets admins install plugins from a `.tmxplug` file. See [managing plugins](/guide/plugins#install-from-a-file).                                                          |
+| About and diagnostics, Log level               | How much the server logs.                                                                                                                                                |
 
 Some of these can be set with [environment variables](/configure/environment-variables) instead. When one is set, it wins.
 
