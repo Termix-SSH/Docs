@@ -15,6 +15,8 @@ Open Credentials from the sidebar or the Pages menu and press Add credential.
 - Key Password if the key has a passphrase.
 - CA Certificate: a `-cert.pub` file, for servers that use SSH certificates.
 
+A saved login can also hold just a user name. Termix then asks for the password each time you connect, and the list marks it Asks you. Host stats and background checks skip hosts that use it. A host's own login with no password works the same way.
+
 You can also turn a host's own login into a credential with Create Credential in the host editor.
 
 ## Make a password {#generator}

@@ -11,6 +11,8 @@ Open Account from your account menu, or choose Account in Settings.
 
 Your display name and email. Password reset codes go to this email when the server can send email. Changing the email asks for your password.
 
+If you sign in with OpenID Connect, Google or GitHub, your picture from there shows in the sidebar, the user list and sharing lists. Termix fetches it when you sign in. Turn off Profile picture to show the person icon instead.
+
 ## Security {#security}
 
 - Change your password. New ones need at least 8 characters, see [passwords](/security/your-server#passwords).

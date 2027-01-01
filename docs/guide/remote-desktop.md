@@ -17,6 +17,16 @@ The toolbar groups keyboard and display controls and has a disconnect button. In
 - Printing adds a printer to the session. What you print there downloads as a file, a PDF with Microsoft Print To PDF. It is off when downloads are off.
 - A session that uses too much memory is closed with a message.
 
+### Sound and microphone {#sound}
+
+Under Audio settings on a host, Sound picks where the computer's sound plays: Play here, Play on the server or Do not play. Set it for all your hosts with Sound in Settings, Terminal, under Remote desktop. In a session, Picture and sound in the toolbar changes it and reconnects.
+
+To use your microphone, turn on Microphone for the host. Your browser asks the first time a program on the server listens. The toolbar shows when the microphone is on and can mute it.
+
+- It needs https or localhost.
+- It is off while someone else is in the session.
+- On a host someone shared with you, it waits until you click.
+
 ### Graphics and H.264 {#h264}
 
 Under Advanced, Display, Graphics picks Auto, H.264 or Compatible. Auto uses H.264 when the server has it and your browser can play it.
