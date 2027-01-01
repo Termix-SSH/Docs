@@ -57,7 +57,7 @@ WantedBy=multi-user.target
 
 ## Remote desktop
 
-The [Remote Desktop](/guide/remote-desktop) plugin runs RDP, VNC and Telnet itself.
+[Remote Desktop](/guide/remote-desktop) is built in. The server runs RDP, VNC and Telnet itself.
 
 ## Build your own image
 
