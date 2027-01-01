@@ -22,10 +22,10 @@ Open the host's menu and pick Share Host, or use the Sharing section in the edit
 | ------- | ----------------------------------------------------------------------------------------------------------- |
 | Connect | Open sessions: terminal, remote desktop, file manager, tunnels, Docker. They can't see the host's settings. |
 | View    | Connect, and see the settings. Secrets are never shown.                                                     |
-| Edit    | View, and change settings other than sign in. Changes apply to the real host.                               |
+| Edit    | View, and change settings. Changes apply to the real host.                                                  |
 | Manage  | Edit, and share it with others, change levels and revoke access.                                            |
 
-Only the owner can delete the host or change how it signs in.
+Only the owner can delete the host, change how it signs in or change where it connects (address, ports, jump hosts, proxy and Cloudflare Tunnel).
 
 ## How they sign in
 
