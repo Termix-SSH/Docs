@@ -34,19 +34,19 @@ This page is a security assessment of Termix: who acts in it, where it can be re
 
 ## Interfaces
 
-| Interface                                                        | Who uses it                        | Described in                                                                                                 |
-| ---------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Web app                                                          | Users in a browser                 | [User guides](/)                                                                                             |
-| HTTP API, sign in by session or API key                          | The apps, scripts and integrations | [API reference](/api)                                                                                        |
-| WebSockets for terminals, desktops, files and events             | The apps                           | [HTTP and WebSockets](/develop/http-and-websockets)                                                          |
-| Plugin routes and sockets under `/plugin-api/` and `/plugin-ws/` | The apps and plugins               | [HTTP and WebSockets](/develop/http-and-websockets)                                                          |
-| Sync                                                             | Desktop and phone apps             | [Sync](/guide/sync)                                                                                          |
-| Share links, status pages and `/health`                          | Anyone with the address            | [Sharing](/guide/sharing)                                                                                    |
-| `/metrics`, off until an admin turns it on                       | Monitoring with a token or address | [Metrics](/configure/metrics)                                                                                |
-| Desktop app links, `termix://`                                   | The operating system               | [Apps](/install)                                                                                             |
-| Plugin SDK                                                       | Plugin authors                     | [Develop](/develop)                                                                                          |
-| Environment variables and the hosts config file                  | The admin                          | [Environment variables](/configure/environment-variables), [hosts config file](/configure/hosts-config-file) |
-| Outgoing connections to hosts and outside services               | Termix                             | [Data and keys](data-and-keys.md)                                                                            |
+| Interface                                                                         | Who uses it                        | Described in                                                                                                 |
+| --------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Web app                                                                           | Users in a browser                 | [User guides](/)                                                                                             |
+| HTTP API, sign in by session or API key                                           | The apps, scripts and integrations | [API reference](/api)                                                                                        |
+| WebSockets for terminals, desktops, files and events                              | The apps                           | [HTTP and WebSockets](/develop/http-and-websockets)                                                          |
+| Plugin routes and sockets under `/plugin-api/` and `/plugin-ws/`                  | The apps and plugins               | [HTTP and WebSockets](/develop/http-and-websockets)                                                          |
+| Sync                                                                              | Desktop and phone apps             | [Sync](/guide/sync)                                                                                          |
+| Share links, status pages and `/health`                                           | Anyone with the address            | [Sharing](/guide/sharing)                                                                                    |
+| `/metrics`, off until an admin turns it on                                        | Monitoring with a token or address | [Metrics](/configure/metrics)                                                                                |
+| Desktop app links: `termix://`, `ssh://`, `rdp://` and `vnc://`, and `.rdp` files | The operating system               | [Apps](/install)                                                                                             |
+| Plugin SDK                                                                        | Plugin authors                     | [Develop](/develop)                                                                                          |
+| Environment variables and the hosts config file                                   | The admin                          | [Environment variables](/configure/environment-variables), [hosts config file](/configure/hosts-config-file) |
+| Outgoing connections to hosts and outside services                                | Termix                             | [Data and keys](data-and-keys.md)                                                                            |
 
 ## Main risks
 

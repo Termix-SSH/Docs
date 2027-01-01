@@ -68,7 +68,7 @@ No sandbox covers everything. These are the limits:
 
 Desktop app only:
 
-- Windows. A plugin granted `network:sockets` or `process:spawn` runs at low integrity in a job object, not in an AppContainer, because an AppContainer blocks the local connections and pipes those plugins need. It still can't write outside its folder or go over its memory limit, but only Node's rules stop it from reading your files. Serial runs in the job object only, so it can open serial ports.
+- Windows. A plugin granted `network:sockets` or `process:spawn` runs at low integrity in a job object, not in an AppContainer, because an AppContainer blocks the local connections and pipes those plugins need. It still can't write outside its folder or go over its memory limit, but only Node's rules stop it from reading your files.
 - Linux. Files are fenced with Landlock, which needs Linux 5.13 or later. On an older kernel only Node's rules guard files. Seccomp still blocks sockets and new programs.
 - Mac App Store version. Apple's app sandbox already holds the whole app and can't be nested. Plugins there get Node's rules, the app sandbox and the memory limit, but no profile of their own.
 - The 32-bit Windows and 32-bit ARM Linux builds have no Node 26, so they don't run plugin backends.

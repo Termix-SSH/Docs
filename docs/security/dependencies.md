@@ -32,6 +32,10 @@ A new library has to be needed, maintained, and under a license that lets Termix
 
 The files: [Termix](https://github.com/Termix-SSH/Termix/blob/main/openvex.json), [Mobile](https://github.com/Termix-SSH/Mobile/blob/main/openvex.json), [Docs](https://github.com/Termix-SSH/Docs/blob/main/openvex.json).
 
+## The Docker image
+
+The image is built again under the same version when Debian, Node or nginx get security fixes. Scanners like Trivy or Grype still list findings in its Debian packages, mostly ones Debian has no fix for yet. One that Debian fixed goes away with the next build, so pull the image again.
+
 ## Licenses
 
 Libraries that end up in a release must be under an OSI approved license that fits with Apache 2.0, like MIT, ISC, BSD, Apache 2.0, MPL 2.0, or LGPL when it is loaded as a separate library. Fonts may be under the OFL. GPL, AGPL, source available and non commercial licenses are not linked into Termix. A library that breaks this is removed or replaced before the next release. System packages in the Docker image keep their own licenses.

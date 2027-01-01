@@ -62,7 +62,7 @@ Most past advisories were one of a few kinds. Each kind now has a fix that cover
 - CodeQL scans the main branch and every pull request to it, zizmor checks every workflow, and Dependabot and osv-scanner watch the dependencies.
 - Test coverage stays above 80%.
 - Hostile plugin tests. Plugins built to attack the sandbox run on the Docker image and in the packaged desktop app, for every change to the sandbox and before every release. They try to read the database and keys, start programs, open sockets, reach private addresses, act as another user, break out of their frame and install tampered files. One attack that gets through fails the build.
-- Release gate. Every core and official plugin release must pass the scans, the permission checks, a test for every fixed advisory and the lab's test run on the exact commit it ships.
+- Release gate. Every core release must pass the scans, the permission checks, a test for every fixed advisory and the lab's test run on the exact commit it ships.
 - Releases can't be changed after they are published. A late fix is always a new version.
 - Once a month every change since the last release is read again for the kinds of holes Termix has had before. Anything found is handled privately.
 
