@@ -7,7 +7,7 @@ description: What Termix sends about how it is used, and how to turn it off.
 
 Termix can send short anonymous usage reports so we can see which parts are used and where things break. The server and desktop app send them from Termix. The mobile app sends its own. Neither ever sends host names, usernames, commands or passwords.
 
-The [privacy policy](/privacy-policy) covers the mobile app on the App Store and Google Play.
+The [privacy policy](/privacy-policy) covers the mobile app, the desktop app and the server.
 
 ## Server and desktop app
 

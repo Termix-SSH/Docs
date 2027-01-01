@@ -1,11 +1,11 @@
 ---
 title: Privacy policy
-description: Privacy policy for the Termix mobile app on the App Store and Google Play.
+description: Privacy policy for the Termix mobile app, the desktop app and the self-hosted server.
 ---
 
 # Privacy policy
 
-This policy covers the Termix mobile app for iOS and Android ("the app"). The app is free and open source, made by Luke Gustafson. The source code is on [GitHub](https://github.com/Termix-SSH/Mobile).
+Termix is free and open source, made by Luke Gustafson. The first part of this policy covers the Termix mobile app for iOS and Android ("the app"). Its source code is on [GitHub](https://github.com/Termix-SSH/Mobile). The [desktop app and the server](#desktop-app-and-server) have their own part below.
 
 In short: your hosts, logins and sessions stay on your phone or go to servers you choose. The app only sends anonymous usage statistics to us if you say yes, and you can turn that off any time.
 
@@ -52,9 +52,20 @@ The app does not use your location, contacts, microphone or photos, and it does 
 - To check for a new version, the app asks GitHub for the latest release. Only the normal request reaches GitHub, like your IP address. See the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - Plugin pages from your Termix server open inside the app and talk only to that server.
 
+## Desktop app and server
+
+This part covers the Termix desktop app for Windows, macOS and Linux and the Termix server you host yourself. The source code is on [GitHub](https://github.com/Termix-SSH/Termix).
+
+- What is saved: accounts, hosts, logins, keys, snippets, settings, logs and, if you turn them on, session recordings. All of it stays in the database and data folder on your own computer or server. Logins and keys are saved encrypted. We never get a copy.
+- Who sees it: you and the people you or your server's admin give access to. If you link the desktop app to a server, your data is synced with that server.
+- How long it is kept: until you delete it. Deleted hosts and logins go to the trash first, and the admin sets how long the trash, logs and recordings are kept.
+- Deleting an account: an admin deletes it in Settings, and its data on that server goes with it. Logs of what the account did stay for as long as the admin keeps them. To remove everything, delete the server's data folder, or the desktop app and its data folder.
+- Usage statistics: one anonymous report a day goes to [PostHog](https://posthog.com/privacy). It is on by default, and you can turn it off during setup or in Settings. The [usage statistics guide](/guide/usage-stats) lists every field. It never has host names, usernames, commands or logins.
+- Other connections: Termix asks GitHub for new versions, announcements and the plugin list. Icons for links on the homepage come from Google's icon service, which gets the domain of the link. When an admin turns on the check for leaked passwords, the first 5 characters of a password's hash go to [Have I Been Pwned](https://haveibeenpwned.com/Passwords), never the password. Everything else it connects to is something you set up, like your hosts, a login provider, a backup place or an alert channel.
+
 ## Ads and selling data
 
-The app has no ads. We do not sell or share data, and we do not use it for marketing.
+Termix has no ads. We do not sell or share data, and we do not use it for marketing.
 
 ## Deleting your data
 
@@ -66,9 +77,9 @@ The app is not made for children under 13 and does not knowingly collect informa
 
 ## Changes
 
-We may update this policy when the app changes. The newest version is always on this page.
+We may update this policy when Termix changes. The newest version is always on this page.
 
-This policy is effective as of 2026-10-27.
+This policy is effective as of 2027-01-01.
 
 ## Contact
 
