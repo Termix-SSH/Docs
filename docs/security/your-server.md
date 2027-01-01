@@ -82,7 +82,7 @@ These need Termix 26.11.2 or later.
 
 ## Saved logins
 
-Admins can turn off Allow saving passwords and keys in Settings, Security, under Advanced. Nobody can then save a password or private key on a host or credential, and Termix asks for them when connecting. Hosts can still be shared. Logins already saved stay until someone removes them.
+Admins can turn off Allow saving passwords and keys in Settings, Security, under Advanced. Nobody can then save a password or private key on a host or credential, and Termix asks for them when connecting. Logins from a [secret manager](/guide/secret-manager) still work, because Termix only saves where the secret is. Hosts can still be shared. Logins already saved stay until someone removes them.
 
 ## Host keys
 
