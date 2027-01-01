@@ -30,7 +30,8 @@ One import takes up to 20 MB and 2000 hosts.
 | ----------------------------------------------- | ---------------------------------------------------- |
 | Name, address, port, username                   | Yes                                                  |
 | SSH and Telnet sessions                         | Yes                                                  |
-| Serial, raw and Rlogin sessions                 | No                                                   |
+| Serial sessions                                 | No. Open them with Serial in Quick Connect           |
+| Raw and Rlogin sessions                         | No                                                   |
 | Passwords                                       | No. PuTTY does not save them                         |
 | Keys                                            | No. The key file path is written in the host's notes |
 | Proxy, port forwards, colors and other settings | No                                                   |

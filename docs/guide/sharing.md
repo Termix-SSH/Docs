@@ -37,6 +37,10 @@ Turn off Share SSH Authentication on the host to keep your login private. Then e
 
 When many hosts are shared with you in one folder, set your login once with the key button on the folder (Set personal login for shared hosts). You can set one for each protocol. It is used for every host shared with you in that folder and its subfolders. A login set on a single host still wins over the folder's, and a subfolder's wins over its parent's.
 
+A shared host that goes through a jump host you did not share still connects. Termix uses your login for the jump host, only to reach that host, and shows the other person nothing about it. This also applies when Share SSH Authentication is off.
+
+Taking a share away closes what the person had open on the host. A share with an end time closes within 30 seconds of it.
+
 ## Share a folder
 
 Share Folder shares every host in it. The share also stays on the folder: a host you add to it later, or move into it, gets the same access. Stop inheriting removes that rule for future hosts.

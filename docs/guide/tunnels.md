@@ -4,7 +4,7 @@ title: Tunnels
 
 # Tunnels
 
-Open Tunnels to forward a port through SSH. Changing a server tunnel or starting an X11 app needs edit access on a shared host. Existing gateway owners see a notice here after upgrading. Their saved gateway data stays in the database.
+Open Tunnels to forward a port through SSH. Changing a server tunnel or starting an X11 app needs edit access on a shared host. Only an admin can open a tunnel to the Termix server itself. A port that listens on more than localhost has no login, so anyone who can reach it can use it. Tunnel gateways are gone, and people who had one see a notice here. Their saved gateway data stays in the database.
 
 ## Kinds of tunnel
 
@@ -45,7 +45,7 @@ An endpoint can be another SSH host. Termix connects to the first host, then thr
 
 ### Reconnecting
 
-When a tunnel drops, Termix retries up to the max retries you set, with the delay you set between tries. A wrong password or a bad config doesn't retry, since trying again won't fix it.
+When a tunnel drops, Termix tries again, 10 times for a new tunnel unless you change Max retries. Each wait is longer than the one before, up to a minute. A wrong password or a bad setting is not retried, since trying again won't fix it.
 
 ## Client tunnels in the desktop app
 
@@ -61,4 +61,4 @@ X11 apps runs a graphical program on a host over SSH with X11 forwarding, and sh
 
 The host needs `X11Forwarding yes` in its sshd config and `xauth` installed. The program stays listed while it runs. Stop ends it, and closing its last window ends it too. Tailscale SSH does not support X11 forwarding.
 
-SSH Terminal can also forward X11 for programs you start in a terminal. Turn on X11 forwarding for the host there.
+The terminal can also forward X11 for programs you start in a terminal. Turn on X11 forwarding for the host there.

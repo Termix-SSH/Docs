@@ -62,7 +62,9 @@ Disk use shows what each cleanup would free: stopped containers, untagged images
 
 To pull private images from Docker Hub, GitHub, GitLab or your own registry, pick Log in to a registry. Type the username and password or token, or pick a saved password credential. The login is used for pulls, updates, new containers and stacks. Nothing stays on the host unless you pick Keep logged in on this host.
 
-With Podman, checking for updates needs `skopeo` on the host.
+Checking for updates needs buildx with Docker, or `skopeo` on the host with Podman. Termix keeps an answer for 6 hours, and a registry on plain http can't be checked.
+
+Termix warns you before it stops the container or stack it runs in, and it does not update or redeploy that one from inside.
 
 ### Files {#files}
 
@@ -94,6 +96,6 @@ A new stack can come from a Git repository. Give an https or SSH URL, a branch a
 
 Check for changes shows the new commits and file changes before you pull them. If you changed a file on the host, the pull waits until you keep or throw away your change. Nothing deploys until you say so. Over https this works even when the host has no `git`.
 
-Stack management needs a Linux or macOS host with the compose plugin installed, and SFTP enabled for the SSH user.
+Stack management needs a Linux or macOS host with Docker Compose v2, or a compose provider for Podman, and SFTP enabled for the SSH user.
 
 ![Docker](/img/guide/docker.png)
