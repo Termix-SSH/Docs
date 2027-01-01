@@ -16,17 +16,62 @@ Termix 27.1 refuses to start on an older database and changes nothing. See [comi
 
 ## From 26.12 to 27.1
 
-Keep your data volume and keys. For Postgres or MySQL, take a dump with `pg_dump` or `mysqldump` before starting 27.1. Termix cannot copy an external database.
+27.1 is a large update. Your hosts, credentials, sharing, sign in methods and settings stay. Most of the old official plugins are now part of Termix.
 
-Pull the new image and recreate the container, or install the new desktop version. The old full and minimal image tags point to the same image. Full desktop installs update to the same installer as other installs.
+### What looks different {#what-changes}
 
-Hosts, credentials, permissions, enrollments and settings stay in place. The terminal, files and other built-in tools are ready on first start. Termix restores signed copies of the old plugins you used. Plugins without data can stay off. As an admin, open Plugins, Installed, then expand After the update to see what came back, retry a failed download or turn a plugin back on.
+- Termix has a new look. It stays dark unless you had picked a theme.
+- There is one layout. Click the logo to see every page and pin the ones you want. Saved dashboards, open folders and the sidebar width come along.
+- The Manage tab is gone. Hosts and Credentials are pages in the sidebar.
+- Settings is one tab with a search box.
+- Terminal, files, remote desktop, Docker and stats work without installing anything.
+- The Power tab and tunnel gateways are gone. The Tunnels page says so if you used a gateway.
+- External guacd is not used any more. See [if you ran your own guacd](/guide/remote-desktop#external-guacd-optional).
+- A web page of your own that calls the API from another address must be added to `CORS_ALLOWED_ORIGINS`.
 
-For a server without internet, copy `termix-old-plugins.tar` from the release to the data directory before startup, or select the file in the After the update notice in Installed. Leave it packed. If you use OPKSSH offline, also provision its [helper program](/guide/opkssh#the-opkssh-program) before starting the new image. Termix checks each package signature.
+### Before you update {#before}
 
-### Built in features
+1. Be on 26.10 or newer. Updating from 26.12.2 is the best tested.
+2. With the default SQLite database, keep free space on the data volume of about twice the size of the database file, plus a few MB. With too little, Termix stops, says how much it needs and changes nothing.
+3. With Postgres or MySQL, take a dump with `pg_dump` or `mysqldump`. Termix cannot copy an external database, and you need the dump to go back.
+4. Keep the same data volume and keys. The keys are in the `.env` file in the data folder, unless you set them yourself.
+5. Without internet on the server, download `termix-old-plugins.tar` from the release and put it in the data folder. Leave it packed. If you use OPKSSH, also put its [helper program](/guide/opkssh#the-opkssh-program) in place.
 
-The plugins below are built into Termix now. There is nothing to install, and your saved settings, hosts and data carry over.
+### Update {#update}
+
+Pull the new image and recreate the container, or install the new desktop version. The old `-full` and `-minimal` image tags point to the same image now. Full desktop installs update to the same installer as other installs.
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+### How long it takes {#how-long}
+
+The database is converted on the first start. It usually takes seconds: with a real 26.12 server and an 8 MB SQLite database, that start took 9 seconds and about 320 MB of memory. Postgres and MySQL took 5 to 30 seconds on a busy machine. A large database takes longer.
+
+Old plugins that come back are downloaded after Termix has started, so you can sign in while that runs.
+
+If the power goes or the container is stopped halfway, start it again. The next start finishes the update.
+
+### After the update {#after}
+
+1. Sign in. Updated installs open straight to the app.
+2. Admins: open Plugins, then After the update. It lists what is built in now, what came back, what stayed off and what failed, with Turn on and Retry.
+3. Read the alert that names the wake and shutdown schedules, recording rules and plugin alerts that no longer run.
+4. Update the apps. A 27.1 server works with the desktop app 26.10.0 or newer and the phone app 1.6.0 or newer.
+
+### What happens to plugins {#plugins}
+
+- Features that are [built in now](#built-in-features) need nothing. Their data and settings carry over.
+- Other official plugins that were on and hold data come back by themselves, signed and with the same permissions. Without internet they come from `termix-old-plugins.tar`, or you can pick that file under After the update.
+- They are no longer maintained. Each one uses memory, so turn off the ones you no longer need.
+- Plugins that were on but never used stay off. You can turn them on under After the update.
+- Community plugins keep working if they use plugin API 2. Plugins made for plugin API 1 do not run.
+
+### Built in features {#built-in-features}
+
+The plugins below are built into Termix now. There is nothing to install, and your saved settings, hosts and data carry over. SSH terminal, file manager, remote desktop, Docker, host stats, tunnels, snippets, alerts, dashboard widgets, single sign-on, two step login, sync, import and export, and workspaces are built in too.
 
 | Before                             | Now                                                                                           |
 | ---------------------------------- | --------------------------------------------------------------------------------------------- |

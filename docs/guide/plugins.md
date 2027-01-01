@@ -22,7 +22,7 @@ A community plugin built for plugin API 1 shows as needing an update. Its mainta
 
 ## After an upgrade
 
-Installed shows which plugins came back and which were left off. Open the After the update notice to turn a plugin back on, retry a restore or choose an offline bundle. See [Updating](/install/updating#from-2612-to-271).
+After the update, next to Installed and Browse, shows what is built in now, what came back and what was left off. Use it to turn a plugin back on, retry a failed download or choose the offline file. See [Updating](/install/updating#after).
 
 ## Safe mode
 
