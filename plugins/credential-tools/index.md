@@ -10,6 +10,10 @@ plugin_id: "credential-tools"
 plugin_version: "1.3.0"
 plugin_latest: true
 ---
+:::note
+Since Termix 27.1, Termix makes keys and puts them on hosts itself. You do not need this plugin. See [credentials](/guide/credentials).
+:::
+
 Credential Tools adds key helpers to Termix: make a new SSH key, check one you have, and put a public key on a host.
 
 ## Generate a key

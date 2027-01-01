@@ -13,7 +13,7 @@ The file covers SSH, RDP, VNC, Telnet and any protocol a plugin adds, folders, s
 
 ## Set it up
 
-1. Install the Hosts Config plugin from the Plugins tab. It needs Termix 26.10.3 or later.
+1. Open Plugins, Browse, turn on No longer maintained and install Hosts Config. It is an old official plugin that gets no new features.
 2. Mount the file into the container and point `TERMIX_HOSTS_CONFIG` at it.
 3. Restart Termix. The file loads a few seconds after start.
 

@@ -10,6 +10,10 @@ plugin_id: "workspaces"
 plugin_version: "1.2.0"
 plugin_latest: true
 ---
+:::note
+Since Termix 27.1, workspaces are built in. You do not need this plugin. See [workspaces](/guide/workspaces).
+:::
+
 Workspaces saves your open tabs and split layout under a name, so you can bring it all back in one click. Keep one for production debugging, one for the homelab, one for a project.
 
 ## Save one
